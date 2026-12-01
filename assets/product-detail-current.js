@@ -63,8 +63,8 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "modelCodes": [],
     "en": "5.12 kWh Wall-Mounted Home Battery",
     "zh": "5.12 kWh 壁挂式家用储能电池",
-    "descriptionEn": "5.12 kWh Wall-Mounted Home Battery",
-    "descriptionZh": "5.12 kWh 壁挂式家用储能电池",
+    "descriptionEn": "AE-LV05100-W, a 5.12 kWh wall-mounted battery for home energy storage. View product photos and key specifications.",
+    "descriptionZh": "AE-LV05100-W 是一款 5.12 kWh 壁挂式家用储能电池。查看产品图片和主要规格。",
     "tags": []
   },
   "ess16": {
@@ -140,8 +140,8 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "modelCodes": [],
     "en": "16.08 kWh Floor-Mounted Home Battery",
     "zh": "16.08 kWh 落地式家用储能电池",
-    "descriptionEn": "16.08 kWh Floor-Mounted Home Battery",
-    "descriptionZh": "16.08 kWh 落地式家用储能电池",
+    "descriptionEn": "AE-LV16314-F, a 16.08 kWh floor-mounted battery for home energy storage. View the product gallery and key specifications.",
+    "descriptionZh": "AE-LV16314-F 是一款 16.08 kWh 落地式家用储能电池。查看产品图片和主要规格。",
     "tags": []
   },
   "series_ascend": {
@@ -216,9 +216,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "modelCode": "AE-E-ASCEND",
     "modelCodes": [],
     "en": "High-Voltage Modular Battery Stack",
-    "zh": "高压模块化堆叠电池",
-    "descriptionEn": "High-Voltage Modular Battery Stack",
-    "descriptionZh": "高压模块化堆叠电池",
+    "zh": "高压模块化堆叠储能电池",
+    "descriptionEn": "AE-E-ASCEND is a high-voltage modular LiFePO4 battery stack. View module and system configurations and key specifications.",
+    "descriptionZh": "AE-E-ASCEND 是高压模块化磷酸铁锂堆叠电池。查看电池模块、系统配置和主要规格。",
     "tags": []
   },
   "series_union": {
@@ -290,9 +290,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "modelCode": "AE-NEXUS",
     "modelCodes": [],
     "en": "NEXUS All-in-One Energy Storage System",
-    "zh": "NEXUS 一体式模块化储能系统",
-    "descriptionEn": "NEXUS All-in-One Energy Storage System",
-    "descriptionZh": "NEXUS 一体式模块化储能系统",
+    "zh": "NEXUS 储能逆变一体机",
+    "descriptionEn": "AE-NEXUS combines a 5 kW hybrid inverter with modular battery storage. Compare NEXUS configurations from 5.12 to 25.60 kWh.",
+    "descriptionZh": "AE-NEXUS 集成 5 kW 混合逆变器和模块化储能电池。比较 5.12 至 25.60 kWh 的 NEXUS 配置。",
     "tags": []
   },
   "series_root": {
@@ -359,8 +359,8 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "modelCodes": [],
     "en": "5.12 kWh Rack-Mount Battery",
     "zh": "5.12 kWh 机架式储能电池",
-    "descriptionEn": "5.12 kWh Rack-Mount Battery",
-    "descriptionZh": "5.12 kWh 机架式储能电池",
+    "descriptionEn": "Compare the AR-R51100-W and AR-R51100-B 5.12 kWh rack-mount batteries. See both configurations and key specifications.",
+    "descriptionZh": "查看 AR-R51100-W 和 AR-R51100-B 两款 5.12 kWh 机架式电池的配置、产品图片与主要规格。",
     "tags": []
   },
   "volt-500": {
@@ -1439,3 +1439,46 @@ window.ANTHRISE_DETAIL_CURRENT = {
     ]
   }
 };
+
+Object.assign(window.ANTHRISE_DETAIL_COPY ||= {}, {
+  "16.08 kWh Floor-Mounted Home Battery": [
+    "Batería residencial de suelo de 16,08 kWh",
+    "Напольная домашняя батарея 16,08 кВт·ч"
+  ],
+  "AE-LV16314-F, a 16.08 kWh floor-mounted battery for home energy storage. View the product gallery and key specifications.": [
+    "AE-LV16314-F, batería de suelo de 16,08 kWh para almacenamiento residencial. Consulte las imágenes y las especificaciones principales.",
+    "AE-LV16314-F — напольная батарея 16,08 кВт·ч для домашнего накопления энергии. Фотографии и основные характеристики."
+  ],
+  "5.12 kWh Wall-Mounted Home Battery": [
+    "Batería residencial de pared de 5,12 kWh",
+    "Настенная домашняя батарея 5,12 кВт·ч"
+  ],
+  "AE-LV05100-W, a 5.12 kWh wall-mounted battery for home energy storage. View product photos and key specifications.": [
+    "AE-LV05100-W, batería de pared de 5,12 kWh para almacenamiento residencial. Consulte sus fotografías y especificaciones principales.",
+    "AE-LV05100-W — настенная батарея 5,12 кВт·ч для домашнего накопления энергии. Фотографии и основные характеристики."
+  ],
+  "5.12 kWh Rack-Mount Battery": [
+    "Batería para rack de 5,12 kWh",
+    "Стоечная батарея 5,12 кВт·ч"
+  ],
+  "Compare the AR-R51100-W and AR-R51100-B 5.12 kWh rack-mount batteries. See both configurations and key specifications.": [
+    "Compare las baterías para rack de 5,12 kWh AR-R51100-W y AR-R51100-B. Consulte las configuraciones y especificaciones principales.",
+    "Сравните стоечные батареи 5,12 кВт·ч AR-R51100-W и AR-R51100-B, их комплектации и основные характеристики."
+  ],
+  "NEXUS All-in-One Energy Storage System": [
+    "Sistema de almacenamiento todo en uno NEXUS",
+    "Интегрированная система накопления NEXUS"
+  ],
+  "AE-NEXUS combines a 5 kW hybrid inverter with modular battery storage. Compare NEXUS configurations from 5.12 to 25.60 kWh.": [
+    "AE-NEXUS combina un inversor híbrido de 5 kW con baterías modulares. Compare las configuraciones NEXUS de 5,12 a 25,60 kWh.",
+    "AE-NEXUS объединяет гибридный инвертор 5 кВт и модульные батареи. Сравните комплектации ёмкостью от 5,12 до 25,60 кВт·ч."
+  ],
+  "High-Voltage Modular Battery Stack": [
+    "Batería modular apilable de alta tensión",
+    "Модульная высоковольтная батарея"
+  ],
+  "AE-E-ASCEND is a high-voltage modular LiFePO4 battery stack. View module and system configurations and key specifications.": [
+    "AE-E-ASCEND es un sistema apilable de baterías LiFePO4 de alta tensión. Consulte las configuraciones y especificaciones principales.",
+    "AE-E-ASCEND — высоковольтная модульная система LiFePO4. Сравните конфигурации модулей и основные характеристики системы."
+  ]
+});

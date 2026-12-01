@@ -21,7 +21,7 @@ body.home-showcase{--header-h:80px!important}
  .anthrise-unified-header .anthrise-nav-brand{grid-column:1;grid-row:1;justify-self:start;max-width:170px}
  .anthrise-unified-header .anthrise-nav-brand img{width:145px!important;max-height:40px}
  .anthrise-primary-nav{display:contents!important}
- .anthrise-nav-links{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;gap:clamp(4px,2vw,15px)!important;overflow:visible}
+ .anthrise-nav-links{grid-column:1/-1;grid-row:2;width:100%;flex-wrap:wrap;justify-content:space-between;gap:clamp(4px,2vw,15px)!important;overflow:visible}
  .anthrise-nav-links [data-primary-page]{font-size:12px!important;line-height:1.4;min-height:32px;padding:6px 0!important}
  .anthrise-nav-links [data-primary-page][aria-current=page]:after{bottom:0;height:2px}
  .anthrise-primary-nav>.site-language-picker{grid-column:2;grid-row:1;justify-self:end;position:relative!important;inset:auto!important;max-width:110px}
@@ -44,3 +44,5 @@ body.home-showcase{--header-h:80px!important}
 .anthrise-products-options svg{width:21px;height:21px;fill:none;stroke:#16836f;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .anthrise-products-options a:first-child svg{stroke:#ad731d}
 @media(max-width:780px){.anthrise-products-menu{gap:0}.anthrise-products-toggle>summary{width:15px}}
+
+body.home-showcase{overflow-x:clip}
