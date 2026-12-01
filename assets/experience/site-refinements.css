@@ -36,10 +36,50 @@
  .homeProduct--balcony,.homeProductStatus--balcony{--product-x:26%}
  .homeProductStatus{bottom:17%}
  .solutionStage .solutionLayout{padding-top:128px}
- .homeStage .motionToggle{top:117px}
 }
 @media(max-width:410px){
  .homeProduct{gap:.38em}
  .homeProduct span:last-child{display:none}
  .contactInfo dl{column-gap:8px}
+}
+
+#about .aboutHero {
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 77% 50%,#273f5985,transparent 49%),
+  radial-gradient(ellipse at 67% 86%,#27374c60,transparent 52%),
+  linear-gradient(135deg,#070c15,#101a29 66%,#080e18);
+}
+#about .aboutHero::before {
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background-image:
+  radial-gradient(circle at 21px 41px,#d7edfca0 .65px,transparent 1.3px),
+  radial-gradient(circle at 61px 93px,#9cbbd3a8 .5px,transparent 1.35px),
+  radial-gradient(circle at 135px 38px,#fff9 .8px,transparent 1.7px),
+  radial-gradient(circle at 50px 56px,#dbeef957 .55px,transparent 1.2px);
+ background-size:173px 137px,131px 179px,283px 239px,89px 113px;
+ mask-image:linear-gradient(90deg,#0003,#000b 49%,#000);
+}
+#about .aboutHero .earth {
+ right:clamp(24px,7vw,170px);
+ width:min(44vw,79svh);
+ box-shadow:-8px -4px 30px #82bde449,0 0 94px #749dc650;
+}
+@media(max-width:750px){
+ #about .aboutHero .earth {
+  top:104px;
+  right:auto;
+  left:50%;
+  translate:-50% 0;
+  width:min(70vw,36svh);
+ }
+ #about .aboutHero .aboutCopy {padding-top:calc(min(70vw,36svh) + 26px)}
+}
+
+@media(min-width:751px){
+ #about .aboutHero .aboutCopy {max-width:min(44rem,41vw)}
+ #about .aboutHero .aboutCopy h1 {font-size:clamp(42px,4.3vw,80px)}
 }

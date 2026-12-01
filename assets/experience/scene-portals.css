@@ -1,4 +1,5 @@
 .solutionStage {
+ --portal-x: 50%;
  --portal-y: 45%;
  --portal-half-width: clamp(88px, 8.5vw, 156px);
  --portal-half-height: calc(var(--portal-half-width) / 1.08);
@@ -17,32 +18,13 @@
  z-index: 1;
  inset:
    calc((var(--portal-y) - var(--portal-half-height)) * (1 - var(--portal-growth)))
-   calc((50% - var(--portal-half-width)) * (1 - var(--portal-growth)))
+   calc((100% - var(--portal-x) - var(--portal-half-width)) * (1 - var(--portal-growth)))
    calc((100% - var(--portal-y) - var(--portal-half-height)) * (1 - var(--portal-growth)))
-   calc((50% - var(--portal-half-width)) * (1 - var(--portal-growth)));
+   calc((var(--portal-x) - var(--portal-half-width)) * (1 - var(--portal-growth)));
  border-radius: calc(var(--portal-radius) * (1 - var(--portal-growth)));
 }
-.solutionBacks .solutionHome { background-position: 65% center; }
-.solutionHome::before {
- content: "";
- position: absolute;
- right: 10%;
- bottom: 15%;
- width: 20%;
- height: 1.7%;
- background: #26170b6e;
- border-radius: 50%;
- filter: blur(6px);
-}
-.solutionHomeProduct {
- position: absolute;
- width: auto;
- height: 36%;
- inset: auto 9% 12% auto;
- clip-path: url(#balcony-device-mask);
- filter: drop-shadow(6px 8px 10px #26140650);
-}
-.solution-experience:not([data-scene="home"]) .solutionHomeProduct { visibility: hidden; }
+.solutionBacks .solutionHome { background-position: 72% center; }
+.solution-background.solutionHome { object-position: 72% center; }
 .solutionStage .sceneNav {
  display: grid;
  width: fit-content;
@@ -80,7 +62,7 @@
 .solutionStage .sceneNext {
  position: absolute;
  top: var(--portal-y);
- left: 50%;
+ left: var(--portal-x);
  translate: -50% -50%;
  width: calc(2 * var(--portal-half-width));
  height: calc(2 * var(--portal-half-height));
@@ -114,9 +96,20 @@
  .solutionStage .sceneNav { gap: 6px; }
  .sceneNav button { min-height: 55px; padding: 6px 9px; gap: 4px; font-size: 11px; }
  .sceneNav button svg { width: 20px; height: 20px; }
- .solutionBacks .solutionHome { background-size: auto 144%; background-position: 74% bottom; }
- .solutionHomeProduct { right: 0; height: min(18%, 39vw); bottom: 30%; }
- .solutionHome::before { right: 4%; bottom: 32%; width: 30%; }
+ .solutionStage:has(.solutionHome[data-layer="base"]) { --portal-x: 27%; }
+ .solutionBacks .solutionHome {
+  background-color: #2c211a;
+  background-size: auto 75%;
+  background-repeat: no-repeat;
+  background-position: 81% top;
+ }
+ .solutionBacks .solutionHome::after {
+  content:"";
+  position:absolute;
+  inset:55% 0 0;
+  background:linear-gradient(transparent,#2c211a 45%);
+ }
+ .solution-background.solutionHome { object-position: 89% center; }
 }
 @media (max-height: 720px) {
  .solutionStage .sceneText { margin-top: 0; }
