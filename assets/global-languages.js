@@ -47,14 +47,7 @@
    for(const key of ['home','products','solutions','about','contact']){
     const link=document.createElement('a');
     link.dataset.primaryPage=key;
-    if(key!=='products'){links.append(link);continue}
-    const group=document.createElement('div');
-    group.className='anthrise-products-menu';
-    const categories=document.createElement('details');
-    categories.className='anthrise-products-toggle';
-    categories.innerHTML='<summary><i aria-hidden="true"></i></summary><div class="anthrise-products-options"><a data-catalog-category="solar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M8 1v2M2 7h2m8 0h2M4 3l1 1m6-1-1 1M6 12h12l2 7H4l2-7Zm6 0v7m-7-3h14m-7 3v3"/></svg><span></span></a><a data-catalog-category="lighting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a6 6 0 1 1 10 0l-2 3H9l-2-3Zm3 6h4m-3 2h2M20 3v4m-2-2h4M3 10H1"/></svg><span></span></a></div>';
-    group.append(link,categories);
-    links.append(group);
+    links.append(link);
    }
    nav.append(links);
    header.classList.add('anthrise-unified-header');
@@ -85,13 +78,7 @@
    if(key===current)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   });
-  const categories=nav.querySelector('.anthrise-products-toggle');
-  categories.querySelector('summary').setAttribute('aria-label',text('Product categories'));
-  for(const link of categories.querySelectorAll('[data-catalog-category]')){
-   const solar=link.dataset.catalogCategory==='solar';
-   link.href=homePrefix+'#'+link.dataset.catalogCategory;
-   link.querySelector('span').textContent=text(solar?'Solar Power':'Smart Lighting');
-  }
+
  }
  function mountPicker(){const header=document.querySelector('#site-header,.planning-header,body>header.header,body>header');if(!header)return;let picker=header.querySelector('.site-language-picker');if(!picker){picker=document.createElement('details');picker.className='site-language-picker';(header.querySelector('.nav-tools,.header-actions,.planning-nav')||header.querySelector('.header-inner')||header).append(picker)}picker.dataset.globalLocale='';
   const open=picker.open,code={zh:'中','zh-Hant':'繁','pt-BR':'PT'}[language]||language.toUpperCase();picker.innerHTML='<summary>'+config.globe+'<span class="site-language-code">'+code+'</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong></strong><input type="search" class="global-language-search"><div class="global-language-grid"></div></div>';picker.open=open;
@@ -105,9 +92,9 @@
  window.addEventListener('hashchange',()=>{const picker=document.querySelector('.site-language-picker'),header=picker?.closest('header');if(header)mountNavigation(header,picker)});
  function removeLocalControls(){document.querySelectorAll('#atlas [data-action="language"]').forEach(n=>n.remove());for(const id of ['about-language','page-language']){const select=document.getElementById(id);if(select){const parent=select.closest('label');(parent||select).remove()}}document.querySelectorAll('header label.language,header #langBtn,header .locale-picker,header .lang-switch,header .language-switch,header .lang-btn').forEach(n=>{n.hidden=true;n.setAttribute('aria-hidden','true');n.inert=true})}
  function getCoverage(root=document.body){const missing=new Set();let needed=0,covered=0;if(!root)return {needed,covered,missing:[]};function check(source){const result=lookup(source);if(!result.needed)return;needed++;if(result.covered)covered++;else missing.add(normalize(source))}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const parent=node.parentElement;if(!parent||parent.closest(excluded+', [hidden], [inert]')||!parent.getClientRects().length)continue;const record=textRecords.get(node);check(record&&node.nodeValue===record.last?record.source:node.nodeValue)}root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(n=>{if(n.closest(excluded+', [hidden], [inert]')||!n.getClientRects().length)return;const records=attributeRecords.get(n)||{};for(const name of attributes){const value=n.getAttribute(name);if(value){const record=records[name];check(record&&value===record.last?record.source:value)}}});return {needed,covered,missing:[...missing]}}
- document.addEventListener('click',event=>{const choice=event.target.closest('a[data-language]');if(choice){event.preventDefault();event.stopImmediatePropagation();changeLanguage(choice.dataset.language);return}document.querySelectorAll('.site-language-picker,.anthrise-products-toggle').forEach(p=>{if(!p.contains(event.target)||event.target.closest('[data-catalog-category]'))p.open=false})},true);
+ document.addEventListener('click',event=>{const choice=event.target.closest('a[data-language]');if(choice){event.preventDefault();event.stopImmediatePropagation();changeLanguage(choice.dataset.language);return}document.querySelectorAll('.site-language-picker').forEach(p=>{if(!p.contains(event.target))p.open=false})},true);
  document.addEventListener('invalid',event=>{const field=event.target;if(!field.setCustomValidity)return;field.setCustomValidity(text(field.validity.valueMissing?'Please complete this field.':field.validity.typeMismatch?'Please enter a valid email address.':'Please enter a valid value.'))},true);document.addEventListener('input',event=>{if(event.target.setCustomValidity)event.target.setCustomValidity('')},true);
- document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-language-picker[open],.anthrise-products-toggle[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
  function start(){if(started)return;started=true;removeLocalControls();mountPicker();enforceLanguage();observer=new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===Node.ELEMENT_NODE&&r.target.matches?.('.site-language-picker summary')))return;queue()});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attributes,'href']});new MutationObserver(()=>{enforceLanguage();queue()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});const script=document.createElement('script');script.src='/assets/i18n/'+encodeURIComponent(language)+'.js?v=20261124-citypopup1';script.onload=()=>{pack=window.ANTHRISE_TRANSLATIONS?.[language]||{};ready=true;mountPicker();apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()};script.onerror=()=>{console.error('Local language pack could not load:',language)};document.head.append(script)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

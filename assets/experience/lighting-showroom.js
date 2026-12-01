@@ -30,6 +30,7 @@
     const next = root.querySelector('[data-lighting-next]');
     const counter = root.querySelector('.lighting-counter');
     const catalogue = window.ANTHRISE_LIGHTING_SPECS || {};
+    const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
     if (!products.length) return {setOpen() {}};
 
     let current = 0;
@@ -75,7 +76,7 @@
 
     function schedule() {
       clearTimeout(timer);
-      if (!running || root.hidden || document.hidden || stage.matches(':hover') || (root.contains(document.activeElement) && document.activeElement !== root && document.activeElement !== play)) return;
+      if (!running || root.hidden || document.hidden || (hoverPointer.matches && stage.matches(':hover')) || (root.contains(document.activeElement) && document.activeElement !== root && document.activeElement !== play)) return;
       timer = setTimeout(() => select(current + 1, false), 5200);
     }
 
