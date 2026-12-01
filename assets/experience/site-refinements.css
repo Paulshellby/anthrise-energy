@@ -1,8 +1,6 @@
 /* Home scenes, project inquiry, and small-screen interactive layouts. */
 .homeSequence{position:relative;min-height:200svh}
 .contactPage{position:relative;isolation:isolate;display:grid;align-items:end;min-height:100svh;padding:clamp(106px,14vh,164px) clamp(20px,6vw,115px) clamp(32px,7vh,88px);background:#101722}
-.contactPage .photo{background-position:center}
-.contactPage .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b151de6,transparent 74%)}
 .contactLayout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,64px);width:min(1040px,100%)}
 .contactInfo,.contactPage form{min-width:0;background:#111b25e8;border:1px solid #d8e5ed30;padding:clamp(17px,2.5vw,34px);border-radius:12px}
 .contactInfo h2{font-size:clamp(23px,2.1vw,34px);line-height:1.15;margin:0 0 12px}
@@ -44,13 +42,4 @@
  .homeProduct{gap:.38em}
  .homeProduct span:last-child{display:none}
  .contactInfo dl{column-gap:8px}
-}
-
-@media(max-width:540px){
- .homeStage .homeScene--storage::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(#1323338c,#101722c7),var(--storage-scene) center/cover;filter:blur(9px);transform:scale(1.06)}
- #home .homeStage .homeScene--storage .photo{background-color:transparent;background-size:132% auto;background-position:center calc(50% - 10px);mask-image:linear-gradient(transparent calc(50% - 37.2vw - 10px),#000 calc(50% - 37.2vw + 4px),#000 calc(50% + 37.2vw - 26px),transparent calc(50% + 37.2vw - 10px))}
- #home .homeStage .homeScene--storage .ambient{display:none}
- .homeProduct--balcony,.homeProduct--stack{--product-y:max(119px,calc(50% - 37.2vw - 48px))}
- .homeProductStatus--balcony,.homeProductStatus--stack{top:calc(50% + 37.2vw + 8px);bottom:auto}
- .homeScene--storage .homeCaption{position:absolute;top:min(calc(50% + 37.2vw + 45px),calc(100% - 86px));left:0;width:100%;margin:0;padding:0 12px;background:none}
 }

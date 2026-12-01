@@ -1,0 +1,46 @@
+/* The fixed contact plate is shared by the final dissolve and the inquiry section. */
+#home{isolation:isolate}
+#home .homeSequence{min-height:265svh}
+#home .homeStage{background:transparent}
+.homeContactBackdrop{
+ position:fixed;z-index:-1;inset:0;pointer-events:none;
+ background-color:#111b24;background-position:center;background-size:cover;
+}
+.homeContactBackdrop::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#0b151de6,transparent 74%);
+}
+#home .contactPage{background:transparent}
+#home .homeStage .homeScene--storage .photo{
+ background-color:#102535;background-size:cover;background-position:58% center;
+ mask-image:none;transform:scale(1.025);
+}
+#home .homeStage .homeScene--storage::before{content:none}
+.homeScene--storage :is(.homeDevice,.homeProduct,.homeProductStatus,.homeCaption){opacity:var(--storage-foreground,1)}
+.homeDevice{position:absolute;z-index:1;bottom:16%;left:var(--device-x);width:var(--device-width);transform:translate(-50%,8.6%);pointer-events:none}
+.homeDevice img{display:block;width:100%;height:auto;clip-path:var(--device-mask)}
+.homeDevice::before{
+ content:"";position:absolute;left:17%;right:13%;bottom:9%;height:4%;z-index:-1;
+ background:#080e13b3;border-radius:50%;filter:blur(clamp(4px,.6vw,11px));
+}
+.homeDevice--balcony{--device-x:38%;--device-width:min(33vw,50svh);--device-mask:url(#balcony-device-mask)}
+.homeDevice--stack{--device-x:64%;--device-width:min(32vw,58svh);--device-mask:url(#stack-device-mask)}
+.homeScene--storage .homeProduct--balcony{--product-x:37%;--product-y:29%}
+.homeScene--storage .homeProduct--stack{--product-x:80%;--product-y:20%}
+.homeScene--storage .homeProductStatus--balcony{--product-x:38%}
+.homeScene--storage .homeProductStatus--stack{--product-x:64%}
+@media(max-width:780px){
+ #home .homeSequence{min-height:232svh}
+ .homeDevice--balcony{--device-x:30%;--device-width:47vw}
+ .homeDevice--stack{--device-x:72%;--device-width:min(51vw,52svh)}
+ .homeDevice{bottom:25%}
+ .homeScene--storage .homeProduct--balcony{--product-x:29%;--product-y:max(125px,48%)}
+ .homeScene--storage .homeProduct--stack{--product-x:73%;--product-y:max(125px,35%)}
+ .homeScene--storage .homeProductStatus--balcony{--product-x:30%}
+ .homeScene--storage .homeProductStatus--stack{--product-x:72%}
+ .homeScene--storage .homeProductStatus--balcony,.homeScene--storage .homeProductStatus--stack{top:auto;bottom:20%}
+ .homeScene--storage .homeCaption{position:static;width:100%;margin-bottom:3vh;padding:12px 15px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .homeStage .homeScene--storage .photo{transform:none}
+}
