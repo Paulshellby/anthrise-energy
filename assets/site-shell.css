@@ -60,5 +60,5 @@ body:has(.site-inquiry-shell) #inquiry{display:none!important}
 .technical-language-note{font-size:13px;color:#58756c;padding:10px 12px;background:#eef4f1;border-radius:8px;line-height:1.5}
 @media(max-width:640px){.global-language-panel{position:fixed;left:16px;right:16px;top:68px;width:auto;max-height:calc(100dvh - 90px);padding:17px}.global-language-grid{gap:18px 12px}.global-language-grid a{font-size:13px}}
 .skip-link:not(:focus){left:0!important;right:auto!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.gallery .main-picture{background:radial-gradient(ellipse at 50% 25%,#fff 0%,#edf4f1 65%,#dde8e1 100%)!important;position:relative}
+.gallery .main-picture{background:radial-gradient(ellipse at 50% 25%,#fff 0%,#edf4f1 65%,#dde8e1 100%);position:relative}
 .gallery #mainImage{background:transparent!important;mix-blend-mode:normal!important;object-fit:contain;filter:drop-shadow(0 14px 10px #143c3024)}

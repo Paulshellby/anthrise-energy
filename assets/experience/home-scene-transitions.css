@@ -10,7 +10,10 @@
  content:"";position:absolute;inset:0;
  background:linear-gradient(0deg,#0b151de6,transparent 74%);
 }
-#home .contactPage{background:transparent}
+#home .contactPage{
+ background:transparent;margin-top:-100svh;align-items:start;
+}
+#home .contactLayout{align-items:start;opacity:var(--contact-opacity,0)}
 #home .homeStage .homeScene--storage .photo{
  background-color:#102535;background-size:cover;background-position:58% center;
  mask-image:none;transform:scale(1.025);

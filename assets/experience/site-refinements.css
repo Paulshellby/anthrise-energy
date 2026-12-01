@@ -35,7 +35,7 @@
  .homeProduct--stack,.homeProductStatus--stack{--product-x:74%}
  .homeProduct--balcony,.homeProductStatus--balcony{--product-x:26%}
  .homeProductStatus{bottom:17%}
- #solutions .solutionLayout{padding-top:128px}
+ .solutionStage .solutionLayout{padding-top:128px}
  .homeStage .motionToggle{top:117px}
 }
 @media(max-width:410px){

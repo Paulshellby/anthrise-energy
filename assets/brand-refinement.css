@@ -22,3 +22,98 @@ html:not([lang^="zh"]) .brand .brand-cn,html:not([lang^="zh"]) .brand .corporate
 .energy-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55;overflow:visible}.energy-motion path{fill:none;stroke:#268970;stroke-width:1;opacity:.24}.energy-motion .energy-pulse{stroke:#ba9145;stroke-width:2;stroke-dasharray:3 90;animation:energy-current 16s linear infinite;opacity:.65}.energy-motion circle{fill:#2d9e7d;opacity:.25;animation:energy-breathe 7s ease-in-out infinite alternate}.showroom .showroom-heading,.showroom .showroom-stage,.footer>.container,.footer>.social-contact{position:relative;z-index:1}.showroom .showroom-stage{z-index:1}.showroom{--pointer-x:0px;--pointer-y:0px}.showroom .energy-motion{transform:translate(var(--pointer-x),var(--pointer-y));transition:transform 1.5s ease}.motion-ready .showroom-heading{animation:energy-enter .9s ease both}.showroom-product{animation:energy-enter .8s ease both}.showroom-product:nth-child(2n){animation-delay:.12s}.showroom-product:nth-child(3n){animation-delay:.24s}
 @keyframes energy-current{to{stroke-dashoffset:-930}}@keyframes energy-breathe{to{opacity:.55;r:5}}@keyframes energy-enter{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.energy-motion .energy-pulse,.energy-motion circle,.motion-ready .showroom-heading,.showroom-product{animation:none}.showroom .energy-motion{transform:none;transition:none}}
+
+/* Product gallery surfaces follow the selected catalog image. */
+.product-layout:has(#pictureArea) {
+ --detail-accent: #146454;
+ --detail-surface: #e2ede7;
+ --detail-edge: #bacfc3;
+}
+.product-layout:has(#thumbnails > :nth-child(2)[aria-current="true"]:not([data-model])),
+.product-layout:has(#thumbnails > [aria-current="true"][data-model="ar-bs7680"]) {
+ --detail-accent: #8a5228;
+ --detail-surface: #f1e4d5;
+ --detail-edge: #dbc6ae;
+}
+.product-layout:has(#thumbnails > :nth-child(3)[aria-current="true"]:not([data-model])),
+.product-layout:has(#thumbnails > [aria-current="true"][data-model="ar-bp2560"]) {
+ --detail-accent: #345b79;
+ --detail-surface: #e2eaf1;
+ --detail-edge: #baccdb;
+}
+.product-layout #pictureArea {
+ display:grid;
+ place-items:center;
+ aspect-ratio:auto;
+ min-height:clamp(270px,52svh,590px);
+ padding:clamp(18px,3vw,54px);
+ background-color:var(--detail-surface);
+ background-image:radial-gradient(ellipse at 50% 28%,#ffffffb3,transparent 72%),
+                  linear-gradient(0deg,#23382f0e,transparent 36%);
+ border:1px solid var(--detail-edge);
+ border-radius:20px;
+ transition:background-color .3s,border-color .3s;
+}
+.product-layout #pictureArea > #mainImage {
+ display:block;
+ width:auto;
+ max-width:100%;
+ height:clamp(215px,43svh,480px);
+ max-height:none;
+ object-fit:contain;
+ border-radius:8px;
+}
+.product-layout .gallery-controls {
+ justify-content:center;
+ margin:14px auto 0;
+ width:min(100%,410px);
+}
+.product-layout #thumbnails {
+ display:flex;
+ flex:0 1 auto;
+ justify-content:center;
+ min-width:0;
+}
+.product-layout #thumbnails > button {
+ flex:1 1 96px;
+ min-width:0;
+ max-width:112px;
+ border-radius:10px;
+ overflow-wrap:anywhere;
+}
+.product-layout #thumbnails > button[aria-current="true"] {
+ background-color:var(--detail-surface);
+ border-color:var(--detail-accent);
+ box-shadow:inset 0 -3px var(--detail-accent);
+ color:var(--detail-accent);
+}
+.product-layout .gallery-controls > button {
+ flex:none;
+ border-radius:50%;
+ border-color:var(--detail-edge);
+ color:var(--detail-accent);
+}
+.product-layout:has(#pictureArea) .product-info {
+ min-width:0;
+ padding:clamp(18px,2.4vw,36px);
+ background:#fbfdfc;
+ border:1px solid #dfe8e2;
+ border-top:3px solid var(--detail-accent);
+ border-radius:4px 4px 15px 15px;
+ transition:border-color .3s;
+}
+.product-layout:has(#pictureArea) .product-info :is(.eyebrow,.model strong) {
+ color:var(--detail-accent);
+}
+@media (max-width:640px) {
+ .product-layout #pictureArea {
+  min-height:clamp(235px,44svh,380px);
+  padding:14px 16px 38px;
+ }
+ .product-layout #pictureArea > #mainImage {
+  height:clamp(180px,33svh,310px);
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ .product-layout #pictureArea,.product-layout:has(#pictureArea) .product-info {transition:none}
+}
