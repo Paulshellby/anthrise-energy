@@ -270,11 +270,7 @@
       "image": "images/studio-white/series_root.webp",
       "name": "51.2V Rack-Mount ESS"
     },
-    {
-      "id": "series_rise",
-      "image": "images/studio-white/an-lv-floor.svg",
-      "name": "LV Floor-Standing & Expandable ESS"
-    },
+
     {
       "id": "series_horizon",
       "image": "images/studio-white/series_horizon.webp",
