@@ -50,12 +50,12 @@
       rel="stylesheet"
     />
 
-    <!-- Preload critical brand wordmark & compact mascot sprites -->
+    
     <link rel="preload" as="image" href="/assets/images/anthrise-wordmark.png" />
-    <link rel="preload" as="image" href="/assets/images/risey-hd-front-idle.png" />
-    <link rel="preload" as="image" href="/assets/images/risey-compact-idle.png" />
-    <link rel="preload" as="image" href="/assets/images/risey-run-r.png" />
-    <link rel="preload" as="image" href="/assets/images/risey-run-l.png" />
+    
+    
+    
+    
 
     <link rel="stylesheet" href="/assets/css/anthrise.css?v=20261122-clean2" />
 
@@ -276,7 +276,7 @@
   <div class="home-landscape-scene home-landscape-community"></div>
   <div class="home-landscape-scene home-landscape-path"></div>
 </div><div class="home-first-screen">
-<!-- Product-led homepage preview: real product assets, shared language and mascot. -->
+
 <section class="home-hero home-landscape-hero" aria-labelledby="home-showcase-heading">
   <div class="home-container">
     <div class="home-hero-copy">
@@ -511,245 +511,8 @@
       </button>
     </aside>
 
-    <!-- Independent Foreground Risey Layer (Menu & Dance Layer Included; Social Dock Moved to Contact Info) -->
-    <div class="risey-companion-layer" id="risey-companion-layer">
-      <div class="risey-mover" id="risey-mover">
-        <button
-          type="button"
-          class="risey-actor-btn"
-          id="risey-actor-btn"
-          aria-label="Risey, Anthrise Technology guide. Open contact and navigation menu."
-          aria-expanded="false"
-          aria-controls="risey-assistant-menu"
-        >
-          <span class="risey-contact-shadow" id="risey-contact-shadow" aria-hidden="true"></span>
-
-          <!-- Layered 100%-Opaque Left-Facing Compact Idle Rig (Breathe + Blink + Mouse Gaze) -->
-          <span class="risey-rig" id="risey-rig" aria-hidden="true">
-            <img
-              src="/assets/images/risey-compact-tail.png"
-              alt=""
-              width="420"
-              height="492"
-              class="risey-layer risey-tail"
-              id="risey-tail"
-              decoding="async"
-            />
-            <img
-              src="/assets/images/risey-compact-body.png"
-              alt=""
-              width="420"
-              height="492"
-              class="risey-layer risey-body"
-              id="risey-body"
-              decoding="async"
-            />
-            <span class="risey-head-group" id="risey-head-group">
-              <span class="risey-eye-socket risey-eye-socket-l">
-                <img
-                  src="/assets/images/risey-compact-iris-l.png"
-                  alt=""
-                  width="20"
-                  height="28"
-                  class="risey-iris risey-iris-l"
-                  id="risey-iris-l"
-                  decoding="async"
-                />
-                <span class="risey-eyelid" id="risey-eyelid-l"></span>
-              </span>
-              <span class="risey-eye-socket risey-eye-socket-r">
-                <img
-                  src="/assets/images/risey-compact-iris-r.png"
-                  alt=""
-                  width="28"
-                  height="30"
-                  class="risey-iris risey-iris-r"
-                  id="risey-iris-r"
-                  decoding="async"
-                />
-                <span class="risey-eyelid" id="risey-eyelid-r"></span>
-              </span>
-              <img
-                src="/assets/images/risey-compact-head.png"
-                alt=""
-                width="420"
-                height="492"
-                class="risey-layer risey-head"
-                id="risey-head"
-                decoding="async"
-              />
-            </span>
-          </span>
-
-          <!-- Preloaded Directional 8-Frame Running Sprite Sheet (Shown ONLY during Anticipate/Run/Decelerate) -->
-          <span class="risey-sprite-viewport" id="risey-sprite-viewport" hidden aria-hidden="true">
-            <img
-              src="/assets/images/risey-run-r.png"
-              alt=""
-              width="3360"
-              height="492"
-              class="risey-sprite-sheet"
-              id="risey-sprite-r"
-              decoding="async"
-            />
-            <img
-              src="/assets/images/risey-run-l.png"
-              alt=""
-              width="3360"
-              height="492"
-              class="risey-sprite-sheet"
-              id="risey-sprite-l"
-              decoding="async"
-              hidden
-            />
-          </span>
-
-          <!-- Preloaded 6-Frame Idle Dance Sprite Sheets (Shown ONLY during Idle Dance Routine) -->
-          <span class="risey-dance-viewport" id="risey-dance-viewport" hidden aria-hidden="true">
-            <img
-              src="/assets/images/risey-dance-samba.png"
-              alt=""
-              width="2520"
-              height="492"
-              class="risey-dance-sheet"
-              id="risey-dance-samba"
-              data-dance-key="samba"
-              decoding="async"
-              hidden
-            />
-            <img
-              src="/assets/images/risey-dance-hiphop.png"
-              alt=""
-              width="2520"
-              height="492"
-              class="risey-dance-sheet"
-              id="risey-dance-hiphop"
-              data-dance-key="hiphop"
-              decoding="async"
-              hidden
-            />
-            <img
-              src="/assets/images/risey-dance-tango.png"
-              alt=""
-              width="2520"
-              height="492"
-              class="risey-dance-sheet"
-              id="risey-dance-tango"
-              data-dance-key="tango"
-              decoding="async"
-              hidden
-            />
-            <img
-              src="/assets/images/risey-dance-ballet.png"
-              alt=""
-              width="2520"
-              height="492"
-              class="risey-dance-sheet"
-              id="risey-dance-ballet"
-              data-dance-key="ballet"
-              decoding="async"
-              hidden
-            />
-          </span>
-
-          <!-- Static Error-Only Compact Fallback (Hidden unless an animation layer fails to load) -->
-          <img
-            src="/assets/images/risey-compact-idle.png"
-            alt=""
-            width="420"
-            height="492"
-            class="risey-fallback"
-            id="risey-fallback"
-            decoding="async"
-            hidden
-            aria-hidden="true"
-          />
-        </button>
-
-        <div
-          class="risey-assistant-menu"
-          id="risey-assistant-menu"
-          role="dialog"
-          aria-label="Risey contact and navigation menu"
-          hidden
-        >
-          <div class="assistant-header">
-            <div>
-              <p class="assistant-kicker">Anthrise · Risey</p>
-              <p class="assistant-title">Contact &amp; quick links</p>
-            </div>
-            <button
-              type="button"
-              class="assistant-close-x"
-              id="assistant-close-x"
-              aria-label="Close Risey menu"
-            >
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg>
-            </button>
-          </div>
-
-          <nav class="assistant-links" aria-label="Contact options and quick links">
-            <div class="assistant-sales-group">
-              <a href="#project-inquiry" class="assistant-link assistant-link-sales" data-assistant-close>
-                <span>联系销售团队</span>
-                <span class="assistant-link-hint">Inquiry form</span>
-              </a>
-              <div class="assistant-sales-sub" aria-label="Direct sales channels">
-                <a
-                  href="https://wa.me/8615768897280"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="assistant-chip-link"
-                  data-assistant-close
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href="mailto:sales@anthrise-tech.com"
-                  class="assistant-chip-link"
-                  data-assistant-close
-                >
-                  邮箱
-                </a>
-              </div>
-            </div>
-
-            <a
-              href="https://wa.me/8615768897280"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="assistant-link"
-              data-assistant-close
-            >
-              WhatsApp
-            </a>
-            <a href="mailto:sales@anthrise-tech.com" class="assistant-link" data-assistant-close>
-              Email us
-            </a>
-            <a href="tel:+8615768897280" class="assistant-link" data-assistant-close>
-              Call us · +86 157 6889 7280
-            </a>
-            <a href="/products.html" class="assistant-link" data-assistant-close>
-              探索产品
-            </a>
-            <button type="button" class="assistant-link assistant-stage-btn" data-open-products-stage data-assistant-close>
-              打开互动产品展厅
-            </button>
-          </nav>
-
-          <div class="assistant-prefs">
-            <button type="button" class="assistant-toggle-btn" id="assistant-follow-toggle" aria-pressed="false">
-              暂停吉祥物动作
-            </button>
-            <button type="button" class="assistant-close-btn" id="assistant-close-btn">
-              关闭菜单
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    
+    
 
     <script src="/assets/js/showroom-catalog.js?v=20261126-lighting-series" defer></script>
     <script src="/assets/experience/products.js?v=20261122-readybrand1" defer></script><script src="/assets/js/anthrise.js?v=20261124-stationary1" defer></script>
