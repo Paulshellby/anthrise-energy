@@ -49,7 +49,7 @@
       }
     </script>
 <link rel="stylesheet" href="/assets/experience/site-refinements.css?v=20261201-depth">
-<link rel="stylesheet" href="/assets/experience/home-scene-transitions.css?v=20261201-contact">
+<link rel="stylesheet" href="/assets/experience/home-scene-transitions.css?v=20261202-pavilion">
 <link rel="stylesheet" href="/assets/experience/lighting-showroom.css?v=20261201-touch">
 <link rel="stylesheet" href="/assets/experience/scene-portals.css?v=20261201-depth">
 <style>
@@ -158,7 +158,11 @@ header{height:78px;background:linear-gradient(180deg,#09142195,transparent)}head
 <div class="homeDevice homeDevice--balcony" aria-hidden="true"><img src="/images/detail-current/ar-bs5120-1.webp" alt="" decoding="async"></div>
 <div class="homeDevice homeDevice--stack" aria-hidden="true"><img src="/images/detail-current/series_ascend-1.webp" alt="" decoding="async"></div>
 <a class="homeProduct homeProduct--balcony" href="/products/ar-bs5120-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="4"/><path d="M4 12h16m-10-3h4m-4 6h4"/></svg><span>Balcony Storage<strong>AR-BS5120</strong></span><span aria-hidden="true">↗</span></a><a class="homeProduct homeProduct--stack" href="/products/series_ascend-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="5" rx="1"/><rect x="5" y="10" width="14" height="5" rx="1"/><rect x="5" y="17" width="14" height="5" rx="1"/></svg><span>High-Voltage Storage<strong>AE-E-ASCEND</strong></span><span aria-hidden="true">↗</span></a><span class="homeProductStatus homeProductStatus--balcony">Core product</span><span class="homeProductStatus homeProductStatus--stack">Core product</span><div class="homeCaption"><h2>Energy storage for everyday life.</h2></div></section></div></div><section class="contactPage" id="contact" aria-labelledby="contact-heading"><div class="contactLayout">
- <div class="contactInfo"><h2 id="contact-heading">Discuss your project</h2><p>Share your site goals, load profile or product questions with our Shenzhen sales team.</p>
+ <div class="contactIntro"><h2 id="contact-heading">Discuss your project</h2><p>Share your site goals, load profile or product questions with our Shenzhen sales team.</p></div>
+ <form><label>Full name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label>
+ <label>Application focus<select name="topic"><option>Home energy</option><option>Commercial storage</option><option>Off-grid power</option><option>Solar lighting</option><option>Other</option></select></label>
+ <label>Project notes<textarea name="message" required></textarea></label><button class="cta">Prepare inquiry email ↗</button></form>
+ <div class="contactInfo">
  <dl><dt>Email</dt><dd><a href="mailto:sales@anthrise-tech.com">sales@anthrise-tech.com</a></dd>
  <dt>Phone</dt><dd><a href="tel:+8615768897280">+86 157 6889 7280</a></dd>
  <dt>Address</dt><dd>Office 2285, 2/F, No. 49 Huasheng Road, Shuiwei Community, Dalang Sub-district, Longhua District, Shenzhen, Guangdong, China · 518109</dd></dl>
@@ -168,9 +172,6 @@ header{height:78px;background:linear-gradient(180deg,#09142195,transparent)}head
  <a href="https://t.me/Solarsolution178">Telegram @Solarsolution178</a>
  <a href="https://www.linkedin.com/in/%E5%86%A0%E6%97%AD-%E6%9E%97-8a9b32443/">LinkedIn · Jam Lin</a>
  </div></div>
- <form><label>Full name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label>
- <label>Application focus<select name="topic"><option>Home energy</option><option>Commercial storage</option><option>Off-grid power</option><option>Solar lighting</option><option>Other</option></select></label>
- <label>Project notes<textarea name="message" required></textarea></label><button class="cta">Prepare inquiry email ↗</button></form>
 </div></section><nav class="siteResources" aria-label="Product and project resources"><a href="/energy.html">Battery Storage &amp; Hybrid Inverters</a><a href="/lighting.html">Solar &amp; Outdoor LED Lighting</a><a href="/solutions.html">Energy &amp; Lighting Solutions</a><a href="/selection-tools.html">Battery Sizing &amp; Runtime</a></nav></main>
 <main id="products" hidden><div class="productPanoramas" aria-hidden="true"><div class="productPanorama productPanorama--solar"></div><div class="productPanorama productPanorama--lighting"></div></div><section class="hero"><div><h1><span>Solar</span><span>Power</span></h1><p>Battery storage and hybrid inverters</p></div><div class="portals"><button data-open="solar"><i class="orb"></i>Solar Power</button><button data-open="lighting"><i class="orb"></i>Smart Lighting</button></div></section><section class="shelf"><h2>Worth Exploring</h2><div class="grid"></div></section></main>
 <main id="solution-scenes" hidden>
@@ -227,7 +228,6 @@ $('#logo').src=art.logo;
 const scenes=all('.homeScene');
 bg(scenes[0].querySelector('.photo'),'home0');
 scenes[1].querySelector('.photo').style.backgroundImage='url(/assets/experience/storage-fjord.webp)';
-bg($('.homeContactBackdrop'),'home2');
 [['lake']].forEach((effects,index)=>{
  const photo=scenes[index].querySelector('.photo');
  for(const effect of effects){
@@ -255,6 +255,7 @@ function homeMotion(){
  const contact=$('#contact');
  const contactOpacity=reducedMotion?Number(exit>=.4):smooth((exit-.12)/.55);
  contact.style.setProperty('--contact-opacity',String(contactOpacity));
+ contact.toggleAttribute('data-contact-visible',contactOpacity>.86);
  contact.inert=contactOpacity<.35;
  scenes[0].style.visibility=enter===1?'hidden':'visible';
  scenes[0].inert=storageOnTop;

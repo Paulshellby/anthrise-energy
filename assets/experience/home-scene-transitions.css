@@ -4,16 +4,12 @@
 #home .homeStage{background:transparent}
 .homeContactBackdrop{
  position:fixed;z-index:-1;inset:0;pointer-events:none;
- background-color:#111b24;background-position:center;background-size:cover;
+ background:#aa7a78 url("./contact-terracotta-pavilion.webp") center / cover no-repeat;
 }
 .homeContactBackdrop::after{
  content:"";position:absolute;inset:0;
  background:linear-gradient(0deg,#0b151de6,transparent 74%);
 }
-#home .contactPage{
- background:transparent;margin-top:-100svh;align-items:start;
-}
-#home .contactLayout{align-items:start;opacity:var(--contact-opacity,0)}
 #home .homeStage .homeScene--storage .photo{
  background-color:#102535;background-size:cover;background-position:58% center;
  mask-image:none;transform:scale(1.025);
@@ -46,4 +42,94 @@
 }
 @media(prefers-reduced-motion:reduce){
  #home .homeStage .homeScene--storage .photo{transform:none}
+}
+/* The landscape stays visible under the warmer contact lighting. */
+.homeContactBackdrop::after {
+ background:
+  linear-gradient(180deg,#3d2633a6 0%,#643f4938 29%,transparent 61%,#7043524d 100%),
+  linear-gradient(112deg,#8147544d 2%,transparent 45%,#a66b742b 100%);
+}
+#home .contactPage {
+ margin-top:-100svh;
+ background:transparent;
+ align-items:end;
+ justify-items:center;
+ color:#422a2c;
+}
+#home .contactLayout {
+ width:100%;
+ grid-template-columns:minmax(0,540px) minmax(0,420px);
+ grid-template-areas:"intro ." "form details";
+ justify-content:space-between;
+ align-items:end;
+ row-gap:clamp(15px,3vh,28px);
+ opacity:var(--contact-opacity,0);
+}
+.contactIntro {grid-area:intro;min-width:0}
+.contactIntro h2 {
+ margin:0 0 10px;
+ color:#fff9f3;
+ font-size:clamp(34px,4.5vw,68px);
+ line-height:1.03;
+ letter-spacing:-.04em;
+ text-shadow:0 2px 16px #48292e90;
+}
+.contactIntro p {
+ max-width:47ch;
+ margin:0;
+ font-size:clamp(15px,1.25vw,18px);
+ line-height:1.55;
+ color:#fff8f4;
+ text-shadow:0 1px 12px #44252c;
+}
+#home .contactPage form {grid-area:form;align-self:start}
+#home .contactInfo {grid-area:details;align-self:end}
+#home .contactInfo dl {margin-top:0}
+#home .contactInfo,
+#home .contactPage form {
+ background:#fff4edef;
+ border-color:#fff8f2a3;
+ color:#422a2c;
+ box-shadow:0 12px 40px #57343822;
+}
+#home .contactInfo :is(dt,dd,a), #home .contactPage label {color:#422a2c}
+#home .contactLinks a, #home .contactInfo dd a {border-color:#a97e75}
+#home .contactPage :is(input,textarea,select) {
+ background:#fffaf7;
+ color:#422a2c;
+ border:1px solid #bb958e;
+ border-radius:6px;
+ padding:10px;
+}
+#home .contactPage :is(input,textarea,select):focus-visible {
+ outline:2px solid #8a4754;
+ outline-offset:2px;
+}
+#home .contactPage button[type=submit],#home .contactPage form .cta {
+ background:#773e4a;
+ color:#fff;
+ border-color:#773e4a;
+}
+#home .contactPage + .siteResources {
+ background:#603b46;
+ color:#fff5f0;
+}
+@media(max-width:780px) {
+ #home .contactLayout {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"intro" "form" "details";
+  gap:16px;
+  max-width:540px;
+ }
+ .contactIntro h2 {font-size:clamp(32px,9vw,47px)}
+ #home .contactPage {padding-top:clamp(148px,23svh,225px)}
+ .homeContactBackdrop {background-position:50% center}
+}
+
+@media(max-width:780px) {
+ body:has(#home:not([hidden]) #contact[data-contact-visible]) > header {
+  background:#432c38f5;
+  box-shadow:0 2px 18px #38242a45;
+ }
+ #home .contactPage :is(a,button,input,textarea,select) {scroll-margin-block-start:118px}
 }

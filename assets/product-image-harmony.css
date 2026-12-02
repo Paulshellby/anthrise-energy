@@ -1,0 +1,62 @@
+/* Use the active photograph as the source of the gallery palette. */
+.product-layout #pictureArea {
+ --image-height: clamp(265px,60svh,660px);
+ --image-surround: linear-gradient(165deg,#f8f7f3,#e8e7e3);
+ --image-feather: clamp(12px,2vw,32px);
+ isolation: isolate;
+ overflow: hidden;
+ background: var(--image-surround) !important;
+ border-color: color-mix(in srgb,currentColor 14%,transparent) !important;
+ box-shadow: none !important;
+}
+.product-layout #pictureArea[data-image-surface="studio"] {
+ background: linear-gradient(var(--image-edge-top),var(--image-edge-bottom)) !important;
+}
+.product-layout #pictureArea[data-image-surface="studio"]::before,
+.product-layout #pictureArea[data-image-surface="studio"]::after {
+ content: "";
+ position: absolute;
+ z-index: -1;
+ inset: 0;
+ pointer-events: none;
+}
+.product-layout #pictureArea::before {
+ background: var(--image-edge-left);
+ mask-image: linear-gradient(90deg,#000 15%,transparent 85%);
+}
+.product-layout #pictureArea::after {
+ background: var(--image-edge-right);
+ mask-image: linear-gradient(270deg,#000 15%,transparent 85%);
+}
+.product-layout #pictureArea[data-image-surface="photo"] {
+ padding: 0;
+ background: transparent !important;
+ border-color: transparent !important;
+}
+.product-layout #pictureArea > #mainImage {
+ width: min(100%,calc(var(--image-height) * var(--image-ratio,1)));
+ height: auto;
+ max-height: var(--image-height);
+ background: transparent !important;
+ border-radius: 0 !important;
+ box-shadow: none !important;
+ filter: none !important;
+ mix-blend-mode: normal !important;
+}
+.product-layout #pictureArea[data-image-surface="studio"] > #mainImage {
+ mask-image:
+  linear-gradient(90deg,transparent,#000 var(--image-feather),#000 calc(100% - var(--image-feather)),transparent),
+  linear-gradient(180deg,transparent,#000 var(--image-feather),#000 calc(100% - var(--image-feather)),transparent);
+ mask-composite: intersect;
+}
+.product-layout #pictureArea[data-image-surface="photo"] > #mainImage {border-radius: 12px !important}
+body[data-detail-dusk] .product-layout #pictureArea {
+ --image-surround: radial-gradient(ellipse at 50% 40%,#5c6571,#303946);
+}
+.product-layout #pictureArea :is(#zoom,.detail-light) {z-index: 2}
+@media(max-width:640px) {
+ .product-layout #pictureArea {
+  --image-height: clamp(180px,37svh,355px);
+  --image-feather: 12px;
+ }
+}
