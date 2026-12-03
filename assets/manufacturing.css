@@ -50,3 +50,20 @@ a{color:inherit;text-underline-offset:.25em}
  .mfg-route li:not(:last-child)::after{width:6px;height:6px;margin-inline-end:0}
  .mfg-route a{font-size:.88rem}
 }
+html{--mfg-header:80px;scroll-padding-top:calc(var(--mfg-header) + var(--mfg-route-height,104px) + 12px);scroll-behavior:smooth}
+.mfg-route{position:sticky;top:var(--mfg-header);z-index:3;padding:13px 0 9px;background:var(--paper);border-bottom:1px solid #cbdad2}
+.mfg-route-label{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#22594e;font-size:.86rem}
+.mfg-route-label span{font-variant-numeric:tabular-nums}
+.mfg-route ol{display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;list-style:none;padding:8px 0;margin:0}
+.mfg-route li{flex:1 0 121px;align-items:stretch;position:relative}
+.mfg-route li:not(:last-child)::after{position:absolute;z-index:0;top:24px;left:calc(50% + 16px);right:calc(-50% + 16px);width:auto;height:2px;background:#a5c9bd;border:0;transform:none;margin:0}
+.mfg-route li[data-visited]::after{background:#176c62}
+.mfg-route a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:100%;min-height:64px;border:0;border-radius:5px;padding:0 .28em .3em;color:#44625b;font-size:.8rem;line-height:1.25}
+.mfg-route a:hover,.mfg-route a[aria-current=step]{color:#0a5243;background:#e6f0e9}
+.mfg-node{display:grid;place-items:center;background:var(--paper);border:1px solid #7bafa0;border-radius:50%;width:33px;height:33px;font-variant-numeric:tabular-nums;transition:color .2s,background .2s}
+.mfg-route a[aria-current=step] .mfg-node{background:#0c6a58;color:#fff;border-color:#0c6a58}
+.mfg-stage[data-current]::after{box-shadow:0 0 0 5px #badbd2}
+.mfg-stage::after{transition:box-shadow .28s}
+.mfg-handoff a span{display:inline}
+@media(max-width:780px){html{--mfg-header:112px}.mfg-route li{flex-basis:105px}.mfg-route ol{padding:5px 0}.mfg-route a{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mfg-stage::after,.mfg-node{transition:none}}
