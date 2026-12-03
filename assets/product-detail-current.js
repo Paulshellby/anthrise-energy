@@ -1262,72 +1262,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
     ],
     "developmentSpec": true
   },
-  "ar-bs2560": {
-    "gallery": [
-      "images/detail-current/ar-bs2560-1.webp",
-      "images/detail-current/ar-bs2560-2.webp",
-      "images/detail-current/ar-bs2560-3.webp"
-    ],
-    "galleryLabels": [
-      [
-        "AR-BS5120"
-      ],
-      [
-        "AR-BS7680"
-      ],
-      [
-        "AR-BP2560"
-      ]
-    ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2.56 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 50 Ah"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "2,000 W"
-        ]
-      },
-      {
-        "label": [
-          "Grid output",
-          "并网输出"
-        ],
-        "value": [
-          "800 VA"
-        ]
-      }
-    ],
-    "developmentSpec": true
-  },
   "ar-12100": {
     "image": "images/detail-current/ar-12100-1.webp",
     "gallery": [
@@ -1439,7 +1373,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
     ]
   }
 };
-
 Object.assign(window.ANTHRISE_DETAIL_COPY ||= {}, {
   "16.08 kWh Floor-Mounted Home Battery": [
     "Batería residencial de suelo de 16,08 kWh",

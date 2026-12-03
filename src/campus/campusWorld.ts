@@ -806,7 +806,7 @@ export function createCampusWorld(textures: TextureBundle): CampusWorld {
     offRackGroup.add(panel);
   }
 
-  // Sheltered Hardware Bench: AE-E-SEED 25.6V Deep Cycle Battery + AE-E-VOLT-1000 Portable Station
+  // Sheltered Hardware Bench: AR-24100 25.6 V LiFePO4 Battery + AE-E-VOLT-1000 Portable Station
   const benchBase = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(3.8, 0.22, 1.15)), wallSlateMat);
   benchBase.position.set(-0.9, 0.36, 1.65);
   zone03.add(benchBase);

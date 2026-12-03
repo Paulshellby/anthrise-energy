@@ -24,7 +24,7 @@ import './product-orbits.js';
  const autoButton=document.createElement('button');autoButton.type='button';autoButton.className='atlas-auto-button';autoButton.dataset.action='auto';autoButton.textContent='Ⅱ';autoButton.setAttribute('aria-label','Pause rotation');autoButton.hidden=true;$('.atlas-tools').append(autoButton);
  rotationHost.addEventListener('pointerdown',()=>{autoButton.textContent='▶';autoButton.setAttribute('aria-label','Start rotation')});
  function stopRotation(dispose=false){viewerTicket++;rotationActive=false;rotationHost.hidden=true;photo.hidden=false;viewer?.setVisible(false);if(dispose){viewer?.dispose();viewer=null;rotationHost.replaceChildren()}rotationButton.setAttribute('aria-pressed','false');autoButton.hidden=true;dialog.classList.remove('has-rotation')}
- async function startRotation(){if(!selected?.rotationModel)return;const ticket=++viewerTicket;rotationActive=true;rotationButton.setAttribute('aria-pressed','true');autoButton.hidden=false;dialog.classList.add('has-rotation');rotationHost.hidden=false;rotationHost.setAttribute('aria-busy','true');$('.atlas-views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));$('.atlas-model-badge').textContent='360°';$('.atlas-help').textContent='Reference-based 3D exterior · Drag to rotate';try{if(!viewer){if(!viewerLoading)viewerLoading=new Promise((resolve,reject)=>{const script=document.createElement('script');script.fetchPriority='high';script.src='/assets/experience/ess16-viewer.bundle.js?v=20261122-readybrand1';script.onload=resolve;script.onerror=reject;document.head.append(script)});await viewerLoading;if(ticket!==viewerTicket)return;const mounted=await window.ANTHRISE_BATTERY_VIEWER.mount(rotationHost,selected.id);if(ticket!==viewerTicket){mounted?.dispose();return}viewer=mounted}if(ticket!==viewerTicket)return;photo.hidden=true;viewer?.setVisible(true);autoButton.textContent=viewer?.getState().auto?'Ⅱ':'▶';autoButton.setAttribute('aria-label',viewer?.getState().auto?'Pause rotation':'Start rotation');rotationHost.removeAttribute('aria-busy')}catch(error){if(ticket!==viewerTicket)return;stopRotation(true);$('.atlas-help').textContent='3D is unavailable · Select a product photo';console.warn('Product exterior viewer unavailable',error)}}
+ function startRotation(){}
 
  function navigation(){
   const cats=[['all','全部产品','All products'],['storage','储能系统','Energy storage'],['solar','光伏与逆变器','Solar & inverters'],['lighting','太阳能照明','Solar lighting']];
@@ -39,7 +39,7 @@ import './product-orbits.js';
   $('.atlas-product-counter').textContent=i>=0?String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0'):copy('请选择搜索结果中的产品','Select a matching product');
  }
  function panel(){
-  if(!selected)return;const p=selected,idx=lang==='zh'?1:0,ss=specs(p),special=p.id==='ess16'||p.id==='preassembled16';
+  if(!selected)return;const p=selected,idx=lang==='zh'?1:0,ss=specs(p),special=false;
   const rows=a=>a.map(s=>'<div><dt>'+esc(s.label[idx]||s.label[0])+'</dt><dd'+(s.key==='cycles'?' data-no-translate':'')+'>'+esc(s.value[idx]||s.value[0])+'</dd></div>').join('');
   const energy=p.heroTitleEnergy||(special?'16kWh':null),name=p.heroTitleZh?copy(p.heroTitleZh,p.heroTitleEn):special?copy(p.id==='ess16'?'家用储能':'预组装箱式电池',p.id==='ess16'?'Home Storage':'Preassembled Battery'):title(p);
   const heading=energy?'<strong>'+esc(energy)+'</strong><span>'+esc(name)+'</span>':esc(name);

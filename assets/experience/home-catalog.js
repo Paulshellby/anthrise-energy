@@ -6,31 +6,12 @@
   const scene = document.querySelector('#energy-city');
   if (!scene || !catalog || !HTMLDialogElement.prototype.showModal) return;
 
-  const storageOrder = [
-    'ess10', 'ess16', 'origAEV200', 'origAEV500', 'origAEV1000', 'origAEV1500', 'origAEV2500', 'origAEVP',
-    'series_seed12', 'seed12_100', 'seed12_150', 'seed12_200', 'seed12_300',
-    'series_seed24', 'seed24_100', 'seed24_150', 'seed24_200', 'seed24_300'
-  ];
-  const hybridOrder = [
-    'series_orbit1', 'series_orbit3', 'hybrid6', 'series_pulse', 'hybrid12', 'series_pulse3', 'hybrid20', 'hybrid50'
-  ];
-  const hybridPower = {
-    series_orbit1: '3–10 kW', series_orbit3: '5–30 kW', series_pulse: '6 kW', series_pulse3: '12 kW'
-  };
-  const ordered = ids => ids.map(id => catalog.find(product => product.id === id)).filter(Boolean);
-  const horizon = catalog.find(product => product.id === 'series_horizon');
-  const commercialOptions = horizon ? [
-    ['AE-C-30-60', '30 kW / 60 kWh'],
-    ['AE-C-50-112', '50 kW / 112 kWh'],
-    ['AE-C-125-261', '125 kW / 261 kWh']
-  ].map(([model, capacity]) => ({...horizon, configuration: {model, capacity}})) : [];
+  const hybridPower = Object.fromEntries(catalog.filter(p => p.category === 'inverter').map(p => [p.id, p.tags?.[0]]));
+  const commercial = catalog.filter(p => p.id.startsWith('anthrise-'));
   const groups = {
-    storage: {title: 'Energy storage', products: [
-      ...ordered(storageOrder),
-      ...catalog.filter(p => p.category === 'storage' && p.id !== 'series_horizon' && !storageOrder.includes(p.id))
-    ]},
-    inverter: {title: 'Hybrid inverters', products: ordered(hybridOrder)},
-    commercial: {title: 'C&I', products: commercialOptions}
+    storage: {title: 'Energy storage', products: catalog.filter(p => ['storage','portable'].includes(p.category) && !p.id.startsWith('anthrise-'))},
+    inverter: {title: 'Hybrid inverters', products: catalog.filter(p => p.category === 'inverter')},
+    commercial: {title: 'C&I', products: commercial}
   };
   let products = [], items = [], group;
 

@@ -3,9 +3,9 @@
 const root=document.querySelector('.solution-experience');if(!root)return;
 const $=s=>root.querySelector(s),order=['home','commercial','offgrid','outdoor'],reduced=matchMedia('(prefers-reduced-motion: reduce)'),canvas=$('#solution-canvas'),ctx=canvas.getContext('2d');
 const sceneData={
- home:{image:'/assets/experience/solution-home-installed.webp',focus:[.89,.5],portalFocus:[.89,.5],kicker:'RESIDENTIAL ENERGY',ids:['ess16','ess10','series_pulse']},
- commercial:{image:'/assets/experience/solution-commercial-clean.webp',focus:[.73,.5],portalFocus:[.73,.54],kicker:'COMMERCIAL ENERGY',ids:['series_horizon','hybrid50','series_orbit3']},
- offgrid:{image:'/assets/experience/solution-rural-clean.webp',focus:[.7,.5],portalFocus:[.7,.45],kicker:'OFF-GRID POWER',ids:['series_seed12','series_seed24','series_trail']},
+ home:{image:'/assets/experience/solution-home-installed.webp',focus:[.89,.5],portalFocus:[.89,.5],kicker:'RESIDENTIAL ENERGY',ids:['ess16','ess10','solvia-6']},
+ commercial:{image:'/assets/experience/solution-commercial-clean.webp',focus:[.73,.5],portalFocus:[.73,.54],kicker:'COMMERCIAL ENERGY',ids:['anthrise-125kw-261kwh','anthrise-50kw-112kwh','anthrise-30kw-60kwh']},
+ offgrid:{image:'/assets/experience/solution-rural-clean.webp',focus:[.7,.5],portalFocus:[.7,.45],kicker:'OFF-GRID POWER',ids:['ar-12100','ar-24100','solvia-6']},
  outdoor:{image:'/images/applications/road-v1.webp',focus:[.4,.5],portalFocus:[.35,.47],kicker:'SOLAR LIGHTING',ids:['jcLight09','jcLight27','jcLight28']}
 };
 const copy={

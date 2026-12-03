@@ -20,10 +20,9 @@
     worksite:['Mobile maintenance & field work','移动维护与现场作业','Mantenimiento móvil y trabajo de campo','Выездное обслуживание и полевые работы']
   };
   function applicationKeys(p) {
-    if(/^seed(?:12|24)_/.test(p.id))return ['camp','worksite','rural'];
-    if(p.id==='balconyBess')return ['balcony','terrace','home'];
-    if (p.id==='series_horizon'||p.id==='hybrid50'||p.id==='series_beacon') return ['industrial','business','workshop'];
-    if (p.id==='origAEADC'||p.id==='series_seed12'||p.id==='series_seed24') return ['camp','worksite','rural'];
+    if (/^ar-(?:12|24)/.test(p.id))return ['camp','worksite','rural'];
+    if(p.id.startsWith('ar-bs')||p.id==='ar-bp2560')return ['balcony','terrace','home'];
+    if (p.id.startsWith('anthrise-')) return ['industrial','business','workshop'];
     if (p.category==='portable'||/origAER(60|100|200)|origAESK1/.test(p.id)) return ['camp','worksite','rural'];
     if(p.category!=='lighting') return ['home','business','rural'];
     if (p.id==='jcLight32') return ['workshop','industrial','business'];

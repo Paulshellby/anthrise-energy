@@ -24,7 +24,7 @@ ANTHRISE（昂旭新能源）双语静态展示官网。主页：`index.html`，
 | 家族系列 | 示例 | 备注 |
 |---|---|---|
 | SEED / ROOT | `AE-E-SEED-12V100` / `AE-E-ROOT-0512` | 12.8V / 25.6V 基础电池、51.2V 机架电池 |
-| DAWN | `AE-E-DAWN-16` | 低压家用储能 |
+| 低压家用储能 | `AE-LV16314-F` | 16.08 kWh 落地式家储 |
 | ASCEND | `AE-E-ASCEND-20` | 高压堆叠；实际直流电压需另行确认 |
 | HORIZON / UNION | `AE-E-HORIZON-125` / `AE-E-UNION-10` | 工商业储能柜 / 储能逆变一体化 |
 | PULSE / ORBIT | `AE-I-PULSE-5K-S-LV` / `AE-I-ORBIT-10K-T-HV` | 低压/高压单相/三相混合逆变器 |

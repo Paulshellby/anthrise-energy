@@ -43,7 +43,7 @@ export function createHardwareFactory(){
   return p;
  }
  function inverter(large=false){
-  const p=new THREE.Group();p.name=large?'MeshProduct-hybrid50':'MeshProduct-hybrid6';const w=large?1.32:.9,h=large?1.42:1.18,d=large?.52:.54;
+  const p=new THREE.Group();p.name=large?'MeshProduct-inverter-large':'MeshProduct-inverter-compact';const w=large?1.32:.9,h=large?1.42:1.18,d=large?.52:.54;
   box(p,0,0,0,w,h,d,side,.055);box(p,0,0,d/2+.006,w*.95,h*.965,.03,white,.012);
   box(p,.08,-h*.3,d/2+.026,w*.77,h*.33,.014,side,.006);
   wave(p,[[w*.46,-h*.06,d/2+.04],[w*.18,-h*.22,d/2+.04],[-w*.16,-h*.43,d/2+.04]],.008,green);

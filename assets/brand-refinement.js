@@ -24,35 +24,12 @@ button.addEventListener('click',()=>{
  button.setAttribute('aria-pressed',String(dusk));
 });
 picture.append(button);
-const footer=document.querySelector('footer:has(.company-address):has(.footer-email)');
-if(!footer)return;
-const identity=footer.querySelector('#companyIdentity');
-const address=footer.querySelector('.company-address');
-const links=[...footer.querySelectorAll('.footer-phone,.footer-email,.footer-social,nav')].filter(link=>!link.parentElement.closest('.footer-social,nav'));
-const detail=document.createElement('div');
-detail.className='detail-contact';
-const contact=document.createElement('div');
-contact.className='detail-contact-links';
-const brand=document.createElement('div');
-brand.className='detail-contact-brand';
-if(identity){
- const slogan=[...footer.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());
- brand.append(identity);
- if(slogan)brand.append(slogan);
-}
 for(const anchor of document.querySelectorAll('.product-jump a[href^="#"]')){
  const hash=anchor.getAttribute('href');
  if(document.getElementById(hash.slice(1)))anchor.href=location.pathname+location.search+hash;
 }
-const wrappers=new Set([address,...links].map(node=>node.parentElement));
-contact.append(...links);
-detail.append(brand,address,contact);
-footer.append(detail);
-for(const wrapper of wrappers){
- if(wrapper.matches('.container')&&!wrapper.textContent.trim()&&!wrapper.children.length)wrapper.remove();
 }
-footer.classList.add('detail-footer');
-}
+
 function mount(){mountProductDetail();update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const svg='<svg class="energy-motion" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="energy-haze"><stop stop-color="#98c7ad" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="1000" cy="300" rx="500" ry="260" fill="url(#energy-haze)"/>'+[0,1,2,3,4].map((n)=>'<path d="M-80 '+(230+n*32)+' C280 '+(50+n*36)+' 450 '+(560-n*29)+' 760 '+(260+n*23)+' S1200 '+(100+n*35)+' 1480 '+(300+n*26)+'"/><path class="energy-pulse" style="animation-delay:-'+n*3+'s" d="M-80 '+(230+n*32)+' C280 '+(50+n*36)+' 450 '+(560-n*29)+' 760 '+(260+n*23)+' S1200 '+(100+n*35)+' 1480 '+(300+n*26)+'"/>').join('')+'<circle cx="250" cy="245" r="3"/><circle cx="1100" cy="260" r="3"/></svg>';
 document.querySelectorAll('.showroom,footer.footer').forEach(n=>{n.insertAdjacentHTML('afterbegin',svg);n.classList.add('motion-ready');});
