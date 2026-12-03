@@ -1,0 +1,52 @@
+:root{color-scheme:light;--paper:#f3f4ef;--ink:#172a29;--accent:#176c62}
+*{box-sizing:border-box}
+html{scroll-padding-top:115px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Outfit",system-ui,sans-serif}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:.25em}
+#site-header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:1px solid #dbe3db}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:10px clamp(15px,4vw,72px)}
+.header-inner img{display:block;width:clamp(118px,14vw,175px);height:auto}
+.mfg-hero{display:grid;grid-template-columns:1fr minmax(165px,340px);gap:clamp(22px,5vw,85px);align-items:end;min-height:min(640px,73svh);padding:clamp(24px,6vw,96px);color:#fff;background:linear-gradient(100deg,#0e2327f2 9%,#0e2327c9 48%,#12313138 100%),url("/images/manufacturing/assembly.webp") center/cover}
+.mfg-hero h1{max-width:13ch;margin:.25em 0 .27em;font:500 clamp(2.6rem,6vw,6rem)/.97 Georgia,serif;letter-spacing:-.044em}
+.mfg-hero p{max-width:48ch;font-size:clamp(.99rem,1.7vw,1.25rem);color:#eef5f0}
+.mfg-breadcrumb{font-size:.9rem}
+.mfg-product{display:block;width:100%;max-width:340px;padding:10px 10px 12px;background:#f5f5f8;color:#193b38;border-radius:14px;text-decoration:none;font-weight:650;box-shadow:0 14px 32px #0b242a60}
+.mfg-product img{display:block;width:100%;max-height:315px;object-fit:contain;border-radius:8px;background:#e4e7ef}
+.mfg-product span{display:block;padding:8px 3px 0}
+.mfg-wrap{width:min(1190px,calc(100% - 2 * clamp(16px,4vw,65px)));margin:auto}
+.mfg-note{color:#3d5955;font-size:.94rem;margin:17px 0}
+.mfg-route{padding:20px 0 32px}
+.mfg-route ol{display:flex;flex-wrap:wrap;gap:11px 8px;align-items:center;list-style:none;padding:0;margin:0}
+.mfg-route li{display:flex;align-items:center;gap:8px}
+.mfg-route li:not(:last-child)::after{content:"";width:9px;height:9px;border-block-start:1px solid #74978b;border-inline-end:1px solid #74978b;transform:rotate(45deg);margin-inline-end:4px}
+.mfg-route a,.mfg-cta{display:inline-block;border:1px solid #a8c4b9;padding:.55em .85em;border-radius:999px;text-decoration:none;font-weight:650}
+.mfg-route a:hover{background:#e0eee7}
+.mfg-timeline{--rail:#0c6a58;--step:42px;--inset:74px;counter-reset:station;list-style:none;padding:0;margin:0;border-top:1px solid #cbdad2}
+.mfg-stage{counter-increment:station;position:relative;padding:0 0 0 var(--inset)}
+.mfg-stage::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc(var(--step) / 2);width:1px;background:#7ea89a}
+.mfg-stage:first-child::before{inset-block-start:calc(30px + var(--step) / 2)}
+.mfg-stage:last-child::before{inset-block-end:auto;height:calc(30px + var(--step) / 2)}
+.mfg-stage::after{content:counter(station,decimal-leading-zero);position:absolute;inset-block-start:30px;inset-inline-start:0;inline-size:var(--step);block-size:var(--step);display:grid;place-items:center;border-radius:50%;background:var(--rail);color:#fff;font-weight:750;font-variant-numeric:tabular-nums}
+.mfg-stage section{padding:30px 0 clamp(26px,4vw,48px);border-bottom:1px solid #d2ddd5}
+.mfg-stage section:has(figure){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.5vw,52px);align-items:start}
+.mfg-stage h2{font:500 clamp(1.65rem,3.2vw,2.9rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0 0 .38em}
+.mfg-stage p{max-width:68ch}
+.mfg-handoff{margin-top:19px;padding:11px 15px;border-inline-start:3px solid #6ca897;background:#e8f0ea}
+.mfg-handoff strong,.mfg-handoff span{display:block}
+.mfg-handoff strong{font-size:.86rem;color:#22594e;margin-bottom:.2em}
+.mfg-stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.mfg-stage section#dispatch{grid-template-columns:1fr}
+.mfg-stage section#dispatch img{max-height:530px}
+.mfg-end{padding:26px 0 55px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.mfg-cta{background:#0c6a58;border-color:#0c6a58;color:white}
+@media(max-width:690px){
+ html{scroll-padding-top:132px}
+ .mfg-hero{grid-template-columns:1fr;min-height:0;padding:30px 20px;align-items:start}
+ .mfg-hero .mfg-product{width:min(52vw,200px)}
+ .mfg-hero .mfg-product img{max-height:160px}
+ .mfg-timeline{--step:30px;--inset:43px}
+ .mfg-stage section:has(figure){grid-template-columns:minmax(0,1fr)}
+ .mfg-route li:not(:last-child)::after{width:6px;height:6px;margin-inline-end:0}
+ .mfg-route a{font-size:.88rem}
+}
