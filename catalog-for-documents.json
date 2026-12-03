@@ -3325,11 +3325,11 @@
     "featuresZh": [],
     "featuresEn": [],
     "modelCode": "AE-L-BLOOM-CN",
-    "image": "assets/experience/showroom-views/gardenLighting-1.webp",
+    "image": "assets/experience/lighting-studio/gardenLighting-1.webp",
     "gallery": [
-      "assets/experience/showroom-views/gardenLighting-1.webp",
-      "assets/experience/showroom-views/gardenLighting-2.webp",
-      "assets/experience/showroom-views/gardenLighting-3.webp"
+      "assets/experience/lighting-studio/gardenLighting-1.webp",
+      "assets/experience/lighting-studio/gardenLighting-2.webp",
+      "assets/experience/lighting-studio/gardenLighting-3.webp"
     ],
     "specs": [
       {
@@ -3505,34 +3505,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/gardenLighting-1.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/gardenLighting-2.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/gardenLighting-3.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/gardenLighting-1.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/gardenLighting-2.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/gardenLighting-3.webp",
+        "src": "assets/experience/lighting-studio/gardenLighting-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -3555,11 +3555,11 @@
     "featuresZh": [],
     "featuresEn": [],
     "modelCode": "AE-L-GUARD-CN",
-    "image": "assets/experience/showroom-views/floodLighting-1.webp",
+    "image": "assets/experience/lighting-studio/floodLighting-1.webp",
     "gallery": [
-      "assets/experience/showroom-views/floodLighting-1.webp",
-      "assets/experience/showroom-views/floodLighting-2.webp",
-      "assets/experience/showroom-views/floodLighting-3.webp"
+      "assets/experience/lighting-studio/floodLighting-1.webp",
+      "assets/experience/lighting-studio/floodLighting-2.webp",
+      "assets/experience/lighting-studio/floodLighting-3.webp"
     ],
     "specs": [
       {
@@ -3735,34 +3735,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/floodLighting-1.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/floodLighting-2.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/floodLighting-3.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/floodLighting-1.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/floodLighting-2.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/floodLighting-3.webp",
+        "src": "assets/experience/lighting-studio/floodLighting-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -3795,15 +3795,15 @@
       "Luminaire light output: 2500-3500 lm",
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight01-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight01-1.webp",
     "sourcePath": "images/product-01.webp",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-01",
     "gallery": [
-      "assets/experience/showroom-views/jcLight01-1.webp",
-      "assets/experience/showroom-views/jcLight01-2.webp",
-      "assets/experience/showroom-views/jcLight01-3.webp"
+      "assets/experience/lighting-studio/jcLight01-1.webp",
+      "assets/experience/lighting-studio/jcLight01-2.webp",
+      "assets/experience/lighting-studio/jcLight01-3.webp"
     ],
     "specs": [
       {
@@ -4117,34 +4117,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight01-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight01-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight01-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight01-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight01-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight01-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight01-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -4177,15 +4177,15 @@
       "Luminaire light output: 800 lm",
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight02-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight02-1.webp",
     "sourcePath": "images/product-03.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-02",
     "gallery": [
-      "assets/experience/showroom-views/jcLight02-1.webp",
-      "assets/experience/showroom-views/jcLight02-2.webp",
-      "assets/experience/showroom-views/jcLight02-3.webp"
+      "assets/experience/lighting-studio/jcLight02-1.webp",
+      "assets/experience/lighting-studio/jcLight02-2.webp",
+      "assets/experience/lighting-studio/jcLight02-3.webp"
     ],
     "specs": [
       {
@@ -4499,34 +4499,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight02-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight02-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight02-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight02-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight02-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight02-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight02-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -4557,15 +4557,15 @@
       "Luminaire light output: 2400 lm",
       "Enclosure protection: IP66"
     ],
-    "image": "assets/experience/showroom-views/jcLight07-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight07-1.webp",
     "sourcePath": "images/product-05.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-03",
     "gallery": [
-      "assets/experience/showroom-views/jcLight07-1.webp",
-      "assets/experience/showroom-views/jcLight07-2.webp",
-      "assets/experience/showroom-views/jcLight07-3.webp"
+      "assets/experience/lighting-studio/jcLight07-1.webp",
+      "assets/experience/lighting-studio/jcLight07-2.webp",
+      "assets/experience/lighting-studio/jcLight07-3.webp"
     ],
     "specs": [
       {
@@ -4863,34 +4863,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight07-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight07-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight07-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight07-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight07-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight07-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight07-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -4920,15 +4920,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 3000 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight10-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight10-1.webp",
     "sourcePath": "images/product-04.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-04",
     "gallery": [
-      "assets/experience/showroom-views/jcLight10-1.webp",
-      "assets/experience/showroom-views/jcLight10-2.webp",
-      "assets/experience/showroom-views/jcLight10-3.webp"
+      "assets/experience/lighting-studio/jcLight10-1.webp",
+      "assets/experience/lighting-studio/jcLight10-2.webp",
+      "assets/experience/lighting-studio/jcLight10-3.webp"
     ],
     "specs": [
       {
@@ -5210,34 +5210,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight10-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight10-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight10-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight10-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight10-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight10-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight10-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -5266,15 +5266,14 @@
       "Battery chemistry: LiFePO4",
       "Enclosure protection: IP66"
     ],
-    "image": "assets/experience/showroom-views/jcLight09-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight09-1.webp",
     "sourcePath": "images/product-02.jpg",
     "origin": "Appearance selection reference",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-05",
     "gallery": [
-      "assets/experience/showroom-views/jcLight09-1.webp",
-      "assets/experience/showroom-views/jcLight09-2.webp",
-      "assets/experience/showroom-views/jcLight09-3.webp"
+      "assets/experience/lighting-studio/jcLight09-1.webp",
+      "assets/experience/lighting-studio/jcLight09-2.webp"
     ],
     "specs": [
       {
@@ -5620,36 +5619,26 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight09-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight09-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight09-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight09-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
-      },
-      {
-        "src": "assets/experience/showroom-views/jcLight09-3.webp",
-        "labelZh": "侧面视图",
-        "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight09-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight09-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight09-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight09-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
-      },
-      {
-        "src": "assets/experience/showroom-views/jcLight09-3.webp",
-        "labelZh": "侧面视图",
-        "labelEn": "Side view"
       }
     ],
     "defaultView": "photo"
@@ -5678,15 +5667,14 @@
       "Luminaire light output: 3000-10000 lm",
       "Enclosure protection: IP66"
     ],
-    "image": "assets/experience/showroom-views/jcLight27-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight27-1.webp",
     "sourcePath": "images/27-分体式太阳能路灯/lucid-origin_professional_product_photography_of_a_split-type_solar_street_light_system_large-0.jpg",
     "origin": "Appearance selection reference",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-06",
     "gallery": [
-      "assets/experience/showroom-views/jcLight27-1.webp",
-      "assets/experience/showroom-views/jcLight27-2.webp",
-      "assets/experience/showroom-views/jcLight27-3.webp"
+      "assets/experience/lighting-studio/jcLight27-1.webp",
+      "assets/experience/lighting-studio/jcLight27-2.webp"
     ],
     "specs": [
       {
@@ -6000,36 +5988,26 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight27-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight27-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight27-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight27-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
-      },
-      {
-        "src": "assets/experience/showroom-views/jcLight27-3.webp",
-        "labelZh": "侧面视图",
-        "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight27-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight27-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight27-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight27-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
-      },
-      {
-        "src": "assets/experience/showroom-views/jcLight27-3.webp",
-        "labelZh": "侧面视图",
-        "labelEn": "Side view"
       }
     ],
     "defaultView": "photo"
@@ -6058,15 +6036,15 @@
       "Battery chemistry: LiFePO4",
       "Enclosure protection: IP66"
     ],
-    "image": "assets/experience/showroom-views/jcLight25-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight25-1.webp",
     "sourcePath": "images/new/product-25.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-07",
     "gallery": [
-      "assets/experience/showroom-views/jcLight25-1.webp",
-      "assets/experience/showroom-views/jcLight25-2.webp",
-      "assets/experience/showroom-views/jcLight25-3.webp"
+      "assets/experience/lighting-studio/jcLight25-1.webp",
+      "assets/experience/lighting-studio/jcLight25-2.webp",
+      "assets/experience/lighting-studio/jcLight25-3.webp"
     ],
     "specs": [
       {
@@ -6380,34 +6358,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight25-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight25-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight25-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight25-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight25-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight25-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight25-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -6440,15 +6418,15 @@
       "Solar module rated power: 3 W",
       "Luminaire light output: 600 lm"
     ],
-    "image": "assets/experience/showroom-views/jcLight26-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight26-1.webp",
     "sourcePath": "images/new/product-26.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-GUARD-08",
     "gallery": [
-      "assets/experience/showroom-views/jcLight26-1.webp",
-      "assets/experience/showroom-views/jcLight26-2.webp",
-      "assets/experience/showroom-views/jcLight26-3.webp"
+      "assets/experience/lighting-studio/jcLight26-1.webp",
+      "assets/experience/lighting-studio/jcLight26-2.webp",
+      "assets/experience/lighting-studio/jcLight26-3.webp"
     ],
     "specs": [
       {
@@ -6762,34 +6740,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight26-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight26-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight26-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight26-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight26-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight26-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight26-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -6822,15 +6800,15 @@
       "Luminaire light output: 800 lm",
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight28-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight28-1.webp",
     "sourcePath": "images/28-太阳能庭院柱灯/lucid-origin_professional_product_photography_of_a_modern_solar_courtyard_column_light_120cm_-0.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BLOOM-01",
     "gallery": [
-      "assets/experience/showroom-views/jcLight28-1.webp",
-      "assets/experience/showroom-views/jcLight28-2.webp",
-      "assets/experience/showroom-views/jcLight28-3.webp"
+      "assets/experience/lighting-studio/jcLight28-1.webp",
+      "assets/experience/lighting-studio/jcLight28-2.webp",
+      "assets/experience/lighting-studio/jcLight28-3.webp"
     ],
     "specs": [
       {
@@ -7144,34 +7122,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight28-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight28-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight28-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight28-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight28-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight28-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight28-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -7200,15 +7178,15 @@
     "featuresEn": [
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight06-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight06-1.webp",
     "sourcePath": "images/product-13.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BLOOM-02",
     "gallery": [
-      "assets/experience/showroom-views/jcLight06-1.webp",
-      "assets/experience/showroom-views/jcLight06-2.webp",
-      "assets/experience/showroom-views/jcLight06-3.webp"
+      "assets/experience/lighting-studio/jcLight06-1.webp",
+      "assets/experience/lighting-studio/jcLight06-2.webp",
+      "assets/experience/lighting-studio/jcLight06-3.webp"
     ],
     "specs": [
       {
@@ -7474,34 +7452,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight06-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight06-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight06-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight06-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight06-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight06-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight06-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -7534,15 +7512,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 3000 / 6000 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight08-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight08-1.webp",
     "sourcePath": "images/product-14.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BLOOM-03",
     "gallery": [
-      "assets/experience/showroom-views/jcLight08-1.webp",
-      "assets/experience/showroom-views/jcLight08-2.webp",
-      "assets/experience/showroom-views/jcLight08-3.webp"
+      "assets/experience/lighting-studio/jcLight08-1.webp",
+      "assets/experience/lighting-studio/jcLight08-2.webp",
+      "assets/experience/lighting-studio/jcLight08-3.webp"
     ],
     "specs": [
       {
@@ -7840,34 +7818,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight08-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight08-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight08-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight08-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight08-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight08-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight08-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -7896,15 +7874,15 @@
     "featuresEn": [
       "Enclosure protection: IP44"
     ],
-    "image": "assets/experience/showroom-views/jcLight04-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight04-1.webp",
     "sourcePath": "images/product-09.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-01",
     "gallery": [
-      "assets/experience/showroom-views/jcLight04-1.webp",
-      "assets/experience/showroom-views/jcLight04-2.webp",
-      "assets/experience/showroom-views/jcLight04-3.webp"
+      "assets/experience/lighting-studio/jcLight04-1.webp",
+      "assets/experience/lighting-studio/jcLight04-2.webp",
+      "assets/experience/lighting-studio/jcLight04-3.webp"
     ],
     "specs": [
       {
@@ -8170,34 +8148,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight04-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight04-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight04-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight04-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight04-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight04-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight04-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -8226,15 +8204,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 2700 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight11-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight11-1.webp",
     "sourcePath": "images/product-06.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-02",
     "gallery": [
-      "assets/experience/showroom-views/jcLight11-1.webp",
-      "assets/experience/showroom-views/jcLight11-2.webp",
-      "assets/experience/showroom-views/jcLight11-3.webp"
+      "assets/experience/lighting-studio/jcLight11-1.webp",
+      "assets/experience/lighting-studio/jcLight11-2.webp",
+      "assets/experience/lighting-studio/jcLight11-3.webp"
     ],
     "specs": [
       {
@@ -8516,34 +8494,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight11-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight11-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight11-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight11-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight11-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight11-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight11-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -8574,15 +8552,15 @@
       "Battery chemistry: LiFePO4",
       "Enclosure protection: IP67"
     ],
-    "image": "assets/experience/showroom-views/jcLight19-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight19-1.webp",
     "sourcePath": "images/new/product-19.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-03",
     "gallery": [
-      "assets/experience/showroom-views/jcLight19-1.webp",
-      "assets/experience/showroom-views/jcLight19-2.webp",
-      "assets/experience/showroom-views/jcLight19-3.webp"
+      "assets/experience/lighting-studio/jcLight19-1.webp",
+      "assets/experience/lighting-studio/jcLight19-2.webp",
+      "assets/experience/lighting-studio/jcLight19-3.webp"
     ],
     "specs": [
       {
@@ -8880,34 +8858,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight19-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight19-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight19-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight19-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight19-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight19-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight19-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -8940,15 +8918,15 @@
       "Enclosure protection: IP44",
       "Colour temperature: 2700 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight20-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight20-1.webp",
     "sourcePath": "images/new/product-20.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-04",
     "gallery": [
-      "assets/experience/showroom-views/jcLight20-1.webp",
-      "assets/experience/showroom-views/jcLight20-2.webp",
-      "assets/experience/showroom-views/jcLight20-3.webp"
+      "assets/experience/lighting-studio/jcLight20-1.webp",
+      "assets/experience/lighting-studio/jcLight20-2.webp",
+      "assets/experience/lighting-studio/jcLight20-3.webp"
     ],
     "specs": [
       {
@@ -9246,34 +9224,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight20-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight20-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight20-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight20-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight20-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight20-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight20-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -9304,15 +9282,15 @@
       "Solar module rated power: 5.5 V / 1.5 W",
       "Enclosure protection: IP44"
     ],
-    "image": "assets/experience/showroom-views/jcLight21-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight21-1.webp",
     "sourcePath": "images/new/product-21.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-05",
     "gallery": [
-      "assets/experience/showroom-views/jcLight21-1.webp",
-      "assets/experience/showroom-views/jcLight21-2.webp",
-      "assets/experience/showroom-views/jcLight21-3.webp"
+      "assets/experience/lighting-studio/jcLight21-1.webp",
+      "assets/experience/lighting-studio/jcLight21-2.webp",
+      "assets/experience/lighting-studio/jcLight21-3.webp"
     ],
     "specs": [
       {
@@ -9594,34 +9572,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight21-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight21-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight21-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight21-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight21-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight21-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight21-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -9654,15 +9632,15 @@
       "Luminaire light output: 1800 lm",
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight22-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight22-1.webp",
     "sourcePath": "images/new/product-22.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-06",
     "gallery": [
-      "assets/experience/showroom-views/jcLight22-1.webp",
-      "assets/experience/showroom-views/jcLight22-2.webp",
-      "assets/experience/showroom-views/jcLight22-3.webp"
+      "assets/experience/lighting-studio/jcLight22-1.webp",
+      "assets/experience/lighting-studio/jcLight22-2.webp",
+      "assets/experience/lighting-studio/jcLight22-3.webp"
     ],
     "specs": [
       {
@@ -9976,34 +9954,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight22-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight22-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight22-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight22-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight22-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight22-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight22-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -10032,15 +10010,15 @@
     "featuresEn": [
       "Enclosure protection: IP68"
     ],
-    "image": "assets/experience/showroom-views/jcLight29-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight29-1.webp",
     "sourcePath": "images/29-太阳能泳池浮水灯/professional-product-photography-of-a-so_vjQv8dTRXPaldxPCRvCTrA__B_6VoSRRr6rQDLF4FrF9Q_sd.jpeg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-AURA-07",
     "gallery": [
-      "assets/experience/showroom-views/jcLight29-1.webp",
-      "assets/experience/showroom-views/jcLight29-2.webp",
-      "assets/experience/showroom-views/jcLight29-3.webp"
+      "assets/experience/lighting-studio/jcLight29-1.webp",
+      "assets/experience/lighting-studio/jcLight29-2.webp",
+      "assets/experience/lighting-studio/jcLight29-3.webp"
     ],
     "specs": [
       {
@@ -10306,34 +10284,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight29-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight29-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight29-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight29-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight29-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight29-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight29-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -10366,15 +10344,15 @@
       "Luminaire light output: 400 lm",
       "Luminaire protection: IP44"
     ],
-    "image": "assets/experience/showroom-views/jcLight15-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight15-1.webp",
     "sourcePath": "images/new/product-15.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-01",
     "gallery": [
-      "assets/experience/showroom-views/jcLight15-1.webp",
-      "assets/experience/showroom-views/jcLight15-2.webp",
-      "assets/experience/showroom-views/jcLight15-3.webp"
+      "assets/experience/lighting-studio/jcLight15-1.webp",
+      "assets/experience/lighting-studio/jcLight15-2.webp",
+      "assets/experience/lighting-studio/jcLight15-3.webp"
     ],
     "specs": [
       {
@@ -10704,34 +10682,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight15-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight15-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight15-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight15-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight15-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight15-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight15-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -10764,15 +10742,15 @@
       "Solar module rated power: 3 W",
       "Luminaire light output: 300 / 500 lm"
     ],
-    "image": "assets/experience/showroom-views/jcLight16-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight16-1.webp",
     "sourcePath": "images/new/product-16.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-02",
     "gallery": [
-      "assets/experience/showroom-views/jcLight16-1.webp",
-      "assets/experience/showroom-views/jcLight16-2.webp",
-      "assets/experience/showroom-views/jcLight16-3.webp"
+      "assets/experience/lighting-studio/jcLight16-1.webp",
+      "assets/experience/lighting-studio/jcLight16-2.webp",
+      "assets/experience/lighting-studio/jcLight16-3.webp"
     ],
     "specs": [
       {
@@ -11086,34 +11064,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight16-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight16-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight16-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight16-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight16-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight16-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight16-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -11144,15 +11122,15 @@
       "Battery chemistry: LiFePO4",
       "Solar module rated power: 10 W"
     ],
-    "image": "assets/experience/showroom-views/jcLight17-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight17-1.webp",
     "sourcePath": "images/new/product-17.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-03",
     "gallery": [
-      "assets/experience/showroom-views/jcLight17-1.webp",
-      "assets/experience/showroom-views/jcLight17-2.webp",
-      "assets/experience/showroom-views/jcLight17-3.webp"
+      "assets/experience/lighting-studio/jcLight17-1.webp",
+      "assets/experience/lighting-studio/jcLight17-2.webp",
+      "assets/experience/lighting-studio/jcLight17-3.webp"
     ],
     "specs": [
       {
@@ -11450,34 +11428,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight17-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight17-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight17-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight17-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight17-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight17-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight17-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -11510,15 +11488,15 @@
       "Solar module rated power: 18 V / 20 W",
       "Luminaire light output: 900 lm"
     ],
-    "image": "assets/experience/showroom-views/jcLight18-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight18-1.webp",
     "sourcePath": "images/new/product-18.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-04",
     "gallery": [
-      "assets/experience/showroom-views/jcLight18-1.webp",
-      "assets/experience/showroom-views/jcLight18-2.webp",
-      "assets/experience/showroom-views/jcLight18-3.webp"
+      "assets/experience/lighting-studio/jcLight18-1.webp",
+      "assets/experience/lighting-studio/jcLight18-2.webp",
+      "assets/experience/lighting-studio/jcLight18-3.webp"
     ],
     "specs": [
       {
@@ -11832,34 +11810,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight18-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight18-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight18-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight18-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight18-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight18-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight18-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -11888,15 +11866,15 @@
     "featuresEn": [
       "Enclosure protection: IP44"
     ],
-    "image": "assets/experience/showroom-views/jcLight13-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight13-1.webp",
     "sourcePath": "images/product-10.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-05",
     "gallery": [
-      "assets/experience/showroom-views/jcLight13-1.webp",
-      "assets/experience/showroom-views/jcLight13-2.webp",
-      "assets/experience/showroom-views/jcLight13-3.webp"
+      "assets/experience/lighting-studio/jcLight13-1.webp",
+      "assets/experience/lighting-studio/jcLight13-2.webp",
+      "assets/experience/lighting-studio/jcLight13-3.webp"
     ],
     "specs": [
       {
@@ -12162,34 +12140,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight13-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight13-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight13-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight13-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight13-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight13-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight13-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -12217,15 +12195,15 @@
     "featuresEn": [
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight14-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight14-1.webp",
     "sourcePath": "images/product-11.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-06",
     "gallery": [
-      "assets/experience/showroom-views/jcLight14-1.webp",
-      "assets/experience/showroom-views/jcLight14-2.webp",
-      "assets/experience/showroom-views/jcLight14-3.webp"
+      "assets/experience/lighting-studio/jcLight14-1.webp",
+      "assets/experience/lighting-studio/jcLight14-2.webp",
+      "assets/experience/lighting-studio/jcLight14-3.webp"
     ],
     "specs": [
       {
@@ -12491,34 +12469,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight14-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight14-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight14-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight14-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight14-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight14-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight14-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -12551,15 +12529,15 @@
       "Solar module rated power: 10 W",
       "Luminaire light output: 1000-3000 lm"
     ],
-    "image": "assets/experience/showroom-views/jcLight23-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight23-1.webp",
     "sourcePath": "images/new/product-23.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-07",
     "gallery": [
-      "assets/experience/showroom-views/jcLight23-1.webp",
-      "assets/experience/showroom-views/jcLight23-2.webp",
-      "assets/experience/showroom-views/jcLight23-3.webp"
+      "assets/experience/lighting-studio/jcLight23-1.webp",
+      "assets/experience/lighting-studio/jcLight23-2.webp",
+      "assets/experience/lighting-studio/jcLight23-3.webp"
     ],
     "specs": [
       {
@@ -12873,34 +12851,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight23-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight23-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight23-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight23-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight23-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight23-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight23-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -12933,15 +12911,15 @@
       "Luminaire light output: 400 lm",
       "Enclosure protection: IP65"
     ],
-    "image": "assets/experience/showroom-views/jcLight24-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight24-1.webp",
     "sourcePath": "images/new/product-24.png",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-08",
     "gallery": [
-      "assets/experience/showroom-views/jcLight24-1.webp",
-      "assets/experience/showroom-views/jcLight24-2.webp",
-      "assets/experience/showroom-views/jcLight24-3.webp"
+      "assets/experience/lighting-studio/jcLight24-1.webp",
+      "assets/experience/lighting-studio/jcLight24-2.webp",
+      "assets/experience/lighting-studio/jcLight24-3.webp"
     ],
     "specs": [
       {
@@ -13255,34 +13233,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight24-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight24-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight24-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight24-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight24-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight24-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight24-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -13309,15 +13287,15 @@
     "featuresEn": [
       "Colour temperature: 3000 / 4000 / 6000 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight30-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight30-1.webp",
     "sourcePath": "images/product-30.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-ROAM-09",
     "gallery": [
-      "assets/experience/showroom-views/jcLight30-1.webp",
-      "assets/experience/showroom-views/jcLight30-2.webp",
-      "assets/experience/showroom-views/jcLight30-3.webp"
+      "assets/experience/lighting-studio/jcLight30-1.webp",
+      "assets/experience/lighting-studio/jcLight30-2.webp",
+      "assets/experience/lighting-studio/jcLight30-3.webp"
     ],
     "specs": [
       {
@@ -13583,34 +13561,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight30-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight30-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight30-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight30-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight30-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight30-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight30-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -13640,15 +13618,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 6500 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight31-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight31-1.webp",
     "sourcePath": "images/product-31.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BEAM-01",
     "gallery": [
-      "assets/experience/showroom-views/jcLight31-1.webp",
-      "assets/experience/showroom-views/jcLight31-2.webp",
-      "assets/experience/showroom-views/jcLight31-3.webp"
+      "assets/experience/lighting-studio/jcLight31-1.webp",
+      "assets/experience/lighting-studio/jcLight31-2.webp",
+      "assets/experience/lighting-studio/jcLight31-3.webp"
     ],
     "specs": [
       {
@@ -13898,34 +13876,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight31-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight31-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight31-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight31-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight31-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight31-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight31-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -13955,15 +13933,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 6500 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight32-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight32-1.webp",
     "sourcePath": "images/product-32.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BEAM-02",
     "gallery": [
-      "assets/experience/showroom-views/jcLight32-1.webp",
-      "assets/experience/showroom-views/jcLight32-2.webp",
-      "assets/experience/showroom-views/jcLight32-3.webp"
+      "assets/experience/lighting-studio/jcLight32-1.webp",
+      "assets/experience/lighting-studio/jcLight32-2.webp",
+      "assets/experience/lighting-studio/jcLight32-3.webp"
     ],
     "specs": [
       {
@@ -14277,34 +14255,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight32-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight32-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight32-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight32-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight32-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight32-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight32-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -14334,15 +14312,15 @@
       "Enclosure protection: IP65",
       "Colour temperature: 6500 K"
     ],
-    "image": "assets/experience/showroom-views/jcLight33-1.webp",
+    "image": "assets/experience/lighting-studio/jcLight33-1.webp",
     "sourcePath": "images/product-33.jpg",
     "origin": "JC Lighting catalogue",
     "specsPending": true,
     "modelCode": "AE-L-BEAM-03",
     "gallery": [
-      "assets/experience/showroom-views/jcLight33-1.webp",
-      "assets/experience/showroom-views/jcLight33-2.webp",
-      "assets/experience/showroom-views/jcLight33-3.webp"
+      "assets/experience/lighting-studio/jcLight33-1.webp",
+      "assets/experience/lighting-studio/jcLight33-2.webp",
+      "assets/experience/lighting-studio/jcLight33-3.webp"
     ],
     "specs": [
       {
@@ -14576,34 +14554,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight33-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight33-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight33-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/jcLight33-1.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight33-2.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/jcLight33-3.webp",
+        "src": "assets/experience/lighting-studio/jcLight33-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
@@ -14620,7 +14598,7 @@
     "sku": "AE-L-BLOOM-04",
     "zh": "叠层景观灯头 · 选型参考",
     "en": "Tiered Landscape Light Head · Selection Reference",
-    "image": "assets/experience/showroom-views/tieredLandscape-1.webp",
+    "image": "assets/experience/lighting-studio/tieredLandscape-1.webp",
     "descriptionZh": "叠层景观灯头 · 选型参考（AE-L-BLOOM-04），用于按应用与安装条件选择照明。核对型号参数、应用说明与产品资料后，可提交项目需求。",
     "descriptionEn": "Tiered Landscape Light Head · Selection Reference (AE-L-BLOOM-04) for lighting selection by application and installation. Compare model specifications, application guidance and product documents before discussing your project.",
     "tags": [
@@ -14857,9 +14835,9 @@
     "descriptionEs": "ANTHRISE Cabezal de luminaria paisajística escalonada (AE-L-BLOOM-04) para iluminación exterior y de espacios. Consulte aplicaciones, integración y documentación.",
     "descriptionRu": "ANTHRISE Ступенчатая головка ландшафтного светильника (AE-L-BLOOM-04) для наружного и объектного освещения. Области применения, согласование и документация.",
     "gallery": [
-      "assets/experience/showroom-views/tieredLandscape-1.webp",
-      "assets/experience/showroom-views/tieredLandscape-2.webp",
-      "assets/experience/showroom-views/tieredLandscape-3.webp"
+      "assets/experience/lighting-studio/tieredLandscape-1.webp",
+      "assets/experience/lighting-studio/tieredLandscape-2.webp",
+      "assets/experience/lighting-studio/tieredLandscape-3.webp"
     ],
     "galleryLabels": [
       [
@@ -14883,34 +14861,34 @@
     ],
     "showroomViews": [
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-1.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-2.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-3.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }
     ],
     "visualViews": [
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-1.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-1.webp",
         "labelZh": "主视图",
         "labelEn": "Main view"
       },
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-2.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-2.webp",
         "labelZh": "正面视图",
         "labelEn": "Front view"
       },
       {
-        "src": "assets/experience/showroom-views/tieredLandscape-3.webp",
+        "src": "assets/experience/lighting-studio/tieredLandscape-3.webp",
         "labelZh": "侧面视图",
         "labelEn": "Side view"
       }

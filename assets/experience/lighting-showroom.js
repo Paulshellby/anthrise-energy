@@ -125,7 +125,7 @@
         if (visible) {
           const product = products[i];
           const img = card.firstElementChild;
-          if (!img.hasAttribute('src')) img.src = '/assets/experience/showroom-views/' + product.id + '-1.webp';
+          if (!img.hasAttribute('src')) img.src = '/assets/experience/lighting-studio/' + product.id + '-1.webp';
           card.href = href(product);
           card.setAttribute('aria-label', translateName(product));
         }

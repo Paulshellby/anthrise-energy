@@ -25,27 +25,22 @@
 .lighting-back{font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .lighting-stage{position:relative;isolation:isolate;min-width:0;touch-action:pan-y;user-select:none;cursor:grab}
 .lighting-stage:active{cursor:grabbing}
-.lighting-wordmark{
- position:absolute;inset:8% auto auto 0;margin:0;line-height:.76;font-size:clamp(76px,13.2vw,224px);
- letter-spacing:-.076em;font-weight:800;color:#ffffff30;pointer-events:none;white-space:nowrap;
+.lighting-track{
+ position:absolute;inset:14px 0 10px;overflow:hidden;border-radius:clamp(14px,2vw,26px);
+ background:#fff;box-shadow:0 12px 45px #071b2426;
 }
-.lighting-wordmark span{display:block}
-.lighting-track{position:absolute;inset:0;overflow:hidden}
 .lighting-product{
- position:absolute;left:50%;bottom:6%;width:min(46vw,660px);height:89%;
- display:flex;align-items:flex-end;justify-content:center;
- transform:translateX(calc(-50% + var(--offset) * clamp(210px,38vw,550px))) translateY(-9%) scale(.59);
- opacity:0;visibility:hidden;filter:blur(3px);outline-offset:-4px;
+ position:absolute;left:50%;bottom:0;width:min(43vw,660px);height:100%;
+ display:flex;align-items:center;justify-content:center;
+ transform:translateX(calc(-50% + var(--offset) * clamp(210px,32vw,550px))) scale(.61);
+ opacity:0;visibility:hidden;filter:saturate(.7);outline-offset:-4px;
 }
 .lighting-ready .lighting-product{transition:transform .56s cubic-bezier(.19,.82,.29,1),filter .42s,opacity .42s,visibility .42s;}
 .lighting-ready .lighting-track{animation:lighting-arrival .65s ease-out both}
 @keyframes lighting-arrival{from{opacity:.4;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
 .lighting-product[data-visible="true"]{visibility:visible;opacity:.64}
 .lighting-product[data-active="true"]{z-index:3;transform:translateX(-50%);opacity:1;filter:none}
-.lighting-product img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;pointer-events:none}
-.lighting-product::before{content:"";position:absolute;z-index:-1;bottom:0;width:76%;height:4%;border-radius:50%;background:#16323957;filter:blur(9px)}
-.lighting-product[data-lighting-id="jcLight01"] img{clip-path:url(#lighting-guard-01-mask)}
-.lighting-product[data-lighting-id="jcLight02"] img{clip-path:url(#lighting-guard-02-mask)}
+.lighting-product img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;pointer-events:none;object-fit:contain}
 .lighting-controls{
  display:flex;align-items:center;justify-content:center;gap:11px;padding:5px 0 14px;
  color:#122a2e;
@@ -72,8 +67,7 @@
 .lighting-readout a:focus-visible,.lighting-controls button:focus-visible{outline-color:#163b3a}
 @media(max-width:780px){
  .lighting-room{grid-template-rows:auto minmax(238px,1fr) auto auto;padding:123px 16px 16px}
- .lighting-wordmark{font-size:clamp(64px,16.7vw,125px);inset-block-start:28%}
- .lighting-product{width:66vw;height:80%;bottom:5%;transform:translateX(calc(-50% + var(--offset) * 47vw)) translateY(-10%) scale(.52)}
+ .lighting-product{width:70vw;height:100%;transform:translateX(calc(-50% + var(--offset) * 52vw)) scale(.62)}
  .lighting-readout{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px}
  .lighting-readout dl{grid-column:1/-1;grid-row:2}
  .lighting-readout a{max-width:138px}

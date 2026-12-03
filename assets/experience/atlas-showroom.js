@@ -50,7 +50,7 @@ import './product-orbits.js';
   stopRotation();const a=views(selected);imageIndex=Math.max(0,Math.min(a.length-1,index));zoom=1;photo.style.transform='';const v=a[imageIndex];
   photo.src='/'+v.src;photo.alt=title(selected)+' · '+copy(v.labelZh,v.labelEn);photo.classList.remove('is-entering');void photo.offsetWidth;photo.classList.add('is-entering');
   $('.atlas-views').innerHTML=a.map((v,i)=>'<button data-image-index="'+i+'" aria-pressed="'+(i===imageIndex)+'"><img src="/'+esc(v.src)+'" alt=""><span>'+esc(copy(v.labelZh,v.labelEn))+'</span></button>').join('');
-  $('.atlas-model-badge').textContent=copy(v.labelZh,v.labelEn)+' · '+(imageIndex+1)+' / 3';
+  $('.atlas-model-badge').textContent=copy(v.labelZh,v.labelEn)+' · '+(imageIndex+1)+' / '+a.length;
   $('.atlas-help').textContent=v.supplied&&/interface/i.test(v.labelEn||'')?copy('用户提供的俯瞰接口图 · 可放大查看','Supplied top interface view · Zoom to inspect'):v.generated?copy('外观视角示意 · 可放大查看','Illustrative product view · Zoom to inspect'):copy('点击三张缩略图切换视角 · 左右按钮切换产品','Select a thumbnail for another view · Use side buttons for other products');
   dialog.dataset.viewKind=v.supplied&&/interface/i.test(v.labelEn||'')?'interface':'product';
  }
