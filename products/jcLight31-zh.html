@@ -101,7 +101,6 @@ function renderResources(){
  const row=(file,title,note)=>'<div class="resource-row"><div><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small></div><a href="downloads/'+file+'" download target="_blank" rel="noopener">'+esc(text('pdf'))+'</a></div>';
  let html='';
  // ANTHRISE-FULL-CATALOGUE
- if(documentTab==='datasheet'&&product.category==='lighting')html+=row('catalogues/ANTHRISE-LIGHTING-Catalogue-'+lang.toUpperCase()+'.pdf','ANTHRISE / '+text('downloads')+' / '+lang.toUpperCase(),'PDF / '+lang.toUpperCase());
  if(documentTab==='datasheet'&&product.category==='lighting')html+=row('products/'+product.id+'-brief-en-zh.pdf',(product.modelCode||product.id)+' · '+text('brief'),text('briefNote'));
  if(documentTab==='guide')html=row('guides/'+resources.guide(product)+'-selection-en-zh.pdf',text('selectionGuide'),text('guideNote'));
  if(documentTab==='datasheet'&&product.datasheet)html=row(product.datasheet,product.modelCode+' · PDF',text('briefNote'))+html;
