@@ -58,7 +58,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
         ]
       }
     ],
-    "developmentSpec": true,
     "modelCode": "AE-LV05100-W",
     "modelCodes": [],
     "en": "5.12 kWh Wall-Mounted Home Battery",
@@ -135,7 +134,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
         ]
       }
     ],
-    "developmentSpec": true,
     "modelCode": "AE-LV16314-F",
     "modelCodes": [],
     "en": "16.08 kWh Floor-Mounted Home Battery",
@@ -212,7 +210,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
         ]
       }
     ],
-    "developmentSpec": true,
     "modelCode": "AE-E-ASCEND",
     "modelCodes": [],
     "en": "High-Voltage Modular Battery Stack",
@@ -286,7 +283,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
         ]
       }
     ],
-    "developmentSpec": true,
     "modelCode": "AE-NEXUS",
     "modelCodes": [],
     "en": "NEXUS All-in-One Energy Storage System",
@@ -354,7 +350,6 @@ window.ANTHRISE_DETAIL_CURRENT = {
         ]
       }
     ],
-    "developmentSpec": true,
     "modelCode": "AR-R51100-W / AR-R51100-B",
     "modelCodes": [],
     "en": "5.12 kWh Rack-Mount Battery",
@@ -384,45 +379,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "侧面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "512 Wh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC output",
-          "额定交流输出"
-        ],
-        "value": [
-          "500 W"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input (MPPT)",
-          "最大光伏输入（MPPT）"
-        ],
-        "value": [
-          "200 W"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "volt-1000": {
     "image": "images/detail-current/volt-1000-1.webp",
@@ -445,45 +402,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "侧面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "1024 Wh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC output",
-          "额定交流输出"
-        ],
-        "value": [
-          "1800 W"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input (MPPT)",
-          "最大光伏输入（MPPT）"
-        ],
-        "value": [
-          "600 W"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "volt-2500": {
     "image": "images/detail-current/volt-2500-1.webp",
@@ -506,54 +425,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "侧面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2048 Wh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC output",
-          "额定交流输出"
-        ],
-        "value": [
-          "2400 W"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input (MPPT)",
-          "最大光伏输入（MPPT）"
-        ],
-        "value": [
-          "1000 W"
-        ]
-      },
-      {
-        "label": [
-          "Expansion battery",
-          "扩容电池"
-        ],
-        "value": [
-          "1 × AE-E-VOLT-B2000"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "volt-b2000": {
     "image": "images/detail-current/volt-b2000-1.webp",
@@ -576,45 +448,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "侧面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2048 Wh"
-        ]
-      },
-      {
-        "label": [
-          "Compatible host",
-          "适配主机"
-        ],
-        "value": [
-          "AE-E-VOLT-2500"
-        ]
-      },
-      {
-        "label": [
-          "Combined nominal energy",
-          "组合标称能量"
-        ],
-        "value": [
-          "4,096 Wh"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "solvia-6": {
     "image": "images/detail-current/solvia-6-1.webp",
@@ -637,54 +471,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "背面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "6 kW"
-        ]
-      },
-      {
-        "label": [
-          "Battery platform",
-          "电池平台"
-        ],
-        "value": [
-          "48 V"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "9 kW"
-        ]
-      },
-      {
-        "label": [
-          "MPPT trackers",
-          "MPPT 路数"
-        ],
-        "value": [
-          "2"
-        ]
-      },
-      {
-        "label": [
-          "Ingress protection target",
-          "目标防护等级"
-        ],
-        "value": [
-          "IP65"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "solvia-8": {
     "image": "images/detail-current/solvia-8-1.webp",
@@ -707,54 +494,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "背面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "8 kW"
-        ]
-      },
-      {
-        "label": [
-          "Battery platform",
-          "电池平台"
-        ],
-        "value": [
-          "48 V"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "12 kW"
-        ]
-      },
-      {
-        "label": [
-          "MPPT trackers",
-          "MPPT 路数"
-        ],
-        "value": [
-          "3"
-        ]
-      },
-      {
-        "label": [
-          "Ingress protection target",
-          "目标防护等级"
-        ],
-        "value": [
-          "IP65"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "solvia-10": {
     "image": "images/detail-current/solvia-10-1.webp",
@@ -777,54 +517,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "背面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "10 kW"
-        ]
-      },
-      {
-        "label": [
-          "Battery platform",
-          "电池平台"
-        ],
-        "value": [
-          "48 V"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "15 kW"
-        ]
-      },
-      {
-        "label": [
-          "MPPT trackers",
-          "MPPT 路数"
-        ],
-        "value": [
-          "3"
-        ]
-      },
-      {
-        "label": [
-          "Ingress protection target",
-          "目标防护等级"
-        ],
-        "value": [
-          "IP65"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "solvia-12": {
     "image": "images/detail-current/solvia-12-1.webp",
@@ -847,54 +540,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "背面"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "12 kW"
-        ]
-      },
-      {
-        "label": [
-          "Battery platform",
-          "电池平台"
-        ],
-        "value": [
-          "48 V"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "18 kW"
-        ]
-      },
-      {
-        "label": [
-          "MPPT trackers",
-          "MPPT 路数"
-        ],
-        "value": [
-          "3"
-        ]
-      },
-      {
-        "label": [
-          "Ingress protection target",
-          "目标防护等级"
-        ],
-        "value": [
-          "IP65"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "anthrise-30kw-60kwh": {
     "image": "images/detail-current/anthrise-30kw-60kwh-1.webp",
@@ -917,45 +563,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "柜内局部"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy (calculated)",
-          "标称能量（计算值）"
-        ],
-        "value": [
-          "61.44 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "30 kW"
-        ]
-      },
-      {
-        "label": [
-          "Nominal DC voltage",
-          "标称直流电压"
-        ],
-        "value": [
-          "307.2 V"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "anthrise-50kw-112kwh": {
     "image": "images/detail-current/anthrise-50kw-112kwh-1.webp",
@@ -978,45 +586,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "柜内局部"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy (calculated)",
-          "标称能量（计算值）"
-        ],
-        "value": [
-          "112.54 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "50 kW"
-        ]
-      },
-      {
-        "label": [
-          "Nominal DC voltage",
-          "标称直流电压"
-        ],
-        "value": [
-          "358.4 V"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "anthrise-125kw-261kwh": {
     "image": "images/detail-current/anthrise-125kw-261kwh-1.webp",
@@ -1039,45 +609,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "柜内局部"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy (calculated)",
-          "标称能量（计算值）"
-        ],
-        "value": [
-          "261.25 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "125 kW"
-        ]
-      },
-      {
-        "label": [
-          "Nominal DC voltage",
-          "标称直流电压"
-        ],
-        "value": [
-          "832 V"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "ar-bs5120": {
     "image": "images/detail-current/ar-bs5120-1.webp",
@@ -1097,54 +629,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "AR-BP2560"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "5.12 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 100 Ah"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "2,000 W"
-        ]
-      },
-      {
-        "label": [
-          "Grid output",
-          "并网输出"
-        ],
-        "value": [
-          "800 VA"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "ar-bs7680": {
     "image": "images/detail-current/ar-bs7680-1.webp",
@@ -1164,54 +649,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "AR-BP2560"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "7.68 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 150 Ah"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "2,000 W"
-        ]
-      },
-      {
-        "label": [
-          "Grid output",
-          "并网输出"
-        ],
-        "value": [
-          "800 VA"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "ar-bp2560": {
     "image": "images/detail-current/ar-bp2560-1.webp",
@@ -1231,36 +669,7 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "AR-BS7680"
       ]
     ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2.56 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 50 Ah"
-        ]
-      }
-    ],
-    "developmentSpec": true
+    "displaySpecs": []
   },
   "ar-12100": {
     "image": "images/detail-current/ar-12100-1.webp",

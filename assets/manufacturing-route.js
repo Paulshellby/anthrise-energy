@@ -1,5 +1,7 @@
 (() => {
  const nav = document.querySelector('.mfg-route');
+ const header = document.querySelector('#site-header');
+ const hero = document.querySelector('.mfg-hero');
  if (!nav) return;
  const links = [...nav.querySelectorAll('a[href^="#"]')];
  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -25,6 +27,7 @@
   }
  }
  function update() {
+  header.toggleAttribute('data-over-hero',hero.getBoundingClientRect().bottom>header.offsetHeight);
   const baseline = nav.getBoundingClientRect().bottom + 82;
   let found = 0;
   sections.forEach((section,index) => {

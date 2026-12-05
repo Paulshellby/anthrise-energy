@@ -5,15 +5,17 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Outfit",s
 h1,h2,p,figure{margin:0}
 a{color:inherit;text-underline-offset:.25em}
 #site-header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:1px solid #dbe3db}
+#site-header[data-over-hero]{background:transparent;border-bottom-color:transparent;color:#fff}
+#site-header[data-over-hero] .site-language-picker>summary{color:#fff}
+#site-header[data-over-hero] .site-language-picker>summary svg{color:#b4e9dc;filter:none}
+#site-header[data-over-hero] .header-inner img,#site-header[data-over-hero] .anthrise-nav-brand img{content:url("/assets/brand/anthrise-manufacturing-light.webp");background:transparent;mix-blend-mode:normal}
+#site-header[data-over-hero] .anthrise-nav-links [aria-current=page]::after{background:#54d8c4}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:10px clamp(15px,4vw,72px)}
 .header-inner img{display:block;width:clamp(118px,14vw,175px);height:auto}
-.mfg-hero{display:grid;grid-template-columns:1fr minmax(165px,340px);gap:clamp(22px,5vw,85px);align-items:end;min-height:min(640px,73svh);padding:clamp(24px,6vw,96px);color:#fff;background:linear-gradient(100deg,#0e2327f2 9%,#0e2327c9 48%,#12313138 100%),url("/images/manufacturing/assembly.webp?v=20261205-factory-steps") center/cover}
-.mfg-hero h1{max-width:13ch;margin:.25em 0 .27em;font:500 clamp(2.6rem,6vw,6rem)/.97 Georgia,serif;letter-spacing:-.044em}
+.mfg-hero{display:flex;align-items:flex-end;margin-top:calc(-1 * var(--mfg-header));min-height:calc(clamp(450px,63svh,650px) + var(--mfg-header));padding:calc(var(--mfg-header) + 28px) clamp(28px,6vw,96px) clamp(28px,6vw,96px);color:#fff;background:linear-gradient(180deg,#091b24bd 0%,#091b2400 31%),linear-gradient(90deg,#091b24f5 0%,#0a1d27db 30%,#0a1d2736 66%,#0a1d2712 100%),url("/images/manufacturing/factory-exterior.webp") 65% 37%/cover no-repeat}
+.mfg-hero h1{max-width:17ch;margin:.25em 0 .27em;font:500 clamp(2.6rem,5vw,5.5rem)/.97 Georgia,serif;letter-spacing:-.044em}
 .mfg-hero p{max-width:48ch;font-size:clamp(.99rem,1.7vw,1.25rem);color:#eef5f0}
 .mfg-breadcrumb{font-size:.9rem}
-.mfg-product{display:block;width:100%;max-width:340px;padding:10px 10px 12px;background:#f5f5f8;color:#193b38;border-radius:14px;text-decoration:none;font-weight:650;box-shadow:0 14px 32px #0b242a60}
-.mfg-product img{display:block;width:100%;max-height:315px;object-fit:contain;border-radius:8px;background:#e4e7ef}
-.mfg-product span{display:block;padding:8px 3px 0}
 .mfg-wrap{width:min(1190px,calc(100% - 2 * clamp(16px,4vw,65px)));margin:auto}
 .mfg-note{color:#3d5955;font-size:.94rem;margin:17px 0}
 .mfg-route{padding:20px 0 32px}
@@ -42,9 +44,8 @@ a{color:inherit;text-underline-offset:.25em}
 .mfg-cta{background:#0c6a58;border-color:#0c6a58;color:white}
 @media(max-width:690px){
  html{scroll-padding-top:132px}
- .mfg-hero{grid-template-columns:1fr;min-height:0;padding:30px 20px;align-items:start}
- .mfg-hero .mfg-product{width:min(52vw,200px)}
- .mfg-hero .mfg-product img{max-height:160px}
+ .mfg-hero{min-height:calc(clamp(450px,62svh,560px) + var(--mfg-header));padding:calc(var(--mfg-header) + 18px) 20px 27px;background-image:linear-gradient(180deg,#091b24db 0%,#091b2400 32%),linear-gradient(0deg,#091b24 0%,#0a1d27c9 31%,#0a1d2726 62%),url("/images/manufacturing/factory-exterior.webp");background-position:center,center,94% 36%}
+ .mfg-hero h1{font-size:clamp(2.3rem,10vw,3.2rem);text-wrap:balance}
  .mfg-timeline{--step:30px;--inset:43px}
  .mfg-stage section:has(figure){grid-template-columns:minmax(0,1fr)}
  .mfg-route li:not(:last-child)::after{width:6px;height:6px;margin-inline-end:0}
