@@ -1,33 +1,15 @@
-<!doctype html><html lang="en"><head>
-    <script>
-    (() => {
-      const lang = new URLSearchParams(location.search).get('lang');
-      if (lang && lang !== 'en') return;
-      const scene = location.hash.slice(1);
-      if ('solutions' !== 'solutions' && scene) return;
-      const aliases = {business:'commercial', industrial:'commercial', rural:'offgrid', lighting:'outdoor'};
-      const selected = Object.hasOwn(aliases, scene) ? aliases[scene] : scene;
-      const query = 'solutions' === 'solutions' && ['home','commercial','offgrid','outdoor'].includes(selected)
-        ? '?scene=' + encodeURIComponent(selected) : '';
-      location.replace('/' + query + '#' + 'solutions');
-    })();
-    </script>
-    <link rel="stylesheet" href="/assets/locale.css?v=20261122-locale1"><script src="/assets/locale-config.js?v=20261122-locale1" defer></script><script src="/assets/global-languages.js?v=20261126-products-nav" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Backup, Commercial Battery Storage &amp; Off-Grid Solutions | ANTHRISE</title>
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:url" content="https://anthrise-tech.com/solutions.html">
-<meta property="og:description" content="Explore home battery backup, commercial battery energy storage, off-grid solar power and outdoor lighting solutions. Find products for your project.">
-<meta property="og:title" content="Home Backup, Commercial Battery Storage &amp; Off-Grid Solutions | ANTHRISE"><meta name="description" content="Explore home battery backup, commercial battery energy storage, off-grid solar power and outdoor lighting solutions. Find products for your project."><link rel="canonical" href="https://anthrise-tech.com/solutions.html"><link rel="icon" type="image/png" href="/assets/brand/anthrise-icon.png"><script src="/assets/experience/detail-catalog.js?v=20261203-studio" defer></script><link rel="preload" as="image" href="/assets/experience/solution-home-clean.webp"><link rel="stylesheet" href="/assets/experience/solution-portals.css?v=20261124-portals2"><link rel="stylesheet" href="/assets/experience/scene-portals.css?v=20261201-depth"><script src="/assets/experience/solution-portals.js?v=20261202-current-lineup" defer></script><link rel="stylesheet" href="/assets/site-navigation.css?v=20261126-smart-hotspot"></head><body class="solutions-portal"><main data-no-translate class="solution-experience" data-scene="home" aria-busy="false">
-<div class="solution-backgrounds" aria-hidden="true">
-<img class="solution-background solutionHome is-visible" data-background="home" src="/assets/experience/solution-home-installed.webp" alt="" fetchpriority="high" width="1672" height="941">
-<img class="solution-background" data-background="commercial" src="/assets/experience/solution-commercial-clean.webp" style="object-position:73% 50%" alt="" width="1672" height="941">
-<img class="solution-background" data-background="offgrid" src="/assets/experience/solution-rural-clean.webp" style="object-position:70% 50%" alt="" width="960" height="720">
-<img class="solution-background" data-background="outdoor" src="/images/applications/road-v1.webp" style="object-position:40% 50%" alt="" width="960" height="720">
-</div><div class="solution-shade" aria-hidden="true"></div>
-<header class="solution-header" id="site-header"><a class="solution-logo" href="/" aria-label="Anthrise home"><img src="/assets/brand/anthrise-official.png" alt="Anthrise Technology" width="225" height="62"></a><nav class="solution-nav nav-tools" aria-label="Main navigation"><a data-nav href="/">Home</a><a data-nav href="/products.html">Products</a><a data-nav href="/solutions.html" aria-current="page">Solutions</a><a data-nav data-compact-hide href="/selection-tools.html">Selection tools</a><a data-nav data-compact-hide href="/about.html">About us</a><a data-nav data-compact-hide href="/#project-inquiry">Contact</a></nav></header>
-<nav class="solution-sidebar" aria-label="Application scenes"><a href="#home" data-scene="home" aria-current="true">Home energy</a><a href="#commercial" data-scene="commercial" aria-current="false">Commercial storage</a><a href="#offgrid" data-scene="offgrid" aria-current="false">Off-grid power</a><a href="#outdoor" data-scene="outdoor" aria-current="false">Solar lighting</a></nav>
-<canvas class="solution-portal-canvas" id="solution-canvas" aria-hidden="true"></canvas>
-<section class="solution-portal-wrap" aria-label="Next application"><div class="solution-portal-heading"><span id="next-label">Next scene</span><strong><span class="next-number" id="next-number">[02]</span><span id="next-name">Commercial storage</span></strong></div><button type="button" class="solution-portal-button" id="solution-portal" aria-label="Enter commercial storage"><img class="solution-portal-fallback" id="portal-image" src="/assets/experience/solution-commercial-clean.webp" alt="Commercial storage"><span class="solution-enter"><span class="solution-enter-orbit" aria-hidden="true"></span><span id="enter-label">Click to enter</span></span></button></section>
-<section class="solution-content" aria-live="polite" aria-atomic="true"><div><p class="solution-kicker" id="solution-kicker">RESIDENTIAL ENERGY</p><h1 id="solution-title">Home energy</h1><p class="solution-description" id="solution-description">Solar and storage working together for flexible home energy.</p></div><div class="solution-details"><dl class="solution-facts" id="solution-facts"><div class="solution-fact"><dt>Application</dt><dd>Home backup and battery storage</dd></div><div class="solution-fact"><dt>System</dt><dd>Inverter · Battery storage</dd></div><div class="solution-fact"><dt>Planning</dt><dd>Sized around loads and backup needs</dd></div></dl><div class="solution-actions"><button type="button" id="related-products">Related products</button><a id="solution-inquiry" href="/#project-inquiry">Discuss your solution</a></div></div></section>
-<span class="solution-progress" id="solution-progress">01 / 04</span><p id="solution-status" role="status" hidden></p>
-<dialog class="solution-products-dialog" id="solution-products" aria-labelledby="solution-products-title"><button class="solution-dialog-close" id="solution-close" type="button" aria-label="Close">×</button><h2 id="solution-products-title">Related products</h2><div class="solution-product-list" id="solution-product-list"></div></dialog>
-</main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<script>const q=new URLSearchParams(location.search),code=q.get('lang')||"en";
+const home={"en":"/","zh":"/home-zh.html","es":"/home-es.html","ru":"/home-ru.html"};
+const url=new URL(Object.hasOwn(home,code)?home[code]:'/',location.origin);
+url.search=location.search;
+if(!Object.hasOwn(home,code))url.searchParams.set('lang',code);
+const target="solutions",hash=location.hash.slice(1);
+const aliases={business:'commercial',industrial:'commercial',rural:'offgrid',lighting:'outdoor'};
+const scene=Object.hasOwn(aliases,hash)?aliases[hash]:hash;
+if(target==='solutions'&&['home','commercial','offgrid','outdoor'].includes(scene))url.searchParams.set('scene',scene);
+url.hash=hash==='pack-process'&&target==='about'?'pack-process':target;
+location.replace(url.href);</script>
+<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/#solutions">
+<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/#solutions">ANTHRISE</a></body></html>

@@ -1,5 +1,15 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>About Anthrise Technology | Energy Storage &amp; Solar Lighting</title>
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:url" content="https://anthrise-tech.com/about.html">
-<meta property="og:description" content="Meet ANTHRISE, a Shenzhen technology company developing and manufacturing energy storage systems, hybrid inverters and solar lighting.">
-<meta property="og:title" content="About Anthrise Technology | Energy Storage &amp; Solar Lighting"><meta name="description" content="Meet ANTHRISE, a Shenzhen technology company developing and manufacturing energy storage systems, hybrid inverters and solar lighting."><link rel="canonical" href="https://anthrise-tech.com/about.html"><script>location.replace('/'+location.search+(location.hash==='#pack-process'?'#pack-process':'#about'));</script><a href="/#about">About Anthrise</a></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<script>const q=new URLSearchParams(location.search),code=q.get('lang')||"en";
+const home={"en":"/","zh":"/home-zh.html","es":"/home-es.html","ru":"/home-ru.html"};
+const url=new URL(Object.hasOwn(home,code)?home[code]:'/',location.origin);
+url.search=location.search;
+if(!Object.hasOwn(home,code))url.searchParams.set('lang',code);
+const target="about",hash=location.hash.slice(1);
+const aliases={business:'commercial',industrial:'commercial',rural:'offgrid',lighting:'outdoor'};
+const scene=Object.hasOwn(aliases,hash)?aliases[hash]:hash;
+if(target==='solutions'&&['home','commercial','offgrid','outdoor'].includes(scene))url.searchParams.set('scene',scene);
+url.hash=hash==='pack-process'&&target==='about'?'pack-process':target;
+location.replace(url.href);</script>
+<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/#about">
+<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/#about">ANTHRISE</a></body></html>

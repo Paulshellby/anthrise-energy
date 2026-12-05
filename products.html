@@ -1,53 +1,15 @@
 <!doctype html>
-<html lang="en"><head>
-    <script>
-    (() => {
-      const lang = new URLSearchParams(location.search).get('lang');
-      if (lang && lang !== 'en') return;
-      const scene = location.hash.slice(1);
-      if ('products' !== 'solutions' && scene) return;
-      const aliases = {business:'commercial', industrial:'commercial', rural:'offgrid', lighting:'outdoor'};
-      const selected = Object.hasOwn(aliases, scene) ? aliases[scene] : scene;
-      const query = 'products' === 'solutions' && ['home','commercial','offgrid','outdoor'].includes(selected)
-        ? '?scene=' + encodeURIComponent(selected) : '';
-      location.replace('/' + query + '#' + 'products');
-    })();
-    </script>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Energy Storage, Hybrid Inverters &amp; Solar Lighting Products | ANTHRISE</title>
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:url" content="https://anthrise-tech.com/products.html">
-<meta property="og:description" content="Browse ANTHRISE product ranges for home and commercial battery storage, hybrid inverters, portable power and outdoor solar lighting.">
-<meta property="og:title" content="Energy Storage, Hybrid Inverters &amp; Solar Lighting Products | ANTHRISE"><meta name="description" content="Browse ANTHRISE product ranges for home and commercial battery storage, hybrid inverters, portable power and outdoor solar lighting."><link rel="canonical" href="https://anthrise-tech.com/products.html"><link rel="icon" type="image/png" href="/assets/brand/anthrise-icon.png"><link rel="stylesheet" href="/assets/locale.css?v=20261122-locale1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/experience/products-page-v2.css?v=20261126-smart-hotspot"><script src="/assets/locale-config.js?v=20261124-products1" defer></script><script src="/assets/global-languages.js?v=20261126-products-nav" defer></script><script src="/assets/experience/products-scene-data.js?v=20261205-public-copy" defer></script><script src="/assets/experience/home-catalog.js?v=20261202-current-lineup" defer></script><script src="/assets/experience/products-scene-v2.js?v=20261204-ready" defer></script><script src="/assets/site-shell.js?v=20261126-products-nav" defer></script><link rel="stylesheet" href="/assets/site-navigation.css?v=20261126-smart-hotspot"><link rel="stylesheet" href="/assets/experience/catalog-showcase.css?v=20261126-smart-hotspot"></head>
-<body class="products-body"><header class="products-header planning-header"><a class="planning-logo" href="/" aria-label="Anthrise home"><img src="/assets/brand/anthrise-official.png" width="195" height="52" alt="Anthrise Technology"></a><nav class="planning-nav" aria-label="Main navigation"><a href="/">Home page</a><a href="/products.html" aria-current="page">Products</a><a href="/solutions.html">Solutions</a><a href="/selection-tools.html">Selection tools</a><a href="/about.html">About</a><a href="/#project-inquiry">Get in touch</a></nav></header><main>
-<section class="city-stage" aria-label="Products"><div id="energy-city" class="energy-city"><div class="scene-image-plane"><img class="scene-city-image" src="/assets/experience/campus-pv-context.webp" width="1505" height="1045" alt="" fetchpriority="high" draggable="false">
-<svg viewBox="0 0 1505 1045" class="campus-status" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="warm">
-        <stop offset="0" stop-color="#fff9da" stop-opacity=".94"/>
-        <stop offset=".34" stop-color="#ffde92" stop-opacity=".45"/>
-        <stop offset="1" stop-color="#ffc66d" stop-opacity="0"/>
-      </radialGradient>
-      <path id="leds" d="M510 647v20 M414 674l23-6 M1285 295v14 M1326 300v15"/>
-    </defs>
-    <g class="campus-status-lamp">
-      <ellipse cx="556" cy="751" rx="26" ry="13" transform="rotate(-28 556 751)"/>
-      <ellipse cx="914" cy="517" rx="27" ry="12" transform="rotate(-12 914 517)"/>
-      <ellipse cx="210" cy="776" rx="20" ry="20"/>
-      <ellipse cx="299" cy="836" rx="20" ry="20"/>
-      <ellipse cx="372" cy="852" rx="20" ry="20"/>
-      <ellipse cx="581" cy="896" rx="22" ry="20"/>
-      <ellipse cx="652" cy="925" rx="22" ry="21"/>
-      <ellipse cx="988" cy="725" rx="19" ry="18"/>
-      <ellipse cx="1036" cy="751" rx="19" ry="18"/>
-    </g>
-    <g class="campus-status-status" stroke-linecap="round">
-      <use class="campus-status-halo" href="#leds"/>
-      <use class="campus-status-indicator" href="#leds" style="fill:none;stroke:#64ffd1;stroke-width:2.2"/>
-      <circle class="campus-status-indicator" cx="509" cy="638" r="2"/>
-    </g>
-  </svg>
-</div><div class="scene-markers" id="scene-markers"></div></div></section>
-<div class="products-intro"><h1>Energy Storage and Solar Lighting Products</h1>
-</div>
-
-</main></body></html>
+<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<script>const q=new URLSearchParams(location.search),code=q.get('lang')||"en";
+const home={"en":"/","zh":"/home-zh.html","es":"/home-es.html","ru":"/home-ru.html"};
+const url=new URL(Object.hasOwn(home,code)?home[code]:'/',location.origin);
+url.search=location.search;
+if(!Object.hasOwn(home,code))url.searchParams.set('lang',code);
+const target="products",hash=location.hash.slice(1);
+const aliases={business:'commercial',industrial:'commercial',rural:'offgrid',lighting:'outdoor'};
+const scene=Object.hasOwn(aliases,hash)?aliases[hash]:hash;
+if(target==='solutions'&&['home','commercial','offgrid','outdoor'].includes(scene))url.searchParams.set('scene',scene);
+url.hash=hash==='pack-process'&&target==='about'?'pack-process':target;
+location.replace(url.href);</script>
+<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/#products">
+<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/#products">ANTHRISE</a></body></html>
