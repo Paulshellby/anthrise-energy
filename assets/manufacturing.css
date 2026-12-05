@@ -7,7 +7,7 @@ a{color:inherit;text-underline-offset:.25em}
 #site-header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:1px solid #dbe3db}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:10px clamp(15px,4vw,72px)}
 .header-inner img{display:block;width:clamp(118px,14vw,175px);height:auto}
-.mfg-hero{display:grid;grid-template-columns:1fr minmax(165px,340px);gap:clamp(22px,5vw,85px);align-items:end;min-height:min(640px,73svh);padding:clamp(24px,6vw,96px);color:#fff;background:linear-gradient(100deg,#0e2327f2 9%,#0e2327c9 48%,#12313138 100%),url("/images/manufacturing/assembly.webp") center/cover}
+.mfg-hero{display:grid;grid-template-columns:1fr minmax(165px,340px);gap:clamp(22px,5vw,85px);align-items:end;min-height:min(640px,73svh);padding:clamp(24px,6vw,96px);color:#fff;background:linear-gradient(100deg,#0e2327f2 9%,#0e2327c9 48%,#12313138 100%),url("/images/manufacturing/assembly.webp?v=20261205-factory-steps") center/cover}
 .mfg-hero h1{max-width:13ch;margin:.25em 0 .27em;font:500 clamp(2.6rem,6vw,6rem)/.97 Georgia,serif;letter-spacing:-.044em}
 .mfg-hero p{max-width:48ch;font-size:clamp(.99rem,1.7vw,1.25rem);color:#eef5f0}
 .mfg-breadcrumb{font-size:.9rem}
@@ -35,9 +35,9 @@ a{color:inherit;text-underline-offset:.25em}
 .mfg-handoff{margin-top:19px;padding:11px 15px;border-inline-start:3px solid #6ca897;background:#e8f0ea}
 .mfg-handoff strong,.mfg-handoff span{display:block}
 .mfg-handoff strong{font-size:.86rem;color:#22594e;margin-bottom:.2em}
-.mfg-stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.mfg-stage img{display:block;width:100%;height:auto;border-radius:12px}
 .mfg-stage section#dispatch{grid-template-columns:1fr}
-.mfg-stage section#dispatch img{max-height:530px}
+.mfg-stage section#dispatch figure{width:min(100%,760px)}
 .mfg-end{padding:26px 0 55px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .mfg-cta{background:#0c6a58;border-color:#0c6a58;color:white}
 @media(max-width:690px){
