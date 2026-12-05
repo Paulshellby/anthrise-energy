@@ -169,6 +169,1048 @@
     ]
   },
   {
+    "id": "preassembled16",
+    "category": "storage",
+    "type": "battery",
+    "family": "preassembled",
+    "num": "ANTHRISE / PRE-ASSEMBLED BATTERIES",
+    "en": "16.08 kWh Pre-assembled storage battery",
+    "zh": "16.08 kWh 预装式储能电池",
+    "descriptionEn": "16.08 kWh, 51.2 V, 314 Ah LiFePO4 battery.",
+    "descriptionZh": "16.08 kWh、51.2 V、314 Ah 磷酸铁锂电池。",
+    "descriptionEs": "Batería LiFePO4 de 16.08 kWh, 51.2 V y 314 Ah.",
+    "descriptionRu": "Аккумулятор LiFePO4, 16.08 кВт·ч, 51.2 В, 314 А·ч.",
+    "tags": [
+      "16S",
+      "LiFePO4",
+      "Pre-assembled"
+    ],
+    "featuresEn": [
+      "16.08 kWh",
+      "51.2 V",
+      "314 Ah"
+    ],
+    "featuresZh": [
+      "16.08 kWh",
+      "51.2 V",
+      "314 Ah"
+    ],
+    "image": "images/detail-current/preassembled16-1.webp",
+    "modelCode": "AE-E-READY-16",
+    "modelCodes": [],
+    "specs": [
+      {
+        "key": "nominal_energy",
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "16.08 kWh",
+          "16.08 kWh",
+          "16.08 kWh",
+          "16.08 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_voltage",
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V",
+          "51.2 V",
+          "51.2 V",
+          "51.2 V"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_capacity",
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "314 Ah",
+          "314 Ah",
+          "314 Ah",
+          "314 Ah"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "chemistry",
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química de batería",
+          "Тип аккумулятора"
+        ],
+        "value": [
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "arrangement",
+        "label": [
+          "Cell configuration",
+          "电芯配置",
+          "Configuración de celdas",
+          "Конфигурация ячеек"
+        ],
+        "value": [
+          "16S1P",
+          "16S1P",
+          "16S1P",
+          "16S1P"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "current",
+        "label": [
+          "Charge / discharge current",
+          "充电／放电电流",
+          "Corriente de carga / descarga",
+          "Ток заряда / разряда"
+        ],
+        "value": [
+          "150 A / 200 A",
+          "150 A / 200 A",
+          "150 A / 200 A",
+          "150 A / 200 A"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "dod",
+        "label": [
+          "Depth of discharge",
+          "放电深度",
+          "Profundidad de descarga",
+          "Глубина разряда"
+        ],
+        "value": [
+          "90%",
+          "90%",
+          "90%",
+          "90%"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "usable",
+        "label": [
+          "Usable energy at 90% DoD",
+          "可用能量（90% DoD）",
+          "Energía útil al 90% DoD",
+          "Доступная энергия при 90% DoD"
+        ],
+        "value": [
+          "14.47 kWh",
+          "14.47 kWh",
+          "14.47 kWh",
+          "14.47 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "power",
+        "label": [
+          "DC charge / discharge power at nominal voltage",
+          "标称电压下直流充电／放电功率",
+          "Potencia CC de carga / descarga a tensión nominal",
+          "Мощность заряда / разряда при ном. напряжении"
+        ],
+        "value": [
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "ports",
+        "label": [
+          "Communications",
+          "通信接口",
+          "Comunicaciones",
+          "Интерфейсы связи"
+        ],
+        "value": [
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "bms_system",
+        "label": [
+          "Cell-level protection & health management",
+          "电芯级保护与健康管理",
+          "Protección y salud a nivel de celda",
+          "Защита ячеек и управление состоянием"
+        ],
+        "value": [
+          "Cell-level voltage and temperature supervision, balancing, SOC/SOH insight and coordinated charge/discharge protection",
+          "电芯级电压与温度监测、均衡、SOC/SOH 信息及协同充放电保护",
+          "Supervisión de tensión y temperatura de celdas, equilibrado, SOC/SOH y protección coordinada de carga/descarga",
+          "Контроль напряжения и температуры ячеек, балансировка, SOC/SOH и согласованная защита заряда/разряда"
+        ],
+        "status": "catalogue"
+      }
+    ],
+    "gallery": [
+      "images/detail-current/preassembled16-1.webp",
+      "images/detail-current/preassembled16-2.webp",
+      "images/detail-current/preassembled16-3.webp"
+    ],
+    "displaySpecs": [
+      {
+        "key": "nominal_energy",
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "16.08 kWh",
+          "16.08 kWh",
+          "16.08 kWh",
+          "16.08 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_voltage",
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V",
+          "51.2 V",
+          "51.2 V",
+          "51.2 V"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_capacity",
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "314 Ah",
+          "314 Ah",
+          "314 Ah",
+          "314 Ah"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "chemistry",
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química de batería",
+          "Тип аккумулятора"
+        ],
+        "value": [
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "arrangement",
+        "label": [
+          "Cell configuration",
+          "电芯配置",
+          "Configuración de celdas",
+          "Конфигурация ячеек"
+        ],
+        "value": [
+          "16S1P",
+          "16S1P",
+          "16S1P",
+          "16S1P"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "current",
+        "label": [
+          "Charge / discharge current",
+          "充电／放电电流",
+          "Corriente de carga / descarga",
+          "Ток заряда / разряда"
+        ],
+        "value": [
+          "150 A / 200 A",
+          "150 A / 200 A",
+          "150 A / 200 A",
+          "150 A / 200 A"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "dod",
+        "label": [
+          "Depth of discharge",
+          "放电深度",
+          "Profundidad de descarga",
+          "Глубина разряда"
+        ],
+        "value": [
+          "90%",
+          "90%",
+          "90%",
+          "90%"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "usable",
+        "label": [
+          "Usable energy at 90% DoD",
+          "可用能量（90% DoD）",
+          "Energía útil al 90% DoD",
+          "Доступная энергия при 90% DoD"
+        ],
+        "value": [
+          "14.47 kWh",
+          "14.47 kWh",
+          "14.47 kWh",
+          "14.47 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "power",
+        "label": [
+          "DC charge / discharge power at nominal voltage",
+          "标称电压下直流充电／放电功率",
+          "Potencia CC de carga / descarga a tensión nominal",
+          "Мощность заряда / разряда при ном. напряжении"
+        ],
+        "value": [
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW",
+          "7.68 kW / 10.24 kW"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "ports",
+        "label": [
+          "Communications",
+          "通信接口",
+          "Comunicaciones",
+          "Интерфейсы связи"
+        ],
+        "value": [
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN",
+          "RS232 / RS485 / CAN"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "bms_system",
+        "label": [
+          "Cell-level protection & health management",
+          "电芯级保护与健康管理",
+          "Protección y salud a nivel de celda",
+          "Защита ячеек и управление состоянием"
+        ],
+        "value": [
+          "Cell-level voltage and temperature supervision, balancing, SOC/SOH insight and coordinated charge/discharge protection",
+          "电芯级电压与温度监测、均衡、SOC/SOH 信息及协同充放电保护",
+          "Supervisión de tensión y temperatura de celdas, equilibrado, SOC/SOH y protección coordinada de carga/descarga",
+          "Контроль напряжения и температуры ячеек, балансировка, SOC/SOH и согласованная защита заряда/разряда"
+        ],
+        "status": "catalogue"
+      }
+    ],
+    "galleryLabels": [
+      [
+        "Supplied reference",
+        "用户确认外观",
+        "Referencia",
+        "Образец"
+      ]
+    ],
+    "appearanceUpdated": "2026-11-22",
+    "appearanceNote": "新外观已确认；原目录参数与新箱体适配待复核。",
+    "showroomViews": [
+      {
+        "src": "images/detail-current/preassembled16-1.webp",
+        "labelZh": "主视图",
+        "labelEn": "Main view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/preassembled16-2.webp",
+        "labelZh": "正面视图",
+        "labelEn": "Front view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/preassembled16-3.webp",
+        "labelZh": "侧面视图",
+        "labelEn": "Side view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      }
+    ],
+    "visualViews": [
+      {
+        "src": "images/detail-current/preassembled16-1.webp",
+        "labelZh": "主视图",
+        "labelEn": "Main view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/preassembled16-2.webp",
+        "labelZh": "正面视图",
+        "labelEn": "Front view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/preassembled16-3.webp",
+        "labelZh": "侧面视图",
+        "labelEn": "Side view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      }
+    ],
+    "defaultView": "photo",
+    "showcase": "images/detail-current/preassembled16-1.webp",
+    "transparentPhotos": true,
+    "es": "16.08 kWh Batería de almacenamiento preensamblada",
+    "ru": "16.08 kWh Предсобранный аккумулятор"
+  },
+  {
+    "id": "home32",
+    "category": "storage",
+    "type": "battery",
+    "zh": "32.15 kWh 落地式家用储能电池",
+    "en": "32.15 kWh Floor-standing home storage battery",
+    "modelCode": "AE-E-READY-32",
+    "descriptionZh": "32.15 kWh、51.2 V、628 Ah 磷酸铁锂电池。",
+    "descriptionEn": "32.15 kWh, 51.2 V, 628 Ah LiFePO4 battery.",
+    "tags": [
+      "48V class",
+      "628 Ah",
+      "LiFePO₄"
+    ],
+    "specs": [
+      {
+        "key": "nominal_energy",
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "32.15 kWh",
+          "32.15 kWh",
+          "32.15 kWh",
+          "32.15 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_voltage",
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V",
+          "51.2 V",
+          "51.2 V",
+          "51.2 V"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_capacity",
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "628 Ah",
+          "628 Ah",
+          "628 Ah",
+          "628 Ah"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "chemistry",
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química de batería",
+          "Тип аккумулятора"
+        ],
+        "value": [
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "pack_charge_current",
+        "label": [
+          "Pack maximum charge current",
+          "整包最大充电电流",
+          "Corriente máxima de carga",
+          "Максимальный ток заряда"
+        ],
+        "value": [
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "pack_discharge_current",
+        "label": [
+          "Pack maximum discharge current",
+          "整包最大放电电流",
+          "Corriente máxima de descarga",
+          "Максимальный ток разряда"
+        ],
+        "value": [
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "operating_voltage",
+        "label": [
+          "Working voltage",
+          "工作电压",
+          "Tensión de trabajo",
+          "Рабочее напряжение"
+        ],
+        "value": [
+          "42–58.4 V",
+          "42–58.4 V",
+          "42–58.4 V",
+          "42–58.4 V"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "communications",
+        "label": [
+          "Communications",
+          "通讯接口",
+          "Comunicaciones",
+          "Связь"
+        ],
+        "value": [
+          "CAN / RS485",
+          "CAN / RS485",
+          "CAN / RS485",
+          "CAN / RS485"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "display",
+        "label": [
+          "Display",
+          "显示屏",
+          "Pantalla",
+          "Дисплей"
+        ],
+        "value": [
+          "LCD",
+          "LCD",
+          "LCD",
+          "LCD"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "charge_temperature",
+        "label": [
+          "Charging temperature",
+          "充电温度",
+          "Temperatura de carga",
+          "Температура заряда"
+        ],
+        "value": [
+          "0–60 °C",
+          "0–60 °C",
+          "0–60 °C",
+          "0–60 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "discharge_temperature",
+        "label": [
+          "Discharging temperature",
+          "放电温度",
+          "Temperatura de descarga",
+          "Температура разряда"
+        ],
+        "value": [
+          "−20–60 °C",
+          "−20–60 °C",
+          "−20–60 °C",
+          "−20–60 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "ingress_protection",
+        "label": [
+          "Enclosure protection",
+          "防护等级",
+          "Protección de carcasa",
+          "Степень защиты"
+        ],
+        "value": [
+          "IP20",
+          "IP20",
+          "IP20",
+          "IP20"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "dimensions",
+        "label": [
+          "Enclosure dimensions, excluding wheels",
+          "箱体尺寸（不含脚轮）",
+          "Dimensiones sin ruedas",
+          "Габариты без колёс"
+        ],
+        "value": [
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "dc_power",
+        "label": [
+          "DC charge / discharge power at nominal voltage (25 ± 2 °C)",
+          "标称电压下直流充电／放电功率（25 ± 2 °C）",
+          "Potencia CC de carga / descarga a tensión nominal (25 ± 2 °C)",
+          "Мощность заряда / разряда при ном. напряжении (25 ± 2 °C)"
+        ],
+        "value": [
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "color",
+        "label": [
+          "Enclosure colour options",
+          "箱体颜色",
+          "Colores de carcasa",
+          "Цвет корпуса"
+        ],
+        "value": [
+          "Black / White",
+          "黑色／白色",
+          "Negro / Blanco",
+          "Чёрный / белый"
+        ],
+        "status": "catalogue"
+      }
+    ],
+    "displaySpecs": [
+      {
+        "key": "nominal_energy",
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "32.15 kWh",
+          "32.15 kWh",
+          "32.15 kWh",
+          "32.15 kWh"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_voltage",
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V",
+          "51.2 V",
+          "51.2 V",
+          "51.2 V"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "nominal_capacity",
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "628 Ah",
+          "628 Ah",
+          "628 Ah",
+          "628 Ah"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "chemistry",
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química de batería",
+          "Тип аккумулятора"
+        ],
+        "value": [
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4",
+          "LiFePO4"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "pack_charge_current",
+        "label": [
+          "Pack maximum charge current",
+          "整包最大充电电流",
+          "Corriente máxima de carga",
+          "Максимальный ток заряда"
+        ],
+        "value": [
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "pack_discharge_current",
+        "label": [
+          "Pack maximum discharge current",
+          "整包最大放电电流",
+          "Corriente máxima de descarga",
+          "Максимальный ток разряда"
+        ],
+        "value": [
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C",
+          "200 A @ 25 ± 2 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "operating_voltage",
+        "label": [
+          "Working voltage",
+          "工作电压",
+          "Tensión de trabajo",
+          "Рабочее напряжение"
+        ],
+        "value": [
+          "42–58.4 V",
+          "42–58.4 V",
+          "42–58.4 V",
+          "42–58.4 V"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "communications",
+        "label": [
+          "Communications",
+          "通讯接口",
+          "Comunicaciones",
+          "Связь"
+        ],
+        "value": [
+          "CAN / RS485",
+          "CAN / RS485",
+          "CAN / RS485",
+          "CAN / RS485"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "display",
+        "label": [
+          "Display",
+          "显示屏",
+          "Pantalla",
+          "Дисплей"
+        ],
+        "value": [
+          "LCD",
+          "LCD",
+          "LCD",
+          "LCD"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "charge_temperature",
+        "label": [
+          "Charging temperature",
+          "充电温度",
+          "Temperatura de carga",
+          "Температура заряда"
+        ],
+        "value": [
+          "0–60 °C",
+          "0–60 °C",
+          "0–60 °C",
+          "0–60 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "discharge_temperature",
+        "label": [
+          "Discharging temperature",
+          "放电温度",
+          "Temperatura de descarga",
+          "Температура разряда"
+        ],
+        "value": [
+          "−20–60 °C",
+          "−20–60 °C",
+          "−20–60 °C",
+          "−20–60 °C"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "ingress_protection",
+        "label": [
+          "Enclosure protection",
+          "防护等级",
+          "Protección de carcasa",
+          "Степень защиты"
+        ],
+        "value": [
+          "IP20",
+          "IP20",
+          "IP20",
+          "IP20"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "dimensions",
+        "label": [
+          "Enclosure dimensions, excluding wheels",
+          "箱体尺寸（不含脚轮）",
+          "Dimensiones sin ruedas",
+          "Габариты без колёс"
+        ],
+        "value": [
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm",
+          "440 × 740 × 510 mm"
+        ],
+        "status": "user-supplied-reference"
+      },
+      {
+        "key": "dc_power",
+        "label": [
+          "DC charge / discharge power at nominal voltage (25 ± 2 °C)",
+          "标称电压下直流充电／放电功率（25 ± 2 °C）",
+          "Potencia CC de carga / descarga a tensión nominal (25 ± 2 °C)",
+          "Мощность заряда / разряда при ном. напряжении (25 ± 2 °C)"
+        ],
+        "value": [
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW",
+          "10.24 kW / 10.24 kW"
+        ],
+        "status": "catalogue"
+      },
+      {
+        "key": "color",
+        "label": [
+          "Enclosure colour options",
+          "箱体颜色",
+          "Colores de carcasa",
+          "Цвет корпуса"
+        ],
+        "value": [
+          "Black / White",
+          "黑色／白色",
+          "Negro / Blanco",
+          "Чёрный / белый"
+        ],
+        "status": "catalogue"
+      }
+    ],
+    "featuresZh": [
+      "32.15 kWh",
+      "51.2 V",
+      "628 Ah"
+    ],
+    "featuresEn": [
+      "32.15 kWh",
+      "51.2 V",
+      "628 Ah"
+    ],
+    "image": "images/detail-current/home32-1.webp",
+    "gallery": [
+      "images/detail-current/home32-1.webp",
+      "images/detail-current/home32-2.webp",
+      "images/detail-current/home32-3.webp"
+    ],
+    "heroTitleEnergy": "32kWh",
+    "heroTitleZh": "家用储能电池",
+    "heroTitleEn": "Home Battery",
+    "defaultView": "photo",
+    "brandedIllustration": false,
+    "visualViews": [
+      {
+        "src": "images/detail-current/home32-1.webp",
+        "labelZh": "主视图",
+        "labelEn": "Main view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/home32-2.webp",
+        "labelZh": "正面视图",
+        "labelEn": "Front view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/home32-3.webp",
+        "labelZh": "侧面视图",
+        "labelEn": "Side view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      }
+    ],
+    "showroomViews": [
+      {
+        "src": "images/detail-current/home32-1.webp",
+        "labelZh": "主视图",
+        "labelEn": "Main view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/home32-2.webp",
+        "labelZh": "正面视图",
+        "labelEn": "Front view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      },
+      {
+        "src": "images/detail-current/home32-3.webp",
+        "labelZh": "侧面视图",
+        "labelEn": "Side view",
+        "supplied": true,
+        "branded": false,
+        "transparent": true
+      }
+    ],
+    "showcase": "images/detail-current/home32-1.webp",
+    "transparentPhotos": true,
+    "appearanceUpdated": "2026-11-22",
+    "modelCodes": [
+      "ANTHRISE 32kWh",
+      "AE-E-READY-32"
+    ],
+    "es": "32.15 kWh Batería residencial de suelo",
+    "ru": "32.15 kWh Напольный домашний аккумулятор",
+    "descriptionEs": "Batería LiFePO4 de 32.15 kWh, 51.2 V y 628 Ah.",
+    "descriptionRu": "Аккумулятор LiFePO4, 32.15 кВт·ч, 51.2 В, 628 А·ч."
+  },
+  {
     "id": "series_ascend",
     "category": "storage",
     "type": "battery",

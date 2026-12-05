@@ -28,7 +28,7 @@ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg
 let hovered=null,selected=null,layoutState={};
 function setHighlight(zone){if(hovered===zone)return;hovered=zone;host.dataset.hover=zone||'';for(const n of document.querySelectorAll('[data-zone]'))n.classList.toggle('is-hovered',n.dataset.zone===zone);for(const p of svg.children)p.classList.toggle('active-region',p.dataset.zone===zone);layout();window.dispatchEvent(new CustomEvent('anthrise:scene-hover',{detail:{zone}}));}
 function choose(zone){selected=zone;setHighlight(zone);for(const n of markerHost.querySelectorAll('button[data-zone]'))n.setAttribute('aria-pressed',String(n.dataset.zone===zone));window.dispatchEvent(new CustomEvent('anthrise:product-zone',{detail:{zone}}));}
-function attach(node,zone){node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHighlight(zone)});node.addEventListener('pointerleave',()=>setHighlight(selected));node.addEventListener('focus',()=>setHighlight(zone));node.addEventListener('blur',()=>setHighlight(selected));}
+function attach(node,zone){node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHighlight(zone)});node.addEventListener('pointerleave',()=>setHighlight(selected));node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))setHighlight(zone)});node.addEventListener('blur',()=>setHighlight(selected));}
 function attachSelection(node,zone){attach(node,zone);node.addEventListener('click',()=>choose(zone));}
 for(const [zone,def] of Object.entries(definitions)){
  const region=document.createElementNS(ns,'path');
