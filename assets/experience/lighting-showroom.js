@@ -85,7 +85,7 @@
       const copy = labels[language] || labels.en.map(text);
       const item = products[current];
       const data = catalogue[item.id];
-      const translateName = product => language === 'zh' ? catalogue[product.id]?.zh || product.name : text(product.name);
+      const translateName = product => product.names?.[language] || (language === 'zh' ? catalogue[product.id]?.zh || product.name : text(product.name));
       const [sky, wall, floor] = palettes[item.code.split('-')[2]] || palettes.GUARD;
       root.style.setProperty('--light-sky', sky);
       root.style.setProperty('--light-wall', wall);

@@ -1,34 +1,78 @@
 /* One site-wide locale, one globe control, static local translation packs. */
 (() => {
  'use strict';
- const version='20261201-unified-navigation';
+ const version='20261205-in-place-language';
  const interactive=document.documentElement.hasAttribute('data-interactive-shell');
  if(window.ANTHRISE_I18N?.version===version)return;
  const config=window.ANTHRISE_LOCALE_CONFIG;if(!config)return;
  const names=config.names,aliases=config.aliases,normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
  const normalizeLocale=code=>({ 'zh-CN':'zh','zh-Hans':'zh','zh-TW':'zh-Hant','pt':'pt-BR','tl':'fil','iw':'he' }[code]||code);
  let saved;try{saved=localStorage.getItem('anthrise_language')||localStorage.getItem('anthrise_lang')}catch{}
- const requested=normalizeLocale(new URLSearchParams(location.search).get('lang')||(document.documentElement.hasAttribute('data-page-locale')?document.documentElement.lang:saved)||document.documentElement.lang),language=Object.hasOwn(names,requested)?requested:'en';
- const nativePaths={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'},rtl=['ar','fa','he','ur'].includes(language);
+ const requested=normalizeLocale(new URLSearchParams(location.search).get('lang')||(document.documentElement.hasAttribute('data-page-locale')?document.documentElement.lang:saved)||document.documentElement.lang);
+ let language=Object.hasOwn(names,requested)?requested:'en';
+ const nativePaths={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'};
+ let rtl=['ar','fa','he','ur'].includes(language);
  const pattern=config.protectedPattern.replace(/\\(["'])/g,'$1').replace(/\\b/g,'(?![\\p{L}\\p{N}_])').replace('|(?:AE-','|@[A-Za-z0-9_]+|(?:AE-');
  const protectedPattern=new RegExp(pattern,'gu'),textRecords=new WeakMap(),attributeRecords=new WeakMap();
  let pack={},ready=false,started=false,pending=false,observer,resolveReady;const readyPromise=new Promise(resolve=>resolveReady=resolve);
  function parts(raw){const values=[];const key=normalize(raw).replace(protectedPattern,value=>{values.push(value);return '__P'+(values.length-1)+'__'});return {key,values}}
  function meaningful(key){const plain=key.replace(/__P\d+__/g,'').trim();if(['AC','DC','PV','ESS','EMS','LFP','SOC','DIY','CATL','EVE','CALB','NMC','TCP','LAN','WLAN','WiFi','IP','RGB','ASCEND','SEED','ROOT','RISE','HORIZON','UNION','PULSE','PULSET','ORBIT','ORBITT','TRAIL','BEACON','VOLT','RAY'].includes(plain))return false;if(/^(?:PULSE|ORBIT) \d+$/.test(plain)||/^[\d\sWVk;@.]+$/.test(plain))return false;const rest=plain.replace(/[\s\p{P}\p{S}\d]/gu,'');return rest.length>=2}
- function lookup(raw){const {key,values}=parts(raw);if(!meaningful(key))return {value:raw,covered:true,needed:false,key};const canonical=aliases[key]||key,value=pack[canonical];if(value===undefined||!String(value).trim()){const segments=normalize(raw).split(/( · | \| )/);if(segments.length>1){for(let i=segments.length-2;i>0;i-=2){const left=lookup(segments.slice(0,i).join('')),right=lookup(segments.slice(i+1).join(''));if(left.covered&&right.covered)return {value:left.value+segments[i]+right.value,covered:true,needed:true,key,canonical}}}return {value:raw,covered:false,needed:true,key,canonical}};return {value:value.replace(/__P(\d+)__/g,(_,i)=>values[Number(i)]??''),covered:true,needed:true,key,canonical}}
+ function lookup(raw){const {key,values}=parts(raw);if(!meaningful(key))return {value:raw,covered:true,needed:false,key};const editorial=interactive&&window.ANTHRISE_HOME_COPY?.[language]?.extra?.[normalize(raw)];if(editorial)return {value:editorial,covered:true,needed:true,key};const canonical=aliases[key]||key,value=pack[canonical];if(value===undefined||!String(value).trim()){const segments=normalize(raw).split(/( · | \| )/);if(segments.length>1){for(let i=segments.length-2;i>0;i-=2){const left=lookup(segments.slice(0,i).join('')),right=lookup(segments.slice(i+1).join(''));if(left.covered&&right.covered)return {value:left.value+segments[i]+right.value,covered:true,needed:true,key,canonical}}}return {value:raw,covered:false,needed:true,key,canonical}};return {value:value.replace(/__P(\d+)__/g,(_,i)=>values[Number(i)]??''),covered:true,needed:true,key,canonical}}
  function text(raw){return lookup(String(raw??'')).value}
  function home(code=language){return nativePaths[code]||'/?lang='+encodeURIComponent(code)}
  const manufacturingPath=/^\/manufacturing(?:-(?:zh|es|ru))?\.html$/;
  const manufacturingFor=code=>'/manufacturing'+(['zh','es','ru'].includes(code)?'-'+code:'')+'.html';
  function targetFor(code){const url=new URL(location.href);if(!interactive&&/^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/.test(url.pathname))url.pathname=nativePaths[code]||'/';else if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(code);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[code]?code:'en')+'.html');url.searchParams.set('lang',code);return url.pathname+url.search+url.hash}
- function changeLanguage(code){if(!Object.hasOwn(names,code))return;try{localStorage.setItem('anthrise_language',code);localStorage.setItem('anthrise_lang',code)}catch{}if(code===language){document.querySelectorAll('.site-language-picker').forEach(p=>p.open=false);apply();return}location.assign(targetFor(code))}
- const api={version,language,home,languages:Object.keys(names),t:text,text,changeLanguage,ready:readyPromise,get isReady(){return ready},getCoverage};window.ANTHRISE_I18N=api;
+ let languageRequest=0;
+ const pendingPacks=new Map();
+ function loadPack(code){
+  if(code==='en')return Promise.resolve({});
+  if(window.ANTHRISE_TRANSLATIONS?.[code])return Promise.resolve(window.ANTHRISE_TRANSLATIONS[code]);
+  if(!pendingPacks.has(code)){
+   const pending=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='/assets/i18n/'+encodeURIComponent(code)+'.js?v=20261124-citypopup1';
+    script.onload=()=>resolve(window.ANTHRISE_TRANSLATIONS?.[code]||{});
+    script.onerror=()=>{script.remove();reject(new Error('Could not load '+code))};
+    document.head.append(script);
+   });
+   pendingPacks.set(code,pending);
+   pending.catch(()=>pendingPacks.delete(code));
+  }
+  return pendingPacks.get(code);
+ }
+ async function changeLanguage(code){
+  if(!Object.hasOwn(names,code))return;
+  const request=++languageRequest;
+  try{localStorage.setItem('anthrise_language',code);localStorage.setItem('anthrise_lang',code)}catch{}
+  if(code===language){
+   document.querySelectorAll('.site-language-picker').forEach(p=>p.open=false);
+   apply();
+   return;
+  }
+  if(!interactive||!Object.hasOwn(nativePaths,code)){location.assign(targetFor(code));return;}
+  let nextPack;
+  try{nextPack=await loadPack(code)}catch{if(request===languageRequest)location.assign(targetFor(code));return;}
+  if(request!==languageRequest)return;
+  history.replaceState(history.state,'',targetFor(code));
+  language=code;
+  rtl=false;
+  pack=nextPack;
+  const pickers=[...document.querySelectorAll('.site-language-picker')];
+  const restoreFocus=pickers.some(p=>p.contains(document.activeElement));
+  pickers.forEach(p=>p.open=false);
+  mountPicker();
+  apply();
+  window.dispatchEvent(new Event('anthrise:language-ready'));
+  if(restoreFocus)document.querySelector('.site-language-picker summary')?.focus({preventScroll:true});
+ }
+ const api={version,get language(){return language},home,languages:Object.keys(names),t:text,text,changeLanguage,ready:readyPromise,get isReady(){return ready},getCoverage};window.ANTHRISE_I18N=api;
  try{localStorage.setItem('anthrise_language',language);localStorage.setItem('anthrise_lang',language)}catch{}
  document.documentElement.dataset.siteLocale=language;document.documentElement.translate=false;
  const excluded='script,style,textarea,code,pre,template,.brand-subtext,.global-language-panel,.site-language-picker summary,[data-no-translate]';
- function translateNode(node){if(!node.parentElement||node.parentElement.closest(excluded))return;const actual=node.nodeValue,previous=textRecords.get(node),source=previous&&actual===previous.last?previous.source:actual;if(!normalize(source))return;const result=lookup(source);if(!result.covered)return;if(!result.needed)return;const value=(source.match(/^\s*/)?.[0]||'')+result.value+(source.match(/\s*$/)?.[0]||'');textRecords.set(node,{source,last:value});if(actual!==value)node.nodeValue=value}
+ function translateNode(node){if(!node.parentElement||node.parentElement.closest(excluded))return;const actual=node.nodeValue,previous=textRecords.get(node),source=previous&&actual===previous.last?previous.source:actual;if(!normalize(source))return;const result=lookup(source);if(!result.needed)return;const value=(source.match(/^\s*/)?.[0]||'')+result.value+(source.match(/\s*$/)?.[0]||'');textRecords.set(node,{source,last:value});if(actual!==value)node.nodeValue=value}
  const attributes=['aria-label','title','placeholder','alt','data-tooltip'];
- function translateAttributes(element){if(element.closest(excluded))return;let records=attributeRecords.get(element);if(!records){records={};attributeRecords.set(element,records)}for(const name of attributes){const actual=element.getAttribute(name);if(!actual)continue;const old=records[name],source=old&&actual===old.last?old.source:actual,result=lookup(source);if(!result.covered)continue;records[name]={source,last:result.value};if(actual!==result.value)element.setAttribute(name,result.value)}}
+ function translateAttributes(element){if(element.closest(excluded))return;let records=attributeRecords.get(element);if(!records){records={};attributeRecords.set(element,records)}for(const name of attributes){const actual=element.getAttribute(name);if(!actual)continue;const old=records[name],source=old&&actual===old.last?old.source:actual,result=lookup(source);records[name]={source,last:result.value};if(actual!==result.value)element.setAttribute(name,result.value)}}
  function updateLinks(root){const nodes=root.matches?.('a')?[root,...root.querySelectorAll('a')]:[...root.querySelectorAll('a')];for(const a of nodes){if(a.closest('.global-language-panel,.anthrise-primary-nav')||((interactive||document.documentElement.hasAttribute('data-page-locale'))&&a.getAttribute('href')?.startsWith('#')))continue;let url;try{url=new URL(a.href,location.href)}catch{continue}if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&url.pathname!=='/'))continue;if(/^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/.test(url.pathname))url.pathname=nativePaths[language]||'/';if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(language);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[language]?language:'en')+'.html');url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value)}}
  function translateRoot(root){if(root.nodeType===Node.TEXT_NODE){translateNode(root);return}if(root.nodeType!==Node.ELEMENT_NODE)return;if(!root.closest(excluded)){translateAttributes(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())translateNode(node);root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(translateAttributes)}updateLinks(root)}
  function enforceLanguage(){const lang=language==='zh'?'zh-Hans':language;if(document.documentElement.lang!==lang)document.documentElement.lang=lang;if(document.documentElement.dir!==(rtl?'rtl':'ltr'))document.documentElement.dir=rtl?'rtl':'ltr';if(document.documentElement.dataset.siteLocale!==language)document.documentElement.dataset.siteLocale=language}
@@ -91,12 +135,15 @@
   document.body.classList.add('has-global-language-picker');
   mountNavigation(header,picker);
  }
- window.addEventListener('hashchange',()=>{const picker=document.querySelector('.site-language-picker'),header=picker?.closest('header');if(header)mountNavigation(header,picker)});
+ window.addEventListener('hashchange',()=>{const picker=document.querySelector('.site-language-picker'),header=picker?.closest('header');if(header){mountNavigation(header,picker);picker.querySelectorAll('a[data-language]').forEach(link=>{link.href=targetFor(link.dataset.language)})}});
  function removeLocalControls(){document.querySelectorAll('#atlas [data-action="language"]').forEach(n=>n.remove());for(const id of ['about-language','page-language']){const select=document.getElementById(id);if(select){const parent=select.closest('label');(parent||select).remove()}}document.querySelectorAll('header label.language,header #langBtn,header .locale-picker,header .lang-switch,header .language-switch,header .lang-btn').forEach(n=>{n.hidden=true;n.setAttribute('aria-hidden','true');n.inert=true})}
  function getCoverage(root=document.body){const missing=new Set();let needed=0,covered=0;if(!root)return {needed,covered,missing:[]};function check(source){const result=lookup(source);if(!result.needed)return;needed++;if(result.covered)covered++;else missing.add(normalize(source))}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const parent=node.parentElement;if(!parent||parent.closest(excluded+', [hidden], [inert]')||!parent.getClientRects().length)continue;const record=textRecords.get(node);check(record&&node.nodeValue===record.last?record.source:node.nodeValue)}root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(n=>{if(n.closest(excluded+', [hidden], [inert]')||!n.getClientRects().length)return;const records=attributeRecords.get(n)||{};for(const name of attributes){const value=n.getAttribute(name);if(value){const record=records[name];check(record&&value===record.last?record.source:value)}}});return {needed,covered,missing:[...missing]}}
- document.addEventListener('click',event=>{const choice=event.target.closest('a[data-language]');if(choice){event.preventDefault();event.stopImmediatePropagation();changeLanguage(choice.dataset.language);return}document.querySelectorAll('.site-language-picker').forEach(p=>{if(!p.contains(event.target))p.open=false})},true);
+ document.addEventListener('click',event=>{const choice=event.target.closest('a[data-language]');if(choice){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();event.stopImmediatePropagation();changeLanguage(choice.dataset.language);return}document.querySelectorAll('.site-language-picker').forEach(p=>{if(!p.contains(event.target))p.open=false})},true);
  document.addEventListener('invalid',event=>{const field=event.target;if(!field.setCustomValidity)return;field.setCustomValidity(text(field.validity.valueMissing?'Please complete this field.':field.validity.typeMismatch?'Please enter a valid email address.':'Please enter a valid value.'))},true);document.addEventListener('input',event=>{if(event.target.setCustomValidity)event.target.setCustomValidity('')},true);
  document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
- function start(){if(started)return;started=true;removeLocalControls();mountPicker();enforceLanguage();observer=new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===Node.ELEMENT_NODE&&r.target.matches?.('.site-language-picker summary')))return;queue()});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attributes,'href']});new MutationObserver(()=>{enforceLanguage();queue()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});const script=document.createElement('script');script.src='/assets/i18n/'+encodeURIComponent(language)+'.js?v=20261124-citypopup1';script.onload=()=>{pack=window.ANTHRISE_TRANSLATIONS?.[language]||{};ready=true;mountPicker();apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()};script.onerror=()=>{console.error('Local language pack could not load:',language)};document.head.append(script)}
+ function start(){if(started)return;started=true;removeLocalControls();mountPicker();enforceLanguage();observer=new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===Node.ELEMENT_NODE&&r.target.matches?.('.site-language-picker summary')))return;queue()});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attributes,'href']});new MutationObserver(()=>{enforceLanguage();queue()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});const requestedAtStart=language;loadPack(requestedAtStart).then(next=>{
+  if(language===requestedAtStart)pack=next;
+  ready=true;mountPicker();apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()
+ }).catch(error=>console.error(error))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
