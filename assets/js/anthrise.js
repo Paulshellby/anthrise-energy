@@ -1921,7 +1921,7 @@
         const topic = document.getElementById('inq-topic');
         const focus = topic instanceof HTMLSelectElement ? topic.selectedOptions[0].text : '';
         const body = `Name: ${name}\nEmail: ${email}\nApplication: ${focus}\n\n${message}`;
-        window.location.href = `mailto:sales@anthrise-tech.com?subject=${encodeURIComponent('Anthrise project inquiry — ' + focus)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:inquiry@anthrise-tech.com?subject=${encodeURIComponent('Anthrise project inquiry — ' + focus)}&body=${encodeURIComponent(body)}`;
         formFeedback.textContent = 'Your email app will open with the inquiry. Review it and press Send there. Your entries remain here until you finish.';
       },
       { signal }

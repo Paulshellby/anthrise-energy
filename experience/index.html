@@ -118,7 +118,7 @@ header{height:78px;background:linear-gradient(180deg,#09142195,transparent)}head
  <label>Application focus<select name="topic"><option>Home energy</option><option>Commercial storage</option><option>Off-grid power</option><option>Solar lighting</option><option>Other</option></select></label>
  <label>Project notes<textarea name="message" required></textarea></label><button class="cta">Prepare inquiry email ↗</button></form>
  <div class="contactInfo"><h3>Contact</h3>
- <dl><dt>Email</dt><dd><a href="mailto:sales@anthrise-tech.com">sales@anthrise-tech.com</a></dd>
+ <dl><dt>Email</dt><dd><a href="mailto:inquiry@anthrise-tech.com">inquiry@anthrise-tech.com</a></dd>
  <dt>Phone</dt><dd><a href="tel:+8615768897280">+86 157 6889 7280</a></dd>
  <dt>Address</dt><dd>Office 2285, 2/F, No. 49 Huasheng Road, Shuiwei Community, Dalang Sub-district, Longhua District, Shenzhen, Guangdong, China · 518109</dd></dl>
  <div class="contactLinks" aria-label="Social channels">
@@ -398,7 +398,7 @@ function draw(now){const {w,h,cw,ch,step,visible,last}=layout();index=Math.min(l
 function move(n,manual=true){if(mode!=='row')return;if(manual)playing=false;const end=Math.max(0,Math.min(layout().last,n));slide={start:index,end,time:performance.now()};due=slide.time+1600;sync()}
 function tick(now){if(viewer.hidden)return;const dirty=(!dialog.open&&(playing||slide));const dt=Math.min(60,now-previous);previous=now;if(!dialog.open){if(mode==='ring'&&playing){clock+=dt;if(clock>=3570){mode='row';due=now+1600}}else if(mode==='row'){if(slide){const a=smooth((now-slide.time)/450);index=slide.start+(slide.end-slide.start)*a;if(a===1){slide=null;if(index>=layout().last)playing=false}}else if(playing&&now>=due)move(Math.round(index)+1,false)}}if(dirty)draw(now);raf=requestAnimationFrame(tick)}
 $('#back').onclick=()=>location.hash='products';$('#prev').onclick=()=>move(Math.ceil(index)-1);$('#next').onclick=()=>move(Math.floor(index)+1);$('#play').onclick=()=>{if(mode==='row'&&index>=layout().last){index=0;slide=null}if(playing&&slide){index=Math.round(index);slide=null;draw(performance.now())}playing=!playing;due=performance.now()+1200;sync()};let startX;stage.onpointerdown=e=>startX=e.clientX;stage.onpointerup=e=>{if(Math.abs(e.clientX-startX)>35){stage.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault()},{once:true,capture:true});move(Math.round(index)+Math.sign(startX-e.clientX))}};
-onkeydown=e=>{if(viewer.hidden||dialog.open)return;if(e.key==='Escape')location.hash='products';if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()};$('#contact form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:sales@anthrise-tech.com?subject=Project%20inquiry&body='+encodeURIComponent('Application: '+f.get('topic')+'\n\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))};
+onkeydown=e=>{if(viewer.hidden||dialog.open)return;if(e.key==='Escape')location.hash='products';if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()};$('#contact form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:inquiry@anthrise-tech.com?subject=Project%20inquiry&body='+encodeURIComponent('Application: '+f.get('topic')+'\n\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))};
 addEventListener('resize',()=>{if(!viewer.hidden)draw(performance.now());homeMotion()});
 addEventListener('hashchange',route);
 const requestedTopic=new URLSearchParams(location.search).get('estimate');

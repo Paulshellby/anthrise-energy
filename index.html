@@ -27,7 +27,7 @@
             "name": "Anthrise Technology",
             "url": "https://anthrise-tech.com/",
             "logo": "https://anthrise-tech.com/assets/images/anthrise-wordmark.png",
-            "email": "sales@anthrise-tech.com",
+            "email": "inquiry@anthrise-tech.com",
             "telephone": "+86 157 6889 7280",
             "address": {
               "@type": "PostalAddress",
@@ -37,7 +37,7 @@
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "sales",
-              "email": "sales@anthrise-tech.com",
+              "email": "inquiry@anthrise-tech.com",
               "telephone": "+86 157 6889 7280",
               "availableLanguage": ["English", "Chinese"]
             }
@@ -181,7 +181,7 @@ header{height:78px;background:linear-gradient(180deg,#09142195,transparent)}head
  <label>Application focus<select name="topic"><option>Home energy</option><option>Commercial storage</option><option>Off-grid power</option><option>Solar lighting</option><option>Other</option></select></label>
  <label>Project notes<textarea name="message" required></textarea></label><button class="cta">Prepare inquiry email ↗</button></form>
  <div class="contactInfo"><h3>Contact</h3>
- <dl><dt>Email</dt><dd><a href="mailto:sales@anthrise-tech.com">sales@anthrise-tech.com</a></dd>
+ <dl><dt>Email</dt><dd><a href="mailto:inquiry@anthrise-tech.com">inquiry@anthrise-tech.com</a></dd>
  <dt>Phone</dt><dd><a href="tel:+8615768897280">+86 157 6889 7280</a></dd>
  <dt>Address</dt><dd>Office 2285, 2/F, No. 49 Huasheng Road, Shuiwei Community, Dalang Sub-district, Longhua District, Shenzhen, Guangdong, China · 518109</dd></dl>
  <div class="contactLinks" aria-label="Social channels">
@@ -690,7 +690,7 @@ stage.addEventListener('wheel',event=>{
  clearTimeout(wheelEnd);
  wheelEnd=setTimeout(()=>move(Math.round(index)),125);
 },{passive:false});
-onkeydown=e=>{if(viewer.hidden||dialog.open)return;if(e.key==='Escape')location.hash='products';if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()};$('#contact form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:sales@anthrise-tech.com?subject=Project%20inquiry&body='+encodeURIComponent('Application: '+f.get('topic')+'\n\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))};
+onkeydown=e=>{if(viewer.hidden||dialog.open)return;if(e.key==='Escape')location.hash='products';if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()};$('#contact form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:inquiry@anthrise-tech.com?subject=Project%20inquiry&body='+encodeURIComponent('Application: '+f.get('topic')+'\n\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))};
 addEventListener('resize',()=>{if(!viewer.hidden){measureCarousel();draw()}homeMotion()});
 function renderHomeLanguage(){
  const {nav,meta}=homeCopy();

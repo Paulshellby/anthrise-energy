@@ -99,7 +99,7 @@
       if (!name || !email || !notes) return;
       const topic = form.querySelector('#inq-topic').selectedOptions[0].textContent;
       const body = `Name: ${name}\nEmail: ${email}\nApplication: ${topic}\n\n${notes}`;
-      location.href = 'mailto:sales@anthrise-tech.com?subject=' + encodeURIComponent('Anthrise project inquiry — ' + topic) + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:inquiry@anthrise-tech.com?subject=' + encodeURIComponent('Anthrise project inquiry — ' + topic) + '&body=' + encodeURIComponent(body);
       form.querySelector('#form-feedback').textContent = locale() === 'zh' ? '已准备询盘邮件，请在邮箱应用中确认并发送。' : 'Review and send the draft in your email app.';
     });
   }
