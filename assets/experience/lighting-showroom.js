@@ -37,7 +37,7 @@
     let running = !reduced.matches;
     let timer;
     let drag;
-    let ignoreClickUntil = 0;
+    let swipeClickPointer;
     let activateMotion;
 
     const locale = () => window.ANTHRISE_I18N?.language || document.documentElement.lang.split('-')[0];
@@ -51,7 +51,7 @@
       return url.pathname + url.search;
     }
 
-    const cards = products.map((product, index) => {
+    const cards = products.map(product => {
       const card = el('a', 'lighting-product');
       card.dataset.lightingId = product.id;
       card.draggable = false;
@@ -61,13 +61,9 @@
       img.decoding = 'async';
       card.append(img);
       card.addEventListener('click', event => {
-        if (performance.now() < ignoreClickUntil) {
+        if (swipeClickPointer !== undefined && (event.pointerId === undefined || event.pointerId === swipeClickPointer) && event.detail) {
           event.preventDefault();
-          return;
-        }
-        if (index !== current) {
-          event.preventDefault();
-          select(index);
+          swipeClickPointer = undefined;
         }
       });
       return card;
@@ -147,7 +143,10 @@
       schedule();
     });
     stage.addEventListener('pointerdown', event => {
-      if (event.isPrimary && event.button === 0) drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      if (!event.isPrimary || event.button !== 0) return;
+      swipeClickPointer = undefined;
+      clearTimeout(timer);
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
     });
     stage.addEventListener('pointermove', event => {
       if (drag?.id !== event.pointerId || stage.hasPointerCapture(event.pointerId)) return;
@@ -161,11 +160,13 @@
       const dy = event.clientY - drag.y;
       drag = undefined;
       if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy)) {
-        ignoreClickUntil = performance.now() + 350;
+        swipeClickPointer = event.pointerId;
         select(current - Math.sign(dx));
+      } else {
+        schedule();
       }
     });
-    stage.addEventListener('pointercancel', () => {drag = undefined;});
+    stage.addEventListener('pointercancel', () => {drag = undefined; schedule();});
     stage.addEventListener('mouseenter', schedule);
     stage.addEventListener('mouseleave', schedule);
     root.addEventListener('focusin', schedule);

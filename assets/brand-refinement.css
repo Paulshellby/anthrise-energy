@@ -308,7 +308,20 @@ body[data-detail-dusk] .product-jump {
  background:var(--detail-page);
 }
 
-body[data-detail-dusk] > header :is(a,summary) {color:#293744!important}
+body[data-detail-dusk] > header {
+ background:rgba(31,38,48,.91)!important;
+ border-bottom-color:var(--detail-line);
+}
+body[data-detail-dusk] > header :is([data-primary-page],summary) {color:#f5f8fc!important}
+body[data-detail-dusk] > header .anthrise-nav-brand img {
+ content:url("/images/detail-current/anthrise-light-mark.webp");
+ background:transparent!important;
+ mix-blend-mode:normal!important;
+}
+body[data-detail-dusk] > header .site-language-picker summary svg {
+ color:#b9e4dc;
+ filter:none;
+}
 body[data-detail-dusk] .crumbs :is(a,span) {color:var(--detail-muted)}
 body[data-detail-dusk] .product-jump a {
  background:var(--detail-panel);
