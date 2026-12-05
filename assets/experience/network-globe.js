@@ -14,54 +14,78 @@
   return [Math.cos(b)*Math.sin(a), Math.sin(b), Math.cos(b)*Math.cos(a)];
  };
  const home = point(114.06,22.54);
- const markets = [
-  ['us',-98,39],
-  ['europe',15,50],
-  ['latam',-62,-15],
-  ['australia',134,-25],
-  ['central-asia',66,43],
-  ['southeast-asia',105,11]
+ const regions = [
+  ['us',-98,39,[['US',-98,39],['CA',-106,57],['MX',-102,23]]],
+  ['europe',15,50,[['GB',-2,54],['FR',2,46],['DE',10,51],['ES',-3,40],['PL',19,52]]],
+  ['latam',-62,-15,[['BR',-52,-12],['CO',-74,4],['CL',-71,-34],['PE',-75,-10]]],
+  ['australia',134,-25,[['AU',134,-25],['NZ',172,-42]]],
+  ['central-asia',66,43,[['KZ',67,48],['UZ',63,41],['KG',75,41]]],
+  ['southeast-asia',105,11,[['VN',107,16],['TH',101,15],['MY',109,4],['ID',117,-3],['PH',122,12]]],
+  ['africa',19,6,[['MA',-6,32],['KE',38,0],['ZA',25,-29],['EG',30,27]]],
+  ['gulf',48,25,[['SA',45,24],['AE',54,24],['OM',57,21]]],
+  ['east-asia',127,38,[['JP',138,37],['KR',128,36],['MN',104,47]]],
+  ['south-asia',78,21,[['IN',79,22],['BD',90,24],['LK',81,7]]]
  ];
- const controls = new Map([...section.querySelectorAll('[data-market]')].map(button => [button.dataset.market,button]));
- let selected = null, currentLon = 98, currentLat = 22, turn = null, drag = null, spin = true, hover = false, dragEndedAt = 0;
- const motionButton = section.querySelector('[data-globe-motion]');
- const pins = markets.map(([id]) => {
-  const pin = document.createElement('button');
-  pin.className = 'earth-marker';
-  pin.type = 'button';
-  pin.hidden = true;
+ const markets=regions.flatMap(([id,lon,lat,countries],index)=>[
+  {id,lon,lat,index},
+  ...countries.map(([code,lon,lat])=>({id:code,lon,lat,code,parent:id,index}))
+ ]);
+ const lookup=new Map(markets.map(item=>[item.id,item]));
+ const locationPicker=globe.querySelector('.globe-location');
+ const motionButton=section.querySelector('[data-globe-motion]');
+ let selected=null,currentLon=98,currentLat=22,turn=null,drag=null,spin=true,hover=false,dragEndedAt=0;
+ const pins=markets.map(({id,code})=>{
+  const pin=document.createElement('button');
+  pin.className='earth-marker';
+  pin.dataset.kind=code?'country':'region';
+  pin.dataset.location=id;
+  pin.type='button';
+  pin.hidden=true;
   pin.setAttribute('aria-pressed','false');
-  pin.addEventListener('click',event => {
-   if(performance.now()-dragEndedAt<280){event.preventDefault();return;}
+  pin.addEventListener('click',event=>{
+   if(performance.now()-dragEndedAt<280){event.preventDefault();return}
    select(id);
   });
   globe.append(pin);
-  controls.get(id).addEventListener('click',event => {
-   select(id);
-   if(event.detail && matchMedia('(max-width: 750px)').matches)
-    globe.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
-  });
   return pin;
  });
  function localizePins(){
-  markets.forEach(([id],i) => {
-   const name = controls.get(id).textContent;
-   pins[i].setAttribute('aria-label',name);
-   pins[i].title = name;
-   pins[i].dataset.label = name;
+  const {locale,markets:names,locations}=window.ANTHRISE_GLOBE_COPY;
+  const countries=new Intl.DisplayNames([locale],{type:'region'});
+  locationPicker.setAttribute('aria-label',locations[0]);
+  locationPicker.replaceChildren(new Option(locations[1],''));
+  const group=Array.from({length:regions.length},(_,index)=>{
+   const option=document.createElement('optgroup');
+   option.label=names[index];
+   locationPicker.append(option);
+   return option;
   });
+  markets.forEach(({id,code,index},i)=>{
+   const name=code?countries.of(code):names[index];
+   pins[i].setAttribute('aria-label',name);
+   pins[i].title=name;
+   pins[i].dataset.label=name;
+   group[index].append(new Option(code?name:name+' · '+locations[2],id));
+  });
+  locationPicker.value=selected||'';
+  locationPicker.hidden=false;
  }
  function select(id){
-  spin = false;
+  const item=lookup.get(id);
+  if(!item)return;
+  spin=false;
   updateMotionButton();
-  const [,longitude,latitude] = markets.find(([key]) => key === id);
-  selected = id;
-  for(const [key,control] of controls) control.setAttribute('aria-pressed',String(key === id));
-  markets.forEach(([key],i) => pins[i].setAttribute('aria-pressed',String(key === id)));
-  const delta = (longitude-currentLon+540)%360-180;
-  turn = {fromLon:currentLon,fromLat:currentLat,toLon:currentLon+delta,toLat:latitude,started:performance.now()};
-  if(motion.matches) paint(0);
+  selected=id;
+  locationPicker.value=id;
+  markets.forEach(({id:key},i)=>pins[i].setAttribute('aria-pressed',String(key===id)));
+  const delta=(item.lon-currentLon+540)%360-180;
+  turn={fromLon:currentLon,fromLat:currentLat,toLon:currentLon+delta,toLat:item.lat,started:performance.now()};
+  if(motion.matches)paint(0);
  }
+ locationPicker.addEventListener('change',()=>{
+  if(locationPicker.value)select(locationPicker.value);
+  else{turn=null;clearSelection();if(motion.matches)paint(0)}
+ });
  function updateMotionButton(){
   motionButton.hidden = motion.matches;
   motionButton.querySelector('[data-motion-icon]').textContent = spin ? 'Ⅱ' : '▶';
@@ -71,7 +95,8 @@
  }
  function clearSelection(){
   selected = null;
-  for(const button of [...controls.values(),...pins]) button.setAttribute('aria-pressed','false');
+  locationPicker.value='';
+  for(const button of pins) button.setAttribute('aria-pressed','false');
  }
  motionButton.addEventListener('click',()=>{
   spin = !spin;
@@ -113,7 +138,7 @@
  updateMotionButton();
  localizePins();
  addEventListener('anthrise:markets-localized',localizePins);
- const routes = markets.map(([,lon,lat]) => {
+ const routes = markets.map(({lon,lat}) => {
   const end = point(lon,lat);
   const angle = Math.acos(Math.min(1,Math.max(-1,home.reduce((sum,n,i)=>sum+n*end[i],0))));
   const length = Math.sin(angle);
@@ -207,20 +232,26 @@
    ctx.beginPath();ctx.arc(x,y,r,0,full);ctx.fillStyle=fill;ctx.fill();
   };
 
+  const activeTarget=lookup.get(selected);
+  const focusRegion=activeTarget?.parent||activeTarget?.id;
   routes.forEach((path,i)=>{
-   const active = markets[i][0] === selected;
+   const target=markets[i],pin=pins[i];
+   const active=target.id===selected;
+   if((target.code&&target.parent!==focusRegion)||(!target.code&&target.id===focusRegion)){
+    pin.hidden=true;
+    return;
+   }
    const visible = (x,y,z) => z > 0 || Math.hypot(x-center,y-center) > radius*1.005;
    ctx.strokeStyle = active ? '#ffd18cdb' : '#62d8d548';
    ctx.lineWidth = Math.max(.7,size*(active ? .0018 : .00095));
-   strokeSegment(path,visible);
+   if(!target.code)strokeSegment(path,visible);
    const [px,py,depth] = project(path.at(-1));
-   const pin = pins[i];
    pin.hidden = depth < .12;
    if(!pin.hidden){
     pin.style.left = (100*px/size)+'%';
     pin.style.top = (100*py/size)+'%';
    }
-   if(motion.matches || (selected && !active)) return;
+   if(target.code || motion.matches || (selected && !active)) return;
    const t = (seconds*.26+i*.137)%1;
    const [x,y,z] = project(path[Math.min(80,Math.round(t*80))]);
    if(visible(x,y,z)) billboard(x,y,Math.max(1.4,size*(active ? .0034 : .0022)),active?'#fff1c5':'#b7fbea');

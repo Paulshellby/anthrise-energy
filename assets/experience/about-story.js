@@ -12,8 +12,8 @@
       "Load profiles, sizing and integration",
       "Production and testing",
       "Assembly, functional checks and delivery",
-      "6 export markets",
-      "Explore our export regions",
+      "Nearly 100 countries across major markets",
+      "Explore geographic regions on the globe",
       "See how we build",
       "The engineering principle",
       "Pause globe rotation",
@@ -25,9 +25,18 @@
       "Latin America",
       "Australia",
       "Central Asia",
-      "Southeast Asia"
+      "Southeast Asia",
+      "Africa",
+      "Gulf region",
+      "East Asia",
+      "South Asia"
     ],
-    "map": "Export market globe"
+    "map": "Geographic globe",
+    "locations": [
+      "Locate a country or region",
+      "Choose a geographic location",
+      "Regional view"
+    ]
   },
   "zh": {
     "lines": [
@@ -40,8 +49,8 @@
       "负荷分析、容量选型与系统集成",
       "生产与测试",
       "装配、功能检验和项目交付",
-      "六大出口市场",
-      "浏览重点出口区域",
+      "覆盖主流市场近 100 个国家",
+      "在地球上按地理位置浏览",
       "了解产品制造流程",
       "工程原理",
       "暂停地球旋转",
@@ -53,9 +62,18 @@
       "拉丁美洲",
       "澳大利亚",
       "中亚",
-      "东南亚"
+      "东南亚",
+      "非洲",
+      "海湾地区",
+      "东亚",
+      "南亚"
     ],
-    "map": "出口市场地球图"
+    "map": "全球地理热点",
+    "locations": [
+      "定位国家或地区",
+      "选择地理位置",
+      "区域概览"
+    ]
   },
   "es": {
     "lines": [
@@ -68,8 +86,8 @@
       "Análisis de cargas, dimensionamiento e integración",
       "Producción y pruebas",
       "Montaje, verificación funcional y entrega",
-      "6 mercados de exportación",
-      "Explora las regiones de exportación",
+      "Presencia en casi 100 países de los principales mercados",
+      "Explore las regiones geográficas en el globo",
       "Conoce cómo fabricamos",
       "El principio técnico",
       "Pausar la rotación del globo",
@@ -81,9 +99,18 @@
       "América Latina",
       "Australia",
       "Asia Central",
-      "Sudeste Asiático"
+      "Sudeste Asiático",
+      "África",
+      "Región del Golfo",
+      "Asia Oriental",
+      "Asia Meridional"
     ],
-    "map": "Globo de mercados de exportación"
+    "map": "Globo geográfico",
+    "locations": [
+      "Localizar un país o región",
+      "Elegir una ubicación geográfica",
+      "Vista regional"
+    ]
   },
   "ru": {
     "lines": [
@@ -96,8 +123,8 @@
       "Анализ нагрузки, подбор и интеграция",
       "Производство и испытания",
       "Сборка, проверка функций и поставка",
-      "6 экспортных рынков",
-      "Регионы экспорта",
+      "Охват основных рынков почти в 100 странах",
+      "Географические регионы на глобусе",
       "Как мы производим",
       "Инженерный принцип",
       "Приостановить вращение глобуса",
@@ -109,22 +136,30 @@
       "Латинская Америка",
       "Австралия",
       "Центральная Азия",
-      "Юго-Восточная Азия"
+      "Юго-Восточная Азия",
+      "Африка",
+      "Регион Персидского залива",
+      "Восточная Азия",
+      "Южная Азия"
     ],
-    "map": "Глобус экспортных рынков"
+    "map": "Географический глобус",
+    "locations": [
+      "Найти страну или регион",
+      "Выбрать географическое положение",
+      "Обзор региона"
+    ]
   }
 };
  const section = document.querySelector('#about');
  function render() {
-  const locale = window.ANTHRISE_I18N?.language || document.documentElement.lang;
-  const {lines,markets,map} = copy[locale] || copy.en;
+  const locale = (window.ANTHRISE_I18N?.language || document.documentElement.lang).split('-')[0];
+  const {lines,markets,map,locations} = copy[locale] || copy.en;
   section.querySelectorAll('[data-about-line]').forEach(node => {
    node.textContent = lines[Number(node.dataset.aboutLine)];
   });
-  section.querySelectorAll('[data-market-index]').forEach(node => {
-   node.textContent = markets[Number(node.dataset.marketIndex)];
-  });
+  
   section.querySelector('.earth').setAttribute('aria-label',map);
+  window.ANTHRISE_GLOBE_COPY={locale,markets,locations};
   window.dispatchEvent(new Event('anthrise:markets-localized'));
  }
  render();

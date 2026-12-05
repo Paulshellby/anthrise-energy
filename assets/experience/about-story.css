@@ -8,10 +8,6 @@
 .about-story a{display:inline-flex;align-items:center;min-height:44px;gap:.32em}
 @media(max-width:750px){.about-story h1{font-size:clamp(38px,9vw,56px)}.about-story .aboutFacts{gap:12px}}
 
-.about-markets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
-.about-markets button{padding:0 12px;min-height:44px;border:1px solid #9dd9d461;border-radius:22px;background:#102735;color:#e7f4f3;font:inherit;font-size:13px;cursor:pointer}
-.about-markets button[aria-pressed=true]{border-color:#ffd495;background:#3b2c22;color:#ffe2b7}
-.about-markets button:focus-visible,.earth-marker:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .earth-marker{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;cursor:pointer}
 .earth-marker[hidden]{display:none}
 .earth-marker::before{content:"";width:8px;height:8px;border:1px solid #c1fff5;border-radius:50%;background:#7bdacc;box-shadow:0 0 10px #65ebd388}
@@ -23,7 +19,6 @@
  #about .earth{order:1;position:relative;top:auto;right:auto;align-self:center;width:min(94vw,500px)}
 }
 
-.about-markets button,.earth-marker{-webkit-tap-highlight-color:transparent}
 @media(max-width:750px){
  body:has(#about:not([hidden])) header{background:#0c1621f5}
 }
@@ -49,3 +44,12 @@
  #about .earth{margin-bottom:46px}
  .globe-motion{bottom:-32px;right:7%}
 }
+
+#about .globe-location{position:absolute;bottom:4%;left:14%;display:block;max-width:min(220px,45%);min-height:44px;padding:5px 8px;border-radius:5px;border:1px solid #6fdbd580;background:#112832;color:#e4fcf9;font:inherit;font-size:12px;pointer-events:auto}
+#about .globe-location[hidden]{display:none}
+.globe-location:focus-visible,.earth-marker:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.earth-marker[data-kind=country]{width:18px;height:18px}
+.earth-marker[data-kind=country]::before{width:7px;height:7px;background:#b8f7e8}
+.earth-marker[data-kind=country][aria-pressed=true]::before{background:#ffd495}
+.earth-marker:is([aria-pressed=true],:focus-visible,:hover){z-index:3}
+@media(max-width:750px){#about .globe-location{bottom:-32px;left:7%;max-width:53%}.globe-motion{max-width:37%}}
