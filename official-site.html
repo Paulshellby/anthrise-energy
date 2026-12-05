@@ -1,1 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://anthrise-tech.com/"><title>Anthrise Technology</title><script>location.replace("/"+location.search+location.hash)</script></head><body><a href="/">Visit Anthrise Technology</a></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<script>const q=new URLSearchParams(location.search),language=q.get('lang')||'en';
+const homes={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'};
+const home=Object.hasOwn(homes,language)?homes[language]:'/';
+const url=new URL(home,location.origin);
+url.search=location.search;
+const aliases={catalog:'products',scenes:'solutions',applications:'solutions'};
+const section=location.hash.slice(1);
+if(['planner','calculator'].includes(section))url.pathname='/selection-tools.html';
+else url.hash=Object.hasOwn(aliases,section)?aliases[section]:section;
+location.replace(url.href);</script>
+<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/">
+<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/">ANTHRISE</a></body></html>
