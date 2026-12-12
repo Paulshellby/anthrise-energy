@@ -16,3 +16,6 @@ Open the resulting HTML in a browser. It includes the five site sections, the pr
 
 ## Catalogue to product pilot
 Home uses its original opening again; no industrial-campus film or video asset is present. The only new interaction is on the AE-C-VAULT-261 card. Its thumbnail continues into the full-size product image with a short, progressive browser animation. On other browsers and with reduced motion, the same link opens the same product normally. The standalone HTML animates into its local product panel, while the branch uses the actual product page. Other models and the existing Solutions scenes are unchanged.
+
+## About Us globe
+The approved About text is unchanged, including the team and country figures. A full Earth sits in a separate desktop column to the right of the story, then centers above the story on phones. The site's own Earth texture is rendered in a restrained dark finish. Visitors can drag, pause rotation, or choose one region/country; selecting it stops the idle rotation and highlights the illustrative route. The globe pauses out of view and respects reduced motion. The single-file preview embeds the same Earth texture and globe code. No reference video, newsletter form or external font is used.

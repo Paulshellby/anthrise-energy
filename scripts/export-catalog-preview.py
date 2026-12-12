@@ -16,13 +16,18 @@ s=re.sub(r'<script\b[^>]*\bsrc="/assets/(?:locale-config|global-languages)\.js[^
 for src in ['assets/experience/home-copy.js','assets/experience/about-story.js']:
  content=(ROOT/src).read_text('utf-8').replace('</script','<\\/script')
  s=re.sub(r'<script\b[^>]*\bsrc="/'+re.escape(src)+r'[^"]*"[^>]*></script>',lambda _:'<script>'+content+'</script>',s)
-s=re.sub(r'<script\b[^>]*\bsrc="/assets/experience/network-globe\.js[^"]*"[^>]*></script>', '<script defer src="'+SITE+'/assets/experience/network-globe.js?v=20261205-market-coverage"></script>',s)
+
 def imgdata(im, maxsize=1800, quality=84):
  im=im.copy()
  im.thumbnail((maxsize,maxsize),Image.Resampling.LANCZOS)
  b=BytesIO();im.save(b,'webp',quality=quality,method=4)
  return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
 
+# Add the existing Earth texture and the updated canvas renderer to the offline HTML.
+earth=imgdata(Image.open(ROOT/'assets/experience/about-earth/earth.jpg'),1080,80)
+globe=(ROOT/'assets/experience/network-globe.js').read_text('utf-8').replace('</script','<\\/script')
+s=re.sub(r'<script\b[^>]*\bsrc="/assets/experience/network-globe\.js[^"]*"[^>]*></script>',
+ lambda _:'<script>window.ANTHRISE_ABOUT_EARTH_TEXTURE='+json.dumps(earth)+';</script><script>'+globe+'</script>', s)
 def slim(m):
  d=json.loads(m[1])
  for item in d['items']:
