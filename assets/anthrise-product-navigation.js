@@ -240,60 +240,11 @@
    const highlights=$('#features');if(highlights)$$('li',highlights).filter(e=>/5.?10\s*kWh|RS\W*232|RS\W*485|CAN|Cell-level protection|电芯级保护|Protecci[oó]n y salud|на уровне ячеек/i.test(e.textContent)).forEach(e=>e.remove());
   }
  }
- function installCommercialFilm(){
-  const section=$('#home .homeScene:first-child');if(!section||section.dataset.acCiFilm)return;
-  const photo=$('.photo',section);if(!photo)return;
-  section.dataset.acCiFilm='true';
-  const folder='/assets/experience/';
-  const media=window.ANTHRISE_CI_FILM||{
-   wide:{video:folder+'ci-campus-wide.mp4',poster:folder+'ci-campus-wide.webp'},
-   phone:{video:folder+'ci-campus-phone.mp4',poster:folder+'ci-campus-phone.webp'}
-  };
-  const narrow=matchMedia('(max-width: 650px)'), motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const layer=document.createElement('div');layer.className='ac-ci-media';layer.setAttribute('aria-hidden','true');
-  const poster=new Image();poster.className='ac-ci-poster';poster.alt='';poster.decoding='async';
-  const vid=document.createElement('video');vid.className='ac-ci-video';vid.muted=true;vid.defaultMuted=true;vid.playsInline=true;vid.preload='none';vid.disablePictureInPicture=true;vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('disableRemotePlayback','');
-  const play=document.createElement('button');play.type='button';play.className='ac-ci-toggle';play.dataset.noTranslate='';play.hidden=true;
-  const setCopy=()=>{const text=vid.paused?tx(copy('Play film','播放影片','Reproducir vídeo','Воспроизвести видео')):tx(copy('Pause film','暂停影片','Pausar vídeo','Пауза'));play.textContent=(vid.paused?'▶':'Ⅱ')+' '+text;play.setAttribute('aria-label',text);};
-  let triggered=false, broken=false, shown=false;
-  const mediaForView=()=>narrow.matches?media.phone:media.wide;
-  const canMove=()=>!motion.matches&&!navigator.connection?.saveData;
-  function refresh(){
-   const source=mediaForView();if(poster.getAttribute('src')!==source.poster)poster.src=source.poster;
-   play.hidden=!canMove()||broken;setCopy();
-  }
-  function run(restart=false){
-   if(broken||!canMove())return;
-   const source=mediaForView();
-   if(vid.getAttribute('src')!==source.video){vid.src=source.video;vid.poster=source.poster;}
-   else if(restart||vid.ended){vid.currentTime=0;}
-   vid.play().catch(()=>{setCopy();});
-  }
-  function syncVisible(){
-   const visible=!$('#home').hidden&&!section.inert&&!document.hidden&&shown;
-   if(!visible||!canMove()){if(!vid.paused)vid.pause();return;}
-   if(!triggered){triggered=true;run();}
-  }
-  poster.addEventListener('load',()=>section.classList.add('ac-ci-media-ready'),{once:true});
-  vid.addEventListener('playing',()=>{section.classList.add('ac-ci-media-ready');layer.classList.add('ac-ci-is-playing');setCopy();});
-  vid.addEventListener('pause',setCopy);vid.addEventListener('ended',setCopy);
-  vid.addEventListener('error',()=>{broken=true;layer.classList.remove('ac-ci-is-playing');refresh();});
-  play.addEventListener('click',()=>{if(vid.paused){triggered=true;run(vid.ended);}else vid.pause();});
-  layer.append(poster,vid);photo.append(layer);section.append(play);
-  const io=new IntersectionObserver(e=>{shown=!!e[0]?.isIntersecting;syncVisible();},{threshold:.15});io.observe(section);
-  const observer=new MutationObserver(syncVisible);observer.observe($('#home'),{attributes:true,attributeFilter:['hidden']});observer.observe(section,{attributes:true,attributeFilter:['inert']});
-  document.addEventListener('visibilitychange',syncVisible);
-  motion.addEventListener('change',()=>{refresh();syncVisible();});
-  narrow.addEventListener('change',()=>{const wasPlaying=!vid.paused;vid.pause();vid.removeAttribute('src');vid.load();layer.classList.remove('ac-ci-is-playing');refresh();if(wasPlaying&&shown)run();});
-  addEventListener('anthrise:language-ready',setCopy);
-  refresh();
- }
  function start(){
   if(mounted)return;mounted=true;
   document.documentElement.classList.add('ac-ready');
   routeChanged();detailBack();
   if(nativeShell){
-   installCommercialFilm();
    document.addEventListener('click',e=>{
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const info=getProductLink(e);if(!info)return;
