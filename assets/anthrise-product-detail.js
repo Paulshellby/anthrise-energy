@@ -52,23 +52,21 @@ const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img)};
 const cover=(p,index)=>index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>'#product/'+encodeURIComponent(id);
-const readId=()=>location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1];
+const aliasRoutes=new Map();
+for(const p of Object.values(db)){for(const code of p.modelAliases||[]){if(/^[a-z0-9_-]+$/i.test(code))aliasRoutes.set(code.toLowerCase(),p.id);}}
+const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return db[token]?token:aliasRoutes.get(token);};
 let page,cur='',ret=null,active=false;
 function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true});}
 function build(p){
  const name=tx(p.name),c=family[p.family]||family.residential,
  mail='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE · '+p.model)+'&body='+encodeURIComponent(T('Market/country:\nUse case:\nQuantity:\n','目的国：\n使用场景：\n数量：\n','Mercado/país:\nAplicación:\nCantidad:\n','Рынок/страна:\nПрименение:\nКоличество:\n')+p.model);
  const hero=E('section','ar-detail-hero ar-detail-application'),info=E('div','ar-detail-application-copy');
- const scenario=({commercial:'industrial',balcony:'balcony',inverter:'utility',deepcycle:'rv',portable:'portable'})[p.family]||
-  (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='ess10'||p.id==='home32'?'utility':'home');
+ const scenario=({commercial:'industrial',balcony:'balcony',inverter:'inverter',deepcycle:'rv',portable:'portable'})[p.family]||
+  (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='home32'?'utility':'home');
  hero.dataset.scenario=scenario;
- const actor=['preassembled16','home32'].includes(p.id)?cover(p,0):'';
- if(actor){
-  const heroPic=image(actor,name);heroPic.id='ar-product-focus';heroPic.className='ar-detail-application-actor';hero.append(heroPic);
- }
- const context=E('small','ar-detail-scene-note',T('Illustrative application scene','应用场景示意','Escenario de aplicación ilustrativo','Иллюстрация сценария применения'));
+ const context=E('small','ar-detail-scene-note',T('Application concept · not an exact product image','概念应用场景 · 非本型号实物','Concepto de aplicación · no es una foto del modelo','Концепция применения · не фото модели'));
  hero.append(context);
- const hi=hero.querySelector('#ar-product-focus');
+
  const back=aLink('‹ '+key('back'),'#products','ar-detail-back');back.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(ret&&ret.hash==='#products'){
@@ -80,7 +78,9 @@ function build(p){
  };
  const heading=name.startsWith(p.model+' · ')?name.slice(p.model.length+3):name;
  const h=E('h1','',heading);h.tabIndex=-1;
- info.append(back,E('span','ar-detail-id',p.model+' · '+tx(c[0])),h);
+ info.append(back,E('span','ar-detail-id',(p.displayModel||p.model)+' · '+tx(c[0])),h);
+ if(p.displayModel&&p.displayModel!==p.model)info.append(E('small','ar-model-alias',T('Legacy model: ','原型号：','Modelo anterior: ','Прежняя модель: ')+p.model));
+ if(p.id==='series_union')info.append(E('small','ar-model-alias',T('Variants: ','可选型号：','Variantes: ','Варианты: ')+(p.modelAliases||[]).filter(c=>/^AR-NEXUS-/.test(c)).join(' / ')));
  if(tx(p.desc))info.append(E('p','',tx(p.desc)));
  const chip=E('div','ar-detail-chiprow');
  const ordered=p.specs.filter(s=>/^nominal energy|rated ac|nominal voltage|max. continuous|energy class|mppt|capacity|configuration/i.test(s.label[0]));
@@ -116,12 +116,12 @@ function build(p){
  note.append(links);support.append(note);wrap.append(gallery,specs,support);
  if(p.related.length){
   const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
-  for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',tx(r.name)));grid.append(a);}
+  for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',(r.displayModel?r.displayModel+' · ':'')+tx(r.name)));grid.append(a);}
   rr.append(grid);wrap.append(rr);
  }
  topActions.append(b(T('View product photos','看产品原图','Ver fotos del producto','Фото изделия'),()=>navJump(gallery),'ar-detail-action secondary'),b(key('specs'),()=>navJump(specs),'ar-detail-action secondary'));
  for(const [tag,node] of [['gallery',gallery],['specs',specs],['documentation',support]])nav.append(b(key(tag),()=>navJump(node)));
- page.replaceChildren(hero,nav,wrap);return [hi,h];
+ page.replaceChildren(hero,nav,wrap);return h;
 }
 function route({scroll=false,focus=false}={}){
  const id=readId(),p=db[id];
@@ -138,19 +138,15 @@ function route({scroll=false,focus=false}={}){
  }
  if(!page){page=E('main','ar-detail');page.id='ar-product-detail';page.dataset.noTranslate='';document.getElementById('products').after(page);}
  document.body.dataset.arPage='detail';page.hidden=false;page.dataset.family=p.family;
- const changed=cur!==id+'|'+lang();const [hero,title]=changed?build(p):[page.querySelector('#ar-product-focus'),page.querySelector('h1')];
+ const changed=cur!==id+'|'+lang();const title=changed?build(p):page.querySelector('h1');
  cur=id+'|'+lang();active=true;
- document.title=tx(p.name)+' | ANTHRISE';
- if(scroll)window.scrollTo({top:0,behavior:'instant'});if(focus)title?.focus({preventScroll:true});return hero;
+ document.title=[p.displayModel,tx(p.name)].filter(Boolean).join(' · ')+' | ANTHRISE';
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});if(focus)title?.focus({preventScroll:true});return title;
 }
 function enter(id,source){
  if(location.hash==='#products')ret={hash:location.hash,top:scrollY,id,state:history.state};
- const first=source?.querySelector('img');
- const apply=()=>{history.pushState(history.state,'',modelURL(id));return route({scroll:true,focus:true});};
- if(!['home32','preassembled16'].includes(id)||!first?.complete||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){apply();return}
- first.style.viewTransitionName='ar-product-focus';
- const v=document.startViewTransition(()=>{first.style.removeProperty('view-transition-name');const hero=apply();if(hero)hero.style.viewTransitionName='ar-product-focus';});
- v.finished.catch(()=>{}).finally(()=>{page?.querySelector('#ar-product-focus')?.style.removeProperty('view-transition-name');first.style.removeProperty('view-transition-name');});
+ history.pushState(history.state,'',modelURL(id));
+ route({scroll:true,focus:true});
 }
 window.ANTHRISE_openProduct=enter;
 document.addEventListener('click',e=>{

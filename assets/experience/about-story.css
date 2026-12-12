@@ -136,3 +136,22 @@
  #about .aboutHero{background-position:65% center}
  #about .aboutHero::before{background:linear-gradient(0deg,#091625ec 5%,#091625c4 40%,#09162510 80%)}
 }
+
+/* The country's identity and actions remain readable below the globe. */
+#about .aboutHero>.earth{margin-bottom:100px}
+#about .globe-country-readout{
+ bottom:-37px;width:max-content;max-width:98%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;
+ padding:6px 9px 6px 12px;pointer-events:auto;background:#102530f5;border-radius:12px;
+ font:650 .85rem/1.3 system-ui;white-space:normal;z-index:5;
+}
+#about .globe-country-readout [hidden]{display:none}
+#about .globe-build-link,#about .globe-contact-link{display:inline-flex;min-height:34px;align-items:center;padding:5px 10px;border-radius:6px;color:#f1fbff;text-decoration:none}
+#about .globe-build-link{background:#b6eee4;color:#092c32}
+#about .globe-contact-link{border:1px solid #a3d2d576}
+#about .globe-country-readout a:hover{text-decoration:underline}
+#about .globe-map-key{bottom:-68px}
+#about .earth-marker[data-show-label=true]:not([hidden]):is([data-kind=country],[data-kind=region])::after{display:block;content:attr(data-label);position:absolute;left:50%;top:32px;transform:translateX(-50%);background:#102530;color:#ffebc9;border-radius:4px;padding:3px 7px;line-height:1.2;white-space:nowrap;font-weight:700;font-size:12px;pointer-events:none}
+@media(max-width:780px){#about .aboutHero>.earth{margin-bottom:112px}#about .globe-country-readout{bottom:-52px}#about .globe-map-key{bottom:-82px}}
+
+#about .earth-marker[data-show-label=true][aria-pressed=true]:not(:hover):not(:focus-visible)::after{display:block;color:#ffebc9}
+#about .earth-marker[data-show-label=true]:not([aria-pressed=true])::after{color:#e4fbf8;background:#102530e8;font-size:11px;top:27px}

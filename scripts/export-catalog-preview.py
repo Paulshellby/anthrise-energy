@@ -93,7 +93,7 @@ insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdat
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))
 css+='\n'+insight_css
 detail_css=(ROOT/'assets/anthrise-product-detail.css').read_text('utf-8')
-for src in ['assets/experience/solution-home-energy.webp','images/applications/industrial-v1.webp']+['assets/experience/detail-bleed-'+name+'.webp' for name in ('balcony','utility','rv','portable','rack')]:
+for src in sorted(set(re.findall(r'/((?:assets|images)/[^")]+\.webp)',detail_css))):
  scene=(ROOT/src)
  if scene.is_file(): detail_css=detail_css.replace('/'+src,'data:image/webp;base64,'+base64.b64encode(scene.read_bytes()).decode('ascii'))
 
@@ -111,7 +111,7 @@ marker='</head>'
 insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:8px;bottom:1px;font-size:8px} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:12px;bottom:1px;font-size:8px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
-s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+'<script>'+js+'</script>'+insight_scripts+detail_scripts+'</html>',1)
+s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+inline_locale_asset('assets/anthrise-model-names.js')+'<script>'+js+'</script>'+insight_scripts+detail_scripts+'</html>',1)
 # Show the actual manufacturing preview without taking the reviewer to production.
 manufacturing={}
 for lang in ('en','zh','es','ru'):

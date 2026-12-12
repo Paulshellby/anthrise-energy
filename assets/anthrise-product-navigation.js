@@ -2,6 +2,7 @@
 (() => {
  'use strict';
  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const modelTable=window.ANTHRISE_MODEL_NAMES||{};
  const catalogueSource=$('#data');
  const nativeShell=!!(catalogueSource&&$('#products .hero')&&$('#solution-scenes'));
  const ids=['storage','inverters','batteries','portable'];
@@ -145,12 +146,22 @@
    const img=new Image();img.src=asset(x.previewImg||x.img);img.alt='';img.width=340;img.height=230;img.loading=n<4?'eager':'lazy';img.decoding='async';
    const figure=document.createElement('span');figure.className='ac-card-image';positionCatalogueProduct(figure,img,x.id);
    const info=document.createElement('span');info.className='ac-card-text';
-   const model=document.createElement('small');model.textContent=x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);
+   const model=document.createElement('small');model.textContent=modelTable[x.id]?.model||x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);
    const tail=document.createElement('span');tail.className='ac-spec';tail.textContent=tx(copy('View specifications','查看规格','Ver especificaciones','Характеристики'))+' ↗';
    info.append(model,name);if(fact(x)){const f=document.createElement('small');f.className='ac-facts';f.textContent=fact(x);info.append(f);}info.append(tail);a.append(figure,info);grid.append(a);
 
   });
-  root.append(grid);if(force)animate(grid);
+  const search=document.createElement('input');search.type='search';search.className='ac-model-search';
+  search.placeholder=tx(copy('Find by model or product','按型号或产品搜索','Buscar por modelo o producto','Поиск по модели или продукту'));
+  search.setAttribute('aria-label',search.placeholder);
+  root.insertBefore(search,summary);
+  const norm=s=>s.toLowerCase().replace(/[\s‐‑–—-]/g,'');
+  function applySearch(){
+   let visible=0;const query=norm(search.value);
+   [...grid.children].forEach((node,i)=>{const x=cards[i], keys=[prettyModel(x),x.code,fact(x),...(modelTable[x.id]?.aliases||[])];node.hidden=!!query&&!keys.some(k=>norm(String(k||'')).includes(query));if(!node.hidden)visible++;});
+   summary.textContent=visible+' '+tx(copy('models','款产品','modelos','моделей'));
+  }
+  search.addEventListener('input',applySearch);root.append(grid);if(force)animate(grid);
  }
  const homeLine=copy('Battery storage from home to industry.','从家庭到工商业的储能系统。','Almacenamiento en baterías, del hogar a la industria.','Аккумуляторные системы для дома и бизнеса.');
  const productLine=copy('Battery storage, hybrid inverters and portable power.','储能电池、混合逆变器与便携电源。','Baterías, inversores híbridos y energía portátil.','Аккумуляторы, гибридные инверторы и портативное питание.');

@@ -27,15 +27,19 @@
  globe.querySelector('.globe-location')?.remove();
  section.querySelectorAll('[data-globe-motion]').forEach(node=>node.remove());
  canvas.tabIndex=0; canvas.setAttribute('aria-describedby','globe-instructions');
- let selected=null,currentLon=98,currentLat=24,turn=null,drag=null,hover=false,dragEndedAt=-Infinity;
+ let selected="CN",currentLon=114.0579,currentLat=22.5431,turn=null,drag=null,hover=false,dragEndedAt=-Infinity;
  const now=()=>performance.now();
- let resumeAfter=now()+400, spinUntil=resumeAfter+4520;
- function resume(delay=500){resumeAfter=now()+delay;spinUntil=resumeAfter+4520;}
+ let resumeAfter=now()+7800, spinUntil=Infinity;
+ function resume(delay=500){resumeAfter=now()+delay;spinUntil=Infinity;}
  const legend=document.createElement('p');
  legend.id='globe-instructions';legend.className='globe-map-key';
- const readout=document.createElement('p');
+ const readout=document.createElement('div');
  readout.className='globe-country-readout';readout.hidden=true;
- readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
+ const countryLabel=document.createElement('span');countryLabel.className='globe-country-name';
+ countryLabel.setAttribute('role','status');countryLabel.setAttribute('aria-live','polite');
+ const buildLink=document.createElement('a');buildLink.className='globe-build-link';
+ const contactLink=document.createElement('a');contactLink.className='globe-contact-link';contactLink.href='#contact';
+ readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink);
  globe.append(legend,readout);
  const earthImage=new Image();
  let texture=null, cached=null;
@@ -55,7 +59,7 @@
   pin.dataset.location=id;
   pin.type='button';
   pin.hidden=true;
-  pin.setAttribute('aria-pressed','false');
+  pin.setAttribute('aria-pressed',String(id===selected));
   pin.addEventListener('click',event=>{
    if(performance.now()-dragEndedAt<280){event.preventDefault();return}
    select(gateway[id]||id);
@@ -71,18 +75,29 @@
   markets.forEach(({id,code,index},i)=>{
    const iso=code||gateway[id];const name=(iso?countries?.of(iso):names[index])||id;
    pins[i].setAttribute('aria-label',name);pins[i].title=name;pins[i].dataset.label=name;
-   if(selected===id){readout.textContent=name;readout.hidden=false;}
+
   });
+  const l=locale.split('-')[0];
+  const words={en:['See how we build','Contact sales'],zh:['查看我们的制造工序','联系我们'],es:['Descubre cómo fabricamos','Contactar con ventas'],ru:['Как мы производим','Связаться с отделом продаж']}[l]||['See how we build','Contact sales'];
+  buildLink.textContent=words[0];contactLink.textContent=words[1];
+  buildLink.href=document.documentElement.hasAttribute('data-anthrise-html-preview')?'#manufacturing':'/manufacturing'+(['zh','es','ru'].includes(l)?'-'+l:'')+'.html';
+  refreshReadout();
+ }
+ function refreshReadout(){
+  const i=markets.findIndex(m=>m.id===selected);
+  const china=selected==='CN';
+  countryLabel.textContent=i<0?'':(pins[i].dataset.label||selected)+(china?' · '+({zh:'深圳',ru:'Шэньчжэнь',es:'Shenzhen'}[window.ANTHRISE_GLOBE_COPY?.locale]||'Shenzhen'):'');
+  countryLabel.hidden=i<0;buildLink.hidden=!!selected&&!china;readout.hidden=false;
  }
  function select(id){
   const item=lookup.get(id);if(!item)return;
   selected=id;markets.forEach(({id:key},i)=>pins[i].setAttribute('aria-pressed',String(key===id)));
-  readout.textContent=pins[markets.indexOf(item)].dataset.label||id;readout.hidden=false;
+  refreshReadout();
   const delta=(item.lon-currentLon+540)%360-180;
   turn={fromLon:currentLon,fromLat:currentLat,toLon:currentLon+delta,toLat:item.lat,started:now()};
   resume(6400);if(motion.matches)paint(0);
  }
- function clearSelection(){selected=null;readout.hidden=true;for(const button of pins)button.setAttribute('aria-pressed','false');}
+ function clearSelection(){selected=null;refreshReadout();for(const button of pins)button.setAttribute('aria-pressed','false');}
  globe.addEventListener('pointerover',event=>{if(event.pointerType==='mouse')hover=!!event.target.closest('.earth-marker');});
  globe.addEventListener('pointerleave',()=>{hover=false;});
  globe.addEventListener('pointerdown',event=>{
@@ -182,7 +197,7 @@
   ctx.fillStyle=sphere;ctx.fill();
   if(texture){
    // A soft globe texture keyed to the same geographic projection as every visible pin.
-   const lite=motion.matches||(!drag&&!turn&&(seconds===0||now()>spinUntil))?Math.min(600,Math.max(360,size>>1)):320, scale=(lite-2)/2;
+   const lite=motion.matches||(!drag&&!turn&&(seconds===0||now()<resumeAfter))?Math.min(600,Math.max(360,size>>1)):320, scale=(lite-2)/2;
    if(!cached||cached.canvas.width!==lite||Math.abs(currentLon-cached.lon)>.28||Math.abs(currentLat-cached.lat)>.22){
     const map=cached?.canvas?.width===lite?cached.canvas:Object.assign(document.createElement('canvas'),{width:lite,height:lite});
     const g=map.getContext('2d');const img=g.createImageData(lite,lite);const d=img.data;
@@ -252,6 +267,7 @@
     for(const path of paths)strokeSegment(path,(_,__,z)=>z>.035);
    }
   }
+  const visibleLabels=[];
   routes.forEach((path,i)=>{
    const target=markets[i],pin=pins[i];
    const active=target.id===selected;
@@ -268,12 +284,21 @@
    if(!pin.hidden){
     pin.style.left = (100*px/size)+'%';
     pin.style.top = (100*py/size)+'%';
+    const width=globe.clientWidth;visibleLabels.push({pin,active,code:target.code,x:px/size*width,y:py/size*width});
    }
    if(!active||motion.matches||path.length<2||now()>spinUntil)return;
    const t = (seconds*.26+i*.137)%1;
    const [x,y,z] = project(path[Math.min(80,Math.round(t*80))]);
    if(visible(x,y,z)) billboard(x,y,Math.max(1.4,size*(active ? .0034 : .0022)),active?'#fff1c5':'#b7fbea');
   });
+  const used=[];
+  visibleLabels.sort((a,b)=>(b.active||b.code==='CN')-(a.active||a.code==='CN'));
+  for(const {pin,x,y,active,code} of visibleLabels){
+   const span=(pin.dataset.label?.length||3)*8+17;
+   const label={left:x-span/2,right:x+span/2,top:y+13,bottom:y+47};
+   const show=active||code==='CN'||(globe.clientWidth>=560&&label.left>=0&&label.right<globe.clientWidth&&!used.some(r=>label.left<r.right&&label.right>r.left&&label.top<r.bottom&&label.bottom>r.top));
+   if(show)used.push(label);pin.dataset.showLabel=String(show);
+  }
 
  }
 
@@ -285,7 +310,7 @@
    const focus=globe.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
    const canTurn=now>=resumeAfter&&now<spinUntil&&!hover&&!drag&&!turn&&!focus;
    const animate=canTurn||!!turn||!!drag;
-   if(canTurn)currentLon=(currentLon+elapsed*.0043+540)%360-180;
+   if(canTurn)currentLon=(currentLon+elapsed*.0025+540)%360-180;
    last=now;
    if(animate||now-lastQualityDraw>650){paint((now-start)/1000);lastQualityDraw=now;}
   }
@@ -295,7 +320,7 @@
  function sync(){
   cancelAnimationFrame(frame);
   if(section.hidden||document.hidden||!visibleStage){wasVisible=false;return;}
-  if(!wasVisible&&!selected){resume();wasVisible=true;}
+  if(!wasVisible){wasVisible=true;selected='CN';turn=null;currentLon=114.0579;currentLat=22.5431;for(const pin of pins)pin.setAttribute('aria-pressed',String(pin.dataset.location==='CN'));refreshReadout();resume(7800);}
   resize();
   if(motion.matches)paint(0);
   else {start=0;last=0;paint(0);frame=requestAnimationFrame(tick);}

@@ -87,26 +87,27 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
 
 /* Edge-to-edge application photography. The gallery below keeps exact source imagery. */
 .ar-detail .ar-detail-application{
- --ar-scene:url("/assets/experience/solution-home-energy.webp");
- --ar-focus:65% 50%;--ar-actor-w:min(30vw,390px);--ar-actor-y:10%;
+ --ar-scene:url("/assets/experience/detail-concept-residential.webp");
+ --ar-focus:71% 53%;
  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
  min-height:clamp(620px,88svh,1000px);padding:115px max(6vw,26px) 60px;
  background:#142c34;overflow:hidden;
 }
-.ar-detail .ar-detail-application[data-scenario=balcony]{--ar-scene:url("/assets/experience/detail-bleed-balcony.webp");--ar-focus:73% 58%;--ar-actor-y:11%}
-.ar-detail .ar-detail-application[data-scenario=utility]{--ar-scene:url("/assets/experience/detail-bleed-utility.webp");--ar-focus:71% 55%;--ar-actor-y:10%}
-.ar-detail .ar-detail-application[data-scenario=rv]{--ar-scene:url("/assets/experience/detail-bleed-rv.webp");--ar-focus:69% 53%}
-.ar-detail .ar-detail-application[data-scenario=portable]{--ar-scene:url("/assets/experience/detail-bleed-portable.webp");--ar-focus:75% 56%}
-.ar-detail .ar-detail-application[data-scenario=rack]{--ar-scene:url("/assets/experience/detail-bleed-rack.webp");--ar-focus:64% 58%;--ar-actor-w:min(28vw,365px);--ar-actor-y:13%}
-.ar-detail .ar-detail-application[data-scenario=industrial]{--ar-scene:url("/images/applications/industrial-v1.webp");--ar-focus:68% 57%;--ar-actor-w:min(34vw,451px)}
+.ar-detail .ar-detail-application[data-scenario=balcony]{--ar-scene:url("/assets/experience/detail-concept-balcony.webp");--ar-focus:73% 58%}
+.ar-detail .ar-detail-application[data-scenario=utility]{--ar-scene:url("/assets/experience/detail-concept-residential.webp");--ar-focus:71% 55%}
+.ar-detail .ar-detail-application[data-scenario=rv]{--ar-scene:url("/assets/experience/detail-concept-deepcycle.webp");--ar-focus:69% 53%}
+.ar-detail .ar-detail-application[data-scenario=portable]{--ar-scene:url("/assets/experience/detail-concept-portable.webp");--ar-focus:75% 56%}
+.ar-detail .ar-detail-application[data-scenario=rack]{--ar-scene:url("/assets/experience/detail-concept-rack.webp");--ar-focus:64% 58%}
+.ar-detail .ar-detail-application[data-scenario=industrial]{--ar-scene:url("/assets/experience/detail-concept-commercial.webp");--ar-focus:68% 57%}
+.ar-detail .ar-detail-application[data-scenario=inverter]{--ar-scene:url("/assets/experience/detail-concept-inverter.webp");--ar-focus:72% 54%}
 .ar-detail-application::before,.ar-detail-application::after{
  content:"";position:absolute;inset:0;pointer-events:none;
 }
-.ar-detail-application::before{z-index:-3;background:var(--ar-scene) var(--ar-focus)/cover no-repeat;filter:saturate(1.015) contrast(.985)}
+.ar-detail-application::before{z-index:-3;background:var(--ar-scene) var(--ar-focus)/cover no-repeat;filter:brightness(1.10) saturate(1.02) contrast(.985)}
 .ar-detail-application::after{
  z-index:-2;
- background:linear-gradient(90deg,#071e29f2 0%,#0b2332cf 27%,#112e3a6e 47%,transparent 70%),
-  linear-gradient(180deg,#0b202d9c 0%,transparent 16%,transparent 74%,#09222b4d);
+ background:linear-gradient(90deg,#081d29ef 0%,#0d2633d9 25%,#16334177 44%,transparent 65%),
+  linear-gradient(180deg,#0b202d8b 0%,transparent 18%,transparent 80%,#09222b2d);
 }
 .ar-detail-application .ar-detail-application-copy{
  position:relative;z-index:1;max-width:min(620px,59vw);display:block;
@@ -115,10 +116,6 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
 .ar-detail-application p{color:#f2fafc;text-shadow:0 1px 9px #102830}
 .ar-detail-application .ar-detail-chiprow div{background:#143746d9;border-color:#c2dfdf64}
 .ar-detail-application .ar-detail-id{color:#c1f5e9}
-.ar-detail-application-actor{
- position:absolute;bottom:var(--ar-actor-y);left:73%;transform:translateX(-50%);width:var(--ar-actor-w);
- max-height:53%;object-fit:contain;filter:drop-shadow(5px 9px 14px #18282e80);pointer-events:none;
-}
 .ar-detail-scene-note{
  position:absolute;right:max(6vw,16px);bottom:20px;z-index:1;
  padding:5px 10px;border-radius:99px;background:#102a36c2;color:#f4fbfd;
@@ -137,9 +134,10 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
  .ar-detail-application p{margin-block:10px}
  .ar-detail-application .ar-detail-chiprow{margin-block:12px}
  .ar-detail-application .ar-detail-note{margin:4px 0 10px}
- .ar-detail-application-actor{width:min(36vw,180px);bottom:auto;top:clamp(150px,23vh,245px);max-height:190px;left:69%}
- .ar-detail-scene-note{left:5%;right:auto;bottom:14px}
+  .ar-detail-scene-note{left:5%;right:auto;bottom:14px}
 }
 @media(max-width:780px){
  body[data-ar-page=detail] #ar-advisor-launch{top:124px;bottom:auto;right:12px}
 }
+
+.ar-model-alias{display:block;margin:8px 0 0;color:#e0f3f5;font:550 .84rem/1.4 system-ui}

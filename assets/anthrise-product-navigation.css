@@ -291,3 +291,6 @@
 .ac-ready .solutionBacks .photo:nth-child(1){filter:brightness(1.17) saturate(1.07)}
 .ac-ready .solutionBacks .photo:nth-child(2){filter:brightness(1.22) saturate(1.09)}
 .ac-ready .solutionBacks .photo:nth-child(3){filter:brightness(1.24) saturate(1.07)}
+
+#ac-catalogue .ac-card[hidden]{display:none}
+.ac-model-search{width:min(100%,25rem);min-height:43px;padding:10px 15px;border:1px solid #71868c;background:#fff;color:#183342;border-radius:8px;font:inherit}
