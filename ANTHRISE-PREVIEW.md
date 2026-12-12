@@ -13,3 +13,6 @@ Open the resulting HTML in a browser. It includes the five site sections, the pr
 - The English, Chinese, Spanish and Russian 16.08 kWh AE-LV16314-F detail pages retain the approved maximum continuous charge / discharge ratings of 150 A / 200 A. The separate AE-E-READY-16 is unchanged.
 - The 12/24 V battery detail pages no longer use the unrelated capacity-class and communications template. The approved About copy, including around 200 team members and nearly 100 countries, is unchanged.
 - The static legacy home markup still backs compatibility; shared CSS and JavaScript supply the revised UI. The four-locale catalogue retains the existing international links and language picker.
+
+## Catalogue to product pilot
+Home uses its original opening again; no industrial-campus film or video asset is present. The only new interaction is on the AE-C-VAULT-261 card. Its thumbnail continues into the full-size product image with a short, progressive browser animation. On other browsers and with reduced motion, the same link opens the same product normally. The standalone HTML animates into its local product panel, while the branch uses the actual product page. Other models and the existing Solutions scenes are unchanged.

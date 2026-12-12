@@ -52,18 +52,48 @@
  const facts={ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah','anthrise-30kw-60kwh':'60 kWh',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
+ const PILOT_MODEL='anthrise-125kw-261kwh';
+ const PORTAL_NAME='anthrise-product-image';
+ const motionOkay=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const plainClick=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
+ const readyImage=img=>img?.complete&&img.naturalWidth>0;
  function openLocalDetail(p,source){
   const d=$('#ac-preview-detail')||document.createElement('dialog');
   if(!d.id){d.id='ac-preview-detail';d.dataset.noTranslate='';document.body.append(d);}
-  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.onclick=()=>d.close();
+  const pilot=p.id===PILOT_MODEL;
+  d.classList.toggle('ac-pilot-detail',pilot);
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',tx(copy('Close','关闭','Cerrar','Закрыть')));close.onclick=()=>d.close();
   const img=new Image();img.src=asset(p.previewImg||p.img);img.alt=prettyModel(p);
-  const head=document.createElement('h2');head.textContent=prettyModel(p);
-  const notes=document.createElement('p');notes.textContent=p.code+(fact(p)?'  ·  '+fact(p):'');
-  const link=document.createElement('a');link.href=modelHref({},p);link.target='_blank';link.rel='noopener';link.textContent='Open current product page ↗';
-  const help=document.createElement('small');help.textContent='The external link opens the current public site. Preview changes are not deployed.';
-  d.replaceChildren(close,img,head,notes,link,help);d.onclose=()=>source.focus();d.showModal();
+  const head=document.createElement('h2');head.id='ac-local-detail-heading';head.textContent=prettyModel(p);
+  d.setAttribute('aria-labelledby',head.id);
+  const specs=document.createElement('dl');specs.className='ac-detail-specs';
+  const add=(label,value)=>{const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value; specs.append(dt,dd);};
+  add(tx(copy('Model','型号','Modelo','Модель')),p.code);
+  if(pilot){add(tx(copy('Power','功率','Potencia','Мощность')),'125 kW');add(tx(copy('Energy','能量','Energía','Энергия')),'261 kWh');}
+  else if(fact(p)){add(tx(copy('Key specifications','主要规格','Datos principales','Основные данные')),fact(p));}
+  const link=document.createElement('a');link.href=modelHref({},p);link.target='_blank';link.rel='noopener';link.textContent=tx(copy('Open current product page','打开现有产品详情','Abrir la ficha actual','Открыть страницу изделия'))+' ↗';
+  const help=document.createElement('small');help.textContent=tx(copy('This preview is not published. The link opens the current public page.','此预览未上线。链接打开目前的官网产品页。','Vista previa no publicada. El enlace abre la página pública actual.','Просмотр не опубликован. Ссылка ведёт на действующую страницу.'));
+  const info=document.createElement('div');info.className='ac-local-detail-info';info.append(head,specs,link,help);
+  d.replaceChildren(close,img,info);
+  const startImage=$('img',source);
+  const clear=()=>{startImage.style.removeProperty('view-transition-name');img.style.removeProperty('view-transition-name');};
+  let activeTransition=null;
+  d.oncancel=()=>{activeTransition?.skipTransition();};
+  d.onclose=()=>{activeTransition?.skipTransition();clear();source.focus({preventScroll:true});};
+  function show(){if(!d.open)d.showModal();}
+  if(!pilot||!motionOkay()||typeof document.startViewTransition!=='function'||!readyImage(startImage)){show();return;}
+  startImage.style.viewTransitionName=PORTAL_NAME;
+  try{
+   const transition=document.startViewTransition(()=>{
+    startImage.style.removeProperty('view-transition-name');
+    img.style.viewTransitionName=PORTAL_NAME;
+    show();
+   });
+   activeTransition=transition;
+   transition.updateCallbackDone.catch(show);
+   transition.finished.catch(()=>{}).finally(clear);
+  }catch{clear();show();}
  }
-
  function putText(el,value){if(el&&el.textContent!==value){el.dataset.noTranslate='';el.textContent=value;}}
  function putLink(el,target){if(el&&el.getAttribute('href')!==target)el.setAttribute('href',target);}
  function button(s,v,active,cb){const b=document.createElement('button');b.type='button';b.className='ac-filter';b.textContent=v;b.setAttribute('aria-pressed',String(active));b.addEventListener('click',()=>cb(s));return b;}
@@ -151,8 +181,20 @@
    const model=document.createElement('small');model.textContent=x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);
    const tail=document.createElement('span');tail.className='ac-spec';tail.textContent=tx(copy('View specifications','查看规格','Ver especificaciones','Характеристики'))+' ↗';
    info.append(model,name);if(fact(x)){const f=document.createElement('small');f.className='ac-facts';f.textContent=fact(x);info.append(f);}info.append(tail);a.append(figure,info);grid.append(a);
-   if(!manualPreview)a.addEventListener('click',()=>{try{sessionStorage.setItem(scrollKey(p),String(window.scrollY));}catch{}});
-   if(manualPreview)a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openLocalDetail(x,a);});
+   if(!manualPreview)a.addEventListener('click',e=>{
+    if(!plainClick(e))return;
+    try{sessionStorage.setItem(scrollKey(p),String(window.scrollY));}catch{}
+    if(x.id!==PILOT_MODEL||!motionOkay()||!readyImage(img)||typeof img.animate!=='function')return;
+    const r=img.getBoundingClientRect();
+    if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight)return;
+    try{
+     sessionStorage.setItem('anthrise-ci261-card-handoff',JSON.stringify({ts:Date.now(),x:r.left,y:r.top,w:r.width,h:r.height,vw:innerWidth,vh:innerHeight}));
+    }catch{return;}
+    const destination=new URL(a.href);
+    destination.searchParams.set('from','catalogue');
+    a.href=destination.href;
+   });
+   if(manualPreview)a.addEventListener('click',e=>{if(!plainClick(e))return;e.preventDefault();openLocalDetail(x,a);});
   });
   root.append(grid);if(force)animate(grid);
  }
