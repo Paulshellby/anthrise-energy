@@ -1,15 +1,37 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><title>ANTHRISE</title>
-<script>const q=new URLSearchParams(location.search),code=q.get('lang')||"zh";
-const home={"en":"/","zh":"/home-zh.html","es":"/home-es.html","ru":"/home-ru.html"};
-const url=new URL(Object.hasOwn(home,code)?home[code]:'/',location.origin);
-url.search=location.search;
-if(!Object.hasOwn(home,code))url.searchParams.set('lang',code);
-const target="lighting",hash=location.hash.slice(1);
-const aliases={business:'commercial',industrial:'commercial',rural:'offgrid',lighting:'outdoor'};
-const scene=Object.hasOwn(aliases,hash)?aliases[hash]:hash;
-if(target==='solutions'&&['home','commercial','offgrid','outdoor'].includes(scene))url.searchParams.set('scene',scene);
-url.hash=hash==='pack-process'&&target==='about'?'pack-process':target;
-location.replace(url.href);</script>
-<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/home-zh.html#lighting">
-<link rel="canonical" href="https://anthrise-tech.com/home-zh.html"></head><body><a href="https://anthrise-tech.com/home-zh.html#lighting">ANTHRISE</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under maintenance | ANTHRISE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 76% 12%,#18413e,#101f2b 58%);color:#f3faf7;font:16px/1.65 system-ui,sans-serif}
+main{width:min(100%,680px);padding:clamp(28px,7vw,72px);border:1px solid #70999177;border-radius:24px;background:#101f2bcc}
+img{display:block;width:min(175px,60%);height:auto}
+h1{margin:36px 0 12px;font-size:clamp(2rem,6vw,3.8rem);line-height:1.18;letter-spacing:-.025em}
+p{margin:0 0 24px;color:#c5ddd6}
+a{display:inline-block;max-width:100%;padding:9px 12px;border:1px solid #8cd2bf;border-radius:8px;color:#e7fff4;text-decoration:none;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #f4c577;outline-offset:4px}
+</style>
+</head>
+<body><main>
+<img src="/assets/brand/anthrise-manufacturing-light.webp" alt="ANTHRISE">
+<h1>Website under maintenance</h1>
+<p>We’re updating the ANTHRISE website. Please check back later. For project or product enquiries, email us.</p>
+<a href="mailto:inquiry@anthrise-tech.com">inquiry@anthrise-tech.com</a>
+</main>
+<script>
+const copy={
+ zh:['官网维护中','昂旭启元官网正在维护，请稍后再访问。产品或项目咨询可通过邮件联系我们。'],
+ es:['Sitio web en mantenimiento','Estamos actualizando el sitio web de ANTHRISE. Vuelve a visitarnos más tarde. Si tienes consultas sobre productos o proyectos, escríbenos.'],
+ ru:['Сайт на техническом обслуживании','Мы обновляем сайт ANTHRISE. Пожалуйста, зайдите позже. По вопросам продукции и проектов напишите нам.']
+};
+const lang=(new URLSearchParams(location.search).get('lang')||location.pathname.match(/-(zh|es|ru)\.html$/)?.[1]||'en').toLowerCase().split('-')[0];
+if(Object.hasOwn(copy,lang)){
+ document.documentElement.lang=lang;
+ document.querySelector('h1').textContent=copy[lang][0];
+ document.querySelector('p').textContent=copy[lang][1];
+ document.title=copy[lang][0]+' | ANTHRISE';
+}
+</script></body></html>

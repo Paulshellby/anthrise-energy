@@ -1,19 +1,37 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
-<script>const q=new URLSearchParams(location.search),language=q.get('lang')||'en';
-const homes={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'};
-const home=Object.hasOwn(homes,language)?homes[language]:'/';
-const url=new URL(home,location.origin);
-const products={"ess10":"ess10","ae-lv05100-w":"ess10","5.12 kwh wall-mounted home battery":"ess10","ess16":"ess16","ae-lv16314-f":"ess16","16.08 kwh floor-mounted home battery":"ess16","preassembled16":"preassembled16","ae-e-ready-16":"preassembled16","16.08 kwh pre-assembled storage battery":"preassembled16","home32":"home32","ae-e-ready-32":"home32","anthrise 32kwh":"home32","32.15 kwh floor-standing home storage battery":"home32","series_ascend":"series_ascend","ae-e-ascend":"series_ascend","high-voltage modular battery stack":"series_ascend","series_union":"series_union","ae-nexus":"series_union","nexus all-in-one energy storage system":"series_union","series_root":"series_root","ar-r51100-w / ar-r51100-b":"series_root","5.12 kwh rack-mount battery":"series_root","volt-500":"volt-500","ae-e-volt-500":"volt-500","volt 500":"volt-500","volt-1000":"volt-1000","ae-e-volt-1000":"volt-1000","volt 1000":"volt-1000","volt-2500":"volt-2500","ae-e-volt-2500":"volt-2500","volt 2500":"volt-2500","volt-b2000":"volt-b2000","ae-e-volt-b2000":"volt-b2000","volt b2000":"volt-b2000","solvia-6":"solvia-6","ae-i-solvia-6":"solvia-6","solvia 6":"solvia-6","solvia-8":"solvia-8","ae-i-solvia-8":"solvia-8","solvia 8":"solvia-8","solvia-10":"solvia-10","ae-i-solvia-10":"solvia-10","solvia 10":"solvia-10","solvia-12":"solvia-12","ae-i-solvia-12":"solvia-12","solvia 12":"solvia-12","anthrise-30kw-60kwh":"anthrise-30kw-60kwh","ae-c-vault-30-60":"anthrise-30kw-60kwh","anthrise-50kw-112kwh":"anthrise-50kw-112kwh","ae-c-vault-50-112":"anthrise-50kw-112kwh","anthrise-125kw-261kwh":"anthrise-125kw-261kwh","ae-c-vault-261":"anthrise-125kw-261kwh","ar-bs5120":"ar-bs5120","ar-bs7680":"ar-bs7680","ar-bp2560":"ar-bp2560","ar-12100":"ar-12100","ar-12200":"ar-12200","ar-12314":"ar-12314","ar-24100":"ar-24100","25.6 v 100 ah lifepo\u2084 deep cycle battery":"ar-24100","ar-24200":"ar-24200","gardenlighting":"gardenLighting","ae-l-bloom-cn":"gardenLighting","solar garden & wall lighting":"gardenLighting","floodlighting":"floodLighting","ae-l-guard-cn":"floodLighting","solar flood & security lighting":"floodLighting","jclight01":"anthrise-ae-l-guard-01","ae-l-guard-01":"anthrise-ae-l-guard-01","solar motion flood light":"anthrise-ae-l-guard-01","jclight02":"anthrise-ae-l-guard-02","ae-l-guard-02":"anthrise-ae-l-guard-02","pir motion sensor wall light":"anthrise-ae-l-guard-02","jclight07":"anthrise-ae-l-guard-03","ae-l-guard-03":"anthrise-ae-l-guard-03","solar flood security light":"anthrise-ae-l-guard-03","jclight10":"anthrise-ae-l-guard-04","ae-l-guard-04":"anthrise-ae-l-guard-04","up-down solar wall light":"anthrise-ae-l-guard-04","jclight09":"anthrise-ae-l-guard-05","ae-l-guard-05":"anthrise-ae-l-guard-05","all-in-one solar street light":"anthrise-ae-l-guard-05","jclight27":"anthrise-ae-l-guard-06","ae-l-guard-06":"anthrise-ae-l-guard-06","split solar street light":"anthrise-ae-l-guard-06","jclight25":"anthrise-ae-l-guard-07","ae-l-guard-07":"anthrise-ae-l-guard-07","solar warning beacon light":"anthrise-ae-l-guard-07","jclight26":"anthrise-ae-l-guard-08","ae-l-guard-08":"anthrise-ae-l-guard-08","solar flag pole light":"anthrise-ae-l-guard-08","jclight28":"anthrise-ae-l-bloom-01","ae-l-bloom-01":"anthrise-ae-l-bloom-01","solar courtyard column light (1-2m)":"anthrise-ae-l-bloom-01","jclight06":"anthrise-ae-l-bloom-02","ae-l-bloom-02":"anthrise-ae-l-bloom-02","solar garden stake light":"anthrise-ae-l-bloom-02","jclight08":"anthrise-ae-l-bloom-03","ae-l-bloom-03":"anthrise-ae-l-bloom-03","solar garden spike spotlight":"anthrise-ae-l-bloom-03","jclight04":"anthrise-ae-l-aura-01","ae-l-aura-01":"anthrise-ae-l-aura-01","outdoor wall lantern":"anthrise-ae-l-aura-01","jclight11":"anthrise-ae-l-aura-02","ae-l-aura-02":"anthrise-ae-l-aura-02","solar edison string lights":"anthrise-ae-l-aura-02","jclight19":"anthrise-ae-l-aura-03","ae-l-aura-03":"anthrise-ae-l-aura-03","solar flame torch light":"anthrise-ae-l-aura-03","jclight20":"anthrise-ae-l-aura-04","ae-l-aura-04":"anthrise-ae-l-aura-04","solar fairy copper wire string lights":"anthrise-ae-l-aura-04","jclight21":"anthrise-ae-l-aura-05","ae-l-aura-05":"anthrise-ae-l-aura-05","solar umbrella light":"anthrise-ae-l-aura-05","jclight22":"anthrise-ae-l-aura-06","ae-l-aura-06":"anthrise-ae-l-aura-06","solar outdoor floor lamp":"anthrise-ae-l-aura-06","jclight29":"anthrise-ae-l-aura-07","ae-l-aura-07":"anthrise-ae-l-aura-07","solar pool float light":"anthrise-ae-l-aura-07","jclight15":"anthrise-ae-l-roam-01","ae-l-roam-01":"anthrise-ae-l-roam-01","solar indoor wall light (split panel)":"anthrise-ae-l-roam-01","jclight16":"anthrise-ae-l-roam-02","ae-l-roam-02":"anthrise-ae-l-roam-02","solar emergency led bulb (e27 / b22)":"anthrise-ae-l-roam-02","jclight17":"anthrise-ae-l-roam-03","ae-l-roam-03":"anthrise-ae-l-roam-03","solar home lighting kit (2 lights)":"anthrise-ae-l-roam-03","jclight18":"anthrise-ae-l-roam-04","ae-l-roam-04":"anthrise-ae-l-roam-04","solar ceiling fan with light":"anthrise-ae-l-roam-04","jclight13":"anthrise-ae-l-roam-05","ae-l-roam-05":"anthrise-ae-l-roam-05","solar portable camping lantern":"anthrise-ae-l-roam-05","jclight14":"anthrise-ae-l-roam-06","ae-l-roam-06":"anthrise-ae-l-roam-06","solar bug zapper light":"anthrise-ae-l-roam-06","jclight23":"anthrise-ae-l-roam-07","ae-l-roam-07":"anthrise-ae-l-roam-07","solar portable work light":"anthrise-ae-l-roam-07","jclight24":"anthrise-ae-l-roam-08","ae-l-roam-08":"anthrise-ae-l-roam-08","solar power bank lantern pro":"anthrise-ae-l-roam-08","jclight30":"anthrise-ae-l-roam-09","ae-l-roam-09":"anthrise-ae-l-roam-09","emergency ufo rechargeable light":"anthrise-ae-l-roam-09","jclight31":"anthrise-ae-l-beam-01","ae-l-beam-01":"anthrise-ae-l-beam-01","ac led floodlight (50-1000w)":"anthrise-ae-l-beam-01","jclight32":"anthrise-ae-l-beam-02","ae-l-beam-02":"anthrise-ae-l-beam-02","ufo high bay light (100-300w)":"anthrise-ae-l-beam-02","jclight33":"anthrise-ae-l-beam-03","ae-l-beam-03":"anthrise-ae-l-beam-03","ac street light (50-100w)":"anthrise-ae-l-beam-03"};
-const key=(q.get('id')||q.get('model')||'').trim().toLowerCase();
-if(Object.hasOwn(products,key)){
- const suffix=Object.hasOwn(homes,language)?language:'en';
- url.pathname='/products/'+products[key]+'-'+suffix+'.html';
- q.delete('id');
- q.delete('model');
- url.hash=location.hash;
-}else url.hash='products';
-url.search=q;
-location.replace(url.href);</script>
-<meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/">
-<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/">ANTHRISE</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under maintenance | ANTHRISE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 76% 12%,#18413e,#101f2b 58%);color:#f3faf7;font:16px/1.65 system-ui,sans-serif}
+main{width:min(100%,680px);padding:clamp(28px,7vw,72px);border:1px solid #70999177;border-radius:24px;background:#101f2bcc}
+img{display:block;width:min(175px,60%);height:auto}
+h1{margin:36px 0 12px;font-size:clamp(2rem,6vw,3.8rem);line-height:1.18;letter-spacing:-.025em}
+p{margin:0 0 24px;color:#c5ddd6}
+a{display:inline-block;max-width:100%;padding:9px 12px;border:1px solid #8cd2bf;border-radius:8px;color:#e7fff4;text-decoration:none;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #f4c577;outline-offset:4px}
+</style>
+</head>
+<body><main>
+<img src="/assets/brand/anthrise-manufacturing-light.webp" alt="ANTHRISE">
+<h1>Website under maintenance</h1>
+<p>We’re updating the ANTHRISE website. Please check back later. For project or product enquiries, email us.</p>
+<a href="mailto:inquiry@anthrise-tech.com">inquiry@anthrise-tech.com</a>
+</main>
+<script>
+const copy={
+ zh:['官网维护中','昂旭启元官网正在维护，请稍后再访问。产品或项目咨询可通过邮件联系我们。'],
+ es:['Sitio web en mantenimiento','Estamos actualizando el sitio web de ANTHRISE. Vuelve a visitarnos más tarde. Si tienes consultas sobre productos o proyectos, escríbenos.'],
+ ru:['Сайт на техническом обслуживании','Мы обновляем сайт ANTHRISE. Пожалуйста, зайдите позже. По вопросам продукции и проектов напишите нам.']
+};
+const lang=(new URLSearchParams(location.search).get('lang')||location.pathname.match(/-(zh|es|ru)\.html$/)?.[1]||'en').toLowerCase().split('-')[0];
+if(Object.hasOwn(copy,lang)){
+ document.documentElement.lang=lang;
+ document.querySelector('h1').textContent=copy[lang][0];
+ document.querySelector('p').textContent=copy[lang][1];
+ document.title=copy[lang][0]+' | ANTHRISE';
+}
+</script></body></html>
