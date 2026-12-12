@@ -23,12 +23,23 @@ def imgdata(im, maxsize=1800, quality=84):
  b=BytesIO();im.save(b,'webp',quality=quality,method=4)
  return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
 
+media={}
+for mode in ['wide','phone']:
+ entry={}
+ for kind,suffix,mime in [('video','mp4','video/mp4'),('poster','webp','image/webp')]:
+  path=ROOT/'assets/experience'/f'ci-campus-{mode}.{suffix}'
+  if path.exists():entry[kind]='data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode('ascii')
+ if len(entry)==2:media[mode]=entry
+embedded_media='<script>window.ANTHRISE_CI_FILM='+json.dumps(media,separators=(',',':'))+';</script>' if len(media)==2 else ''
 def slim(m):
  d=json.loads(m[1])
  for item in d['items']:
   image=ROOT/urlsplit(item['img']).path.lstrip('/')
   if image.is_file():
    item['previewImg']=imgdata(Image.open(image),610,83)
+ if len(media)==2:
+  # Home hero already has the high-quality campaign plate and poster.
+  for key in ('cabinet','home0'): d['art'][key]=imgdata(Image.new('RGB',(2,2),'#142330'),2,70)
  for key,url in list(d['art'].items()):
   if key=='logo' or not url.startswith('data:image/'):continue
   im=Image.open(BytesIO(base64.b64decode(url.split(',',1)[1])))
@@ -53,9 +64,9 @@ s=s.replace("const url=new URL(p.href,location.href);", "const url=new URL(p.hre
 css=(ROOT/'assets/anthrise-product-navigation.css').read_text('utf-8')
 js=(ROOT/'assets/anthrise-product-navigation.js').read_text('utf-8').replace('</script','<\\/script')
 marker='</head>'
-insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}</style>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;left:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
-s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small><script>'+js+'</script></html>',1)
+s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+embedded_media+'<script>'+js+'</script></html>',1)
 args.output.write_text(s,'utf-8')
 print(args.output.name,args.output.stat().st_size,'bytes')

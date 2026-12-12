@@ -89,3 +89,22 @@
 .ac-ready .solutionBacks .photo[data-layer="incoming"]{inset:0;border-radius:0;opacity:var(--portal-growth,0)}
 .ac-ready .solutionBacks .photo[data-layer="base"]{opacity:1}
 @media(prefers-reduced-motion:reduce){.ac-ready .solutionBacks .photo[data-layer="incoming"]{opacity:0}}
+/* Home / C&I only. Original routes, navigation, product copy and other scenes are retained. */
+.homeScene .ac-ci-media{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;background:#152631}
+.homeScene:not(.ac-ci-media-ready) .ac-ci-media{background:transparent;visibility:hidden}
+.homeScene.ac-ci-media-ready .photo>.cabinet,.homeScene.ac-ci-media-ready .photo>.ambient{display:none}
+.ac-ci-media>.ac-ci-poster,.ac-ci-media>.ac-ci-video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:58% 53%;display:block}
+.ac-ci-media>.ac-ci-video{opacity:0}
+.ac-ci-media.ac-ci-is-playing>.ac-ci-video{opacity:1}
+.homeScene .ac-ci-media::after{content:'';inset:0;position:absolute;background:linear-gradient(0deg,rgba(8,18,27,.9),rgba(8,18,27,.24) 25%,transparent 54%),linear-gradient(90deg,rgba(7,17,27,.67),transparent 56%),linear-gradient(180deg,rgba(10,20,29,.56),transparent 19%);pointer-events:none}
+.homeScene:has(.ac-ci-media) .homeProduct--ci{--product-x:61%;--product-y:max(110px,16%)}
+.homeScene:has(.ac-ci-media) .homeCaption{z-index:4}
+.ac-ci-toggle{position:absolute;right:4.9%;bottom:4.1%;z-index:5;width:max-content;min-height:44px;border:1px solid #a7c0c7a0;border-radius:999px;padding:6px 13px;background:#101f2cdd;color:#fff;cursor:pointer;font:600 .82rem system-ui,sans-serif}
+.ac-ci-toggle:focus-visible{outline:2px solid #8bf8ec;outline-offset:3px}
+@media(max-width:650px){
+ .ac-ci-media>.ac-ci-poster,.ac-ci-media>.ac-ci-video{object-position:center 45%}
+ .homeScene:has(.ac-ci-media) .homeProduct--ci{--product-x:50%;--product-y:max(116px,17%);max-width:85%}
+ .ac-ci-toggle{right:16px;bottom:12px;min-height:36px;font-size:.73rem;padding:6px 10px}
+ .homeScene:has(.ac-ci-media) .homeCaption{padding-bottom:56px}
+}
+@media(prefers-reduced-motion:reduce){.homeScene .ac-ci-video{display:none!important}}
