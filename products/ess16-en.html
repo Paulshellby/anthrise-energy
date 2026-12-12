@@ -27,7 +27,7 @@
 (function(){
 'use strict';
 const detailUpdates=window.ANTHRISE_DETAIL_CURRENT||{};
-const all=(window.ANTHRISE_PRODUCTS||[]).map(p=>({...p,...detailUpdates[p.id]})).map(p=>({...p,gallery:[...new Set(p.gallery||window.ANTHRISE_ANGLES?.[p.image]||[p.image])].slice(0,3),angleKeys:p.id==='jcLight31'?['overview','rear','lower']:['overview','upper','lower']})),copy=window.ANTHRISE_DETAIL_COPY||{};
+const all=(window.ANTHRISE_PRODUCTS||[]).map(p=>({...p,...detailUpdates[p.id]})).map(p=>({...p,gallery:[...new Set(p.gallery||window.ANTHRISE_ANGLES?.[p.image]||[p.image])].slice(0,3),angleKeys:['overview','upper','lower']})),copy=window.ANTHRISE_DETAIL_COPY||{};
 const params=new URLSearchParams(location.search);
 let lang='en';
 try{lang=params.get('lang')||window.ANTHRISE_PAGE?.lang||localStorage.getItem('anthrise_lang')||'en';}catch{}

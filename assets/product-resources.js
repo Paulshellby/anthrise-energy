@@ -25,13 +25,7 @@
     if (p.id.startsWith('anthrise-')) return ['industrial','business','workshop'];
     if (p.category==='portable'||/origAER(60|100|200)|origAESK1/.test(p.id)) return ['camp','worksite','rural'];
     if(p.category!=='lighting') return ['home','business','rural'];
-    if (p.id==='jcLight32') return ['workshop','industrial','business'];
-    if (['jcLight09','jcLight27','jcLight33','jcLight25'].includes(p.id)) return ['road','parking','industrial'];
-    if(p.id==='jcLight31') return ['industrial','parking','workshop'];
-    if(p.id==='jcLight29') return ['pool','terrace','patio'];
-    if(p.id==='jcLight21'||p.id==='jcLight22') return ['terrace','patio','garden'];
-    if(['jcLight15','jcLight16','jcLight17','jcLight18','jcLight30'].includes(p.id))return ['indoor','rural','worksite'];
-    if(p.family==='garden'||p.id==='gardenLighting'||p.id==='jcLight26') return ['garden','patio','greenhouse'];
+    if(p.family==='garden') return ['garden','patio','greenhouse'];
     if(p.family==='decorative') return ['patio','garden','terrace'];
     if(p.family==='offgrid') return ['camp','worksite','rural'];
     return ['business','garden','parking'];
