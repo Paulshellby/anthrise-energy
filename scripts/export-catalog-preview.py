@@ -93,6 +93,10 @@ insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdat
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))
 css+='\n'+insight_css
 detail_css=(ROOT/'assets/anthrise-product-detail.css').read_text('utf-8')
+for src in ['assets/experience/solution-home-energy.webp','images/applications/industrial-v1.webp']+['assets/experience/detail-bleed-'+name+'.webp' for name in ('balcony','utility','rv','portable','rack')]:
+ scene=(ROOT/src)
+ if scene.is_file(): detail_css=detail_css.replace('/'+src,'data:image/webp;base64,'+base64.b64encode(scene.read_bytes()).decode('ascii'))
+
 css+='\n'+detail_css
 detail_db=(ROOT/'assets/anthrise-detail-dossiers.js').read_text('utf-8')
 gallery={}

@@ -58,9 +58,17 @@ function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(pref
 function build(p){
  const name=tx(p.name),c=family[p.family]||family.residential,
  mail='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE · '+p.model)+'&body='+encodeURIComponent(T('Market/country:\nUse case:\nQuantity:\n','目的国：\n使用场景：\n数量：\n','Mercado/país:\nAplicación:\nCantidad:\n','Рынок/страна:\nПрименение:\nКоличество:\n')+p.model);
- const hero=E('section','ar-detail-hero'), info=E('div'), pic=E('figure','ar-detail-picture');
- if(['home32','preassembled16'].includes(p.id))pic.dataset.transparent='';
- const hi=image(cover(p,0),name);hi.id='ar-product-focus';pic.append(hi);
+ const hero=E('section','ar-detail-hero ar-detail-application'),info=E('div','ar-detail-application-copy');
+ const scenario=({commercial:'industrial',balcony:'balcony',inverter:'utility',deepcycle:'rv',portable:'portable'})[p.family]||
+  (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='ess10'||p.id==='home32'?'utility':'home');
+ hero.dataset.scenario=scenario;
+ const actor=['preassembled16','home32'].includes(p.id)?cover(p,0):'';
+ if(actor){
+  const heroPic=image(actor,name);heroPic.id='ar-product-focus';heroPic.className='ar-detail-application-actor';hero.append(heroPic);
+ }
+ const context=E('small','ar-detail-scene-note',T('Illustrative application scene','应用场景示意','Escenario de aplicación ilustrativo','Иллюстрация сценария применения'));
+ hero.append(context);
+ const hi=hero.querySelector('#ar-product-focus');
  const back=aLink('‹ '+key('back'),'#products','ar-detail-back');back.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(ret&&ret.hash==='#products'){
@@ -70,7 +78,8 @@ function build(p){
    dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
   }
  };
- const h=E('h1','',name);h.tabIndex=-1;
+ const heading=name.startsWith(p.model+' · ')?name.slice(p.model.length+3):name;
+ const h=E('h1','',heading);h.tabIndex=-1;
  info.append(back,E('span','ar-detail-id',p.model+' · '+tx(c[0])),h);
  if(tx(p.desc))info.append(E('p','',tx(p.desc)));
  const chip=E('div','ar-detail-chiprow');
@@ -80,7 +89,7 @@ function build(p){
  info.append(chip);
  if(p.dev)info.append(E('small','ar-detail-note',key('dev')));
  const topActions=E('div','ar-detail-actions');
- topActions.append(aLink(key('inquiry'),mail,'ar-detail-action primary'));info.append(topActions);hero.append(info,pic);
+ topActions.append(aLink(key('inquiry'),mail,'ar-detail-action primary'));info.append(topActions);hero.append(info);
  const nav=E('nav','ar-detail-page-nav');nav.ariaLabel=T('Product sections','详情页目录','Secciones','Разделы');
  const wrap=E('div','ar-detail-wrap');
  const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')),E('p','',key('galleryNote')));
@@ -110,7 +119,7 @@ function build(p){
   for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',tx(r.name)));grid.append(a);}
   rr.append(grid);wrap.append(rr);
  }
- topActions.append(b(key('specs'),()=>navJump(specs),'ar-detail-action secondary'));
+ topActions.append(b(T('View product photos','看产品原图','Ver fotos del producto','Фото изделия'),()=>navJump(gallery),'ar-detail-action secondary'),b(key('specs'),()=>navJump(specs),'ar-detail-action secondary'));
  for(const [tag,node] of [['gallery',gallery],['specs',specs],['documentation',support]])nav.append(b(key(tag),()=>navJump(node)));
  page.replaceChildren(hero,nav,wrap);return [hi,h];
 }
@@ -138,7 +147,7 @@ function enter(id,source){
  if(location.hash==='#products')ret={hash:location.hash,top:scrollY,id,state:history.state};
  const first=source?.querySelector('img');
  const apply=()=>{history.pushState(history.state,'',modelURL(id));return route({scroll:true,focus:true});};
- if(!first?.complete||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){apply();return}
+ if(!['home32','preassembled16'].includes(id)||!first?.complete||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){apply();return}
  first.style.viewTransitionName='ar-product-focus';
  const v=document.startViewTransition(()=>{first.style.removeProperty('view-transition-name');const hero=apply();if(hero)hero.style.viewTransitionName='ar-product-focus';});
  v.finished.catch(()=>{}).finally(()=>{page?.querySelector('#ar-product-focus')?.style.removeProperty('view-transition-name');first.style.removeProperty('view-transition-name');});

@@ -80,3 +80,9 @@ All 26 existing product cards use the same original model images with silhouette
 - All three Insights guides now use an original ANTHRISE selection workflow in the four authored languages, with illustrative inputs stated and no public reference area. The original route and article structure are retained.
 - Insights photography and the three daylight Solutions scenes are raised separately from copy overlays. The evening lighting scene is unchanged.
 - The Manufacturing walkthrough embeds the original-resolution building photo, and animates the real blue accent on its facade without modifying the logo, structure or manufacturing images. Reduced-motion preference keeps it static.
+
+### Full-bleed product application heroes
+
+- All 26 detail views use edge-to-edge application scenery, with seven settings selected by actual application (balcony, residential/PV utility, residential interior, commercial solar site, IT/backup rack room, RV service bay and portable camping). A left-side gradient preserves text contrast without blurring the image; mobile uses the same scene and a readable lower gradient.
+- Product originals remain unchanged in the gallery; the first-screen gallery button opens those originals without leaving the page. Only the two verified transparent product sources appear directly on a matching hero setting. Application imagery is marked illustrative and never described as an approved installation or actual customer site.
+- Model codes, measurements, compatibility and document links remain unchanged. The AR naming proposal is separate from this preview; do not rename production, sales records or URLs without a decision.
