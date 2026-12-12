@@ -24,7 +24,7 @@ def write(lang, art=None):
     if art:
         listing='<article class="ai-article"><a href="'+path(lang)+'">‹ '+esc(back)+'</a>'+''.join('<h2>'+esc(s['heading'])+'</h2><p>'+esc(s['body'])+'</p>' for s in art['sections'])+'<h2>'+esc(sources)+'</h2><ul>'+''.join('<li><a href="'+esc(s['url'])+'">'+esc(s['label'])+'</a></li>' for s in art['sources'])+'</ul></article>'
     else:
-        listing='<section class="ai-entries">'+''.join('<a class="ai-entry" href="'+path(lang,a['slug'])+'"><small>'+esc(a['tag'])+'</small><h2>'+esc(a['title'])+'</h2><p>'+esc(a['excerpt'])+'</p><span>'+esc(read)+' ↗</span></a>' for a in locale_data[lang])+'</section>'
+        listing='<div class="ai-readings"><h2>'+esc(back)+'</h2></div><section class="ai-entries ai-news-grid">'+''.join('<a class="ai-entry" href="'+path(lang,a['slug'])+'"><small>'+esc(a['tag'])+'</small><h2>'+esc(a['title'])+'</h2><p>'+esc(a['excerpt'])+'</p><span>'+esc(read)+' ↗</span></a>' for a in locale_data[lang])+'</section>'
     related='<p class="ai-row"><button type="button" class="ai-cta" data-open-advisor>'+esc(advisor)+'</button><a href="'+navbase+'#solutions">'+esc(solutions)+'</a><a href="'+navbase+'#contact">'+esc(contact)+'</a></p>'
     alternates=''.join('<link rel="alternate" hreflang="'+v[-1]+'" href="https://anthrise-tech.com'+path(k,slug)+'">' for k,v in local.items())
     alternates+='<link rel="alternate" hreflang="x-default" href="https://anthrise-tech.com'+path('en',slug)+'">'

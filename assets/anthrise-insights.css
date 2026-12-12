@@ -72,3 +72,39 @@
  .ai-hero{min-height:215px}
 }
 @media(prefers-reduced-motion:reduce){.ai-dialog[open]{animation:none}.ai-entry{transition:none}}
+
+/* Full editorial page inside the standalone preview, using the same navigation as the other views. */
+body[data-ar-page] :is(#home,#products,#solution-scenes,#about,#contact,.siteResources,.viewer){display:none!important}
+body[data-ar-page]>footer{display:none!important}
+body[data-ar-page=insights]{background:#edf3f4}
+.ar-full-insights{min-height:100svh;width:100%;background:#edf3f4;color:#132b37}
+.ar-full-insights .ai-hero,.ai-page .ai-hero{
+ min-height:clamp(360px,76svh,865px);box-sizing:border-box;
+ position:relative;isolation:isolate;align-content:center;padding:clamp(120px,17vh,182px) max(6vw,20px) clamp(75px,12vh,120px);
+}
+.ai-page .ai-static-nav{position:absolute;inset:0 0 auto;z-index:2;background:#102936d9}
+.ar-full-insights .ai-hero::after,.ai-page .ai-hero::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto 0 -1px;height:25%;
+ background:linear-gradient(0deg,#edf3f4,transparent);
+}
+.ar-full-insights .ai-hero h1,.ai-page .ai-hero h1{font-size:clamp(2.5rem,6vw,5.45rem)}
+.ai-readings{position:relative;margin:-22px auto 18px;display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap}
+.ai-readings h2{font-size:clamp(1.4rem,3vw,2.2rem);margin:0}
+.ai-readings span{color:#41636e}
+.ai-news-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:14px}
+.ai-news-grid>.ai-entry:first-child{grid-row:span 2;min-height:310px;justify-content:end;color:#effaff;border-color:#173845;background:linear-gradient(0deg,#0b2636f5,#17384966 75%),var(--insight-hero) 63% center/cover}
+.ai-news-grid>.ai-entry:first-child :is(small,span){color:#b8f3e9}
+.ai-news-grid>.ai-entry:first-child h2{font-size:clamp(1.4rem,3vw,2.45rem);max-width:17ch}
+.ai-news-grid>.ai-entry:first-child p{max-width:44ch}
+.ai-news-grid>.ai-entry:first-child span:last-child{margin-top:6px}
+.ar-full-insights article{font-size:1.075rem}
+.ar-full-insights .ai-entry{animation:ai-appear .32s both;animation-delay:calc(var(--ai-order,0) * 50ms)}
+.ar-full-insights .ai-entry:focus-visible{outline:3px solid #158b7d;outline-offset:2px}
+@media(max-width:720px){
+ .ai-news-grid{grid-template-columns:1fr}
+ .ai-news-grid>.ai-entry:first-child{grid-row:auto;min-height:250px}
+ .ar-full-insights .ai-hero,.ai-page .ai-hero{min-height:66svh}
+}
+@media(prefers-reduced-motion:reduce){.ar-full-insights .ai-entry{animation:none}}
+/* The inline Solutions entry keeps the scene progression control unobstructed. */
+body:has(#solution-scenes.ac-walk:not([hidden])) #ar-advisor-launch{display:none}

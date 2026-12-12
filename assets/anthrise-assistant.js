@@ -178,6 +178,7 @@ function addLinks(){
  const nav=document.querySelector('.anthrise-nav-links');if(!nav)return;
  let a=nav.querySelector('.ai-navlink');if(!a){a=el('a','ai-navlink');a.dataset.primaryPage='insights'; a.dataset.noTranslate='';nav.querySelector('[data-primary-page="contact"]')?.before(a);}
  a.textContent=by('Insights','行业洞察','Guías','Материалы');
+ if(preview&&/^#insights(?:[/-]|$)/.test(location.hash))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  a.href=preview?'#insights':'/insights/'+(locale()==='en'?'':locale()+'/');
  if(preview)a.onclick=e=>{e.preventDefault();window.ANTHRISE_openInsights?.()};
 }
@@ -188,11 +189,11 @@ function mount(){
  b.innerHTML=svg;b.append(el('span','',t('title')));
  const s=document.getElementById('solution-scenes');
  if(s&&!s.querySelector('#ar-advisor-entry')){
-  const box=el('div','ai-row');box.id='ar-advisor-entry';box.style.cssText='justify-content:center;padding:10px 20px 45px';
+  const box=el('div','ai-row');box.id='ar-advisor-entry';
   const b=button(t('title'),'ai-cta',()=>{
    const active=all('.sceneNav button',s).findIndex(n=>n.getAttribute('aria-pressed')==='true');
    open('calc',[0,4,2,5][active]??0);
-  });box.append(b);s.append(box);
+  });box.append(b);(s.querySelector('.sceneActions')||s).append(box);
  }
  if(s?.querySelector('#ar-advisor-entry button'))s.querySelector('#ar-advisor-entry button').textContent=t('title');
  if(dialog?.open){snapshot();paint(tab)}

@@ -1,13 +1,21 @@
 /* One site-wide locale, one globe control, static local translation packs. */
 (() => {
  'use strict';
- const version='20261205-canonical-current';
+ const version='20261212-offline-locales';
  const interactive=document.documentElement.hasAttribute('data-interactive-shell');
  if(window.ANTHRISE_I18N?.version===version)return;
  const config=window.ANTHRISE_LOCALE_CONFIG;if(!config)return;
  const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
- const previewLanguages=['en','zh','es','ru'];
- const names=preview?Object.fromEntries(previewLanguages.map(code=>[code,config.names[code]])):config.names;
+ const offlineCodes=window.ANTHRISE_OFFLINE_LANGUAGE_PACKS;
+ const editableLocales=new Set(['en','zh','es','ru']);
+ const names=preview?Object.fromEntries(Object.entries(config.names).filter(([code])=>editableLocales.has(code)||Object.hasOwn(offlineCodes||{},code))):config.names;
+ const isRTL=code=>['ar','fa','he','ur'].includes(code);
+ const labelsByLocale={
+  de:'Neue redaktionelle Inhalte können auf Englisch erscheinen.',
+  'pt-BR':'Novos conteúdos editoriais podem aparecer em inglês.',
+  pl:'Nowsze treści redakcyjne mogą być wyświetlane po angielsku.',
+  ar:'قد يظهر المحتوى التحريري الجديد باللغة الإنجليزية.'
+ };
  const aliases=config.aliases,normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
  const normalizeLocale=code=>({ 'zh-CN':'zh','zh-Hans':'zh','zh-TW':'zh-Hant','pt':'pt-BR','tl':'fil','iw':'he' }[code]||code);
  let saved;try{saved=localStorage.getItem('anthrise_language')||localStorage.getItem('anthrise_lang')}catch{}
@@ -19,7 +27,7 @@
  const nativeHome=/^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/;
  const homeMetadata={"en":{"title":"Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE","description":"Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE in Shenzhen.","locale":"en_US"},"zh":{"title":"储能电池、混合逆变器与太阳能照明 | 昂旭启元 ANTHRISE","description":"昂旭启元提供家用和工商储能电池、混合逆变器、便携储能及户外太阳能照明。按家庭备电、光伏自用和商业项目需求查看产品。","locale":"zh_CN"},"es":{"title":"Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE","description":"Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE en Shenzhen.","locale":"es_ES"},"ru":{"title":"Системы накопления энергии, гибридные инверторы и солнечное освещение | ANTHRISE","description":"Подберите бытовые и коммерческие накопители энергии, гибридные солнечные инверторы, портативные станции и уличное солнечное освещение ANTHRISE.","locale":"ru_RU"}};
  const retiredSections={"/energy.html":"solar","/energy-zh.html":"solar","/lighting.html":"lighting","/lighting-zh.html":"lighting","/products.html":"products","/about.html":"about","/solutions.html":"solutions"};
- let rtl=['ar','fa','he','ur'].includes(language);
+ let rtl=isRTL(language);
  const pattern=config.protectedPattern.replace(/\\(["'])/g,'$1').replace(/\\b/g,'(?![\\p{L}\\p{N}_])').replace('|(?:AE-','|@[A-Za-z0-9_]+|(?:AE-');
  const protectedPattern=new RegExp(pattern,'gu'),textRecords=new WeakMap(),attributeRecords=new WeakMap();
  let pack={},ready=false,started=false,pending=false,observer,resolveReady;const readyPromise=new Promise(resolve=>resolveReady=resolve);
@@ -38,6 +46,19 @@
   if(window.ANTHRISE_TRANSLATIONS?.[code])return Promise.resolve(window.ANTHRISE_TRANSLATIONS[code]);
   if(!pendingPacks.has(code)){
    const pending=new Promise((resolve,reject)=>{
+    if(preview){
+     const encoded=offlineCodes?.[code];
+     if(!encoded||typeof DecompressionStream!=='function'){
+      reject(new Error('Offline locale unavailable: '+code));return;
+     }
+     const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+     new Response(stream).json().then(value=>{
+      (window.ANTHRISE_TRANSLATIONS||={})[code]=value;
+      resolve(value);
+     },reject);
+     return;
+    }
     const script=document.createElement('script');
     script.src='/assets/i18n/'+encodeURIComponent(code)+'.js?v=20261124-citypopup1';
     script.onload=()=>resolve(window.ANTHRISE_TRANSLATIONS?.[code]||{});
@@ -52,18 +73,23 @@
  async function changeLanguage(code){
   if(!Object.hasOwn(names,code))return;
   const request=++languageRequest;
-  try{localStorage.setItem('anthrise_language',code);localStorage.setItem('anthrise_lang',code)}catch{}
   if(code===language){
    document.querySelectorAll('.site-language-picker').forEach(p=>p.open=false);
    apply();
    return;
   }
-  if(!interactive||!Object.hasOwn(nativePaths,code)){location.assign(targetFor(code));return;}
+  if(!preview&&(!interactive||!Object.hasOwn(nativePaths,code))){location.assign(targetFor(code));return;}
   let nextPack;
-  try{nextPack=await loadPack(code)}catch{if(request===languageRequest)location.assign(targetFor(code));return;}
+  try{nextPack=await loadPack(code)}catch{
+   if(request===languageRequest){
+    if(!preview)location.assign(targetFor(code));
+    else {const status=document.querySelector('.preview-language-status');if(status)status.textContent='This language pack could not be opened. Try a recent browser or choose another language.';}
+   }
+   return;
+  }
   if(request!==languageRequest)return;
   try{history.replaceState(history.state,'',targetFor(code))}catch(error){if(!preview)throw error;}
-  if(nativeHome.test(location.pathname)){
+  if(!preview&&nativeHome.test(location.pathname)&&Object.hasOwn(homeMetadata,code)){
    const metadata=homeMetadata[code];
    const canonical=new URL(nativePaths[code],location.href).href;
    document.title=metadata.title;
@@ -74,7 +100,8 @@
    for(const selector of ['meta[name=description]','meta[property="og:description"]'])document.querySelector(selector)?.setAttribute('content',metadata.description);
   }
   language=code;
-  rtl=false;
+  try{localStorage.setItem('anthrise_language',code);localStorage.setItem('anthrise_lang',code)}catch{}
+  rtl=isRTL(code);
   pack=nextPack;
   const pickers=[...document.querySelectorAll('.site-language-picker')];
   const restoreFocus=pickers.some(p=>p.contains(document.activeElement));
@@ -147,13 +174,21 @@
  function mountPicker(){const header=document.querySelector('#site-header,.planning-header,body>header.header,body>header');if(!header)return;let picker=header.querySelector('.site-language-picker');if(!picker){picker=document.createElement('details');picker.className='site-language-picker';(header.querySelector('.nav-tools,.header-actions,.planning-nav')||header.querySelector('.header-inner')||header).append(picker)}picker.dataset.globalLocale='';
   const open=picker.open,code={zh:'中','zh-Hant':'繁','pt-BR':'PT'}[language]||language.toUpperCase();picker.innerHTML='<summary>'+config.globe+'<span class="site-language-code">'+code+'</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong></strong><input type="search" class="global-language-search"><div class="global-language-grid"></div></div>';picker.open=open;
   picker.querySelector('summary').setAttribute('aria-label',text('Choose language')+' · '+names[language]);picker.querySelector('.global-language-panel>strong').textContent=text('Region & language')+' · '+names[language];const search=picker.querySelector('input');search.placeholder=text('Search languages');search.setAttribute('aria-label',text('Search languages'));
-  let displayNames;try{displayNames=new Intl.DisplayNames([language],{type:'region'})}catch{displayNames=new Intl.DisplayNames(['en'],{type:'region'})}
   if(preview){
-   search.hidden=true;
-   const list=picker.querySelector('.global-language-grid');list.classList.add('preview-language-grid');
-   for(const choice of previewLanguages){const a=document.createElement('a');a.href=targetFor(choice);a.lang=choice;a.dataset.language=choice;a.textContent=names[choice];if(choice===language)a.setAttribute('aria-current','page');list.append(a)}
+   const status=document.createElement('p');status.className='preview-language-status';status.setAttribute('role','status');
+   if(!editableLocales.has(language))status.textContent=labelsByLocale[language]||'Some newer editorial content may appear in English.';
+   picker.querySelector('.global-language-panel').insertBefore(status,picker.querySelector('.global-language-grid'));
   }
-  for(const [region,codes] of preview?[]:config.groups){const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=displayNames.of(region);section.append(heading);for(const code of codes){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dataset.language=code;a.textContent=names[code];if(code===language)a.setAttribute('aria-current','page');section.append(a)}picker.querySelector('.global-language-grid').append(section)}
+  let displayNames;try{displayNames=new Intl.DisplayNames([language],{type:'region'})}catch{}
+  const regionDefaults={'150':'Europe','030':'East Asia','034':'South Asia','035':'Southeast Asia','145':'West Asia','002':'Africa','019':'Americas','009':'Oceania'};
+  for(const [region,codes] of config.groups){
+   const choices=codes.filter(code=>Object.hasOwn(names,code));if(!choices.length)continue;
+   const section=document.createElement('section'),heading=document.createElement('h3');
+   heading.textContent=displayNames?.of(region)||regionDefaults[region]||region;
+   section.append(heading);
+   for(const code of choices){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dir='auto';a.dataset.language=code;a.textContent=names[code];if(code===language)a.setAttribute('aria-current','page');section.append(a)}
+   picker.querySelector('.global-language-grid').append(section);
+  }
   search.oninput=()=>{const query=search.value.trim().toLocaleLowerCase();picker.querySelectorAll('.global-language-grid a').forEach(a=>a.hidden=!a.textContent.toLocaleLowerCase().includes(query)&&!a.dataset.language.toLowerCase().includes(query));picker.querySelectorAll('.global-language-grid section').forEach(s=>s.hidden=![...s.querySelectorAll('a')].some(a=>!a.hidden))};
   document.body.classList.add('has-global-language-picker');
   mountNavigation(header,picker);
@@ -166,8 +201,13 @@
  document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
  function start(){if(started)return;started=true;removeLocalControls();mountPicker();enforceLanguage();observer=new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===Node.ELEMENT_NODE&&r.target.matches?.('.site-language-picker summary')))return;queue()});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attributes,'href']});new MutationObserver(()=>{enforceLanguage();queue()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});const requestedAtStart=language;loadPack(requestedAtStart).then(next=>{
   if(language===requestedAtStart)pack=next;
-  ready=true;mountPicker();apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()
- }).catch(error=>console.error(error))}
+  mountPicker();ready=true;apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()
+ }).catch(error=>{
+  if(!preview){console.error(error);return;}
+  language='en';rtl=false;pack={};ready=true;mountPicker();apply();resolveReady(api);
+  const status=document.querySelector('.preview-language-status');if(status)status.textContent='This language pack could not be opened. The preview is showing English.';
+  window.dispatchEvent(new Event('anthrise:language-ready'));
+ })}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 

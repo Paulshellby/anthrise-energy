@@ -386,22 +386,88 @@
   const resource=$('.siteResources a[href="#solar"],.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
  }
  function stableScenes(){
-  const stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
-  if(!stage||layers.length!==4||typeof window.showSolution!=='function')return;
-  // Explicit tabs keep the current scene stable while a visitor reads, scrolls or opens a hotspot.
-  const choose=(index,reset=false)=>{
-   const i=Math.max(0,Math.min(layers.length-1,Number(index)||0));
-   stage.dataset.acScene=['residential','commercial','offgrid','lighting'][i];
-   window.showSolution(i);
-   layers.forEach((layer,n)=>{layer.dataset.layer=n===i?'base':'';});
-   stage.removeAttribute('data-expanding');
-   if(reset)scrollTo({top:0,behavior:'instant'});
-   refresh();
+  const root=$('#solution-scenes'),stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
+  if(!root||!stage||layers.length!==4||typeof window.showSolution!=='function')return;
+  const place=['residential','commercial','offgrid','lighting'];
+  const names=()=>$$('.sceneNav button span',stage).map(x=>x.textContent);
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const range=document.createElement('div');range.className='ac-walk-runway';range.setAttribute('aria-hidden','true');
+  stage.after(range);root.classList.add('ac-walk');stage.classList.add('ac-explicit-scenes');
+  const controls=document.createElement('div');controls.className='ac-walk-controls';controls.dataset.noTranslate='';
+  const next=document.createElement('button');next.type='button';next.className='ac-walk-next';
+  const meter=document.createElement('span');meter.className='ac-walk-meter';meter.ariaHidden='true';
+  const prev=document.createElement('button');prev.type='button';prev.className='ac-walk-prev';
+  controls.append(meter,prev,next);$('.solutionLayout',stage).append(controls);
+  let active=-1,target=-1,frame=0,position=0,step=1,overflow=0,lastStep=0;
+  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+  const ease=v=>{const t=clamp(v,0,1);return t*t*(3-2*t)};
+  function label(){
+   if(active<0)return;
+   putText(meter,'0'+(active+1)+' / 04');
+   const set=names();
+   const prefix=tx(copy('Walk into','走进','Entrar en','Перейти к'));
+   putText(next,active===3?tx(copy('Back to first scene','返回第一个场景','Volver a la primera escena','В начало маршрута'))+' ↖':prefix+' '+(set[active+1]||'')+' ↓');
+   putText(prev,tx(copy('Previous','上一站','Anterior','Назад'))+' ↑');prev.hidden=active===0;
+  }
+  function setActive(i){
+   if(i===active){label();return;}
+   active=i;stage.dataset.acScene=place[i];window.showSolution(i);refresh();label();
+  }
+  function metrics(){
+   if(root.hidden)return;
+   const w=stage.clientWidth;
+   step=Math.max(w<=780?490:380,innerHeight*(w<=780?.75:.71));
+   const difference=Math.max(0,stage.offsetHeight-innerHeight);
+   overflow=w<=780?difference:0;
+   root.style.setProperty('--walk-tail',Math.ceil(3*step)+'px');
+   stage.style.setProperty('--walk-top',-overflow+'px');
+  }
+  function render(){
+   frame=0;if(root.hidden)return;
+   const travel=-root.getBoundingClientRect().top;
+   const p=clamp((travel-overflow)/step,0,3);
+   const from=Math.floor(p),to=Math.min(3,from+1);
+   const mix=ease((p-from-.20)/.62);
+   const scene=Math.min(3,Math.floor(p+.49));
+   setActive(scene);
+   const moving=target>=0?false:mix>.45&&mix<.54&&from!==to;
+   if(moving&&!stage.contains(document.activeElement))stage.classList.add('ac-walk-crossing');else stage.classList.remove('ac-walk-crossing');
+   if(p===position&&lastStep===step&&target<0)return;
+   position=p;lastStep=step;
+   for(let j=0;j<layers.length;j++){
+    const l=layers[j];l.dataset.layer='';
+    const incoming=j===to&&to!==from;
+    let opacity=j===from?1:incoming?mix:0, z=incoming?2:j===from?1:0;
+    if(reduced.matches){opacity=j===scene?1:0;z=j===scene?1:0;}
+    const push=reduced.matches?0:j===from&&from!==to?mix*.085:incoming?(1-mix)*.055:0;
+    const offset=reduced.matches?0:incoming?(1-mix)*3:j===from&&from!==to?-mix*2.5:0;
+    l.style.setProperty('--walk-alpha',String(opacity));l.style.setProperty('--walk-layer',String(z));
+    l.style.setProperty('--walk-scale',String(1+push));l.style.setProperty('--walk-shift',offset+'%');
+   }
+   if(target>=0&&Math.abs(p-target)<.025){target=-1;}
+  }
+  const ask=()=>{if(!frame&&!root.hidden)frame=requestAnimationFrame(render)};
+  const choose=(value,immediate=false)=>{
+   if(root.hidden)return;
+   metrics();const j=clamp(Number(value)||0,0,3);target=j;
+   const top=root.getBoundingClientRect().top+scrollY;
+   const y=immediate&&j===0?0:top+j*step+(j>0?overflow:0);
+   if(immediate||reduced.matches)setActive(j);window.scrollTo({top:y,behavior:immediate||reduced.matches?'instant':'smooth'});ask();
   };
-  window.renderSolution=()=>{};
-  window.seekSolution=choose;
-  stage.classList.add('ac-explicit-scenes');
-  choose(Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+  // Native tab handlers call seekSolution. Both scrolling and buttons drive the same persistent stage.
+  next.addEventListener('click',()=>choose((active+1)%4));
+  prev.addEventListener('click',()=>choose(Math.max(0,active-1)));
+  for(const type of ['wheel','touchstart','keydown'])addEventListener(type,e=>{
+   if(type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))return;
+   if(target>=0&&!root.hidden){target=-1;ask();}
+  },{passive:true});
+  window.renderSolution=ask;window.seekSolution=choose;
+  const reset=()=>{if(root.hidden)return;metrics();ask()};
+  addEventListener('resize',reset);addEventListener('anthrise:language-ready',()=>requestAnimationFrame(()=>{label();reset()}));
+  new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['hidden']});
+  if(window.ResizeObserver)new ResizeObserver(reset).observe(stage);
+  setActive(Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+  reset();
  }
  let queued=false;
  function refresh(){installMenu();renderCatalogue();renderPoints();updateCopy();updateNav();}

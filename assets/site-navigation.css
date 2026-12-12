@@ -98,3 +98,19 @@ html:has(body.home-showcase),body.home-showcase{overflow-x:clip}
  .ac-ready .anthrise-primary-nav .ac-menu-host [data-ac-toggle]{gap:2px}
  .ac-ready .anthrise-primary-nav .ac-menu-host [data-ac-toggle] svg{flex:none;width:7px}
 }
+
+/* Enlarge the sun/globe without changing the rest of the navigation. */
+.anthrise-unified-header .site-language-picker > summary {
+ min-inline-size:56px; min-block-size:44px; gap:5px;
+}
+.anthrise-unified-header .site-language-picker > summary svg {
+ inline-size:34px; block-size:34px; width:34px; height:34px; flex:0 0 34px;
+}
+.global-language-panel .preview-language-status {
+ font-size:.78rem; line-height:1.45; color:inherit; margin:.4rem 0; padding-inline-start:.65rem; border-inline-start:2px solid currentColor;
+}
+.global-language-panel .preview-language-status:empty { display:none; }
+@media(max-width:780px) {
+ .anthrise-unified-header .site-language-picker > summary { min-inline-size:44px; min-block-size:44px; padding-inline:3px; gap:3px; }
+ .anthrise-unified-header .site-language-picker > summary svg { inline-size:30px; block-size:30px; width:30px; height:30px; flex-basis:30px; }
+}

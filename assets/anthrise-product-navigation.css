@@ -260,3 +260,29 @@
  .ac-ready #products .hero{min-height:337px;padding-bottom:95px}
  #ac-catalogue::before{inset-block-start:-104px;height:145px}
 }
+
+/* Walkthrough: one landscape stage is held in view while page scroll moves the camera. */
+.ac-ready #solution-scenes.ac-walk{min-height:100svh;overflow:visible;overflow-anchor:none}
+.ac-ready .ac-walk .solutionStage{position:sticky;top:var(--walk-top,0px);z-index:1;min-height:100svh;background:#0f2632}
+.ac-walk-runway{height:var(--walk-tail,216svh);pointer-events:none}
+.ac-ready .ac-walk .solutionBacks .photo{
+ opacity:var(--walk-alpha,0);z-index:var(--walk-layer,0);clip-path:none!important;
+ transform:translateX(var(--walk-shift,0)) scale(var(--walk-scale,1));transform-origin:50% 52%;
+ transition:none;will-change:transform,opacity;
+}
+.ac-ready .ac-walk .solutionBacks .photo:first-child{opacity:var(--walk-alpha,1)}
+.ac-ready .ac-walk .solutionLayout{position:relative;min-height:100svh;padding-bottom:clamp(87px,12vh,122px)}
+.ac-walk-controls{position:absolute;bottom:24px;left:6%;right:6%;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:7}
+.ac-walk-controls button{min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid #d4efed8a;color:#effbfa;background:#0b2634e8;font:650 .86rem/1.2 system-ui;cursor:pointer;pointer-events:auto}
+.ac-walk-controls button:hover,.ac-walk-controls button:focus-visible{outline:2px solid #b8eae3;outline-offset:2px}
+.ac-walk-controls .ac-walk-next{margin-inline-start:auto;background:#c2eee6;color:#112f39;border-color:#d0fcf3}
+.ac-walk-meter{letter-spacing:.13em;color:#fff;background:#10232deb;border-radius:999px;padding:7px 9px;font:680 .76rem/1.3 system-ui;text-shadow:0 1px 4px #13253066}
+.ac-ready .ac-walk #ac-scene-label{bottom:calc(clamp(87px,12vh,122px) + 4px)}
+.ac-walk-crossing #ac-scene-points{opacity:.83}
+@media(max-width:780px){
+ .ac-ready .ac-walk .solutionLayout{padding-bottom:72px}
+ .ac-walk-controls{left:5%;right:5%;bottom:11px;gap:5px}
+ .ac-walk-controls button,.ac-walk-meter{font-size:.72rem;padding:8px}
+ .ac-ready .ac-walk .sceneText{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.ac-ready .ac-walk .solutionBacks .photo{transform:none}}

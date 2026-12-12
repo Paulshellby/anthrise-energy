@@ -11,6 +11,8 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('output', type=Path)
 args=parser.parse_args()
 s=(ROOT/'index.html').read_text('utf-8')
+s=s.replace("if(hash==='pack-process'){", "if(hash==='pack-process'){location.hash='manufacturing';return;}\n if(false){",1)
+s=s.replace('const hash=location.hash.slice(1);',"const hash=location.hash.slice(1);const virtualPage=/^insights(?:[/-]|$)/.test(hash)?'insights':/^manufacturing(?:[/-]|$)/.test(hash)?'manufacturing':''; if(virtualPage)document.body.dataset.arPage=virtualPage;else delete document.body.dataset.arPage;",1)
 s=s.replace('<html ', '<html data-anthrise-html-preview ',1).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">',1)
 s=re.sub(r'<script\b[^>]*\bsrc="/assets/(?:locale-config|global-languages)\.js[^"]*"[^>]*></script>','',s)
 for src in ['assets/experience/home-copy.js','assets/experience/about-story.js']:
@@ -65,7 +67,25 @@ for scene_group in ['installed','mobile']:
  css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1480,79))
 src='assets/experience/catalogue-titanium-campus.webp'
 css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1700,84))
-locale_scripts=''.join('<script>'+((ROOT/src).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for src in ('assets/locale-config.js','assets/i18n/zh.js','assets/i18n/es.js','assets/i18n/ru.js','assets/global-languages.js'))
+# Replace the existing locale_scripts assignment below with this block.
+# gzip is standard-library only and compresses independent packs for lazy decoding.
+import gzip
+def inline_locale_asset(src):
+ return '<script>'+((ROOT/src).read_text('utf-8').replace('</script','<\\/script'))+'</script>'
+locale_config=(ROOT/'assets/locale-config.js').read_text('utf-8')
+configured_locales=json.loads(locale_config.split('window.ANTHRISE_LOCALE_CONFIG=',1)[1].strip().removesuffix(';'))['names']
+offline_packs={}
+for locale in configured_locales:
+ if locale in ('en','zh','es','ru'): continue
+ path=ROOT/'assets/i18n'/(locale+'.js')
+ if not path.is_file(): continue
+ native_text=path.read_text('utf-8')
+ prefix='window.ANTHRISE_TRANSLATIONS['+json.dumps(locale)+']='
+ pack=json.loads(native_text.split(prefix,1)[1].strip().removesuffix(';'))
+ offline_packs[locale]=base64.b64encode(gzip.compress(json.dumps(pack,ensure_ascii=False,separators=(',',':')).encode('utf-8'),compresslevel=9,mtime=0)).decode('ascii')
+locale_scripts=''.join(inline_locale_asset(src) for src in ('assets/locale-config.js','assets/i18n/zh.js','assets/i18n/es.js','assets/i18n/ru.js'))
+locale_scripts+='<script>window.ANTHRISE_OFFLINE_LANGUAGE_PACKS='+json.dumps(offline_packs,separators=(',',':'))+';</script>'
+locale_scripts+=inline_locale_asset('assets/global-languages.js')
 insight_css=(ROOT/'assets/anthrise-insights.css').read_text('utf-8')
 insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdata(Image.open(ROOT/'assets/experience/insights-campus.webp'),1750,83))
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))
@@ -81,8 +101,6 @@ for lang in ('en','zh','es','ru'):
  suffix='' if lang=='en' else '-'+lang
  source=(ROOT/('manufacturing'+suffix+'.html')).read_text('utf-8')
  source=re.search(r'<main>(.*?)</main>',source,re.S)[1]
- source=re.sub(r'<a class="mfg-breadcrumb"[^>]*>.*?</a>','',source,flags=re.S)
- source=re.sub(r'<div class="mfg-end">.*?</div>','',source,flags=re.S)
  manufacturing[lang]=source
 mfg_images={im.name:imgdata(Image.open(im),760,65) for im in (ROOT/'images/manufacturing').glob('*.webp')}
 mfg_css=(ROOT/'assets/manufacturing.css').read_text('utf-8')
