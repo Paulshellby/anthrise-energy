@@ -48,3 +48,9 @@ All 26 existing product cards use the same original model images with silhouette
 
 - The larger global language globe is to the right of Contact on desktop and mobile. The standalone HTML includes English, Simplified Chinese, Spanish and Russian without a network request; the native site's existing language catalogue stays available.
 - The previous silhouette experiment has been superseded. All 26 catalogue cards now show the full official image, without masks, crops or blend modes; the already-transparent images can sit on scene backgrounds. The standalone embeds the exact original WebP bytes. Model pages and the production branch were not changed.
+
+### Insights and Energy Advisor
+
+- Separate Insights entry and three evidence-based guides in four languages. The standalone HTML previews the guides in a local panel, while the preview branch has human-readable static URLs for each language and article (canonical, reciprocal hreflang and noindex for review). Do not add sitemap URLs or remove noindex until a publication is approved.
+- The Energy Advisor combines a deterministic backup/PV planning worksheet, a searchable curated FAQ, and a sales enquiry draft with optional estimate. Home backup, self-consumption and off-grid are estimates only; balcony, C&I, lighting and distributor leads get the inputs to gather for a human review. No chatbot API, image upload, private customer data feed, form submission or telemetry is connected. An online generative assistant would be a separate server-side integration with rate limits and source grounding; no key should ever be embedded in public HTML.
+- Solar assumptions are local to city, system orientation and season. No guessed country averages or generic claims of approval. Battery energy does not imply inverter, peak-power or surge compatibility. On the next design iteration provide model-approved compatibility data and optional measured backup-interval energy to engineering.

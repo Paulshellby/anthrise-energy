@@ -1,0 +1,74 @@
+:root{--insight-ink:#132b37;--insight-teal:#09665e;--insight-paper:#edf3f4;--insight-line:#bfd2d8;--insight-hero:url("/assets/experience/insights-campus.webp")}
+.ai-launch,.ai-cta,.ai-navlink{cursor:pointer}
+.ai-launch{position:fixed;bottom:clamp(14px,3vw,30px);right:clamp(14px,3vw,32px);z-index:19;display:inline-flex;align-items:center;gap:9px;background:#112f39;color:#edf9fb;border:1px solid #72bdba;border-radius:999px;padding:11px 18px;font:650 14px/1.2 system-ui;box-shadow:0 5px 22px #10253045}
+.ai-launch svg{width:24px;height:24px;fill:none;stroke:#a4ded9;stroke-width:1.4}
+.ai-dialog{z-index:80;width:min(940px,calc(100vw - 24px));height:min(880px,calc(100dvh - 30px));max-width:none;max-height:none;padding:0;border:1px solid #809da5;border-radius:19px;background:var(--insight-paper);color:var(--insight-ink);overflow:auto;overscroll-behavior:contain;font:500 15px/1.55 system-ui,sans-serif;box-shadow:0 24px 100px #06131b66}
+.ai-dialog::backdrop{background:#051820a6}
+.ai-dialog[open]{animation:ai-appear .22s ease-out}
+@keyframes ai-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-close{display:grid;place-items:center;min-width:44px;min-height:44px;background:#193a46;color:#fff;border:1px solid #7fa4aa;border-radius:99px;font:500 24px/1 system-ui;cursor:pointer}
+.ai-dialog>.ai-close{position:sticky;float:right;top:10px;margin:10px 10px -56px 0;z-index:4}
+.ai-heading{background:#102c38;color:#fff;padding:26px clamp(18px,4vw,42px) 22px}
+.ai-heading h2{margin:4px 44px 5px 0;font:700 clamp(1.6rem,4vw,2.5rem)/1.1 system-ui}
+.ai-heading p{margin:6px 30px 0 0;color:#cce1e6}
+.ai-pane{padding:clamp(15px,3vw,32px);color:var(--insight-ink)}
+.ai-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.ai-tabs button,.ai-secondary,.ai-remove{border:1px solid var(--insight-line);background:#f7fafb;color:#173d47;border-radius:8px;padding:8px 11px;min-height:42px;font:650 .9rem/1.2 system-ui;cursor:pointer}
+.ai-tabs [aria-pressed=true],.ai-cta{background:#11625b;color:white;border-color:#11625b}
+.ai-cta{display:inline-flex;align-items:center;border:1px solid #11625b;border-radius:8px;padding:10px 14px;min-height:43px;font:640 .92rem/1.2 system-ui;text-decoration:none}
+.ai-cta:hover{background:#0b4e48}
+.ai-form{display:grid;gap:13px}
+.ai-fields,.ai-advanced,.ai-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai-field{display:grid;gap:5px;font:610 .86rem/1.35 system-ui;min-width:0}
+.ai-field :is(input,select),.ai-search{width:100%;min-height:42px;padding:8px;box-sizing:border-box;border:1px solid #97b4bb;border-radius:7px;color:#102d37;background:#fff;font:inherit}
+.ai-field small,.ai-muted{font-weight:500;color:#395b66}
+.ai-loads{display:grid;gap:7px}
+.ai-load{display:grid;grid-template-columns:1.7fr repeat(3,minmax(56px,.7fr)) 42px;gap:6px;align-items:end}
+.ai-load legend{font-weight:700}
+.ai-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ai-drawer{border:1px solid var(--insight-line);background:#f5f9f9;padding:10px 12px;border-radius:9px}
+.ai-drawer summary{cursor:pointer;font-weight:650}
+.ai-drawer[open] summary{margin-bottom:10px}
+.ai-result{margin-top:16px;padding:15px;background:#dceceb;border:1px solid #a8cbca;border-radius:13px}
+.ai-result h3,.ai-result h4{margin:5px 0;color:#163a45}
+.ai-metrics>div{padding:10px;background:#f4faf9;border:1px solid #bfdbd7;border-radius:8px}
+.ai-metrics strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.ai-error{color:#8c251f;font-weight:700}
+.ai-result[hidden],[hidden]{display:none!important}
+.ai-faq details{margin:7px 0;padding:11px 13px;background:#fff;border:1px solid var(--insight-line);border-radius:8px}
+.ai-faq summary{cursor:pointer;font-weight:650}
+.ai-hint{padding:10px 13px;border-left:3px solid #4e9c93;background:#e3eff0;margin:10px 0}
+.ai-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-page,.ai-insights{background:var(--insight-paper);color:var(--insight-ink);min-height:100vh;font:500 16px/1.65 system-ui,sans-serif}
+.ai-page{margin:0}
+.ai-insights{min-height:100%}
+.ai-hero{min-height:280px;display:grid;align-content:end;padding:clamp(26px,5vw,65px);background:linear-gradient(90deg,#071d2bed 0%,#0d233497 53%,#0f2b3a19),var(--insight-hero) center 55%/cover no-repeat,#163441;color:#fff}
+.ai-hero h1{font:750 clamp(2.4rem,6vw,5rem)/1.05 system-ui;letter-spacing:-.045em;margin:8px 0 12px;max-width:20ch}
+.ai-hero p{margin:0;color:#dcecef;max-width:55ch}
+.ai-overline{font:700 .78rem/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#a3ded9}
+.ai-insight-wrap{width:min(1080px,100% - 36px);margin:auto;padding:30px 0 85px}
+.ai-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.ai-entry{display:flex;flex-direction:column;min-height:178px;gap:10px;padding:18px;border:1px solid #b9cdd3;border-radius:14px;background:#f9fcfc;color:var(--insight-ink);box-shadow:0 5px 17px #12313b09;text-decoration:none;transition:transform .2s,border-color .2s}
+.ai-entry:hover{transform:translateY(-3px);border-color:#45978d}
+.ai-entry h2{font:700 1.13rem/1.3 system-ui;margin:0}
+.ai-entry small,.ai-insight-wrap a:not(.ai-entry,.ai-cta){color:#0d615a}
+.ai-entry span:last-child{margin-top:auto;color:#0d615a;font-weight:700}
+.ai-entry p{margin:0}
+.ai-article{max-width:765px}
+.ai-article h2{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.15;margin:1.35em 0 .35em}
+.ai-article a{overflow-wrap:anywhere}
+.ai-static-nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:13px clamp(18px,4vw,56px);background:#142e3c;color:white;font-weight:650}
+.ai-static-nav a{color:inherit;padding:6px}
+.ai-static-nav span{display:flex;gap:7px;flex-wrap:wrap}
+.ai-static-nav a[aria-current]{color:#b0f1e9}
+.ai-dialog :focus-visible,.ai-launch:focus-visible,.ai-page :focus-visible{outline:3px solid #038b79;outline-offset:2px}
+[data-anthrise-html-preview] .ai-launch{bottom:32px}
+@media(max-width:780px){
+ .anthrise-primary-nav .anthrise-nav-links:has(.ai-navlink){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .anthrise-primary-nav .anthrise-nav-links:has(.ai-navlink) :is(.ai-navlink,[data-primary-page],[data-ac-toggle]){font-size:clamp(9px,2.35vw,12px)!important}
+ .ai-entries{grid-template-columns:1fr}
+ .ai-load{grid-template-columns:repeat(3,minmax(0,1fr)) 38px}
+ .ai-load .ai-load-name{grid-column:1/-1}
+ .ai-hero{min-height:215px}
+}
+@media(prefers-reduced-motion:reduce){.ai-dialog[open]{animation:none}.ai-entry{transition:none}}

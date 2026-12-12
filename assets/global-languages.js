@@ -134,7 +134,7 @@
    path.endsWith('/solutions.html')?'solutions':(path.endsWith('/about.html')||manufacturingPath.test(path))?'about':
    /^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/.test(path)?'home':'';
   const homePrefix=interactive?'':home(language);
-  nav.querySelectorAll('[data-primary-page]').forEach((link,i)=>{
+  nav.querySelectorAll('[data-primary-page]:not([data-primary-page=insights])').forEach((link,i)=>{
    const key=link.dataset.primaryPage;
    const target=homePrefix+'#'+key;
    if(link.textContent!==copy[i])link.textContent=copy[i];
@@ -177,4 +177,13 @@
  const src='/assets/anthrise-product-navigation';
  const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261212-ux1'; document.head.append(link);
  const js=document.createElement('script'); js.src=src+'.js?v=20261212-ux1'; document.head.append(js);
+})();
+
+/* The site advisor and Insights are local assets. The standalone exporter inlines them. */
+(() => {
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview')||!document.documentElement.hasAttribute('data-interactive-shell'))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css';document.head.append(link);
+ for(const id of ['energy-estimate','insights-content','insights-ui','assistant']){
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js';document.head.append(script);
+ }
 })();
