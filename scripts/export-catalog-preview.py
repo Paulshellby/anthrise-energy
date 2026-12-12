@@ -37,7 +37,7 @@ def slim(m):
   if len(b.getvalue())*4/3<len(url):d['art'][key]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
  return '<script id="data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 s=re.sub(r'<script id="data" type="application/json">(.*?)</script>',slim,s,flags=re.S)
-for src in ['assets/locale.css','assets/site-navigation.css','assets/experience/about-story.css']:
+for src in re.findall(r'<link rel="stylesheet" href="/([^?" ]+)',s):
  css=(ROOT/src).read_text('utf-8')
  s=re.sub(r'<link rel="stylesheet" href="/'+re.escape(src)+r'[^"]*">',lambda _:'<style>'+css+'</style>',s)
 for src in ['assets/experience/storage-fjord.webp','assets/experience/solution-home-installed.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
