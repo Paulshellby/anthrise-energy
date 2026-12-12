@@ -56,3 +56,45 @@ html:has(body.home-showcase),body.home-showcase{overflow-x:clip}
  .anthrise-products-menu{justify-content:center}
  .anthrise-products-toggle>summary{width:11px}
 }
+
+/* A readable globe in the primary navigation, immediately following Contact. */
+.anthrise-primary-nav>.site-language-picker summary{
+ min-width:52px;min-height:49px;display:flex;justify-content:center;gap:6px;
+}
+.anthrise-primary-nav>.site-language-picker summary svg{
+ width:32px;height:32px;color:currentColor;filter:none;
+}
+.anthrise-primary-nav>.site-language-picker summary:hover svg{color:#00a891}
+[data-interactive-shell] .anthrise-primary-nav>.site-language-picker summary:hover svg{color:#87f0e0}
+[data-anthrise-html-preview] .global-language-panel{width:min(285px,calc(100vw - 32px))}
+[data-anthrise-html-preview] .global-language-search[hidden]{display:none!important}
+.preview-language-grid{grid-template-columns:1fr 1fr;gap:5px}
+@media(max-width:780px){
+ .anthrise-unified-header .anthrise-primary-nav{
+  display:grid!important;grid-column:1/-1;grid-row:2;
+  grid-template-columns:minmax(0,1fr) 42px;gap:4px!important;width:100%;
+ }
+ .anthrise-primary-nav>.site-language-picker{grid-row:1;grid-column:2}
+ .anthrise-primary-nav>.anthrise-nav-links{
+  grid-row:1;grid-column:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px!important
+ }
+ .anthrise-nav-links [data-primary-page]{white-space:normal;min-width:0;justify-content:center;text-align:center;overflow-wrap:anywhere}
+ .anthrise-primary-nav>.site-language-picker summary{min-width:42px;min-height:42px;padding:1px}
+ .anthrise-primary-nav>.site-language-picker summary svg{width:28px;height:28px}
+ .anthrise-primary-nav>.site-language-picker summary span{display:none}
+ .anthrise-primary-nav>.site-language-picker .global-language-panel{top:108px;width:auto}
+ .anthrise-nav-links .ac-menu-host{justify-content:center;min-width:0}
+ .anthrise-nav-links .ac-menu-host button{white-space:normal;justify-content:center;text-align:center;font-size:inherit}
+}
+@media(max-width:780px){
+ [data-interactive-shell] .anthrise-unified-header{background:#0e202d!important}
+ .anthrise-primary-nav>.anthrise-nav-links{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .anthrise-primary-nav .anthrise-nav-links [data-primary-page],
+ .ac-ready .anthrise-primary-nav .ac-menu-host [data-ac-toggle]{
+  width:100%;min-width:0;min-height:36px;justify-content:center;text-align:center;
+  font-size:clamp(9px,2.8vw,14px)!important;line-height:1.15;letter-spacing:-.02em;
+  white-space:normal;overflow-wrap:normal;padding:0!important
+ }
+ .ac-ready .anthrise-primary-nav .ac-menu-host [data-ac-toggle]{gap:2px}
+ .ac-ready .anthrise-primary-nav .ac-menu-host [data-ac-toggle] svg{flex:none;width:7px}
+}

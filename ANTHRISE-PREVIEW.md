@@ -43,3 +43,8 @@ All 26 existing product cards use the same original model images with silhouette
 - AI-generated architecture and workshop views are illustrative, not documentation of an Anthrise facility, machine or customer installation.
 - About uses a separate dawn scene and geographic pins. Click a country marker to focus it and reveal nearby country markers. Shenzhen's China marker is available directly. Dragging resumes a short gentle automatic rotation after a pause; no dropdown or playback controls. Reduced-motion support replaces the automated movement with direct updates.
 - Manufacturing presents ten stages with separate incoming-cell staging, busbar/BMS connections, and controlled charge/discharge views. Cell manufacture/formation is upstream; joining method and PACK test protocol depend on the model. See the [module and PACK process benchmark from VDMA/PEM](https://www.vdma.eu/documents/34570/35405938/Production%2BProcess%2Bof%2BBattery%2BModules%2Band%2BBattery%2BPacks%2B%282026-03%29.pdf/c0b5ed59-8713-074d-5db2-fab4fee69410).
+
+### Navigation and original photography update
+
+- The larger global language globe is to the right of Contact on desktop and mobile. The standalone HTML includes English, Simplified Chinese, Spanish and Russian without a network request; the native site's existing language catalogue stays available.
+- The previous silhouette experiment has been superseded. All 26 catalogue cards now show the full official image, without masks, crops or blend modes; the already-transparent images can sit on scene backgrounds. The standalone embeds the exact original WebP bytes. Model pages and the production branch were not changed.

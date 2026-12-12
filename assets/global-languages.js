@@ -5,7 +5,10 @@
  const interactive=document.documentElement.hasAttribute('data-interactive-shell');
  if(window.ANTHRISE_I18N?.version===version)return;
  const config=window.ANTHRISE_LOCALE_CONFIG;if(!config)return;
- const names=config.names,aliases=config.aliases,normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
+ const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
+ const previewLanguages=['en','zh','es','ru'];
+ const names=preview?Object.fromEntries(previewLanguages.map(code=>[code,config.names[code]])):config.names;
+ const aliases=config.aliases,normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
  const normalizeLocale=code=>({ 'zh-CN':'zh','zh-Hans':'zh','zh-TW':'zh-Hant','pt':'pt-BR','tl':'fil','iw':'he' }[code]||code);
  let saved;try{saved=localStorage.getItem('anthrise_language')||localStorage.getItem('anthrise_lang')}catch{}
  const pageLanguage=location.pathname.match(/-(zh|es|ru|en)\.html$/)?.[1];
@@ -27,7 +30,7 @@
  function home(code=language){return nativePaths[code]||'/?lang='+encodeURIComponent(code)}
  const manufacturingPath=/^\/manufacturing(?:-(?:zh|es|ru))?\.html$/;
  const manufacturingFor=code=>'/manufacturing'+(['zh','es','ru'].includes(code)?'-'+code:'')+'.html';
- function targetFor(code){const url=new URL(location.href);if(nativeHome.test(url.pathname))url.pathname=nativePaths[code]||'/';else if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(code);else if(/^\/battery-storage-guide(?:-zh)?\.html$/.test(url.pathname))url.pathname=code==='zh'?'/battery-storage-guide-zh.html':'/battery-storage-guide.html';else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[code]?code:'en')+'.html');url.searchParams.set('lang',code);return url.pathname+url.search+url.hash}
+ function targetFor(code){const url=new URL(location.href);if(preview){url.searchParams.set('lang',code);return url.href;}if(nativeHome.test(url.pathname))url.pathname=nativePaths[code]||'/';else if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(code);else if(/^\/battery-storage-guide(?:-zh)?\.html$/.test(url.pathname))url.pathname=code==='zh'?'/battery-storage-guide-zh.html':'/battery-storage-guide.html';else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[code]?code:'en')+'.html');url.searchParams.set('lang',code);return url.pathname+url.search+url.hash}
  let languageRequest=0;
  const pendingPacks=new Map();
  function loadPack(code){
@@ -59,7 +62,7 @@
   let nextPack;
   try{nextPack=await loadPack(code)}catch{if(request===languageRequest)location.assign(targetFor(code));return;}
   if(request!==languageRequest)return;
-  history.replaceState(history.state,'',targetFor(code));
+  try{history.replaceState(history.state,'',targetFor(code))}catch(error){if(!preview)throw error;}
   if(nativeHome.test(location.pathname)){
    const metadata=homeMetadata[code];
    const canonical=new URL(nativePaths[code],location.href).href;
@@ -88,7 +91,7 @@
  function translateNode(node){if(!node.parentElement||node.parentElement.closest(excluded))return;const actual=node.nodeValue,previous=textRecords.get(node),source=previous&&actual===previous.last?previous.source:actual;if(!normalize(source))return;const result=lookup(source);if(!result.needed)return;const value=(source.match(/^\s*/)?.[0]||'')+result.value+(source.match(/\s*$/)?.[0]||'');textRecords.set(node,{source,last:value});if(actual!==value)node.nodeValue=value}
  const attributes=['aria-label','title','placeholder','alt','data-tooltip'];
  function translateAttributes(element){if(element.closest(excluded))return;let records=attributeRecords.get(element);if(!records){records={};attributeRecords.set(element,records)}for(const name of attributes){const actual=element.getAttribute(name);if(!actual)continue;const old=records[name],source=old&&actual===old.last?old.source:actual,result=lookup(source);records[name]={source,last:result.value};if(actual!==result.value)element.setAttribute(name,result.value)}}
- function updateLinks(root){const nodes=root.matches?.('a')?[root,...root.querySelectorAll('a')]:[...root.querySelectorAll('a')];for(const a of nodes){if(a.matches('[hreflang]')||a.closest('.global-language-panel,.anthrise-primary-nav')||((interactive||document.documentElement.hasAttribute('data-page-locale'))&&a.getAttribute('href')?.startsWith('#')))continue;let url;try{url=new URL(a.href,location.href)}catch{continue}if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&url.pathname!=='/'))continue;if(Object.hasOwn(retiredSections,url.pathname)){url.hash=url.hash==='#pack-process'?'pack-process':retiredSections[url.pathname];url.pathname=nativePaths[language]||'/';}else if(nativeHome.test(url.pathname))url.pathname=nativePaths[language]||'/';if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(language);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[language]?language:'en')+'.html');url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value)}}
+ function updateLinks(root){if(preview)return;const nodes=root.matches?.('a')?[root,...root.querySelectorAll('a')]:[...root.querySelectorAll('a')];for(const a of nodes){if(a.matches('[hreflang]')||a.closest('.global-language-panel,.anthrise-primary-nav')||((interactive||document.documentElement.hasAttribute('data-page-locale'))&&a.getAttribute('href')?.startsWith('#')))continue;let url;try{url=new URL(a.href,location.href)}catch{continue}if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&url.pathname!=='/'))continue;if(Object.hasOwn(retiredSections,url.pathname)){url.hash=url.hash==='#pack-process'?'pack-process':retiredSections[url.pathname];url.pathname=nativePaths[language]||'/';}else if(nativeHome.test(url.pathname))url.pathname=nativePaths[language]||'/';if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(language);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[language]?language:'en')+'.html');url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value)}}
  function translateRoot(root){if(root.nodeType===Node.TEXT_NODE){translateNode(root);return}if(root.nodeType!==Node.ELEMENT_NODE)return;if(!root.closest(excluded)){translateAttributes(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())translateNode(node);root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(translateAttributes)}updateLinks(root)}
  function enforceLanguage(){const lang=language==='zh'?'zh-Hans':language;if(document.documentElement.lang!==lang)document.documentElement.lang=lang;if(document.documentElement.dir!==(rtl?'rtl':'ltr'))document.documentElement.dir=rtl?'rtl':'ltr';if(document.documentElement.dataset.siteLocale!==language)document.documentElement.dataset.siteLocale=language}
  function apply(){if(!ready||!document.body)return;enforceLanguage();translateRoot(document.body);const value=lookup(document.title);if(value.covered&&document.title!==value.value)document.title=value.value}
@@ -145,7 +148,12 @@
   const open=picker.open,code={zh:'中','zh-Hant':'繁','pt-BR':'PT'}[language]||language.toUpperCase();picker.innerHTML='<summary>'+config.globe+'<span class="site-language-code">'+code+'</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong></strong><input type="search" class="global-language-search"><div class="global-language-grid"></div></div>';picker.open=open;
   picker.querySelector('summary').setAttribute('aria-label',text('Choose language')+' · '+names[language]);picker.querySelector('.global-language-panel>strong').textContent=text('Region & language')+' · '+names[language];const search=picker.querySelector('input');search.placeholder=text('Search languages');search.setAttribute('aria-label',text('Search languages'));
   let displayNames;try{displayNames=new Intl.DisplayNames([language],{type:'region'})}catch{displayNames=new Intl.DisplayNames(['en'],{type:'region'})}
-  for(const [region,codes] of config.groups){const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=displayNames.of(region);section.append(heading);for(const code of codes){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dataset.language=code;a.textContent=names[code];if(code===language)a.setAttribute('aria-current','page');section.append(a)}picker.querySelector('.global-language-grid').append(section)}
+  if(preview){
+   search.hidden=true;
+   const list=picker.querySelector('.global-language-grid');list.classList.add('preview-language-grid');
+   for(const choice of previewLanguages){const a=document.createElement('a');a.href=targetFor(choice);a.lang=choice;a.dataset.language=choice;a.textContent=names[choice];if(choice===language)a.setAttribute('aria-current','page');list.append(a)}
+  }
+  for(const [region,codes] of preview?[]:config.groups){const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=displayNames.of(region);section.append(heading);for(const code of codes){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dataset.language=code;a.textContent=names[code];if(code===language)a.setAttribute('aria-current','page');section.append(a)}picker.querySelector('.global-language-grid').append(section)}
   search.oninput=()=>{const query=search.value.trim().toLocaleLowerCase();picker.querySelectorAll('.global-language-grid a').forEach(a=>a.hidden=!a.textContent.toLocaleLowerCase().includes(query)&&!a.dataset.language.toLowerCase().includes(query));picker.querySelectorAll('.global-language-grid section').forEach(s=>s.hidden=![...s.querySelectorAll('a')].some(a=>!a.hidden))};
   document.body.classList.add('has-global-language-picker');
   mountNavigation(header,picker);
@@ -165,6 +173,7 @@
 
 /* Load shared catalogue navigation after the native page has initialized. */
 (() => {
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
  const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261212-ux1'; document.head.append(link);
  const js=document.createElement('script'); js.src=src+'.js?v=20261212-ux1'; document.head.append(js);

@@ -33,7 +33,7 @@ def slim(m):
  for item in d['items']:
   image=ROOT/urlsplit(item['img']).path.lstrip('/')
   if image.is_file():
-   item['previewImg']=imgdata(Image.open(image),610,83)
+   item['previewImg']='data:image/webp;base64,'+base64.b64encode(image.read_bytes()).decode('ascii')
  for key,url in list(d['art'].items()):
   if key=='logo' or not url.startswith('data:image/'):continue
   im=Image.open(BytesIO(base64.b64decode(url.split(',',1)[1])))
@@ -65,11 +65,12 @@ for scene_group in ['installed','mobile']:
  css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1480,79))
 src='assets/experience/catalogue-titanium-campus.webp'
 css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1700,84))
+locale_scripts=''.join('<script>'+((ROOT/src).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for src in ('assets/locale-config.js','assets/i18n/zh.js','assets/i18n/es.js','assets/i18n/ru.js','assets/global-languages.js'))
 marker='</head>'
-insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{top:76px;bottom:auto;font-size:9px}}</style>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
-s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small><script>'+js+'</script></html>',1)
+s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+'<script>'+js+'</script></html>',1)
 # Show the actual manufacturing preview without taking the reviewer to production.
 manufacturing={}
 for lang in ('en','zh','es','ru'):
