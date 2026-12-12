@@ -49,7 +49,7 @@
  };
  const modelHref=(page,p)=>{let x=(manualPreview?publicURL:'')+'/products/'+p.id+'-'+language()+'.html?lang='+language();if(!manualPreview&&page.f){x+='&family='+page.f+(page.s?'&sub='+page.s:'');}return x;};
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
- const facts={ess16:'16.08 kWh · 51.2 V · 100 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah','anthrise-30kw-60kwh':'60 kWh',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
+ const facts={ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah','anthrise-30kw-60kwh':'60 kWh',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
  function openLocalDetail(p,source){
@@ -209,12 +209,6 @@
   if(related){related.dataset.acFamily='storage';related.dataset.acSub=active===0?'residential':active===1?'commercial':'';putLink(related,href('storage',related.dataset.acSub));}
   putText($('#contact form button'),tx(copy('Open email draft','打开邮件草稿','Abrir borrador de correo','Открыть черновик письма'))+' ↗');
   putText($('#contact .contactIntro p'),tx(copy('Tell our Shenzhen sales team what you need to power, or ask about a specific model.','告诉我们需要供电的设备，或咨询你关注的型号。','Cuéntenos qué necesita alimentar o consulte un modelo con nuestro equipo comercial en Shenzhen.','Расскажите нашей команде в Шэньчжэне о нагрузках или уточните конкретную модель.')));
-  const province=$('[data-about-line="9"]');
-  putText(province,tx(copy('Explore application markets','浏览应用市场','Explore los mercados de aplicación','Обзор рынков применения')));
-  putText($('[data-about-line="4"]'),tx(copy('We start with your loads, installation conditions and backup needs. From Shenzhen, we coordinate product selection and supply for battery storage, inverters and solar lighting.','我们从你的负载、安装环境与备电需求出发，在深圳协调储能电池、逆变器及太阳能照明的选型与供货。','Partimos de sus cargas, las condiciones de instalación y las necesidades de respaldo. Desde Shenzhen coordinamos la selección y el suministro de baterías, inversores e iluminación solar.','Мы учитываем нагрузку, условия монтажа и требования к резерву. Из Шэньчжэня координируем подбор и поставку накопителей, инверторов и солнечных светильников.')));
-  putText($('[data-about-line="3"]'),tx(copy('From load profile to product selection','从负载分析到产品选型','De la demanda a la selección del equipo','От графика нагрузки к подбору оборудования')));
-  putText($('[data-about-line="7"]'),tx(copy('Supply and documentation','供货与技术资料','Suministro y documentación','Поставка и документация')));
-  putText($('[data-about-line="8"]'),tx(copy('Model specifications and delivery planning','型号规格与交付计划','Especificaciones y planificación de la entrega','Характеристики и планирование поставки')));
   const resource=$('.siteResources a[href="#solar"],.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
  }
  let queued=false;

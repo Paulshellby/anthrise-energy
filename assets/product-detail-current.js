@@ -131,13 +131,13 @@ window.ANTHRISE_DETAIL_CURRENT = {
       },
       {
         "label": [
-          "Continuous charge and discharge current",
-          "持续充放电电流",
-          "Corriente continua de carga y descarga",
-          "Длительный ток заряда и разряда"
+          "Max. continuous charge / discharge",
+          "最大持续充电／放电",
+          "Corriente continua máxima de carga / descarga",
+          "Макс. длительный ток заряда / разряда"
         ],
         "value": [
-          "100 A"
+          "150 A / 200 A"
         ]
       },
       {

@@ -10,6 +10,6 @@ Open the resulting HTML in a browser. It includes the five site sections, the pr
 ## Review
 - Products offers four equipment families and 26 catalogue models. Storage and 12/24 V batteries have second-level filters; old #solar URLs lead to Products. Product detail links carry return filters.
 - Solutions retains the four original scenes and their planning rows. The residential scene adds three equipment hotspots. The central next-scene card is removed; the application control group stays.
-- The English, Chinese, Spanish and Russian 16.08 kWh AE-LV16314-F detail pages use 100 A continuous. The separate AE-E-READY-16 is unchanged.
-- The 12/24 V battery detail pages no longer use the unrelated capacity-class and communications template. Unsupported claims of headcount and international footprint were removed from rendered About copy.
+- The English, Chinese, Spanish and Russian 16.08 kWh AE-LV16314-F detail pages retain the approved maximum continuous charge / discharge ratings of 150 A / 200 A. The separate AE-E-READY-16 is unchanged.
+- The 12/24 V battery detail pages no longer use the unrelated capacity-class and communications template. The approved About copy, including around 200 team members and nearly 100 countries, is unchanged.
 - The static legacy home markup still backs compatibility; shared CSS and JavaScript supply the revised UI. The four-locale catalogue retains the existing international links and language picker.
