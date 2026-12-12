@@ -155,3 +155,51 @@
 
 #about .earth-marker[data-show-label=true][aria-pressed=true]:not(:hover):not(:focus-visible)::after{display:block;color:#ffebc9}
 #about .earth-marker[data-show-label=true]:not([aria-pressed=true])::after{color:#e4fbf8;background:#102530e8;font-size:11px;top:27px}
+
+
+/* The scene, lighting, and layout are scoped to About only. The geographic renderer still owns the pin projection. */
+body #about .aboutHero{
+ --ar-orbital-plate:url("/assets/experience/about-orbital-plate.webp");
+ background:#071820;min-height:max(964px,102svh);
+}
+body #about .aboutHero::before{
+ display:block;position:absolute;inset:0;z-index:-2;
+ background:linear-gradient(90deg,#06151ee8 0%,#071820b9 30%,#081c25a3 42%,#091a2505 61%),
+  linear-gradient(0deg,#07151de5 1%,#07151d00 19%),var(--ar-orbital-plate) 50% 50%/cover no-repeat;
+}
+body #about .aboutHero::after{
+ display:block;content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
+ clip-path:none;background:radial-gradient(ellipse 33% 27% at 81% 57%,#68f4dc17 0%,#6ff9e808 45%,transparent 76%);
+ animation:anthrise-orbital-light 9s ease-in-out infinite alternate;
+}
+@keyframes anthrise-orbital-light{from{opacity:.3}to{opacity:1}}
+body #about .aboutHero>.earth{
+ --orbital-drop:clamp(114px,10.4vw,165px);
+ align-self:start;width:min(100%,635px);margin-top:-9px;margin-bottom:calc(var(--orbital-drop) + 76px);
+}
+body #about .earth canvas{mask-image:linear-gradient(#000 0%,#000 80%,#000c 88%,transparent 96%)}
+body #about .globe-country-readout{bottom:calc(-1 * var(--orbital-drop));box-shadow:0 6px 24px #0006;background:#091e27ec}
+body #about .globe-map-key{bottom:calc(-1 * var(--orbital-drop) - 27px)}
+body #about .aboutHero>.aboutCopy{align-self:center}
+body #about .earth-marker[data-location="CN"]::before{box-shadow:0 0 0 4px #ffb37537,0 0 14px #ffc573a8}
+@media(min-width:781px){
+ body #about .globe-country-readout{left:50%;top:calc(93.2% + clamp(18px,2.65vw,55px));bottom:auto}
+ body #about .globe-map-key{left:50%;right:auto;top:calc(93.2% + clamp(18px,2.65vw,55px) + 57px);bottom:auto;width:min(275px,82%);transform:translateX(-50%)}
+}
+@media(max-width:780px){
+ body #about .aboutHero{background:#081922;min-height:unset;padding-top:111px}
+ body #about .aboutHero::before{
+  height:740px;inset:0 0 auto;background:
+   linear-gradient(0deg,#081922 15%,#08192200 34%),var(--ar-orbital-plate) 88% 17px / auto 630px no-repeat;
+ }
+ body #about .aboutHero::after{height:633px;background:radial-gradient(ellipse 60% 33% at 57% 48%,#6afdde16,transparent 80%)}
+ body #about .aboutHero>.earth{--orbital-drop:clamp(150px,calc(535px - 92vw),267px);width:min(100%,475px)!important;margin:0 auto calc(var(--orbital-drop) + 55px)}
+ body #about .globe-country-readout{max-width:100%}
+ body #about .aboutHero>.aboutCopy{position:relative;align-self:auto}
+}
+@media(min-width:600px) and (max-width:780px){
+ body #about .aboutHero::before{background-position:0 0,100% 0;background-size:auto,auto 680px;height:780px}
+ body #about .aboutHero>.earth{--orbital-drop:107px}
+}
+@media(prefers-reduced-motion:reduce){body #about .aboutHero::after{animation:none;opacity:.55}}
+

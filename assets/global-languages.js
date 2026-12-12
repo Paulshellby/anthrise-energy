@@ -221,18 +221,23 @@
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
 (() => {
- if(document.documentElement.hasAttribute('data-anthrise-html-preview')||!document.documentElement.hasAttribute('data-interactive-shell'))return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css';document.head.append(link);
- for(const id of ['energy-estimate','insights-content','insights-ui','assistant']){
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js';document.head.append(script);
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
+ const shell=document.documentElement.hasAttribute('data-interactive-shell');
+ if(!document.querySelector('link[href^="/assets/anthrise-insights.css"]')){
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=launch-20261212';document.head.append(link);
+ }
+ const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
+ for(const id of entries){
+  if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=launch-20261212';document.head.append(script);
  }
 })();
 
 /* Per-model previews extend the catalogue shell; published canonical detail pages are untouched. */
 (() => {
- if(document.documentElement.hasAttribute('data-anthrise-html-preview')||!document.documentElement.hasAttribute('data-interactive-shell'))return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css';document.head.append(link);
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=launch-20261212';document.head.append(link);
  for(const id of ['detail-dossiers','product-detail']){
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=launch-20261212';document.head.append(script);
  }
 })();

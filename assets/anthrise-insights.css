@@ -107,9 +107,9 @@ body[data-ar-page=insights]{background:#edf3f4}
 }
 @media(prefers-reduced-motion:reduce){.ar-full-insights .ai-entry{animation:none}}
 /* The inline Solutions entry keeps the scene progression control unobstructed. */
-body:has(#solution-scenes.ac-walk:not([hidden])) #ar-advisor-launch{display:none}
 
-body:has(#solution-scenes.ac-walk:not([hidden])) #ar-advisor-launch{display:none}
+
+
 
 /* Keep the campus in open daylight, with contrast local to the headline. */
 .ar-full-insights .ai-hero,.ai-page .ai-hero{
@@ -138,4 +138,11 @@ body:has(#solution-scenes.ac-walk:not([hidden])) #ar-advisor-launch{display:none
  .ar-full-insights .ai-hero::after,.ai-page .ai-hero::after{
   background:linear-gradient(0deg,#edf3f4 0%,#edf3f400 18%),linear-gradient(90deg,#0d283be6,#173d4c85 78%,#16364a5e)
  }
+}
+
+/* Persistent site-wide help, with a compact profile on touch layouts. */
+#ar-advisor-launch{position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) auto;z-index:42;min-height:44px}
+@media(max-width:780px){
+ #ar-advisor-launch{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}
+ #ar-advisor-launch span{display:none}
 }

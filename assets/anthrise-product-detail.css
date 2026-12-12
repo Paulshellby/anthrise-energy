@@ -136,8 +136,6 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
  .ar-detail-application .ar-detail-note{margin:4px 0 10px}
   .ar-detail-scene-note{left:5%;right:auto;bottom:14px}
 }
-@media(max-width:780px){
- body[data-ar-page=detail] #ar-advisor-launch{top:124px;bottom:auto;right:12px}
-}
+
 
 .ar-model-alias{display:block;margin:8px 0 0;color:#e0f3f5;font:550 .84rem/1.4 system-ui}

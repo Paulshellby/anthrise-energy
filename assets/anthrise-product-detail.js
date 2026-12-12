@@ -3,8 +3,9 @@
 'use strict';
 const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
 const db=window.ANTHRISE_DETAIL_DOSSIERS||{},data=document.querySelector('#data');
-if(!data||!Object.keys(db).length)return;
-const cards=JSON.parse(data.textContent).items;const indexed=new Map(cards.map(x=>[x.id,x]));
+const nativeDetail=!data&&db[window.ANTHRISE_PAGE?.id]?window.ANTHRISE_PAGE.id:'';
+if((!data&&!nativeDetail)||!Object.keys(db).length)return;
+const cards=data?JSON.parse(data.textContent).items:[];const indexed=new Map(cards.map(x=>[x.id,x]));
 const site='https://anthrise-tech.com';
 const languages=['en','zh','es','ru'];
 const lang=()=>{const l=(window.ANTHRISE_I18N?.language||document.documentElement.lang).split('-')[0];return languages.includes(l)?l:'en';};
@@ -17,10 +18,10 @@ const label={
  back:['Back to catalogue','返回产品导览','Volver al catálogo','В каталог'],
  inquiry:['Ask about this model','咨询此型号','Consultar este modelo','Запросить эту модель'],
  pdf:['Open the ANTHRISE PDF','打开昂旭产品 PDF','Abrir PDF de ANTHRISE','Открыть PDF ANTHRISE'],
- dev:['Catalogue development targets. Confirm the sellable configuration and approvals before ordering.','以下为目录研发规格，订货前核对量产配置和认证。','Objetivos de desarrollo del catálogo. Confirma la configuración comercial y los requisitos antes de pedir.','Проектные параметры каталога. Перед заказом уточните серийную конфигурацию и допуски.'],
+ dev:['Confirm the order configuration and market requirements with the ANTHRISE team.','订购配置及市场准入请与昂旭团队确认。','Confirma la configuración del pedido y los requisitos del mercado con ANTHRISE.','Уточните конфигурацию заказа и требования рынка у ANTHRISE.'],
  production:['Dimensions, compatibility, warranty and approvals must be confirmed for the exact order configuration and market.','实际尺寸、兼容、质保和认证按订货配置和市场确认。','Confirma dimensiones, compatibilidad, garantía y certificaciones de la configuración y del mercado.','Сверьте габариты, совместимость, гарантию и допуски для вашей конфигурации и рынка.'],
  related:['Related models','同系列／相关型号','Modelos relacionados','Связанные модели'],
- galleryNote:['Manufacturer-provided catalogue views; some illustrations are development renders.','使用昂旭原始图册视图，部分为产品研发效果图。','Vistas del catálogo del fabricante; algunas son imágenes de desarrollo.','Изображения из каталога производителя; часть — визуализации разработки.'],
+ galleryNote:['Product images and views from the ANTHRISE catalogue.','昂旭产品目录图片与视图。','Imágenes y vistas del catálogo de ANTHRISE.','Изображения и виды из каталога ANTHRISE.'],
  power:['Confirm rated AC power against the exact order configuration.','额定交流功率请按订货配置单独确认。','Confirma la potencia CA nominal de la configuración solicitada.','Уточните номинальную мощность AC для выбранной конфигурации.']
 };
 const labels={
@@ -48,13 +49,14 @@ const b=(text,cb,cls)=>{const el=E('button',cls,text);el.type='button';el.onclic
 const key=k=>tx(label[k]);
 const asset=p=>p?.startsWith('data:')?p:p?'/'+p.replace(/^\//,''):'';
 const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
-const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img)};
+const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
 const cover=(p,index)=>index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
-const modelURL=id=>'#product/'+encodeURIComponent(id);
+const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
+const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
 const aliasRoutes=new Map();
 for(const p of Object.values(db)){for(const code of p.modelAliases||[]){if(/^[a-z0-9_-]+$/i.test(code))aliasRoutes.set(code.toLowerCase(),p.id);}}
-const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return db[token]?token:aliasRoutes.get(token);};
+const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return nativeDetail||(db[token]?token:aliasRoutes.get(token));};
 let page,cur='',ret=null,active=false;
 function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true});}
 function build(p){
@@ -64,10 +66,8 @@ function build(p){
  const scenario=({commercial:'industrial',balcony:'balcony',inverter:'inverter',deepcycle:'rv',portable:'portable'})[p.family]||
   (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='home32'?'utility':'home');
  hero.dataset.scenario=scenario;
- const context=E('small','ar-detail-scene-note',T('Application concept · not an exact product image','概念应用场景 · 非本型号实物','Concepto de aplicación · no es una foto del modelo','Концепция применения · не фото модели'));
- hero.append(context);
 
- const back=aLink('‹ '+key('back'),'#products','ar-detail-back');back.onclick=e=>{
+ const back=aLink('‹ '+key('back'),catalogueURL(),'ar-detail-back');back.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(ret&&ret.hash==='#products'){
    e.preventDefault();
@@ -136,7 +136,13 @@ function route({scroll=false,focus=false}={}){
   }
   active=false;return null;
  }
- if(!page){page=E('main','ar-detail');page.id='ar-product-detail';page.dataset.noTranslate='';document.getElementById('products').after(page);}
+ if(!page){
+  page=E('main','ar-detail');page.id='ar-product-detail';page.dataset.noTranslate='';
+  const existing=nativeDetail?document.querySelector('main#content,main'):document.getElementById('products');
+  if(!existing)return null;
+  existing.after(page);
+  if(nativeDetail){existing.hidden=true;page.dataset.canonicalProduct='';}
+ }
  document.body.dataset.arPage='detail';page.hidden=false;page.dataset.family=p.family;
  const changed=cur!==id+'|'+lang();const title=changed?build(p):page.querySelector('h1');
  cur=id+'|'+lang();active=true;
@@ -151,7 +157,7 @@ function enter(id,source){
 window.ANTHRISE_openProduct=enter;
 document.addEventListener('click',e=>{
  const item=e.target.closest('a[href^="#product/"]');
- if(!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(nativeDetail||!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const id=item.hash.slice(9);
  if(!db[id])return;e.preventDefault();enter(id,item.closest('.ac-card'));
 },true);

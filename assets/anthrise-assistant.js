@@ -2,6 +2,7 @@
 (() => {
 'use strict';
 const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
+if(window.ANTHRISE_openAdvisor)return;
 const locale=()=>{const v=(window.ANTHRISE_I18N?.language||document.documentElement.lang||'en').split('-')[0];return ['en','zh','es','ru'].includes(v)?v:'en'};
 const by=(en,zh,es,ru)=>({en,zh,es,ru}[locale()]);
 const lit={
@@ -36,7 +37,7 @@ const lit={
  handoff:['Prepare sales email','生成询盘邮件','Preparar correo','Подготовить письмо'],
  handoffHelp:['The email opens as a draft. Nothing is sent by the website.','只打开邮件草稿，网站不会自动发送。','Se abre como borrador. La web no envía nada.','Откроется черновик. Сайт ничего не отправляет.'],
  ask:['Search or ask about sizing, solar hours, compatibility or quotes','查容量、日照、兼容性、报价','Busca sobre tamaño, sol, compatibilidad o precios','Поиск: ёмкость, солнце, совместимость, цены'],
- offline:['Uses the site’s answers and calculator; not a live chat.','根据本站知识和公式回答，当前不是联网 AI 客服。','Respuestas del sitio y cálculo; no es un chat en vivo.','Ответы сайта и расчёт; это не чат в реальном времени.'],
+ offline:['Browse product and sizing answers, or contact sales for your project.','查询产品与选型问题，也可直接联系销售。','Consulta preguntas de producto y dimensionamiento o contacta con ventas.','Ответы о продукции и подборе; для проекта свяжитесь с отделом продаж.'],
  missing:['No matching answer. Try another term or ask sales.','没有匹配的答案，换个关键词或联系销售。','No se encontró respuesta. Prueba otra palabra o consulta a ventas.','Нет совпадений. Измените запрос или обратитесь в отдел продаж.']
 };
 const t=k=>by(...lit[k]);
@@ -183,10 +184,9 @@ function addLinks(){
  if(preview)a.onclick=e=>{e.preventDefault();window.ANTHRISE_openInsights?.()};
 }
 function mount(){
- const onSite=!!document.querySelector('#solution-scenes')||document.body.classList.contains('ai-page');
- if(!onSite)return;addLinks();
+ if(!document.body)return;addLinks();
  let b=document.getElementById('ar-advisor-launch');if(!b){b=button('','ai-launch',()=>open());b.id='ar-advisor-launch';document.body.append(b)}
- b.innerHTML=svg;b.append(el('span','',t('title')));
+ b.setAttribute('aria-label',t('title'));b.title=t('title');b.dataset.noTranslate='';b.innerHTML=svg;b.append(el('span','',t('title')));
  const s=document.getElementById('solution-scenes');
  if(s&&!s.querySelector('#ar-advisor-entry')){
   const box=el('div','ai-row');box.id='ar-advisor-entry';
