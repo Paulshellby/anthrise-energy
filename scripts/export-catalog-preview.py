@@ -1,0 +1,42 @@
+"""Export the branch's homepage and interactions as one local HTML preview."""
+import argparse, base64, json, re
+from io import BytesIO
+from pathlib import Path
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[1]
+SITE='https://anthrise-tech.com'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('output', type=Path)
+args=parser.parse_args()
+s=(ROOT/'index.html').read_text('utf-8')
+s=s.replace('<html ', '<html data-anthrise-html-preview ',1)
+s=re.sub(r'<script\b[^>]*\bsrc="/assets/(?:locale-config|global-languages)\.js[^"]*"[^>]*></script>','',s)
+for src in ['assets/experience/home-copy.js','assets/experience/about-story.js']:
+ content=(ROOT/src).read_text('utf-8').replace('</script','<\\/script')
+ s=re.sub(r'<script\b[^>]*\bsrc="/'+re.escape(src)+r'[^"]*"[^>]*></script>',lambda _:'<script>'+content+'</script>',s)
+s=re.sub(r'<script\b[^>]*\bsrc="/assets/experience/network-globe\.js[^"]*"[^>]*></script>', '<script defer src="'+SITE+'/assets/experience/network-globe.js?v=20261205-market-coverage"></script>',s)
+def slim(m):
+ d=json.loads(m[1])
+ for key,url in list(d['art'].items()):
+  if key=='logo' or not url.startswith('data:image/'):continue
+  im=Image.open(BytesIO(base64.b64decode(url.split(',',1)[1])))
+  if max(im.size)>1920:im.thumbnail((1920,1920),Image.Resampling.LANCZOS)
+  b=BytesIO();im.save(b,'webp',quality=84,method=4)
+  if len(b.getvalue())*4/3<len(url):d['art'][key]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
+ return '<script id="data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
+s=re.sub(r'<script id="data" type="application/json">(.*?)</script>',slim,s,flags=re.S)
+s=re.sub(r'(\b(?:src|href)=")/(?!/)', lambda m:m[1]+SITE+'/', s)
+s=s.replace("url(/assets/", "url("+SITE+"/assets/").replace("url('/assets/", "url('"+SITE+"/assets/")
+# Existing click links can open public legacy product and support pages, but never publish the preview.
+s=s.replace("return url.pathname+url.search}", "return '"+SITE+"'+url.pathname+url.search}")
+s=s.replace("const url=new URL(p.href,location.href);", "const url=new URL(p.href,'"+SITE+"/');")
+css=(ROOT/'assets/anthrise-product-navigation.css').read_text('utf-8')
+js=(ROOT/'assets/anthrise-product-navigation.js').read_text('utf-8').replace('</script','<\\/script')
+marker='</head>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}</style>'
+if marker in s:s=s.replace(marker,insert+marker,1)
+else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
+s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small><script>'+js+'</script></html>',1)
+args.output.write_text(s,'utf-8')
+print(args.output.name,args.output.stat().st_size,'bytes')

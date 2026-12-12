@@ -24,7 +24,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Battery chemistry",
-          "电池类型"
+          "电池类型",
+          "Química de la batería",
+          "Химия аккумулятора"
         ],
         "value": [
           "LiFePO₄"
@@ -33,7 +35,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal energy",
-          "标称能量"
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
         ],
         "value": [
           "5.12 kWh"
@@ -42,7 +46,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal voltage / capacity",
-          "标称电压／容量"
+          "标称电压／容量",
+          "Tensión y capacidad nominales",
+          "Номинальное напряжение и ёмкость"
         ],
         "value": [
           "51.2 V DC / 100 Ah"
@@ -51,7 +57,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Body dimensions (W × H × D)",
-          "机身尺寸（宽 × 高 × 深）"
+          "机身尺寸（宽 × 高 × 深）",
+          "Dimensiones del cuerpo (ancho × alto × fondo)",
+          "Размеры корпуса (Ш × В × Г)"
         ],
         "value": [
           "520 × 540 × 190 mm"
@@ -91,7 +99,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Battery chemistry",
-          "电池类型"
+          "电池类型",
+          "Química de la batería",
+          "Химия аккумулятора"
         ],
         "value": [
           "LiFePO₄"
@@ -100,7 +110,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal energy",
-          "标称能量"
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
         ],
         "value": [
           "16.08 kWh"
@@ -109,7 +121,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal voltage / capacity",
-          "标称电压／容量"
+          "标称电压／容量",
+          "Tensión y capacidad nominales",
+          "Номинальное напряжение и ёмкость"
         ],
         "value": [
           "51.2 V / 314 Ah"
@@ -117,17 +131,21 @@ window.ANTHRISE_DETAIL_CURRENT = {
       },
       {
         "label": [
-          "Max. continuous charge / discharge",
-          "最大持续充电／放电"
+          "Continuous charge and discharge current",
+          "持续充放电电流",
+          "Corriente continua de carga y descarga",
+          "Длительный ток заряда и разряда"
         ],
         "value": [
-          "150 A / 200 A"
+          "100 A"
         ]
       },
       {
         "label": [
           "Dimensions with casters (W × H × D)",
-          "含脚轮尺寸（宽 × 高 × 深）"
+          "含脚轮尺寸（宽 × 高 × 深）",
+          "Dimensiones con ruedas (ancho × alto × fondo)",
+          "Размеры с колёсами (Ш × В × Г)"
         ],
         "value": [
           "460 × 850 × 260 mm"
@@ -167,7 +185,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Battery chemistry",
-          "电池类型"
+          "电池类型",
+          "Química de la batería",
+          "Химия аккумулятора"
         ],
         "value": [
           "LiFePO₄"
@@ -240,7 +260,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Battery chemistry",
-          "电池类型"
+          "电池类型",
+          "Química de la batería",
+          "Химия аккумулятора"
         ],
         "value": [
           "LiFePO₄"
@@ -316,7 +338,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Battery chemistry",
-          "电池类型"
+          "电池类型",
+          "Química de la batería",
+          "Химия аккумулятора"
         ],
         "value": [
           "LiFePO₄"
@@ -325,7 +349,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal energy",
-          "标称能量"
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
         ],
         "value": [
           "5.12 kWh"
@@ -334,7 +360,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
       {
         "label": [
           "Nominal voltage / capacity",
-          "标称电压／容量"
+          "标称电压／容量",
+          "Tensión y capacidad nominales",
+          "Номинальное напряжение и ёмкость"
         ],
         "value": [
           "51.2 V / 100 Ah"

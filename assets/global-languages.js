@@ -162,3 +162,10 @@
  }).catch(error=>console.error(error))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* Load shared catalogue navigation after the native page has initialized. */
+(() => {
+ const src='/assets/anthrise-product-navigation';
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261212-ux1'; document.head.append(link);
+ const js=document.createElement('script'); js.src=src+'.js?v=20261212-ux1'; document.head.append(js);
+})();
