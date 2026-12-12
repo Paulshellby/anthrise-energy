@@ -286,3 +286,8 @@
  .ac-ready .ac-walk .sceneText{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.ac-ready .ac-walk .solutionBacks .photo{transform:none}}
+
+/* White daylight appears on the architecture; the warm courtyard at dusk is unchanged. */
+.ac-ready .solutionBacks .photo:nth-child(1){filter:brightness(1.17) saturate(1.07)}
+.ac-ready .solutionBacks .photo:nth-child(2){filter:brightness(1.22) saturate(1.09)}
+.ac-ready .solutionBacks .photo:nth-child(3){filter:brightness(1.24) saturate(1.07)}

@@ -116,6 +116,7 @@ for lang in ('en','zh','es','ru'):
  source=re.search(r'<main>(.*?)</main>',source,re.S)[1]
  manufacturing[lang]=source
 mfg_images={im.name:imgdata(Image.open(im),760,65) for im in (ROOT/'images/manufacturing').glob('*.webp')}
+mfg_images['factory-exterior.webp']='data:image/webp;base64,'+base64.b64encode((ROOT/'images/manufacturing/factory-exterior.webp').read_bytes()).decode('ascii')
 mfg_css=(ROOT/'assets/manufacturing.css').read_text('utf-8')
 mfg_css=re.sub(r'/images/manufacturing/([^"?)]+)(?:\?[^" )]*)?',lambda m:mfg_images[m[1]],mfg_css)
 mfg_js=(ROOT/'assets/manufacturing-route.js').read_text('utf-8')

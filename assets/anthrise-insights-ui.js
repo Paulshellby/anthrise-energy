@@ -10,20 +10,17 @@ const read=()=>by('Read guide','阅读指南','Leer guía','Читать');
 const back=()=>by('All guides','全部指南','Todas las guías','Все материалы');
 let section,shown='';
 function action(text,fn,css='ai-cta'){const b=el('button',css,text);b.type='button';b.onclick=fn;return b}
-function sources(container,item){const title=el('h2','',by('Sources','参考来源','Fuentes','Источники'));const list=el('ul');for(const {label,url} of item.sources){
- const li=el('li');const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);
- }container.append(title,list);}
 function view(slug){
  const data=window.ANTHRISE_INSIGHTS?.[lang()]||[];
  const art=data.find(i=>i.slug===slug);
  const cover=el('div','ai-hero');
- cover.append(el('span','ai-overline',art?.tag||'ANTHRISE · '+name()),el('h1','',art?.title||heading()),el('p','',art?.excerpt||description()));
+ cover.append(el('span','ai-overline',art?'ANTHRISE · '+art.tag:'ANTHRISE · '+name()),el('h1','',art?.title||heading()),el('p','',art?.excerpt||description()));
  const main=el('div','ai-insights');main.append(cover);
  const body=el('div','ai-insight-wrap');main.append(body);
  if(art){
   const c=el('article','ai-article');const link=el('a','','‹ '+back());link.href='#insights';c.append(link);
   for(const part of art.sections)c.append(el('h2','',part.heading),el('p','',part.body));
-  sources(c,art);c.append(action(by('Open energy advisor','打开能源选型助手','Abrir asesor energético','Открыть помощник'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(c);
+  c.append(action(by('Open energy advisor','打开能源选型助手','Abrir asesor energético','Открыть помощник'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(c);
  }else{
   const tag=el('div','ai-readings');tag.append(el('h2','',by('Latest guides','最新指南','Últimas guías','Новые материалы')),el('span','',by('Energy research and practical selection','能源技术与实用选型','Investigación y selección de equipos','Технологии и подбор оборудования')));body.append(tag);const grid=el('section','ai-entries ai-news-grid');for(const [index,i] of data.entries()){
    const a=el('a','ai-entry');a.href='#insights/'+i.slug;a.style.setProperty('--ai-order',String(index));

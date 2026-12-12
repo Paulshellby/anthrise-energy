@@ -74,3 +74,9 @@ All 26 existing product cards use the same original model images with silhouette
 - The three commercial storage dossiers use only the existing exterior product view on the website preview. Home artwork is preserved. Open-cabinet figures remain only in existing linked technical PDFs.
 - Home now uses application-specific labels instead of “Core product”, and the final Contact landscape extends to the lower edge without the resource strip.
 - The header uses the original-design vector path geometry, recolouring the outer letterforms white while preserving the original angular h cutout and brand accents.
+
+### Brighter daytime imagery and original Insights
+
+- All three Insights guides now use an original ANTHRISE selection workflow in the four authored languages, with illustrative inputs stated and no public reference area. The original route and article structure are retained.
+- Insights photography and the three daylight Solutions scenes are raised separately from copy overlays. The evening lighting scene is unchanged.
+- The Manufacturing walkthrough embeds the original-resolution building photo, and animates the real blue accent on its facade without modifying the logo, structure or manufacturing images. Reduced-motion preference keeps it static.
