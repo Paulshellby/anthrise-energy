@@ -86,6 +86,8 @@ for locale in configured_locales:
 locale_scripts=''.join(inline_locale_asset(src) for src in ('assets/locale-config.js','assets/i18n/zh.js','assets/i18n/es.js','assets/i18n/ru.js'))
 locale_scripts+='<script>window.ANTHRISE_OFFLINE_LANGUAGE_PACKS='+json.dumps(offline_packs,separators=(',',':'))+';</script>'
 locale_scripts+=inline_locale_asset('assets/global-languages.js')
+logo=base64.b64encode((ROOT/'assets/experience/anthrise-header-wordmark.svg').read_bytes()).decode('ascii')
+locale_scripts+='<script>window.ANTHRISE_HEADER_WORDMARK="data:image/svg+xml;base64,'+logo+'";</script>'
 insight_css=(ROOT/'assets/anthrise-insights.css').read_text('utf-8')
 insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdata(Image.open(ROOT/'assets/experience/insights-campus.webp'),1750,83))
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))

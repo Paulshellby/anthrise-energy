@@ -67,3 +67,10 @@ All 26 existing product cards use the same original model images with silhouette
 - Each catalogue card now links to its own `#product/<id>` route in the preview shell with model imagery, switchable manufacturer catalogue views, a scannable spec table, selection checklist, available PDF and model-specific email draft. The 26 pages use the same accessible design but different files and records; no proposed design or certified performance is presented as independently verified. Existing live detail URLs are unchanged, allowing preview assessment before any publishing or SEO migration.
 - Sparse records use the underlying ANTHRISE PDF when available. PDF-marked development targets remain identified. For the 60 kWh configuration, AC rating is shown as requiring model/order confirmation rather than inferred from the historic slug. The 16.08 kWh floor unit uses 150 A charge / 200 A discharge from the current product data.
 - Reference patterns: MotionSites hero motion; Polestar’s dedicated measurements and configurations; Sigenergy’s variant-level specifications. Do not copy imagery or proprietary layouts.
+
+### Selective rollback and Home polish
+
+- Restored the Solutions single-stage walkthrough from fcbb99f, without rolling back the 26 new product detail routes, content pages or multilingual navigation.
+- The three commercial storage dossiers use only the existing exterior product view on the website preview. Home artwork is preserved. Open-cabinet figures remain only in existing linked technical PDFs.
+- Home now uses application-specific labels instead of “Core product”, and the final Contact landscape extends to the lower edge without the resource strip.
+- The header uses the original-design vector path geometry, recolouring the outer letterforms white while preserving the original angular h cutout and brand accents.

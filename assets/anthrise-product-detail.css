@@ -82,3 +82,5 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
  .ar-detail-hero .ar-detail-actions{order:7}
  .ar-detail-hero .ar-detail-back{min-height:32px}
 }
+.ar-detail[data-family=commercial] .ar-detail-gallery {grid-template-columns:minmax(0,1fr)}
+.ar-detail[data-family=commercial] .ar-detail-angles {display:none}

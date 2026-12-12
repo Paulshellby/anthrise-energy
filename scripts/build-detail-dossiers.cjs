@@ -42,14 +42,15 @@ for(const card of items){
  const original=window.ANTHRISE_PRODUCTS.find(x=>x.id===card.id);
  if(!original)throw Error(card.id+' unavailable');
  const p={...original,...window.ANTHRISE_DETAIL_CURRENT[card.id]}, e=extra[p.id];
- const gallery=[...new Set(p.gallery||window.ANTHRISE_ANGLES[p.image]||[p.image])].slice(0,3).map(x=>x.split('?')[0]);
+ const sourceGallery=[...new Set(p.gallery||window.ANTHRISE_ANGLES[p.image]||[p.image])].slice(0,3).map(x=>x.split('?')[0]);
+ const gallery=p.family==='ci-ess'?sourceGallery.slice(0,1):sourceGallery;
  const full=p.specs?.length?p.specs:[];
  const specs=[...(e?.rows||p.displaySpecs||[]),...(!e?full:[])].filter((r,i,a)=>a.findIndex(x=>x.label[0]===r.label[0])===i);
  // The 60 kWh sheet is explicitly a development target and pending reconciliation.
  // Do not infer AC power from the historical URL or model spelling.
  const descr=p.id==='ar-bp2560'?['Expansion battery for the balcony storage system.','用于阳台储能系统的扩容电池。','Batería de expansión para almacenamiento de balcón.','Модуль расширения балконного накопителя.']:
   [p.descriptionEn,p.descriptionZh,p.descriptionEs,p.descriptionRu];
- db[p.id]={id:p.id,model:p.modelCode,name:[p.en,p.zh,card.names?.es,card.names?.ru],desc:descr,family:cat(p),gallery,labels:p.galleryLabels||[],specs,related:(p.relatedIds||[]).filter(x=>items.some(i=>i.id===x)).slice(0,4),
+ db[p.id]={id:p.id,model:p.modelCode,name:[p.en,p.zh,card.names?.es,card.names?.ru],desc:descr,family:cat(p),gallery,labels:p.family==='ci-ess'?[['Closed cabinet','关柜外观','Armario cerrado','Закрытый шкаф']]:(p.galleryLabels||[]),specs,related:(p.relatedIds||[]).filter(x=>items.some(i=>i.id===x)).slice(0,4),
  sheet:e?.sheet||p.datasheet||'',dev:!!e||['series_union','series_ascend','series_root'].includes(p.id),
  powerClarification:!!e?.omitPower};
  for(const img of gallery)if(!fs.existsSync(path.join(root,img)))throw Error(img);

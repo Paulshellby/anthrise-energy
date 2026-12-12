@@ -114,3 +114,6 @@ html:has(body.home-showcase),body.home-showcase{overflow-x:clip}
  .anthrise-unified-header .site-language-picker > summary { min-inline-size:44px; min-block-size:44px; padding-inline:3px; gap:3px; }
  .anthrise-unified-header .site-language-picker > summary svg { inline-size:30px; block-size:30px; width:30px; height:30px; flex-basis:30px; }
 }
+
+/* A shape-accurate white vector; no raster smoothing, tint or halo on the header wordmark. */
+.anthrise-unified-header img[data-brand-vector]{filter:none!important;object-fit:contain}
