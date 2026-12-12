@@ -68,3 +68,21 @@ html{--mfg-header:80px;scroll-padding-top:calc(var(--mfg-header) + var(--mfg-rou
 .mfg-handoff a span{display:inline}
 @media(max-width:780px){html{--mfg-header:112px}.mfg-route li{flex-basis:105px}.mfg-route ol{padding:5px 0}.mfg-route a{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mfg-stage::after,.mfg-node{transition:none}}
+
+/* The production story: cool steel paper below the existing, untouched hero. */
+body{--paper:#e6edf1;--ink:#172c36;--steel-edge:#bacbd4;--steel-active:#176c62;background:var(--paper)}
+.mfg-wrap{position:relative}
+.mfg-route{border-color:#adbec8;background:#e6edf1}
+.mfg-route-label{color:#264e5a}
+.mfg-route li:not(:last-child)::after{background:#acc7cd}
+.mfg-route a:hover,.mfg-route a[aria-current=step]{background:#d6e5e9}
+.mfg-timeline{border-color:var(--steel-edge)}
+.mfg-stage section{border-color:var(--steel-edge)}
+.mfg-stage-copy,.mfg-stage figure{background:#f6f9fb;border:1px solid #cad8df;border-radius:14px;overflow:hidden}
+.mfg-stage-copy{padding:clamp(16px,2.6vw,32px)}
+.mfg-stage section:not(:has(figure)) .mfg-stage-copy{max-width:760px}
+.mfg-stage figure img{border-radius:0}
+.mfg-stage figcaption{padding:10px 14px;color:#344f5b}
+.mfg-stage h2{color:#142c36}
+.mfg-stage .mfg-handoff{border-top-color:#c9d8dc}
+.mfg-stage::before{background:#9ab5c0}

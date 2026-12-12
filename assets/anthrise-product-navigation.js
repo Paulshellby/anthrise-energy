@@ -6,7 +6,7 @@
  const nativeShell=!!(catalogueSource&&$('#products .hero')&&$('#solution-scenes'));
  const ids=['storage','inverters','batteries','portable'];
  const letters=['en','zh','es','ru'];
- const language=()=>{const l=(window.ANTHRISE_I18N?.language||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
+ const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
  const tx=(a)=>a[letters.indexOf(language())]||a[0];
  const copy=(en,zh,es,ru)=>[en,zh,es,ru];
  const title=[
@@ -76,7 +76,7 @@
   const info=document.createElement('div');info.className='ac-local-detail-info';info.append(head,specs,link,help);
   d.replaceChildren(close,img,info);
   const startImage=$('img',source);
-  const clear=()=>{startImage.style.removeProperty('view-transition-name');img.style.removeProperty('view-transition-name');};
+  const clear=()=>{startImage?.style.removeProperty('view-transition-name');img.style.removeProperty('view-transition-name');};
   let activeTransition=null;
   d.oncancel=()=>{activeTransition?.skipTransition();};
   d.onclose=()=>{activeTransition?.skipTransition();clear();source.focus({preventScroll:true});};
@@ -207,34 +207,144 @@
   copy('Store daytime solar generation for evening use and backup.','把白天产生的光伏电留到晚上或停电时使用。','Almacene la generación solar del día para usarla por la noche o como respaldo.','Сохраняйте дневную солнечную энергию для вечера и резервного питания.'),
   copy('Size storage around your site’s loads and operating hours.','按现场负载和运营时段配置储能。','Dimensione el almacenamiento según las cargas y horarios de su instalación.','Подбирайте накопитель по нагрузке и режиму работы объекта.'),
   copy('Plan battery capacity around daily demand and reserve time.','按日用电量与备用时长配置电池。','Calcule la capacidad según el consumo diario y la autonomía requerida.','Рассчитайте ёмкость по суточному потреблению и времени автономии.'),
-  copy('Match solar lighting to sunlight, mounting height and runtime.','按日照、安装高度和照明时长选择太阳能灯具。','Elija la iluminación solar según la insolación, la altura de montaje y la autonomía.','Выбирайте солнечные светильники по освещённости, высоте монтажа и времени работы.')
+  copy('Light paths, courtyards and entrances. Choose solar, wired or backup lighting to suit the site.','为步道、庭院与出入口选配照明，按现场条件选择太阳能、布线或备用照明。','Ilumine senderos, patios y accesos con sistemas solares, cableados o de respaldo según el lugar.','Освещение дорожек, дворов и входов: солнечное, проводное или резервное, по условиям объекта.')
  ];
- const points=[
+ const homePoints=[
   {at:'pv',label:copy('Rooftop solar','屋顶光伏','Solar en el tejado','Солнечные панели'),note:copy('Generates electricity during daylight.','白天发电，为负载供电或给电池充电。','Genera electricidad durante el día.','Вырабатывают электроэнергию днём.')},
   {at:'inv',label:copy('Hybrid inverter','混合逆变器','Inversor híbrido','Гибридный инвертор'),note:copy('Manages the flow of power between solar, the battery and household loads.','协调光伏、电池和家庭负载之间的供电。','Gestiona el flujo de energía entre la solar, la batería y las cargas domésticas.','Управляет потоком энергии между панелями, батареей и нагрузками.')},
   {at:'bat',label:copy('16.08 kWh home battery','16.08 kWh 家储电池','Batería residencial de 16,08 kWh','Домашняя батарея 16,08 кВт·ч'),note:copy('Stores energy for evenings and backup. AE-LV16314-F is a model to explore.','储存电能，供夜间及备电使用。相关型号 AE-LV16314-F。','Almacena energía para la noche y el respaldo. Consulte el modelo AE-LV16314-F.','Запас энергии для вечера и резервного питания. Модель AE-LV16314-F.')}
  ];
+ const sceneWords={
+  recommended:copy('Recommended solutions','推荐解决方案','Soluciones recomendadas','Рекомендуемые решения'),
+  discuss:copy('Discuss your solution','讨论你的解决方案','Hablemos de su solución','Обсудить ваше решение'),
+  display:copy('Illustrative scene','应用场景示意','Escena ilustrativa','Иллюстрация применения'),
+  close:copy('Close','关闭','Cerrar','Закрыть'),
+  model:copy('View a related model','查看相关型号','Ver un modelo relacionado','Посмотреть связанную модель'),
+  concept:copy('Select a starting point, then size it to your site.','先选一个方向，再按现场需求配置。','Elija un punto de partida y adáptelo a su proyecto.','Выберите исходный вариант и адаптируйте его к объекту.'),
+  use:copy('Discuss this option','咨询这个方案','Consultar esta opción','Обсудить этот вариант')
+ };
+ const hotspot=(x,y,align,label,note,model)=>({x,y,align,label,note,model});
+ const scenesPoints=[
+  homePoints.map((p,i)=>({...p,model:['','solvia-6','ess16'][i]})),
+  [
+   hotspot(.40,.23,'left',copy('Rooftop PV','仓库屋顶光伏','FV en cubierta','Панели на крыше'),copy('On-site generation can cover daytime demand; confirm usable roof area and the load curve.','为白天负载供电；先核对可用屋顶面积与负载曲线。','Cubre demanda diurna; revise la superficie disponible y el perfil de carga.','Покрывает дневную нагрузку; уточните площадь крыши и график потребления.')),
+   hotspot(.63,.52,'left',copy('C&I storage cabinet','工商业储能柜','Armario de almacenamiento','Шкаф накопления'),copy('Size power and capacity around peak loads, reserve time and site constraints.','按峰值负载、备用时长、场地限制确定功率与容量。','Dimensione potencia y capacidad según picos, autonomía y espacio.','Подберите мощность и ёмкость по пикам, автономности и месту.'),'anthrise-125kw-261kwh'),
+   hotspot(.86,.48,'right',copy('Site distribution','配电与关键负载','Distribución y cargas','Распределение и нагрузки'),copy('Identify essential circuits and grid connection constraints before choosing the operating mode.','先划定关键回路与并网条件，再决定运行方式。','Identifique circuitos críticos y requisitos de conexión antes de elegir el modo.','Сначала определите критические цепи и условия подключения к сети.'))
+  ],
+  [
+   hotspot(.50,.508,'left',copy('Solar input','离网光伏输入','Entrada solar','Солнечный ввод'),copy('Use the site’s sunlight and seasonal demand when estimating generation.','按当地日照与季节负载估算发电量。','Estime la generación según el sol y la demanda estacional.','Оцените выработку по инсоляции и сезонной нагрузке.')),
+   hotspot(.80,.65,'right',copy('Battery and conversion','储能与逆变','Baterías y conversión','Батареи и преобразование'),copy('Size the battery for daily energy and days of autonomy, then check surge loads and inverter compatibility.','按日耗电及备用天数配置电池，再核对启动峰值与逆变器兼容性。','Calcule batería según consumo y días de autonomía; revise picos y compatibilidad.','Рассчитайте батарею по расходу и дням автономности; проверьте пуски и совместимость.')),
+   hotspot(.41,.595,'left',copy('Remote loads','现场用电负载','Cargas del sitio','Потребители объекта'),copy('Separate essentials from flexible loads such as pumps and tools.','区分必须持续供电的设备与可错峰使用的水泵、工具。','Separe las cargas críticas de las flexibles, como bombas y herramientas.','Отделите критические нагрузки от гибких, например насосов и инструментов.'))
+  ],
+  [
+   hotspot(.20,.69,'left',copy('Garden and path','庭院与步道','Jardín y sendero','Сад и дорожки'),copy('Use stake lights or low bollards for comfortable wayfinding. Choose solar for sunny areas or wired power for shade and dependable timing.','用地插灯或低位庭院灯引导动线；日照好可选太阳能，遮阴或需定时长亮时考虑布线。','Use estacas o balizas bajas; solar con sol directo o cableado en sombra.','Подойдут грунтовые светильники или болларды; в тени лучше проводное питание.')),
+   hotspot(.51,.320,'left',copy('Area and perimeter','区域与外围','Áreas y perímetro','Площадки и периметр'),copy('Integrated fixtures suit simple mounting. Split fixtures place the separate panel where it receives sun.','一体式便于安装；分体式可把独立光伏板装到更有日照的位置。','La luminaria integrada simplifica el montaje; el panel separado aprovecha mejor el sol.','Моноблок проще в монтаже; отдельную панель можно разместить на солнце.')),
+   hotspot(.73,.282,'right',copy('Entrance and backup','出入口与备用照明','Acceso y respaldo','Вход и резерв'),copy('Plan battery-backed entrance lighting around the required runtime. Any regulated egress installation needs local compliance review.','按所需备用时长选配出入口照明；涉及法定疏散照明的项目按当地规范另行选型。','Planifique autonomía; revise la normativa local si se trata de evacuación.','Подберите время резерва; эвакуационное освещение требует проверки местных норм.'))
+  ]
+ ];
+ const plans=[
+  [
+   [copy('Essential-load backup','关键回路备电','Respaldo esencial','Резерв важных цепей'),copy('Prioritize essential circuits; a 5.12 kWh module is a starting point, not a runtime promise.','先划定关键回路；5.12 kWh 可作为选型起点，实际时长按负载计算。','Priorice circuitos esenciales; 5,12 kWh es un punto de partida, no una autonomía garantizada.','Начните с важных цепей; 5,12 кВт·ч — ориентир, не гарантия автономности.'),'ess10'],
+   [copy('Solar self-consumption','光伏自发自用','Autoconsumo solar','Самопотребление'),copy('Use a hybrid inverter and storage to shift daytime solar to evening use.','用混合逆变器搭配电池，把白天的光伏电留到晚上。','Combine inversor híbrido y batería para aprovechar por la noche la energía del día.','Гибридный инвертор и батарея переносят дневную выработку на вечер.'),'ess16'],
+   [copy('Longer backup','更长备电','Respaldo prolongado','Длительный резерв'),copy('Plan capacity and power for the actual load and permitted system expansion.','按实际负载和系统可扩容范围配置功率与容量。','Defina potencia y capacidad según cargas y ampliación permitida.','Рассчитайте мощность и ёмкость с учётом нагрузки и расширения.'),'home32']
+  ],[
+   [copy('Peak-demand management','削峰与需量管理','Gestión de picos','Снижение пиков'),copy('Compare the site’s load curve and tariff before sizing the cabinet.','先对照负载曲线和电价机制，再定柜体容量。','Revise el perfil de carga y la tarifa antes de dimensionar.','До подбора шкафа изучите график нагрузки и тариф.'),'anthrise-125kw-261kwh'],
+   [copy('PV self-consumption','提高光伏自用率','Autoconsumo FV','Самопотребление ФЭМ'),copy('Store daytime surplus for later shifts instead of assuming all generation is consumed on-site.','把光伏余电留给后续班次，按实际用电曲线匹配。','Guarde excedentes para turnos posteriores.','Сохраняйте избыток выработки для следующих смен.'),'anthrise-50kw-112kwh'],
+   [copy('Priority loads and backup','关键负载与备用供电','Cargas prioritarias y respaldo','Приоритетные нагрузки'),copy('Confirm essential loads and transfer requirements before specifying backup.','先明确必须保电的设备和切换要求，再做配置。','Confirme cargas esenciales y requisitos de transferencia.','Уточните важные нагрузки и требования к переключению.'),'anthrise-30kw-60kwh']
+  ],[
+   [copy('Independent site power','独立站点供电','Energía autónoma','Независимое питание'),copy('Size PV, storage and conversion for a remote building with limited or no grid access.','为无电网或接入受限的建筑配置光伏、储能与逆变。','Dimensione FV, batería y conversión para sitios sin red fiable.','Подберите панели, батарею и инвертор для объекта без надёжной сети.')],
+   [copy('Hybrid backup','离网混合备电','Respaldo híbrido','Гибридный резерв'),copy('Consider solar and battery with an additional supply where long outages or low sunlight are expected.','在长期停电或日照不足的地方，可评估储能加额外电源。','Evalúe una fuente adicional si hay cortes largos o poca insolación.','При долгих отключениях или малом солнце оцените дополнительный источник.')],
+   [copy('Portable and mobile power','便携与移动供电','Energía portátil y móvil','Портативное питание'),copy('For temporary loads, RVs and field tools, compare power, energy and available charging sources.','临时作业、房车和工具供电，按输出功率、容量和充电方式选型。','Para trabajo temporal y vehículos recreativos, compare potencia, capacidad y recarga.','Для временных работ и автодомов сравните мощность, ёмкость и зарядку.'),'volt-2500']
+  ],[
+   [copy('Courtyard and landscape','庭院与景观照明','Patios y paisajismo','Дворы и ландшафт'),copy('Stake lights or bollards for paths, planters and hospitality courtyards. Solar or low-voltage wiring depends on shade and operating hours.','用地插灯或庭院灯照亮步道、花坛及酒店庭院。看遮阴和亮灯时长选太阳能或低压布线。','Estacas o balizas para senderos y patios; solar o cableado de baja tensión según sombra y horario.','Грунтовые светильники или болларды; солнечное или низковольтное питание по тени и графику.')],
+   [copy('Integrated solar lighting','一体式太阳能照明','Iluminación solar integrada','Моноблочное солнечное освещение'),copy('A compact choice for sunny courtyards, entrances and short private paths.','适合日照充足、希望少布线的小庭院、入口和短步道。','Opción compacta para patios soleados, accesos y senderos cortos.','Компактный вариант для солнечных дворов, входов и коротких дорожек.')],
+   [copy('Split solar area lighting','分体式太阳能区域照明','Iluminación solar con panel separado','Раздельное солнечное освещение'),copy('Place the panel and lamp independently for yards, access routes and site perimeters.','灯头与光伏板分开安装，适合场院、通道及场地外围。','Instale panel y luminaria por separado en patios, accesos y perímetros.','Разместите панель и светильник отдельно на территории, въезде и периметре.')],
+   [copy('Entrance and standby lighting','出入口与备用照明','Acceso e iluminación de respaldo','Входы и резервное освещение'),copy('Consider wired fixtures or battery-backed options. Define required runtime and check local rules for regulated emergency use.','可选布线或电池备用方式；先定亮灯时长，应急疏散用途另按当地规则选型。','Considere sistema cableado o batería; confirme autonomía y normativa de emergencia.','Рассмотрите проводной вариант или резервную батарею; уточните автономность и требования норм.')]
+  ]
+ ];
  let currentPoint=-1;
+ function modelLink(id){
+  const item=allItems.find(p=>p.id===id);if(!item)return null;
+  const a=document.createElement('a');a.href=modelHref({},item);a.textContent=tx(sceneWords.model)+' ↗';
+  if(manualPreview)a.onclick=event=>{if(plainClick(event)){event.preventDefault();openLocalDetail(item,a)}};
+  return a;
+ }
+ function inquiryLink(option, title){
+  const a=document.createElement('a');a.href='#contact';a.textContent=tx(sceneWords.use)+' ↗';
+  a.onclick=()=>{
+   const d=$('#ac-plan-dialog');if(d?.open)d.close();
+   const area=$('#contact textarea');
+   if(area&&!area.value.trim()){
+    area.value=title+' · '+option+'\n';area.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+   const select=$('#contact select'),active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
+   if(select&&active>=0&&active<select.options.length)select.selectedIndex=active;
+  };
+  return a;
+ }
  function renderPoints(){
   const layout=$('.solutionLayout');if(!layout)return;
+  const active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  if(active<0)return;
+  const key=language()+':'+active;
   const box=$('#ac-scene-points',layout)||document.createElement('div');
   if(!box.id){box.id='ac-scene-points';box.dataset.noTranslate='';layout.append(box);}
-  if(box.dataset.locale===language())return;box.dataset.locale=language();currentPoint=-1;box.replaceChildren();
+  if(box.dataset.key===key)return;
+  box.dataset.key=key;currentPoint=-1;box.replaceChildren();
   const details=document.createElement('div');details.className='ac-hot-detail';details.id='ac-hot-detail';details.setAttribute('role','region');details.hidden=true;
-  const controls=points.map((p,i)=>{
-   const b=document.createElement('button');b.className='ac-hot ac-hot-'+p.at;b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ac-hot-detail');
+  const pts=scenesPoints[active];
+  const controls=pts.map((p,i)=>{
+   const b=document.createElement('button');b.className='ac-hot'+(p.at?' ac-hot-'+p.at:' ac-hot-anchored');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ac-hot-detail');
+   if(p.x){b.dataset.x=p.x;b.dataset.y=p.y;b.dataset.align=p.align;}
    b.innerHTML='<span class="ac-plus" aria-hidden="true">+</span><span class="ac-hot-label"></span>';putText($('.ac-hot-label',b),tx(p.label));
    b.addEventListener('click',()=>pick(currentPoint===i?-1:i));box.append(b);return b;
   });
-  function pick(i,refocus=false){const previous=currentPoint;currentPoint=i;controls.forEach((b,n)=>b.setAttribute('aria-expanded',String(i===n)));details.hidden=i<0;
+  function pick(i,refocus=false){
+   const previous=currentPoint;currentPoint=i;controls.forEach((b,n)=>b.setAttribute('aria-expanded',String(i===n)));details.hidden=i<0;
    if(i<0){if(refocus)controls[previous]?.focus();return;}
-   const p=points[i], h=document.createElement('strong'), para=document.createElement('p'), close=document.createElement('button');
-   h.textContent=tx(p.label);para.textContent=tx(p.note);close.type='button';close.className='ac-hot-close';close.textContent='×';close.setAttribute('aria-label',tx(copy('Close','关闭','Cerrar','Закрыть')));close.onclick=()=>pick(-1,true);
+   const p=pts[i], h=document.createElement('strong'), para=document.createElement('p'), close=document.createElement('button');
+   h.textContent=tx(p.label);para.textContent=tx(p.note);close.type='button';close.className='ac-hot-close';close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>pick(-1,true);
    details.replaceChildren(close,h,para);details.setAttribute('aria-label',tx(p.label));
-   if(i>0){const a=document.createElement('a');a.href=modelHref({}, {id:i===1?'solvia-6':'ess16'});a.textContent=tx(i===1?copy('Explore a hybrid inverter model','查看混合逆变器型号','Ver un inversor híbrido','Модель инвертора'):copy('View AE-LV16314-F','查看 AE-LV16314-F','Ver AE-LV16314-F','Модель AE-LV16314-F'))+' ↗';details.append(a);}animate(details);
+   const a=p.model&&modelLink(p.model);if(a)details.append(a);animate(details);
   }
-  box.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentPoint>=0)pick(-1,true);});
-  box.append(details);
+  box.onkeydown=e=>{if(e.key==='Escape'&&currentPoint>=0){e.stopPropagation();pick(-1,true);}};
+  box.append(details);positionPoints();
+  renderRecommendations(active);
+ }
+ function positionPoints(){
+  const layout=$('.solutionLayout');if(!layout?.clientWidth)return;
+  const w=layout.clientWidth,h=layout.clientHeight,scale=Math.max(w/16,h/9),rw=16*scale,rh=9*scale;
+  $$('.ac-hot-anchored',layout).forEach(b=>{
+    const x=(w-rw)*.5+Number(b.dataset.x)*rw,y=(h-rh)*.5+Number(b.dataset.y)*rh;
+    b.style.setProperty('--point-x',Math.max(35,Math.min(w-35,x))+'px');
+    b.style.setProperty('--point-y',Math.max(150,Math.min(h-95,y))+'px');
+  });
+ }
+ function renderRecommendations(active){
+  const actions=$('.sceneActions');if(!actions)return;
+  let button=$('#ac-plan-open');
+  if(!button){button=document.createElement('button');button.id='ac-plan-open';button.type='button';button.setAttribute('aria-haspopup','dialog');actions.prepend(button);}
+  button.textContent=tx(sceneWords.recommended)+' ↗';
+  button.onclick=()=>openPlans(active);
+  let label=$('#ac-scene-label');
+  if(!label){label=document.createElement('span');label.id='ac-scene-label';label.dataset.noTranslate='';$('.solutionLayout').append(label);}
+  label.hidden=active===0||active===2;
+  putText(label,tx(sceneWords.display));
+ }
+ function openPlans(active){
+  const d=$('#ac-plan-dialog')||document.createElement('dialog');
+  if(!d.id){d.id='ac-plan-dialog';d.dataset.noTranslate='';d.setAttribute('aria-labelledby','ac-plan-title');document.body.append(d);}
+  const main=document.createElement('div'),body=document.createElement('div'),title=document.createElement('h2'),intro=document.createElement('p'),close=document.createElement('button');
+  const section=$('.sceneNav button[aria-pressed=true]').textContent;
+  title.textContent=section+' · '+tx(sceneWords.recommended);title.id='ac-plan-title';intro.textContent=tx(sceneWords.concept);
+  close.type='button';close.className='ac-plan-close';close.autofocus=true;close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>d.close();
+  for(const [name,copyText,model] of plans[active]){
+   const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),links=document.createElement('div');
+   h.textContent=tx(name);p.textContent=tx(copyText);
+   const related=model&&modelLink(model);if(related)links.append(related);
+   links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
+  }
+  main.className='ac-plan-content';body.className='ac-plan-grid';main.append(title,intro,body);d.replaceChildren(close,main);d.showModal();
  }
  function updateCopy(){
   if(!nativeShell)return;
@@ -247,11 +357,39 @@
   const homeKicker=$('#home .homeScene .homeProductStatus--ci');
   if(homeKicker)putText(homeKicker,tx(copy('Commercial energy storage','工商业储能','Almacenamiento comercial','Коммерческое накопление энергии')));
   const text=$('.sceneText p'), active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');if(active>=0)putText(text,tx(useCases[active]));
+  const light=tx(copy('Lighting solutions','照明解决方案','Soluciones de iluminación','Световые решения'));
+  putText($('.sceneNav button:last-child span'),light);
+  if(active===3){
+   putText($('.sceneText h1'),light);
+   const rows=$$('.sceneText dd');
+   putText(rows[0],tx(copy('Courtyards · Paths · Entrances','庭院 · 步道 · 出入口','Patios · Senderos · Accesos','Дворы · Дорожки · Входы')));
+   putText(rows[1],tx(copy('Solar · Wired · Battery backup','太阳能 · 布线 · 电池备用','Solar · Cableada · Con respaldo','Солнечное · Проводное · Резервное')));
+   putText(rows[2],tx(copy('Plan mounting, coverage and runtime','按安装条件、照度范围和时长选型','Planifique el montaje, la cobertura y la autonomía','Учитывайте установку, зону освещения и автономность')));
+  }
+  putText($('.sceneInquiry'),tx(sceneWords.discuss)+' ↗');
+  putText($('#contact select[name=topic] option:nth-child(4)'),light);
   const related=$('.sceneProducts');
   if(related){related.dataset.acFamily='storage';related.dataset.acSub=active===0?'residential':active===1?'commercial':'';putLink(related,href('storage',related.dataset.acSub));}
   putText($('#contact form button'),tx(copy('Open email draft','打开邮件草稿','Abrir borrador de correo','Открыть черновик письма'))+' ↗');
   putText($('#contact .contactIntro p'),tx(copy('Tell our Shenzhen sales team what you need to power, or ask about a specific model.','告诉我们需要供电的设备，或咨询你关注的型号。','Cuéntenos qué necesita alimentar o consulte un modelo con nuestro equipo comercial en Shenzhen.','Расскажите нашей команде в Шэньчжэне о нагрузках или уточните конкретную модель.')));
   const resource=$('.siteResources a[href="#solar"],.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
+ }
+ function stableScenes(){
+  const stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
+  if(!stage||layers.length!==4||typeof window.showSolution!=='function')return;
+  // Explicit tabs keep the current scene stable while a visitor reads, scrolls or opens a hotspot.
+  const choose=(index,reset=false)=>{
+   const i=Math.max(0,Math.min(layers.length-1,Number(index)||0));
+   window.showSolution(i);
+   layers.forEach((layer,n)=>{layer.dataset.layer=n===i?'base':'';});
+   stage.removeAttribute('data-expanding');
+   if(reset)scrollTo({top:0,behavior:'instant'});
+   refresh();
+  };
+  window.renderSolution=()=>{};
+  window.seekSolution=choose;
+  stage.classList.add('ac-explicit-scenes');
+  choose(Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true')));
  }
  let queued=false;
  function refresh(){installMenu();renderCatalogue();renderPoints();updateCopy();updateNav();}
@@ -285,6 +423,7 @@
  function start(){
   if(mounted)return;mounted=true;
   document.documentElement.classList.add('ac-ready');
+  if(nativeShell)stableScenes();
   routeChanged();detailBack();
   if(nativeShell){
    document.addEventListener('click',e=>{
@@ -293,6 +432,7 @@
     e.preventDefault();useCategory(...info);
    },true);
    const observer=new MutationObserver(queue);
+   if(window.ResizeObserver)new ResizeObserver(positionPoints).observe($('.solutionLayout'));
    for(const target of [$('.sceneNav'),$('.sceneText'),$('.hero',$('#products')),$('#about .aboutHero')])if(target)observer.observe(target,{attributes:target===$('.sceneNav'),attributeFilter:target===$('.sceneNav')?['aria-pressed']:undefined,subtree:true,childList:true,characterData:true});
   }
   addEventListener('hashchange',routeChanged);addEventListener('popstate',routeChanged);

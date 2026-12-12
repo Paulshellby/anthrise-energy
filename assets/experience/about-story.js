@@ -20,10 +20,10 @@
       "Start globe rotation"
     ],
     "markets": [
-      "United States",
+      "North America",
       "Europe",
       "Latin America",
-      "Australia",
+      "Oceania",
       "Central Asia",
       "Southeast Asia",
       "Africa",
@@ -57,10 +57,10 @@
       "开始地球旋转"
     ],
     "markets": [
-      "美国",
+      "北美",
       "欧洲",
       "拉丁美洲",
-      "澳大利亚",
+      "大洋洲",
       "中亚",
       "东南亚",
       "非洲",
@@ -94,10 +94,10 @@
       "Iniciar la rotación del globo"
     ],
     "markets": [
-      "Estados Unidos",
+      "Norteamérica",
       "Europa",
       "América Latina",
-      "Australia",
+      "Oceanía",
       "Asia Central",
       "Sudeste Asiático",
       "África",
@@ -131,10 +131,10 @@
       "Запустить вращение глобуса"
     ],
     "markets": [
-      "США",
+      "Северная Америка",
       "Европа",
       "Латинская Америка",
-      "Австралия",
+      "Океания",
       "Центральная Азия",
       "Юго-Восточная Азия",
       "Африка",

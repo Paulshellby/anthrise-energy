@@ -94,3 +94,16 @@
  #about .aboutHero>.earth{width:min(100%,480px)!important;max-width:100%!important}
  #about .aboutHero>.aboutCopy{padding:0!important}
 }
+
+/* More room for the sphere and readable copy, without changing the owner-approved story. */
+#about .aboutHero{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(22px,3vw,57px);padding-inline:clamp(23px,4.4vw,96px)}
+#about .aboutHero>.earth{width:min(100%,800px);max-width:none}
+#about .about-story h1{font-size:clamp(37px,3.8vw,64px);max-width:14em}
+#about .about-story h2{font-size:clamp(20px,2vw,29px)}
+#about .about-story p,#about .about-story .about-lead{font-size:clamp(.99rem,1.27vw,1.15rem);line-height:1.6}
+#about .aboutHero .globe-location{font-size:clamp(.75rem,1.1vw,.93rem)}
+@media(max-width:780px){
+ #about .aboutHero{grid-template-columns:minmax(0,1fr);padding-inline:15px}
+ #about .aboutHero>.earth{width:min(100%,530px)!important}
+ #about .about-story h1{font-size:clamp(35px,8.55vw,56px)}
+}

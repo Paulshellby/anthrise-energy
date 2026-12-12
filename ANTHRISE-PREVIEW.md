@@ -19,3 +19,10 @@ Home uses its original opening again; no industrial-campus film or video asset i
 
 ## About Us globe
 The approved About text is unchanged, including the team and country figures. A full Earth sits in a separate desktop column to the right of the story, then centers above the story on phones. The site's own Earth texture is rendered in a restrained dark finish. Visitors can drag, pause rotation, or choose one region/country; selecting it stops the idle rotation and highlights the illustrative route. The globe pauses out of view and respects reduced motion. The single-file preview embeds the same Earth texture and globe code. No reference video, newsletter form or external font is used.
+
+### Solutions and manufacturing revision
+
+- Solutions are explicitly selected. Scrolling, keyboard focus and hotspots no longer change the scene. The four scenes use a short, reduced-motion-aware crossfade. Each has three interactive hotspots and a recommended-solution chooser; suggested inquiries can prefill the contact draft without sending anything.
+- The two new warehouse and courtyard images are generated application illustrations, not real customer installations. Outdoor Lighting includes landscape, integrated-solar, split-solar and standby concepts. It remains separate from Products.
+- The About globe uses Natural Earth public-domain 1:110m geographic outlines for region/country selection (illustrative geography, not customer locations), plus the existing Earth texture. The approved company copy and figures are unchanged.
+- Manufacturing's existing hero and seven stages are preserved. The lower process section uses a cool-steel background with improved card contrast. The offline HTML includes the localized manufacturing walkthrough.

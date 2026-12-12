@@ -24,7 +24,7 @@ def imgdata(im, maxsize=1800, quality=84):
  return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
 
 # Add the existing Earth texture and the updated canvas renderer to the offline HTML.
-earth=imgdata(Image.open(ROOT/'assets/experience/about-earth/earth.jpg'),1080,80)
+earth=imgdata(Image.open(ROOT/'assets/experience/about-earth/earth.jpg'),1536,76)
 globe=(ROOT/'assets/experience/network-globe.js').read_text('utf-8').replace('</script','<\\/script')
 s=re.sub(r'<script\b[^>]*\bsrc="/assets/experience/network-globe\.js[^"]*"[^>]*></script>',
  lambda _:'<script>window.ANTHRISE_ABOUT_EARTH_TEXTURE='+json.dumps(earth)+';</script><script>'+globe+'</script>', s)
@@ -57,10 +57,29 @@ s=s.replace("return url.pathname+url.search}", "return '"+SITE+"'+url.pathname+u
 s=s.replace("const url=new URL(p.href,location.href);", "const url=new URL(p.href,'"+SITE+"/');")
 css=(ROOT/'assets/anthrise-product-navigation.css').read_text('utf-8')
 js=(ROOT/'assets/anthrise-product-navigation.js').read_text('utf-8').replace('</script','<\\/script')
+for scene in ['warehouse','courtyard']:
+ src='assets/experience/solution-'+scene+'-preview.webp'
+ css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1440,79))
 marker='</head>'
 insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
 s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small><script>'+js+'</script></html>',1)
+# Show the actual manufacturing preview without taking the reviewer to production.
+manufacturing={}
+for lang in ('en','zh','es','ru'):
+ suffix='' if lang=='en' else '-'+lang
+ source=(ROOT/('manufacturing'+suffix+'.html')).read_text('utf-8')
+ source=re.search(r'<main>(.*?)</main>',source,re.S)[1]
+ source=re.sub(r'<a class="mfg-breadcrumb"[^>]*>.*?</a>','',source,flags=re.S)
+ source=re.sub(r'<div class="mfg-end">.*?</div>','',source,flags=re.S)
+ manufacturing[lang]=source
+mfg_images={im.name:imgdata(Image.open(im),760,65) for im in (ROOT/'images/manufacturing').glob('*.webp')}
+mfg_css=(ROOT/'assets/manufacturing.css').read_text('utf-8')
+mfg_css=re.sub(r'/images/manufacturing/([^"?)]+)(?:\?[^" )]*)?',lambda m:mfg_images[m[1]],mfg_css)
+mfg_js=(ROOT/'assets/manufacturing-route.js').read_text('utf-8')
+payload=json.dumps([manufacturing,mfg_images,mfg_css,mfg_js],ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+popup=(ROOT/'scripts/manufacturing-preview.js').read_text('utf-8').replace('</script','<\\/script')
+s=s.replace('</html>','<script id="ac-manufacturing-data" type="application/json">'+payload+'</script><script>'+popup+'</script></html>',1)
 args.output.write_text(s,'utf-8')
 print(args.output.name,args.output.stat().st_size,'bytes')
