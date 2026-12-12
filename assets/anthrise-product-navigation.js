@@ -370,8 +370,17 @@
   const text=$('.sceneText p'), active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');if(active>=0)putText(text,tx(useCases[active]));
   const light=tx(copy('Lighting solutions','照明解决方案','Soluciones de iluminación','Световые решения'));
   putText($('.sceneNav button:last-child span'),light);
+  if(active>=0){
+   const h=$('.sceneText h1');h.dataset.noTranslate='';
+   const en=['Home energy','Commercial storage','Off-grid power','Lighting solutions'][active];
+   const core=[copy('Home energy','家庭能源','Energía residencial','Домашняя энергетика'),
+    copy('Commercial storage','工商业储能','Almacenamiento comercial','Коммерческие накопители'),
+    copy('Off-grid power','离网供电','Energía aislada','Автономное питание'),
+    copy('Lighting solutions','照明解决方案','Soluciones de iluminación','Световые решения')];
+   const current=window.ANTHRISE_I18N?.language?.split('-')[0];
+   putText(h,current&&!letters.includes(current)?(window.ANTHRISE_I18N?.t(en)||en):tx(core[active]));
+  }
   if(active===3){
-   putText($('.sceneText h1'),light);
    const rows=$$('.sceneText dd');
    putText(rows[0],tx(copy('Courtyards · Paths · Entrances','庭院 · 步道 · 出入口','Patios · Senderos · Accesos','Дворы · Дорожки · Входы')));
    putText(rows[1],tx(copy('Solar · Wired · Battery backup','太阳能 · 布线 · 电池备用','Solar · Cableada · Con respaldo','Солнечное · Проводное · Резервное')));

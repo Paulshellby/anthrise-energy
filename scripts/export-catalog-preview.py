@@ -91,7 +91,7 @@ insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdat
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))
 css+='\n'+insight_css
 marker='</head>'
-insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}}</style>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:12px;bottom:1px;font-size:8px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
 s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+'<script>'+js+'</script>'+insight_scripts+'</html>',1)
