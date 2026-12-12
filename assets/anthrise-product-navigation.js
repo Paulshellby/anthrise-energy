@@ -31,6 +31,7 @@
  const homePath=()=>window.ANTHRISE_I18N?.home(language())||({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[language()]);
  const manualPreview=document.documentElement.hasAttribute('data-anthrise-html-preview');
  const publicURL='https://anthrise-tech.com';
+ const asset=(src)=>manualPreview&&!src.startsWith('data:')?publicURL+src:src;
  const prettyModel=(p)=>p.names?.[language()]||p.name;
  const family=(id)=>id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
  const sub=(id)=>id.startsWith('anthrise-')?'commercial':id.startsWith('ar-bs')||id.startsWith('ar-bp')?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
@@ -55,7 +56,7 @@
   const d=$('#ac-preview-detail')||document.createElement('dialog');
   if(!d.id){d.id='ac-preview-detail';d.dataset.noTranslate='';document.body.append(d);}
   const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.onclick=()=>d.close();
-  const img=new Image();img.src=publicURL+p.img;img.alt=prettyModel(p);
+  const img=new Image();img.src=asset(p.previewImg||p.img);img.alt=prettyModel(p);
   const head=document.createElement('h2');head.textContent=prettyModel(p);
   const notes=document.createElement('p');notes.textContent=p.code+(fact(p)?'  ·  '+fact(p):'');
   const link=document.createElement('a');link.href=modelHref({},p);link.target='_blank';link.rel='noopener';link.textContent='Open current product page ↗';
@@ -144,7 +145,7 @@
   const grid=document.createElement('div');grid.className='ac-grid';
   cards.forEach((x,n)=>{
    const a=document.createElement('a');a.className='ac-card';a.dataset.model=x.id;a.href=modelHref(p,x);
-   const img=new Image();img.src=(manualPreview?publicURL:'')+x.img;img.alt='';img.width=340;img.height=230;img.loading=n<4?'eager':'lazy';img.decoding='async';
+   const img=new Image();img.src=asset(x.previewImg||x.img);img.alt='';img.width=340;img.height=230;img.loading=n<4?'eager':'lazy';img.decoding='async';
    const figure=document.createElement('span');figure.className='ac-card-image';figure.append(img);
    const info=document.createElement('span');info.className='ac-card-text';
    const model=document.createElement('small');model.textContent=x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);

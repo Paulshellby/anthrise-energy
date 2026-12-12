@@ -5,7 +5,7 @@ This branch is for review, not deployment. Serve the branch root to exercise nat
     python -m pip install Pillow
     python scripts/export-catalog-preview.py ANTHRISE-Website-Preview.html
 
-Open the resulting HTML in a browser. It includes the five site sections, the product catalogue and its scene interactions. Individual catalogue dialogs show the preview model data; legacy full product pages linked externally remain the live version until deployment. Some product imagery and the globe use public ANTHRISE assets and need internet access.
+Open the resulting HTML in a browser. It includes the five site sections, the product catalogue and its scene interactions. Individual catalogue dialogs show the preview model data; legacy full product pages linked externally remain the live version until deployment. Core product thumbnails and scenario artwork are included in the HTML. The live globe and external links still require internet access.
 
 ## Review
 - Products offers four equipment families and 26 catalogue models. Storage and 12/24 V batteries have second-level filters; old #solar URLs lead to Products. Product detail links carry return filters.

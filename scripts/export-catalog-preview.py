@@ -2,6 +2,7 @@
 import argparse, base64, json, re
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import urlsplit
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,8 +17,18 @@ for src in ['assets/experience/home-copy.js','assets/experience/about-story.js']
  content=(ROOT/src).read_text('utf-8').replace('</script','<\\/script')
  s=re.sub(r'<script\b[^>]*\bsrc="/'+re.escape(src)+r'[^"]*"[^>]*></script>',lambda _:'<script>'+content+'</script>',s)
 s=re.sub(r'<script\b[^>]*\bsrc="/assets/experience/network-globe\.js[^"]*"[^>]*></script>', '<script defer src="'+SITE+'/assets/experience/network-globe.js?v=20261205-market-coverage"></script>',s)
+def imgdata(im, maxsize=1800, quality=84):
+ im=im.copy()
+ im.thumbnail((maxsize,maxsize),Image.Resampling.LANCZOS)
+ b=BytesIO();im.save(b,'webp',quality=quality,method=4)
+ return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
+
 def slim(m):
  d=json.loads(m[1])
+ for item in d['items']:
+  image=ROOT/urlsplit(item['img']).path.lstrip('/')
+  if image.is_file():
+   item['previewImg']=imgdata(Image.open(image),610,83)
  for key,url in list(d['art'].items()):
   if key=='logo' or not url.startswith('data:image/'):continue
   im=Image.open(BytesIO(base64.b64decode(url.split(',',1)[1])))
@@ -26,6 +37,14 @@ def slim(m):
   if len(b.getvalue())*4/3<len(url):d['art'][key]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode('ascii')
  return '<script id="data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 s=re.sub(r'<script id="data" type="application/json">(.*?)</script>',slim,s,flags=re.S)
+for src in ['assets/locale.css','assets/site-navigation.css','assets/experience/about-story.css']:
+ css=(ROOT/src).read_text('utf-8')
+ s=re.sub(r'<link rel="stylesheet" href="/'+re.escape(src)+r'[^"]*">',lambda _:'<style>'+css+'</style>',s)
+for src in ['assets/experience/storage-fjord.webp','assets/experience/solution-home-installed.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
+ if src.startswith('images/'):
+  s=s.replace('src="/'+src+'"','src="'+imgdata(Image.open(ROOT/src),950,84)+'"')
+ else:
+  s=s.replace('/'+src,imgdata(Image.open(ROOT/src),1616,84))
 s=re.sub(r'(\b(?:src|href)=")/(?!/)', lambda m:m[1]+SITE+'/', s)
 s=s.replace("url(/assets/", "url("+SITE+"/assets/").replace("url('/assets/", "url('"+SITE+"/assets/")
 # Existing click links can open public legacy product and support pages, but never publish the preview.
