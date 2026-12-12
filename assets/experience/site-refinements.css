@@ -83,3 +83,42 @@
  #about .aboutHero .aboutCopy {max-width:min(44rem,41vw)}
  #about .aboutHero .aboutCopy h1 {font-size:clamp(42px,4.3vw,80px)}
 }
+
+
+/* ANTHRISE Obsidian — energy catalogue colour study, opt-in by branch.
+   Keep the existing catalogue links, imagery, categories and JS behaviour. */
+#products:not([data-category="lighting"]){
+  --obsidian-base:#141b31;
+  --obsidian-ink:#141d32;
+  --obsidian-surface:#eef1f8;
+  --obsidian-mist:#d7dff2;
+  --card-ink:var(--obsidian-ink);
+  --card-surface:linear-gradient(145deg,#fafbff,#e7ebf6);
+  background:var(--obsidian-surface);
+  color:var(--obsidian-ink);
+}
+#products:not([data-category="lighting"]) .productPanorama--solar{
+  filter:brightness(.81) saturate(.75);
+}
+#products:not([data-category="lighting"]) .productPanoramas::after{
+  background:linear-gradient(90deg,#141b31e8 1%,#1e2a4c75 47%,transparent 88%),
+    radial-gradient(ellipse at 83% 42%,#5f66824d,transparent 58%);
+}
+#products:not([data-category="lighting"])>.hero{
+  color:#f6f8ff;
+  background-color:#28314b30;
+}
+#products:not([data-category="lighting"])>.hero::after{
+  background:linear-gradient(0deg,var(--obsidian-surface),transparent 13%),
+    linear-gradient(90deg,#0e172e6b,transparent 70%);
+}
+#products:not([data-category="lighting"])>.hero p{color:var(--obsidian-mist)}
+#products:not([data-category="lighting"]) .tile{
+  background:var(--card-surface);
+  color:var(--obsidian-ink);
+  border-color:#c5cce1;
+  box-shadow:0 10px 25px #17264b16;
+}
+#products:not([data-category="lighting"]) .shelf a:focus-visible{
+  outline-color:#287c81;
+}
