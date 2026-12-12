@@ -155,7 +155,7 @@
   const copy=labels[language]||labels.en.map(text);
   const path=location.pathname,hash=location.hash.slice(1);
   const section={solar:'products',lighting:'products','pack-process':'about','storage-range':'home','project-inquiry':'contact','site-contact-anchor':'contact'};
-  const current=interactive?(section[hash]||hash||'home'):
+  const current=interactive?(hash.startsWith('product/')?'products':section[hash]||hash||'home'):
    hash==='project-inquiry'?'contact':
    path.includes('products')||/^\/battery-storage-guide(?:-zh)?\.html$/.test(path)||/^\/(?:energy|lighting)(?:-zh)?\.html$/.test(path)?'products':
    path.endsWith('/solutions.html')?'solutions':(path.endsWith('/about.html')||manufacturingPath.test(path))?'about':
@@ -224,6 +224,15 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||!document.documentElement.hasAttribute('data-interactive-shell'))return;
  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css';document.head.append(link);
  for(const id of ['energy-estimate','insights-content','insights-ui','assistant']){
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js';document.head.append(script);
+ }
+})();
+
+/* Per-model previews extend the catalogue shell; published canonical detail pages are untouched. */
+(() => {
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview')||!document.documentElement.hasAttribute('data-interactive-shell'))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css';document.head.append(link);
+ for(const id of ['detail-dossiers','product-detail']){
   const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js';document.head.append(script);
  }
 })();

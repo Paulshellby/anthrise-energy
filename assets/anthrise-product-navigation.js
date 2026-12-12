@@ -47,53 +47,12 @@
   params.set('lang',language()); if(f)params.set('family',f);else params.delete('family');if(s)params.set('sub',s);else params.delete('sub');
   return (nativeShell?'':homePath())+'?'+params.toString()+'#products';
  };
- const modelHref=(page,p)=>{let x=(manualPreview?publicURL:'')+'/products/'+p.id+'-'+language()+'.html?lang='+language();if(!manualPreview&&page.f){x+='&family='+page.f+(page.s?'&sub='+page.s:'');}return x;};
+ const modelHref=(_page,p)=>'#product/'+encodeURIComponent(p.id);
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
  const facts={ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah','anthrise-30kw-60kwh':'60 kWh',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
- const PILOT_MODEL='anthrise-125kw-261kwh';
- const PORTAL_NAME='anthrise-product-image';
- const motionOkay=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const plainClick=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
- const readyImage=img=>img?.complete&&img.naturalWidth>0;
- function openLocalDetail(p,source){
-  const d=$('#ac-preview-detail')||document.createElement('dialog');
-  if(!d.id){d.id='ac-preview-detail';d.dataset.noTranslate='';document.body.append(d);}
-  const pilot=p.id===PILOT_MODEL;
-  d.classList.toggle('ac-pilot-detail',pilot);
-  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',tx(copy('Close','关闭','Cerrar','Закрыть')));close.onclick=()=>d.close();
-  const img=new Image();img.src=asset(p.previewImg||p.img);img.alt=prettyModel(p);
-  const head=document.createElement('h2');head.id='ac-local-detail-heading';head.textContent=prettyModel(p);
-  d.setAttribute('aria-labelledby',head.id);
-  const specs=document.createElement('dl');specs.className='ac-detail-specs';
-  const add=(label,value)=>{const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value; specs.append(dt,dd);};
-  add(tx(copy('Model','型号','Modelo','Модель')),p.code);
-  if(pilot){add(tx(copy('Power','功率','Potencia','Мощность')),'125 kW');add(tx(copy('Energy','能量','Energía','Энергия')),'261 kWh');}
-  else if(fact(p)){add(tx(copy('Key specifications','主要规格','Datos principales','Основные данные')),fact(p));}
-  const link=document.createElement('a');link.href=modelHref({},p);link.target='_blank';link.rel='noopener';link.textContent=tx(copy('Open current product page','打开现有产品详情','Abrir la ficha actual','Открыть страницу изделия'))+' ↗';
-  const help=document.createElement('small');help.textContent=tx(copy('This preview is not published. The link opens the current public page.','此预览未上线。链接打开目前的官网产品页。','Vista previa no publicada. El enlace abre la página pública actual.','Просмотр не опубликован. Ссылка ведёт на действующую страницу.'));
-  const info=document.createElement('div');info.className='ac-local-detail-info';info.append(head,specs,link,help);
-  d.replaceChildren(close,img,info);
-  const startImage=$('img',source);
-  const clear=()=>{startImage?.style.removeProperty('view-transition-name');img.style.removeProperty('view-transition-name');};
-  let activeTransition=null;
-  d.oncancel=()=>{activeTransition?.skipTransition();};
-  d.onclose=()=>{activeTransition?.skipTransition();clear();source.focus({preventScroll:true});};
-  function show(){if(!d.open)d.showModal();}
-  if(!pilot||!motionOkay()||typeof document.startViewTransition!=='function'||!readyImage(startImage)){show();return;}
-  startImage.style.viewTransitionName=PORTAL_NAME;
-  try{
-   const transition=document.startViewTransition(()=>{
-    startImage.style.removeProperty('view-transition-name');
-    img.style.viewTransitionName=PORTAL_NAME;
-    show();
-   });
-   activeTransition=transition;
-   transition.updateCallbackDone.catch(show);
-   transition.finished.catch(()=>{}).finally(clear);
-  }catch{clear();show();}
- }
  function putText(el,value){if(el&&el.textContent!==value){el.dataset.noTranslate='';el.textContent=value;}}
  function putLink(el,target){if(el&&el.getAttribute('href')!==target)el.setAttribute('href',target);}
  function button(s,v,active,cb){const b=document.createElement('button');b.type='button';b.className='ac-filter';b.textContent=v;b.setAttribute('aria-pressed',String(active));b.addEventListener('click',()=>cb(s));return b;}
@@ -189,20 +148,7 @@
    const model=document.createElement('small');model.textContent=x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);
    const tail=document.createElement('span');tail.className='ac-spec';tail.textContent=tx(copy('View specifications','查看规格','Ver especificaciones','Характеристики'))+' ↗';
    info.append(model,name);if(fact(x)){const f=document.createElement('small');f.className='ac-facts';f.textContent=fact(x);info.append(f);}info.append(tail);a.append(figure,info);grid.append(a);
-   if(!manualPreview)a.addEventListener('click',e=>{
-    if(!plainClick(e))return;
-    try{sessionStorage.setItem(scrollKey(p),String(window.scrollY));}catch{}
-    if(x.id!==PILOT_MODEL||!motionOkay()||!readyImage(img)||typeof img.animate!=='function')return;
-    const r=img.getBoundingClientRect();
-    if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight)return;
-    try{
-     sessionStorage.setItem('anthrise-ci261-card-handoff',JSON.stringify({ts:Date.now(),x:r.left,y:r.top,w:r.width,h:r.height,vw:innerWidth,vh:innerHeight}));
-    }catch{return;}
-    const destination=new URL(a.href);
-    destination.searchParams.set('from','catalogue');
-    a.href=destination.href;
-   });
-   if(manualPreview)a.addEventListener('click',e=>{if(!plainClick(e))return;e.preventDefault();openLocalDetail(x,a);});
+
   });
   root.append(grid);if(force)animate(grid);
  }
@@ -274,10 +220,9 @@
  function modelLink(id){
   const item=allItems.find(p=>p.id===id);if(!item)return null;
   const a=document.createElement('a');a.href=modelHref({},item);a.textContent=tx(sceneWords.model)+' ↗';
-  if(manualPreview)a.onclick=event=>{if(plainClick(event)){event.preventDefault();openLocalDetail(item,a)}};
   return a;
  }
- function inquiryLink(option, title){
+ function inquiryLink(option, title, sceneIndex){
   const a=document.createElement('a');a.href='#contact';a.textContent=tx(sceneWords.use)+' ↗';
   a.onclick=()=>{
    const d=$('#ac-plan-dialog');if(d?.open)d.close();
@@ -285,7 +230,7 @@
    if(area&&!area.value.trim()){
     area.value=title+' · '+option+'\n';area.dispatchEvent(new Event('input',{bubbles:true}));
    }
-   const select=$('#contact select'),active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
+   const select=$('#contact select'),active=sceneIndex??$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
    if(select&&active>=0&&active<select.options.length)select.selectedIndex=active;
   };
   return a;
@@ -342,18 +287,18 @@
   label.hidden=active===2;
   putText(label,tx(sceneWords.display));
  }
- function openPlans(active){
+ function openPlans(active,sceneTitle){
   const d=$('#ac-plan-dialog')||document.createElement('dialog');
   if(!d.id){d.id='ac-plan-dialog';d.dataset.noTranslate='';d.setAttribute('aria-labelledby','ac-plan-title');document.body.append(d);}
   const main=document.createElement('div'),body=document.createElement('div'),title=document.createElement('h2'),intro=document.createElement('p'),close=document.createElement('button');
-  const section=$('.sceneNav button[aria-pressed=true]').textContent;
+  const section=sceneTitle||$('.sceneNav button[aria-pressed=true]').textContent;
   title.textContent=section+' · '+tx(sceneWords.recommended);title.id='ac-plan-title';intro.textContent=tx(sceneWords.concept);
   close.type='button';close.className='ac-plan-close';close.autofocus=true;close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>d.close();
   for(const [name,copyText,model] of plans[active]){
    const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),links=document.createElement('div');
    h.textContent=tx(name);p.textContent=tx(copyText);
    const related=model&&modelLink(model);if(related)links.append(related);
-   links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
+   links.append(inquiryLink(tx(name),section,active));article.append(h,p,links);body.append(article);
   }
   main.className='ac-plan-content';body.className='ac-plan-grid';main.append(title,intro,body);d.replaceChildren(close,main);d.showModal();
  }
@@ -396,90 +341,127 @@
  }
  function stableScenes(){
   const root=$('#solution-scenes'),stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
-  if(!root||!stage||layers.length!==4||typeof window.showSolution!=='function')return;
+  if(!root||!stage||layers.length!==4)return;
   const place=['residential','commercial','offgrid','lighting'];
-  const names=()=>$$('.sceneNav button span',stage).map(x=>x.textContent);
+  const titles=[
+   copy('Home energy','家庭能源','Energía residencial','Домашняя энергетика'),
+   copy('Commercial storage','工商业储能','Almacenamiento comercial','Коммерческие накопители'),
+   copy('Off-grid power','离网供电','Energía aislada','Автономное питание'),
+   copy('Lighting solutions','照明解决方案','Soluciones de iluminación','Световые решения')
+  ];
+  const rowLabels=[copy('Application','应用','Aplicación','Применение'),copy('System','系统','Sistema','Система'),copy('Planning','规划','Diseño','Планирование')];
+  const facts=[
+   [copy('Home backup and battery storage','家庭备电与储能','Respaldo residencial y batería','Домашний резерв и накопление'),copy('Inverter · Battery storage','逆变器 · 电池储能','Inversor · Almacenamiento','Инвертор · Накопитель'),copy('Sized around loads and backup needs','按负载与备电需求选型','Según cargas y horas de respaldo','Подбор по нагрузке и времени резерва')],
+   [copy('Commercial loads and energy management','工商业负载与用能管理','Cargas comerciales y gestión de energía','Коммерческие нагрузки и управление энергией'),copy('Storage · Power conversion','储能 · 功率转换','Almacenamiento · Conversión','Накопитель · Преобразование'),copy('Review load profiles and site conditions','核对负载曲线与项目条件','Revise cargas y condiciones del sitio','Уточните нагрузки и условия объекта')],
+   [copy('Remote sites and independent power','偏远场地与独立供电','Instalaciones remotas y energía autónoma','Удалённые объекты и автономное питание'),copy('Battery bank · Off-grid loads','电池组 · 离网负载','Banco de baterías · Cargas aisladas','Батареи · Автономные нагрузки'),copy('Account for daily demand and reserve needs','核算日用电量与备用时长','Considere consumo diario y autonomía','Учтите суточное потребление и автономность')],
+   [copy('Courtyards · Paths · Entrances','庭院 · 步道 · 出入口','Patios · Senderos · Accesos','Дворы · Дорожки · Входы'),copy('Solar · Wired · Battery backup','太阳能 · 布线 · 电池备用','Solar · Cableada · Con respaldo','Солнечное · Проводное · Резервное'),copy('Plan mounting, coverage and runtime','按安装条件、照度范围和时长选型','Planifique el montaje, la cobertura y la autonomía','Учитывайте монтаж, зону освещения и автономность')]
+  ];
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const range=document.createElement('div');range.className='ac-walk-runway';range.setAttribute('aria-hidden','true');
-  stage.after(range);root.classList.add('ac-walk');stage.classList.add('ac-explicit-scenes');
-  const controls=document.createElement('div');controls.className='ac-walk-controls';controls.dataset.noTranslate='';
-  const next=document.createElement('button');next.type='button';next.className='ac-walk-next';
-  const meter=document.createElement('span');meter.className='ac-walk-meter';meter.ariaHidden='true';
-  const prev=document.createElement('button');prev.type='button';prev.className='ac-walk-prev';
-  controls.append(meter,prev,next);$('.solutionLayout',stage).append(controls);
-  let active=-1,target=-1,frame=0,position=0,step=1,overflow=0,lastStep=0;
-  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
-  const ease=v=>{const t=clamp(v,0,1);return t*t*(3-2*t)};
-  function label(){
-   if(active<0)return;
-   putText(meter,'0'+(active+1)+' / 04');
-   const set=names();
-   const prefix=tx(copy('Walk into','走进','Entrar en','Перейти к'));
-   putText(next,active===3?tx(copy('Back to first scene','返回第一个场景','Volver a la primera escena','В начало маршрута'))+' ↖':prefix+' '+(set[active+1]||'')+' ↓');
-   putText(prev,tx(copy('Previous','上一站','Anterior','Назад'))+' ↑');prev.hidden=active===0;
-  }
-  function setActive(i){
-   if(i===active){label();return;}
-   active=i;stage.dataset.acScene=place[i];window.showSolution(i);refresh();label();
-  }
-  function metrics(){
+  const walks=document.createElement('div');walks.className='ac-solution-walk';walks.dataset.noTranslate='';
+  root.classList.add('ac-location-walk');
+  stage.hidden=true;stage.inert=true;root.append(walks);
+  const chapters=[];
+  let lastLanguage, observer, current=0;
+  const heading=index=>tx(titles[index]);
+  const go=(index,immediate=false,focus=false)=>{
    if(root.hidden)return;
-   const w=stage.clientWidth;
-   step=Math.max(w<=780?490:380,innerHeight*(w<=780?.75:.71));
-   const difference=Math.max(0,stage.offsetHeight-innerHeight);
-   overflow=w<=780?difference:0;
-   root.style.setProperty('--walk-tail',Math.ceil(3*step)+'px');
-   stage.style.setProperty('--walk-top',-overflow+'px');
-  }
-  function render(){
-   frame=0;if(root.hidden)return;
-   const travel=-root.getBoundingClientRect().top;
-   const p=clamp((travel-overflow)/step,0,3);
-   const from=Math.floor(p),to=Math.min(3,from+1);
-   const mix=ease((p-from-.20)/.62);
-   const scene=Math.min(3,Math.floor(p+.49));
-   setActive(scene);
-   const moving=target>=0?false:mix>.45&&mix<.54&&from!==to;
-   if(moving&&!stage.contains(document.activeElement))stage.classList.add('ac-walk-crossing');else stage.classList.remove('ac-walk-crossing');
-   if(p===position&&lastStep===step&&target<0)return;
-   position=p;lastStep=step;
-   for(let j=0;j<layers.length;j++){
-    const l=layers[j];l.dataset.layer='';
-    const incoming=j===to&&to!==from;
-    let opacity=j===from?1:incoming?mix:0, z=incoming?2:j===from?1:0;
-    if(reduced.matches){opacity=j===scene?1:0;z=j===scene?1:0;}
-    const push=reduced.matches?0:j===from&&from!==to?mix*.085:incoming?(1-mix)*.055:0;
-    const offset=reduced.matches?0:incoming?(1-mix)*3:j===from&&from!==to?-mix*2.5:0;
-    l.style.setProperty('--walk-alpha',String(opacity));l.style.setProperty('--walk-layer',String(z));
-    l.style.setProperty('--walk-scale',String(1+push));l.style.setProperty('--walk-shift',offset+'%');
-   }
-   if(target>=0&&Math.abs(p-target)<.025){target=-1;}
-  }
-  const ask=()=>{if(!frame&&!root.hidden)frame=requestAnimationFrame(render)};
-  const choose=(value,immediate=false)=>{
-   if(root.hidden)return;
-   metrics();const j=clamp(Number(value)||0,0,3);target=j;
-   const top=root.getBoundingClientRect().top+scrollY;
-   const y=immediate&&j===0?0:top+j*step+(j>0?overflow:0);
-   if(immediate||reduced.matches)setActive(j);window.scrollTo({top:y,behavior:immediate||reduced.matches?'instant':'smooth'});ask();
+   const chapter=chapters[Math.max(0,Math.min(3,Number(index)||0))];
+   if(!chapter)return;
+   current=chapters.indexOf(chapter);
+   if(focus)chapter.querySelector('.ac-stop-title')?.focus({preventScroll:true});
+   chapter.scrollIntoView({behavior:immediate||reduced.matches?'instant':'smooth',block:'start'});
   };
-  // Native tab handlers call seekSolution. Both scrolling and buttons drive the same persistent stage.
-  next.addEventListener('click',()=>choose((active+1)%4));
-  prev.addEventListener('click',()=>choose(Math.max(0,active-1)));
-  for(const type of ['wheel','touchstart','keydown'])addEventListener(type,e=>{
-   if(type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))return;
-   if(target>=0&&!root.hidden){target=-1;ask();}
-  },{passive:true});
-  window.renderSolution=ask;window.seekSolution=choose;
-  const reset=()=>{if(root.hidden)return;metrics();ask()};
-  addEventListener('resize',reset);addEventListener('anthrise:language-ready',()=>requestAnimationFrame(()=>{label();reset()}));
-  new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['hidden']});
-  if(window.ResizeObserver)new ResizeObserver(reset).observe(stage);
-  setActive(Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true')));
-  reset();
+  function branch(a,index){
+   a.href='#walk-'+place[index];
+   a.onclick=e=>{if(plainClick(e)){e.preventDefault();go(index,false,true);}};
+   return a;
+  }
+  function hotspotUI(index,id){
+   const box=document.createElement('div');box.className='ac-stop-points';
+   const info=document.createElement('div');info.id=id+'-hotspot';info.className='ac-hot-detail ac-stop-point-detail';info.hidden=true;
+   info.setAttribute('role','region');
+   let selected=-1;
+   const controls=scenesPoints[index].map((point,n)=>{
+    const b=document.createElement('button');b.className='ac-hot ac-stop-pin';b.type='button';
+    b.style.setProperty('--point-x',Number(point.x??[.23,.56,.78][n])*100+'%');
+    b.style.setProperty('--point-y',Number(point.y??[.31,.42,.35][n])*100+'%');
+    b.dataset.align=point.align||'left';
+    b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',info.id);
+    const marker=document.createElement('span'),title=document.createElement('span');
+    marker.textContent='+';marker.className='ac-plus';marker.ariaHidden='true';title.textContent=tx(point.label);title.className='ac-hot-label';
+    b.append(marker,title);
+    b.onclick=()=>select(selected===n?-1:n);
+    box.append(b);return b;
+   });
+   function select(i,returnFocus=false){
+    const prev=selected;selected=i;
+    controls.forEach((control,n)=>control.setAttribute('aria-expanded',String(n===i)));
+    info.hidden=i<0;
+    if(i<0){if(returnFocus)controls[prev]?.focus();return;}
+    const point=scenesPoints[index][i],title=document.createElement('strong'),note=document.createElement('p'),close=document.createElement('button');
+    title.textContent=tx(point.label);note.textContent=tx(point.note);close.type='button';close.className='ac-hot-close';close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>select(-1,true);
+    info.replaceChildren(close,title,note);info.setAttribute('aria-label',title.textContent);
+    const a=point.model&&modelLink(point.model);if(a)info.append(a);
+   }
+   box.onkeydown=e=>{if(e.key==='Escape'&&selected>=0){e.stopPropagation();select(-1,true);}};
+   box.append(info);return box;
+  }
+  function paint(){
+   if(lastLanguage===language())return;
+   lastLanguage=language();observer?.disconnect();chapters.length=0;walks.replaceChildren();
+   titles.forEach((_,i)=>{
+    const id='walk-'+place[i],next=(i+1)%4;
+    const chapter=document.createElement('section');chapter.id=id;chapter.className='ac-solution-stop';chapter.dataset.scene=place[i];chapter.setAttribute('aria-labelledby',id+'-title');
+    const sky=document.createElement('div');sky.className='ac-stop-sky';sky.ariaHidden='true';
+    const image=document.createElement('div');image.className='ac-stop-photo';
+    if(i===2)image.style.backgroundImage=layers[i].style.backgroundImage;
+    sky.append(image);
+    const sceneNav=document.createElement('nav');sceneNav.className='ac-stop-menu';sceneNav.setAttribute('aria-label',tx(copy('Application scenes','应用场景','Escenas de aplicación','Сценарии применения')));
+    titles.forEach((_,j)=>{
+     const a=branch(document.createElement('a'),j);
+     a.textContent=heading(j);if(i===j)a.setAttribute('aria-current','location');sceneNav.append(a);
+    });
+    const content=document.createElement('div');content.className='ac-stop-copy';
+    const title=document.createElement(i===0?'h1':'h2'),desc=document.createElement('p'),rows=document.createElement('dl');
+    title.id=id+'-title';title.tabIndex=-1;title.className='ac-stop-title';title.textContent=heading(i);desc.textContent=tx(useCases[i]);
+    facts[i].forEach((line,j)=>{const term=document.createElement('dt'),definition=document.createElement('dd');term.textContent=tx(rowLabels[j]);definition.textContent=tx(line);rows.append(term,definition);});
+    const actions=document.createElement('div');actions.className='sceneActions';
+    const plan=document.createElement('button');plan.type='button';plan.className='ac-stop-plan';plan.setAttribute('aria-haspopup','dialog');plan.textContent=tx(sceneWords.recommended)+' ↗';plan.onclick=()=>openPlans(i,heading(i));
+    const inquiry=document.createElement('a');inquiry.href='#contact';inquiry.textContent=tx(sceneWords.discuss)+' ↗';inquiry.onclick=()=>{const field=$('#contact select');if(field&&field.options[i])field.selectedIndex=i;};
+    const advisor=document.createElement('button');advisor.type='button';advisor.textContent=tx(copy('Energy advisor','能源选型助手','Asesor energético','Помощник по подбору'));
+    advisor.onclick=()=>window.ANTHRISE_openAdvisor?.('calc',[0,4,2,5][i]);
+    actions.append(plan,inquiry,advisor);
+    if(i!==3){const related=document.createElement('a');related.className='sceneProducts';related.dataset.acFamily='storage';related.dataset.acSub=i===0?'residential':i===1?'commercial':'';related.href=href('storage',related.dataset.acSub);related.textContent=tx(copy('Related products','相关产品','Productos relacionados','Связанные продукты'))+' ↗';actions.append(related);}
+    content.append(title,desc,rows,actions);
+    const foot=document.createElement('div');foot.className='ac-stop-foot';
+    const meter=document.createElement('span');meter.className='ac-stop-meter';meter.textContent='0'+(i+1)+' / 04';meter.ariaHidden='true';
+    const forward=branch(document.createElement('a'),next);forward.className='ac-stop-next';
+    forward.textContent=i===3?tx(copy('Back to first scene','返回第一个场景','Volver a la primera escena','В начало маршрута'))+' ↑':tx(copy('Walk into','走进','Entrar en','Перейти к'))+' '+heading(next)+' ↓';
+    foot.append(meter,forward);
+    chapter.append(sky,sceneNav,hotspotUI(i,id),content,foot);
+    if(i!==2){
+     const disclosure=document.createElement('small');disclosure.className='ac-stop-reference';disclosure.textContent=tx(sceneWords.display);chapter.append(disclosure);
+    }
+    chapters.push(chapter);walks.append(chapter);
+   });
+   if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{
+     entries.forEach(({target,isIntersecting,intersectionRatio})=>{
+      if(isIntersecting)target.classList.add('ac-stop-visible');
+      if(intersectionRatio>=.5)current=chapters.indexOf(target);
+     });
+    },{threshold:[.16,.5]});
+    chapters.forEach(chapter=>observer.observe(chapter));
+   }
+  }
+  paint();
+  window.seekSolution=go;
+  window.renderSolution=()=>{};
+  addEventListener('anthrise:language-ready',()=>{const previous=current;paint();if(!root.hidden)requestAnimationFrame(()=>go(previous,true));});
+  if(!root.hidden)requestAnimationFrame(()=>go(location.hash==='#lighting'?3:0,true));
  }
  let queued=false;
- function refresh(){installMenu();renderCatalogue();renderPoints();updateCopy();updateNav();}
+ function refresh(){installMenu();renderCatalogue();if(!$('#solution-scenes.ac-location-walk'))renderPoints();updateCopy();updateNav();}
  function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();});}
  function routeChanged(){
   if(nativeShell&&location.hash==='#solar'){

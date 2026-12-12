@@ -1,0 +1,156 @@
+/* A dedicated product preview, not a modal or a jump to the published page. */
+(() => {
+'use strict';
+const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
+const db=window.ANTHRISE_DETAIL_DOSSIERS||{},data=document.querySelector('#data');
+if(!data||!Object.keys(db).length)return;
+const cards=JSON.parse(data.textContent).items;const indexed=new Map(cards.map(x=>[x.id,x]));
+const site='https://anthrise-tech.com';
+const languages=['en','zh','es','ru'];
+const lang=()=>{const l=(window.ANTHRISE_I18N?.language||document.documentElement.lang).split('-')[0];return languages.includes(l)?l:'en';};
+const tx=(arr)=>arr?.[languages.indexOf(lang())]||arr?.[0]||'';
+const T=(en,zh,es,ru)=>tx([en,zh,es,ru]);
+const label={
+ gallery:['Gallery','产品与结构视图','Galería','Галерея'],
+ specs:['Specifications','技术规格','Especificaciones','Характеристики'],
+ documentation:['Documents & selection','资料与选型','Documentos y selección','Документы и подбор'],
+ back:['Back to catalogue','返回产品导览','Volver al catálogo','В каталог'],
+ inquiry:['Ask about this model','咨询此型号','Consultar este modelo','Запросить эту модель'],
+ pdf:['Open the ANTHRISE PDF','打开昂旭产品 PDF','Abrir PDF de ANTHRISE','Открыть PDF ANTHRISE'],
+ dev:['Catalogue development targets. Confirm the sellable configuration and approvals before ordering.','以下为目录研发规格，订货前核对量产配置和认证。','Objetivos de desarrollo del catálogo. Confirma la configuración comercial y los requisitos antes de pedir.','Проектные параметры каталога. Перед заказом уточните серийную конфигурацию и допуски.'],
+ production:['Dimensions, compatibility, warranty and approvals must be confirmed for the exact order configuration and market.','实际尺寸、兼容、质保和认证按订货配置和市场确认。','Confirma dimensiones, compatibilidad, garantía y certificaciones de la configuración y del mercado.','Сверьте габариты, совместимость, гарантию и допуски для вашей конфигурации и рынка.'],
+ related:['Related models','同系列／相关型号','Modelos relacionados','Связанные модели'],
+ galleryNote:['Manufacturer-provided catalogue views; some illustrations are development renders.','使用昂旭原始图册视图，部分为产品研发效果图。','Vistas del catálogo del fabricante; algunas son imágenes de desarrollo.','Изображения из каталога производителя; часть — визуализации разработки.'],
+ power:['Confirm rated AC power against the exact order configuration.','额定交流功率请按订货配置单独确认。','Confirma la potencia CA nominal de la configuración solicitada.','Уточните номинальную мощность AC для выбранной конфигурации.']
+};
+const labels={
+ 'Front view':['Front view','正面','Vista frontal','Вид спереди'],
+ 'Angled view':['Angled view','斜视','Vista en ángulo','Вид под углом'],
+ 'Side view':['Side view','侧面','Vista lateral','Вид сбоку'],
+ 'Right-side view':['Right-side view','右侧','Vista lateral derecha','Вид справа'],
+ 'Second angled view':['Second angled view','另一斜视角度','Otra vista en ángulo','Другой вид под углом'],
+ 'Rear view':['Rear view','背面','Vista trasera','Вид сзади'],
+ 'Closed cabinet':['Closed cabinet','关柜','Armario cerrado','Закрытый шкаф'],
+ 'Open cabinet':['Open cabinet','开柜结构','Armario abierto','Открытый шкаф'],
+ 'Interior detail':['Interior detail','柜内局部','Detalle interior','Внутренний вид'],
+};
+const family={
+ residential:[['Residential & system storage','家用与系统储能','Almacenamiento residencial','Домашние накопители'],['Share inverter model, DC voltage, backup loads and expected operating conditions.','提供逆变器型号、直流电压、备电负载和运行条件。','Indica inversor, tensión CC, cargas y condiciones de uso.','Укажите инвертор, напряжение DC, нагрузки и условия эксплуатации.']],
+ commercial:[['Commercial & industrial','工商业储能','Comercial e industrial','Коммерческие системы'],['Share interval demand, grid connection, installation conditions and storage use case.','提供分时负荷、并网条件、安装环境和储能用途。','Comparte demanda por intervalos, conexión, condiciones de instalación y aplicación.','Укажите график нагрузки, подключение, условия установки и задачу.']],
+ balcony:[['Balcony energy','阳台储能','Energía de balcón','Балконные системы'],['Confirm the main unit and number of expansion modules, local output limits and installation requirements.','确认主机与扩容数量、当地输出限制和安装要求。','Confirma unidad principal, módulos, límites locales y montaje.','Уточните основное устройство, модули, ограничения мощности и установку.']],
+ inverter:[['Hybrid inverters','混合逆变器','Inversores híbridos','Гибридные инверторы'],['Confirm battery voltage, protocol, phase, frequency and regional grid approval before selecting the model.','选型前确认电池电压、通信协议、相数、频率及当地并网准入。','Confirma tensión de batería, protocolo, fases, frecuencia y normativa de red.','Сверьте напряжение батареи, протокол, фазы, частоту и допуск сети.']],
+ deepcycle:[['12 V / 24 V batteries','12V／24V 电池','Baterías de 12/24 V','Батареи 12/24 В'],['Share the charger, load type and required features. Do not treat deep-cycle ratings as a starter rating.','提供充电器、负载类型和功能需求，深循环规格不等于启动车辆的规格。','Indica cargador, carga y funciones. No uses la especificación de ciclo profundo como capacidad de arranque.','Укажите зарядное устройство, нагрузку и функции. Не путайте тяговый и пусковой режимы.']],
+ portable:[['Portable power','便携电源','Energía portátil','Портативное питание'],['Confirm the local socket, nominal AC voltage, frequency and the devices you will run.','确认当地插座、交流电压、频率和要带的设备。','Confirma enchufe, tensión, frecuencia y equipos previstos.','Уточните розетку, напряжение AC, частоту и подключаемые приборы.']]
+};
+const E=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a;};
+const aLink=(text,href,cls)=>{const a=E('a',cls,text);a.href=href;return a};
+const b=(text,cb,cls)=>{const el=E('button',cls,text);el.type='button';el.onclick=cb;return el;};
+const key=k=>tx(label[k]);
+const asset=p=>p?.startsWith('data:')?p:p?'/'+p.replace(/^\//,''):'';
+const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
+const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img)};
+const cover=(p,index)=>index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
+const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
+const modelURL=id=>'#product/'+encodeURIComponent(id);
+const readId=()=>location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1];
+let page,cur='',ret=null,active=false;
+function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true});}
+function build(p){
+ const name=tx(p.name),c=family[p.family]||family.residential,
+ mail='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE · '+p.model)+'&body='+encodeURIComponent(T('Market/country:\nUse case:\nQuantity:\n','目的国：\n使用场景：\n数量：\n','Mercado/país:\nAplicación:\nCantidad:\n','Рынок/страна:\nПрименение:\nКоличество:\n')+p.model);
+ const hero=E('section','ar-detail-hero'), info=E('div'), pic=E('figure','ar-detail-picture');
+ if(['home32','preassembled16'].includes(p.id))pic.dataset.transparent='';
+ const hi=image(cover(p,0),name);hi.id='ar-product-focus';pic.append(hi);
+ const back=aLink('‹ '+key('back'),'#products','ar-detail-back');back.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(ret&&ret.hash==='#products'){
+   e.preventDefault();
+   const oldURL=location.href;
+   history.pushState(ret.state,'','#products');
+   dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+  }
+ };
+ const h=E('h1','',name);h.tabIndex=-1;
+ info.append(back,E('span','ar-detail-id',p.model+' · '+tx(c[0])),h);
+ if(tx(p.desc))info.append(E('p','',tx(p.desc)));
+ const chip=E('div','ar-detail-chiprow');
+ const ordered=p.specs.filter(s=>/^nominal energy|rated ac|nominal voltage|max. continuous|energy class|mppt|capacity|configuration/i.test(s.label[0]));
+ const hits=[...ordered,...p.specs.filter(s=>!ordered.includes(s))].slice(0,3);
+ for(const s of hits){const x=E('div');x.append(E('span','',tx(s.label)),E('strong','',tx(s.value)));chip.append(x)}
+ info.append(chip);
+ if(p.dev)info.append(E('small','ar-detail-note',key('dev')));
+ const topActions=E('div','ar-detail-actions');
+ topActions.append(aLink(key('inquiry'),mail,'ar-detail-action primary'));info.append(topActions);hero.append(info,pic);
+ const nav=E('nav','ar-detail-page-nav');nav.ariaLabel=T('Product sections','详情页目录','Secciones','Разделы');
+ const wrap=E('div','ar-detail-wrap');
+ const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')),E('p','',key('galleryNote')));
+ const g=E('div','ar-detail-gallery'), showcase=E('figure'), display=image(cover(p,0),name),caption=E('figcaption'),
+ views=E('div','ar-detail-angles');showcase.append(display,caption);g.append(showcase,views);
+ const angles=[];
+ const viewName=j=>{const raw=p.labels[j]||[];return tx(labels[raw[0]]||raw)||T('View','视图','Vista','Вид')+' '+(j+1)};
+ function switchView(j){
+  display.src=cover(p,j);display.alt=name+' · '+viewName(j);caption.textContent=viewName(j);
+  angles.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===j)));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)display.animate?.([{opacity:.55},{opacity:1}],{duration:180});
+ }
+ p.gallery.forEach((_,j)=>{const x=b('',()=>switchView(j));const img=image(cover(p,j));img.loading='lazy';x.append(img,E('span','',viewName(j)));angles.push(x);views.append(x);});
+ switchView(0);gallery.append(g);
+ const specs=E('section','ar-detail-section');specs.id='ar-pd-specs';specs.append(E('h2','',key('specs')));
+ const rows=E('dl','ar-detail-specs');
+ rows.append(...p.specs.map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));specs.append(rows);
+ if(p.dev)specs.append(E('p','',key('dev')));
+ if(p.powerClarification)specs.append(E('p','',key('power')));
+ const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));
+ const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
+ const links=E('div','ar-detail-actions');links.append(aLink(key('inquiry'),mail,'ar-detail-action primary'));
+ if(p.sheet){const pdf=aLink(key('pdf')+' ↗',url('downloads/'+p.sheet),'ar-detail-action secondary');pdf.target='_blank';pdf.rel='noopener';links.append(pdf);}
+ note.append(links);support.append(note);wrap.append(gallery,specs,support);
+ if(p.related.length){
+  const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
+  for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',tx(r.name)));grid.append(a);}
+  rr.append(grid);wrap.append(rr);
+ }
+ topActions.append(b(key('specs'),()=>navJump(specs),'ar-detail-action secondary'));
+ for(const [tag,node] of [['gallery',gallery],['specs',specs],['documentation',support]])nav.append(b(key(tag),()=>navJump(node)));
+ page.replaceChildren(hero,nav,wrap);return [hi,h];
+}
+function route({scroll=false,focus=false}={}){
+ const id=readId(),p=db[id];
+ if(!p){
+  if(page)page.hidden=true;
+  if(document.body.dataset.arPage==='detail')delete document.body.dataset.arPage;
+  if(active&&ret&&location.hash==='#products'){
+   const prev=ret;ret=null;requestAnimationFrame(()=>{
+    window.scrollTo({top:prev.top,behavior:'instant'});
+    document.querySelector('.ac-card[data-model="'+prev.id+'"]')?.focus({preventScroll:true});
+   });
+  }
+  active=false;return null;
+ }
+ if(!page){page=E('main','ar-detail');page.id='ar-product-detail';page.dataset.noTranslate='';document.getElementById('products').after(page);}
+ document.body.dataset.arPage='detail';page.hidden=false;page.dataset.family=p.family;
+ const changed=cur!==id+'|'+lang();const [hero,title]=changed?build(p):[page.querySelector('#ar-product-focus'),page.querySelector('h1')];
+ cur=id+'|'+lang();active=true;
+ document.title=tx(p.name)+' | ANTHRISE';
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});if(focus)title?.focus({preventScroll:true});return hero;
+}
+function enter(id,source){
+ if(location.hash==='#products')ret={hash:location.hash,top:scrollY,id,state:history.state};
+ const first=source?.querySelector('img');
+ const apply=()=>{history.pushState(history.state,'',modelURL(id));return route({scroll:true,focus:true});};
+ if(!first?.complete||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){apply();return}
+ first.style.viewTransitionName='ar-product-focus';
+ const v=document.startViewTransition(()=>{first.style.removeProperty('view-transition-name');const hero=apply();if(hero)hero.style.viewTransitionName='ar-product-focus';});
+ v.finished.catch(()=>{}).finally(()=>{page?.querySelector('#ar-product-focus')?.style.removeProperty('view-transition-name');first.style.removeProperty('view-transition-name');});
+}
+window.ANTHRISE_openProduct=enter;
+document.addEventListener('click',e=>{
+ const item=e.target.closest('a[href^="#product/"]');
+ if(!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ const id=item.hash.slice(9);
+ if(!db[id])return;e.preventDefault();enter(id,item.closest('.ac-card'));
+},true);
+addEventListener('hashchange',()=>route({scroll:!!readId()}));
+addEventListener('anthrise:language-ready',()=>route());
+route({scroll:!!readId()});
+})();

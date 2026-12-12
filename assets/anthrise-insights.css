@@ -108,3 +108,5 @@ body[data-ar-page=insights]{background:#edf3f4}
 @media(prefers-reduced-motion:reduce){.ar-full-insights .ai-entry{animation:none}}
 /* The inline Solutions entry keeps the scene progression control unobstructed. */
 body:has(#solution-scenes.ac-walk:not([hidden])) #ar-advisor-launch{display:none}
+body:has(#solution-scenes.ac-location-walk:not([hidden])) #ar-advisor-launch{display:none}
+#solution-scenes.ac-location-walk #ar-advisor-entry{display:none}

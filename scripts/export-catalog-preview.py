@@ -12,7 +12,7 @@ parser.add_argument('output', type=Path)
 args=parser.parse_args()
 s=(ROOT/'index.html').read_text('utf-8')
 s=s.replace("if(hash==='pack-process'){", "if(hash==='pack-process'){location.hash='manufacturing';return;}\n if(false){",1)
-s=s.replace('const hash=location.hash.slice(1);',"const hash=location.hash.slice(1);const virtualPage=/^insights(?:[/-]|$)/.test(hash)?'insights':/^manufacturing(?:[/-]|$)/.test(hash)?'manufacturing':''; if(virtualPage)document.body.dataset.arPage=virtualPage;else delete document.body.dataset.arPage;",1)
+s=s.replace('const hash=location.hash.slice(1);',"const hash=location.hash.slice(1);const virtualPage=/^insights(?:[/-]|$)/.test(hash)?'insights':/^manufacturing(?:[/-]|$)/.test(hash)?'manufacturing':hash.startsWith('product/')?'detail':''; if(virtualPage)document.body.dataset.arPage=virtualPage;else delete document.body.dataset.arPage;",1)
 s=s.replace('<html ', '<html data-anthrise-html-preview ',1).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">',1)
 s=re.sub(r'<script\b[^>]*\bsrc="/assets/(?:locale-config|global-languages)\.js[^"]*"[^>]*></script>','',s)
 for src in ['assets/experience/home-copy.js','assets/experience/about-story.js']:
@@ -90,11 +90,22 @@ insight_css=(ROOT/'assets/anthrise-insights.css').read_text('utf-8')
 insight_css=insight_css.replace('/assets/experience/insights-campus.webp',imgdata(Image.open(ROOT/'assets/experience/insights-campus.webp'),1750,83))
 insight_scripts=''.join('<script>'+((ROOT/('assets/anthrise-'+key+'.js')).read_text('utf-8').replace('</script','<\\/script'))+'</script>' for key in ('energy-estimate','insights-content','insights-ui','assistant'))
 css+='\n'+insight_css
+detail_css=(ROOT/'assets/anthrise-product-detail.css').read_text('utf-8')
+css+='\n'+detail_css
+detail_db=(ROOT/'assets/anthrise-detail-dossiers.js').read_text('utf-8')
+gallery={}
+for dossier in json.loads(detail_db.split('=',1)[1].strip().removesuffix(';')).values():
+ for src in dossier['gallery'][1:]:
+  if src not in gallery:
+   gallery[src]=imgdata(Image.open(ROOT/src),650,77)
+detail_scripts=inline_locale_asset('assets/anthrise-detail-dossiers.js')
+detail_scripts+='<script>window.ANTHRISE_DETAIL_PREVIEW_IMAGES='+json.dumps(gallery,separators=(',',':'))+';</script>'
+detail_scripts+=inline_locale_asset('assets/anthrise-product-detail.js')
 marker='</head>'
-insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:12px;bottom:1px;font-size:8px}}</style>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:8px;bottom:1px;font-size:8px} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{bottom:8px;top:auto;font-size:9px}body:has(#solution-scenes:not([hidden])) .preview-disclosure{right:auto;left:12px;bottom:1px;font-size:8px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
-s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+'<script>'+js+'</script>'+insight_scripts+'</html>',1)
+s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small>'+locale_scripts+'<script>'+js+'</script>'+insight_scripts+detail_scripts+'</html>',1)
 # Show the actual manufacturing preview without taking the reviewer to production.
 manufacturing={}
 for lang in ('en','zh','es','ru'):
