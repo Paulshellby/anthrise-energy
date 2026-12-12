@@ -193,3 +193,31 @@
 @media(max-width:550px) {
  #home .contactPage form {grid-template-columns:minmax(0,1fr)}
 }
+
+/* The inquiry screen finishes the same lake-and-ridge sequence in copper evening light. */
+#home .homeContactBackdrop{
+ background:#392b32 url("/assets/experience/contact-fjord-copper.webp") 58% center / cover no-repeat;
+}
+#home .homeContactBackdrop::after{
+ background:
+  linear-gradient(90deg,#14222d5e 0%,#18242c30 27%,transparent 58%),
+  linear-gradient(180deg,#101b3066 0%,transparent 30%,transparent 71%,#2f222946 100%);
+}
+#home .contactIntro{
+ padding:14px 20px 15px;
+ border-inline-start:2px solid #ffcba4;
+ background:linear-gradient(90deg,#182430e8 0%,#18243089 62%,transparent 100%);
+}
+#home .contactIntro p{color:#fff9f3}
+#home .contactPage form{
+ background:linear-gradient(153deg,#4a3037f8,#302a34fa);
+ border-color:#ce9e899d;
+}
+#home .contactInfo{
+ background:linear-gradient(153deg,#fff7ed,#f5e7df);
+ border-color:#ffefdeb5;
+}
+@media(max-width:780px){
+ #home .homeContactBackdrop{background-position:55% center}
+ #home .contactIntro{padding:11px 13px}
+}

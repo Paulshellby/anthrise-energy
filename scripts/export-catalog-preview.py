@@ -45,7 +45,7 @@ s=re.sub(r'<script id="data" type="application/json">(.*?)</script>',slim,s,flag
 for src in re.findall(r'<link rel="stylesheet" href="/([^?" ]+)',s):
  css=(ROOT/src).read_text('utf-8')
  s=re.sub(r'<link rel="stylesheet" href="/'+re.escape(src)+r'[^"]*">',lambda _:'<style>'+css+'</style>',s)
-for src in ['assets/experience/storage-fjord.webp','assets/experience/solution-home-installed.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
+for src in ['assets/experience/storage-fjord.webp','assets/experience/contact-fjord-copper.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
  if src.startswith('images/'):
   s=s.replace('src="/'+src+'"','src="'+imgdata(Image.open(ROOT/src),950,84)+'"')
  else:
@@ -57,11 +57,11 @@ s=s.replace("return url.pathname+url.search}", "return '"+SITE+"'+url.pathname+u
 s=s.replace("const url=new URL(p.href,location.href);", "const url=new URL(p.href,'"+SITE+"/');")
 css=(ROOT/'assets/anthrise-product-navigation.css').read_text('utf-8')
 js=(ROOT/'assets/anthrise-product-navigation.js').read_text('utf-8').replace('</script','<\\/script')
-for scene in ['warehouse','courtyard']:
+for scene in ['warehouse','courtyard','residential-day']:
  src='assets/experience/solution-'+scene+'-preview.webp'
  css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1440,79))
 marker='</head>'
-insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}</style>'
+insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{top:76px;bottom:auto;font-size:9px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)
 else:s=s.replace('</style><header>', '</style>'+insert+'<header>',1)
 s=s.replace('</html>','<small class="preview-disclosure">ANTHRISE · NOT PUBLISHED</small><script>'+js+'</script></html>',1)

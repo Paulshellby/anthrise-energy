@@ -26,3 +26,8 @@ The approved About text is unchanged, including the team and country figures. A 
 - The two new warehouse and courtyard images are generated application illustrations, not real customer installations. Outdoor Lighting includes landscape, integrated-solar, split-solar and standby concepts. It remains separate from Products.
 - The About globe uses Natural Earth public-domain 1:110m geographic outlines for region/country selection (illustrative geography, not customer locations), plus the existing Earth texture. The approved company copy and figures are unchanged.
 - Manufacturing's existing hero and seven stages are preserved. The lower process section uses a cool-steel background with improved card contrast. The offline HTML includes the localized manufacturing walkthrough.
+
+### Contact continuity and daylight revision
+
+- Contact keeps the fixed background layer under the Home dissolve, with a new illustration of the same lake-and-mountain environment framed by a copper-toned terrace. The offline export embeds the background instead of relying on a lost relative URL.
+- The residential Solutions photo now shows a sunlit home, rooftop PV, wall inverter and floor battery, with three existing interactive labels repositioned to the equipment. Daylight scenes leave the frame edges bright and keep their shading immediately behind text; the blue-hour lighting scene remains at dusk. Mobile daytime images retain the wide composition.

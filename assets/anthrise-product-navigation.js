@@ -225,7 +225,7 @@
  };
  const hotspot=(x,y,align,label,note,model)=>({x,y,align,label,note,model});
  const scenesPoints=[
-  homePoints.map((p,i)=>({...p,model:['','solvia-6','ess16'][i]})),
+  homePoints.map(({label,note},i)=>hotspot([.40,.72,.72][i],[.36,.29,.58][i],'left',label,note,['','solvia-6','ess16'][i])),
   [
    hotspot(.40,.23,'left',copy('Rooftop PV','仓库屋顶光伏','FV en cubierta','Панели на крыше'),copy('On-site generation can cover daytime demand; confirm usable roof area and the load curve.','为白天负载供电；先核对可用屋顶面积与负载曲线。','Cubre demanda diurna; revise la superficie disponible y el perfil de carga.','Покрывает дневную нагрузку; уточните площадь крыши и график потребления.')),
    hotspot(.63,.52,'left',copy('C&I storage cabinet','工商业储能柜','Armario de almacenamiento','Шкаф накопления'),copy('Size power and capacity around peak loads, reserve time and site constraints.','按峰值负载、备用时长、场地限制确定功率与容量。','Dimensione potencia y capacidad según picos, autonomía y espacio.','Подберите мощность и ёмкость по пикам, автономности и месту.'),'anthrise-125kw-261kwh'),
@@ -313,6 +313,9 @@
  }
  function positionPoints(){
   const layout=$('.solutionLayout');if(!layout?.clientWidth)return;
+  const nav=$('.sceneNav',layout);
+  const stage=layout.closest('.solutionStage');
+  if(nav&&stage)stage.style.setProperty('--ac-mobile-photo-top',nav.offsetTop+nav.offsetHeight+8+'px');
   const w=layout.clientWidth,h=layout.clientHeight,scale=Math.max(w/16,h/9),rw=16*scale,rh=9*scale;
   $$('.ac-hot-anchored',layout).forEach(b=>{
     const x=(w-rw)*.5+Number(b.dataset.x)*rw,y=(h-rh)*.5+Number(b.dataset.y)*rh;
@@ -328,7 +331,7 @@
   button.onclick=()=>openPlans(active);
   let label=$('#ac-scene-label');
   if(!label){label=document.createElement('span');label.id='ac-scene-label';label.dataset.noTranslate='';$('.solutionLayout').append(label);}
-  label.hidden=active===0||active===2;
+  label.hidden=active===2;
   putText(label,tx(sceneWords.display));
  }
  function openPlans(active){
@@ -380,6 +383,7 @@
   // Explicit tabs keep the current scene stable while a visitor reads, scrolls or opens a hotspot.
   const choose=(index,reset=false)=>{
    const i=Math.max(0,Math.min(layers.length-1,Number(index)||0));
+   stage.dataset.acScene=['residential','commercial','offgrid','lighting'][i];
    window.showSolution(i);
    layers.forEach((layer,n)=>{layer.dataset.layer=n===i?'base':'';});
    stage.removeAttribute('data-expanding');

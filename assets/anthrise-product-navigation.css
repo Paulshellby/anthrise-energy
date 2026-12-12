@@ -164,3 +164,44 @@
  .ac-ready .ac-explicit-scenes:has(.sceneNav button:nth-child(4)[aria-pressed=true]) .sceneText{justify-self:end;width:min(59%,700px)}
  .ac-ready .ac-explicit-scenes:has(.sceneNav button:nth-child(4)[aria-pressed=true]) #ac-scene-label{right:auto;left:6%}
 }
+
+/* Daytime images keep bright edges. The title and facts have their own soft backdrop. */
+.ac-ready .solutionBacks .photo:nth-child(1){
+ background-image:url("/assets/experience/solution-residential-day-preview.webp")!important;
+ background-position:center!important;background-size:cover!important
+}
+.ac-ready .solutionBacks .photo:nth-child(-n+3){filter:brightness(1.08) saturate(1.025)}
+.ac-ready .solutionBacks .photo:nth-child(3){filter:brightness(1.15) saturate(1.03)}
+.ac-ready .ac-explicit-scenes:not(:has(.sceneNav button:nth-child(4)[aria-pressed=true]))::before{
+ background:linear-gradient(180deg,#12253375 0%,#12253320 10%,transparent 21%);
+}
+.ac-ready .ac-explicit-scenes:not(:has(.sceneNav button:nth-child(4)[aria-pressed=true])) .sceneText{
+ isolation:isolate;
+}
+.ac-ready .ac-explicit-scenes:not(:has(.sceneNav button:nth-child(4)[aria-pressed=true])) .sceneText::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:-20px -3vw -22px -3vw;
+ background:linear-gradient(90deg,#102330ed 0%,#102330dc 65%,#10233000 100%);
+ border-radius:16px 0 0 16px;
+}
+@media(max-width:780px){
+ .ac-ready .ac-explicit-scenes:not(:has(.sceneNav button:nth-child(4)[aria-pressed=true])) .sceneText::before{
+  inset:-10px -5vw -4vh -5vw;border-radius:0;
+  background:linear-gradient(180deg,#102330bc 0%,#102330ee 38%,#102330f5 100%);
+ }
+}
+@media(max-width:780px){
+ .ac-ready .ac-explicit-scenes:not([data-ac-scene=lighting]){
+  background:#102330;
+ }
+ .ac-ready .ac-explicit-scenes:not([data-ac-scene=lighting]) .solutionLayout{
+  grid-template-rows:auto minmax(calc(56.25vw + 9px),1fr) auto auto;
+ }
+ .ac-ready .ac-explicit-scenes:not([data-ac-scene=lighting]) .solutionBacks{
+  top:var(--ac-mobile-photo-top,250px);bottom:auto;aspect-ratio:16/9;z-index:-2;
+ }
+ .ac-ready .ac-explicit-scenes:not([data-ac-scene=lighting]) .solutionBacks .photo{background-size:cover!important}
+ .ac-ready .ac-explicit-scenes:not([data-ac-scene=lighting]) #ac-scene-label{align-self:start;z-index:2}
+}
+/* Remove the legacy dusk fade over the new sunlit residential photo on phones. */
+.ac-ready .ac-explicit-scenes .solutionBacks .solutionHome::after{content:none}
