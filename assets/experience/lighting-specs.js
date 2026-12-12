@@ -1675,9 +1675,5 @@ window.ANTHRISE_LIGHTING_SPECS = {
         ]
       }
     ]
-  },
-  "tieredLandscape": {
-    "zh": "叠层景观灯头 · 选型参考",
-    "specs": []
   }
 };
