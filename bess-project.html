@@ -1,37 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Under maintenance | ANTHRISE</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 76% 12%,#18413e,#101f2b 58%);color:#f3faf7;font:16px/1.65 system-ui,sans-serif}
-main{width:min(100%,680px);padding:clamp(28px,7vw,72px);border:1px solid #70999177;border-radius:24px;background:#101f2bcc}
-img{display:block;width:min(175px,60%);height:auto}
-h1{margin:36px 0 12px;font-size:clamp(2rem,6vw,3.8rem);line-height:1.18;letter-spacing:-.025em}
-p{margin:0 0 24px;color:#c5ddd6}
-a{display:inline-block;max-width:100%;padding:9px 12px;border:1px solid #8cd2bf;border-radius:8px;color:#e7fff4;text-decoration:none;overflow-wrap:anywhere}
-a:focus-visible{outline:3px solid #f4c577;outline-offset:4px}
-</style>
-</head>
-<body><main>
-<img src="/assets/brand/anthrise-manufacturing-light.webp" alt="ANTHRISE">
-<h1>Website under maintenance</h1>
-<p>We’re updating the ANTHRISE website. Please check back later. For project or product enquiries, email us.</p>
-<a href="mailto:inquiry@anthrise-tech.com">inquiry@anthrise-tech.com</a>
-</main>
-<script>
-const copy={
- zh:['官网维护中','昂旭启元官网正在维护，请稍后再访问。产品或项目咨询可通过邮件联系我们。'],
- es:['Sitio web en mantenimiento','Estamos actualizando el sitio web de ANTHRISE. Vuelve a visitarnos más tarde. Si tienes consultas sobre productos o proyectos, escríbenos.'],
- ru:['Сайт на техническом обслуживании','Мы обновляем сайт ANTHRISE. Пожалуйста, зайдите позже. По вопросам продукции и проектов напишите нам.']
-};
-const lang=(new URLSearchParams(location.search).get('lang')||location.pathname.match(/-(zh|es|ru)\.html$/)?.[1]||'en').toLowerCase().split('-')[0];
-if(Object.hasOwn(copy,lang)){
- document.documentElement.lang=lang;
- document.querySelector('h1').textContent=copy[lang][0];
- document.querySelector('p').textContent=copy[lang][1];
- document.title=copy[lang][0]+' | ANTHRISE';
-}
-</script></body></html>
+<!doctype html><html lang="en"><head><link rel="stylesheet" href="/assets/locale.css?v=20261122-locale1"><script src="/assets/locale-config.js?v=20261122-locale1" defer></script><script src="/assets/global-languages.js?v=20261126-products-nav" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BESS Project Inquiry | Anthrise Technology</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:url" content="https://anthrise-tech.com/bess-project.html">
+<meta property="og:description" content="Prepare your commercial battery storage project requirements with Anthrise Technology. Share application, power, energy and grid requirements in your language.">
+<meta property="og:title" content="BESS Project Inquiry | Anthrise Technology"><meta name="description" content="Prepare your commercial battery storage project requirements with Anthrise Technology. Share application, power, energy and grid requirements in your language."><link rel="canonical" href="https://anthrise-tech.com/bess-project.html"><link rel="stylesheet" href="assets/bess-project.css"><link rel="stylesheet" href="assets/showroom.css?v=2"><link rel="stylesheet" href="assets/brand-refinement.css?v=4"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'"><link rel="stylesheet" href="/assets/site-navigation.css?v=20261126-smart-hotspot"></head><body><header><a href="index.html"><img src="images/anthrise-logo.webp" alt="Anthrise Technology" width="190" height="45"></a><label class="language">Language / 语言 <select id="language"><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="ru">Русский</option><option value="uk">Українська</option></select></label></header><main><div class="intro"><small>ANTHRISE TECHNOLOGY · BESS</small><h1 id="title">Commercial energy storage project inquiry</h1><p id="intro">Tell us about your site and energy goals. Technical details can be added later.</p></div><form id="bess-form"><div id="steps" class="steps" aria-label="Project progress"></div><div id="fields"></div><div class="navigation"><button type="button" id="back"></button><button type="button" id="next" class="primary"></button></div><section id="review" hidden><h2 id="review-title"></h2><p id="review-note"></p><pre id="summary"></pre><div class="actions"><button type="button" id="download" class="primary"></button><button type="button" id="print"></button><button type="button" id="whatsapp"></button></div><p id="send-note" class="hint"></p></section><p id="status" role="status" aria-live="polite"></p></form></main><footer><strong>Anthrise Technology</strong><br>Anthrise Technology<br><a id="home" href="index.html">Back to website</a><div class="container"><address class="company-address">Office 2285, 2/F, No. 49 Huasheng Road, Shuiwei Community, Dalang Sub-district, Longhua District, Shenzhen, Guangdong, China<br>Zip Code: 518109</address></div><div class="container"><a class="footer-phone" href="tel:+8615768897280"><span data-en="Telephone" data-zh="电话">Telephone</span> +86 157 6889 7280 ↗</a></div><div class="container"><a class="footer-email" href="mailto:inquiry@anthrise-tech.com" aria-label="Email inquiry@anthrise-tech.com"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="5"/><path d="m4 10 12 9 12-9M21 3h7M25 1v5"/></svg><span>inquiry@anthrise-tech.com</span><span aria-hidden="true">↗</span></a></div></footer><script src="assets/bess-project.js"></script><script src="assets/brand-refinement.js?v=20261202-current-lineup"></script></body></html>
