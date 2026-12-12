@@ -205,3 +205,58 @@
 }
 /* Remove the legacy dusk fade over the new sunlit residential photo on phones. */
 .ac-ready .ac-explicit-scenes .solutionBacks .solutionHome::after{content:none}
+
+/* Browse-first product imagery. Only cards, not model detail pages. */
+.ac-scene-note{margin:-4px 0 15px;color:#405d67;font:500 .78rem/1.5 system-ui,sans-serif}
+#ac-catalogue .ac-card-image[data-stage]{
+ --scene-x:0%;--scene-y:0%;--scene-ground:19%;--scene-color:#b9c6cb;
+ display:block;aspect-ratio:1.6;isolation:isolate;background:#9baeb6;overflow:hidden;
+}
+#ac-catalogue .ac-card-image[data-stage]::before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background-color:var(--scene-color);background-image:var(--scene-atlas);
+ background-size:200% 200%;background-position:var(--scene-x) var(--scene-y);
+ background-repeat:no-repeat;
+}
+#ac-catalogue .ac-card-image[data-stage]::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:linear-gradient(180deg,#14263308 0%,transparent 46%,#20394517 100%);
+ box-shadow:inset 0 -1px #233e4a37;
+}
+#ac-catalogue .ac-card-image[data-stage]:is([data-stage=warehouse],[data-stage=wall],[data-stage=tower],[data-stage=inverter]){
+ --scene-atlas:url("/assets/experience/catalogue-scenes-installed.webp");
+}
+#ac-catalogue .ac-card-image[data-stage]:is([data-stage=rv],[data-stage=camp],[data-stage=shelf],[data-stage=balcony]){
+ --scene-atlas:url("/assets/experience/catalogue-scenes-mobile.webp");
+}
+#ac-catalogue .ac-card-image[data-stage=warehouse]{--scene-ground:13%;--scene-color:#a7b8c0}
+#ac-catalogue .ac-card-image[data-stage=wall]{--scene-x:100%;--scene-ground:27%}
+#ac-catalogue .ac-card-image[data-stage=tower]{--scene-x:100%;--scene-ground:11%}
+#ac-catalogue .ac-card-image[data-stage=inverter]{--scene-x:100%;--scene-y:100%;--scene-ground:24%}
+#ac-catalogue .ac-card-image[data-stage=rv]{--scene-ground:15%;--scene-color:#8b9599}
+#ac-catalogue .ac-card-image[data-stage=camp]{--scene-x:100%;--scene-ground:13%}
+#ac-catalogue .ac-card-image[data-stage=shelf]{--scene-y:100%;--scene-ground:16%}
+#ac-catalogue .ac-card-image[data-stage=balcony]{--scene-x:100%;--scene-y:100%;--scene-ground:14%}
+#ac-catalogue .ac-card-image[data-stage=utility]{--scene-atlas:url("/assets/experience/catalogue-scenes-installed.webp");--scene-x:100%;--scene-ground:11%}
+#ac-catalogue .ac-scene-object{
+ --shadow:#12273383;
+ position:absolute;display:block;width:var(--object-w);aspect-ratio:var(--object-ratio);
+ left:50%;bottom:var(--scene-ground);transform:translateX(-50%);isolation:isolate;
+ filter:drop-shadow(3px 4px 4px #14243161);transition:transform 230ms ease-out;
+}
+#ac-catalogue .ac-scene-object::before{
+ content:"";position:absolute;z-index:-1;inset:auto -5% -3% -4%;height:7%;border-radius:50%;
+ background:var(--shadow);filter:blur(3px);pointer-events:none;
+}
+#ac-catalogue [data-stage=wall] .ac-scene-object::before,
+#ac-catalogue [data-stage=inverter] .ac-scene-object::before{display:none}
+#ac-catalogue .ac-scene-object img{
+ display:block;position:absolute;inset:auto;max-width:none;object-fit:fill;
+ mix-blend-mode:normal;background:none;padding:0;transform:none;box-shadow:none;
+}
+#ac-catalogue .ac-card:is(:hover,:focus-visible) .ac-scene-object{transform:translateX(-50%) scale(1.024)}
+@media(prefers-reduced-motion:reduce){#ac-catalogue .ac-scene-object{transition:none}}
+#ac-catalogue .ac-card[data-model=ar-bs7680] .ac-card-image{
+ --scene-atlas:url("/assets/experience/catalogue-scenes-installed.webp");
+ --scene-x:0%;--scene-y:100%;--scene-ground:9%;
+}

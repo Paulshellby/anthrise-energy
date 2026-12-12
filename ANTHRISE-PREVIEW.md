@@ -31,3 +31,7 @@ The approved About text is unchanged, including the team and country figures. A 
 
 - Contact keeps the fixed background layer under the Home dissolve, with a new illustration of the same lake-and-mountain environment framed by a copper-toned terrace. The offline export embeds the background instead of relying on a lost relative URL.
 - The residential Solutions photo now shows a sunlit home, rooftop PV, wall inverter and floor battery, with three existing interactive labels repositioned to the equipment. Daylight scenes leave the frame edges bright and keep their shading immediately behind text; the blue-hour lighting scene remains at dusk. Mobile daytime images retain the wide composition.
+
+### Product catalogue scene thumbnails
+
+All 26 existing product cards use the same original model images with silhouette clipping or the original transparent alpha, placed on purpose-matched scene backplates and grounded with light contact shadows. Cabinets, wall units, portable products, RV batteries and balcony batteries use different settings; the preview captions these as illustrative. No detail page, SKU, specification, product image file or link destination was changed. The original scene atlases are optimized WebP, also embedded in the standalone preview.
