@@ -16,7 +16,7 @@
   const frame=document.createElement('iframe');frame.title=link.textContent.trim();d.setAttribute('aria-label',frame.title);
   frame.setAttribute('sandbox','allow-scripts');frame.style.cssText='display:block;width:100%;height:100%;border:0';
   const anchorNav=`document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();el.scrollIntoView();});`;
-  frame.srcdoc='<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'html{--mfg-header:0px}.mfg-hero{margin:0}.mfg-route{top:0}</style><header id="site-header" hidden></header><main>'+content+'</main>'+script(js)+script(anchorNav)+'</html>';
+  frame.srcdoc='<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'html{--mfg-header:0px}.mfg-hero{margin:0}.mfg-route{top:0}.mfg-route-label{padding-inline-end:49px}</style><header id="site-header" hidden></header><main>'+content+'</main>'+script(js)+script(anchorNav)+'</html>';
   d.append(frame,close);document.body.append(d);d.showModal();close.focus();
   d.addEventListener('close',()=>{d.remove();link.focus({preventScroll:true});},{once:true});
  });

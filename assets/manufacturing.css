@@ -86,3 +86,10 @@ body{--paper:#e6edf1;--ink:#172c36;--steel-edge:#bacbd4;--steel-active:#176c62;b
 .mfg-stage h2{color:#142c36}
 .mfg-stage .mfg-handoff{border-top-color:#c9d8dc}
 .mfg-stage::before{background:#9ab5c0}
+
+/* Ten-station route; keep the existing horizontal rail on small screens. */
+#mfg-image-note{margin:16px 0 11px;color:#395664}
+@media(min-width:781px){.mfg-route li{flex-basis:101px}}
+
+.mfg-route ol{align-items:stretch}
+.mfg-node{flex:none}

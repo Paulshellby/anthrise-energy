@@ -45,7 +45,7 @@ s=re.sub(r'<script id="data" type="application/json">(.*?)</script>',slim,s,flag
 for src in re.findall(r'<link rel="stylesheet" href="/([^?" ]+)',s):
  css=(ROOT/src).read_text('utf-8')
  s=re.sub(r'<link rel="stylesheet" href="/'+re.escape(src)+r'[^"]*">',lambda _:'<style>'+css+'</style>',s)
-for src in ['assets/experience/storage-fjord.webp','assets/experience/contact-fjord-copper.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
+for src in ['assets/experience/about-solar-horizon.webp','assets/experience/storage-fjord.webp','assets/experience/contact-fjord-copper.webp','images/detail-current/ar-bs5120-1.webp','images/detail-current/series_ascend-1.webp']:
  if src.startswith('images/'):
   s=s.replace('src="/'+src+'"','src="'+imgdata(Image.open(ROOT/src),950,84)+'"')
  else:
@@ -63,6 +63,8 @@ for scene in ['warehouse','courtyard','residential-day']:
 for scene_group in ['installed','mobile']:
  src='assets/experience/catalogue-scenes-'+scene_group+'.webp'
  css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1480,79))
+src='assets/experience/catalogue-titanium-campus.webp'
+css=css.replace('/'+src,imgdata(Image.open(ROOT/src),1700,84))
 marker='</head>'
 insert='<style>'+css+'\n.preview-disclosure{position:fixed;z-index:22;bottom:8px;right:8px;padding:5px 9px;border-radius:5px;background:#183842;color:#fff;font:600 11px system-ui;pointer-events:none} #about .earth canvas{min-height:180px}@media(max-width:780px){.preview-disclosure{top:76px;bottom:auto;font-size:9px}}</style>'
 if marker in s:s=s.replace(marker,insert+marker,1)

@@ -35,3 +35,11 @@ The approved About text is unchanged, including the team and country figures. A 
 ### Product catalogue scene thumbnails
 
 All 26 existing product cards use the same original model images with silhouette clipping or the original transparent alpha, placed on purpose-matched scene backplates and grounded with light contact shadows. Cabinets, wall units, portable products, RV batteries and balcony batteries use different settings; the preview captions these as illustrative. No detail page, SKU, specification, product image file or link destination was changed. The original scene atlases are optimized WebP, also embedded in the standalone preview.
+
+### Catalogue edge cleanup and section continuity
+
+- The 24 opaque catalogue sources use separately refined, original-coordinate SVG silhouette masks. These cut out the old light studio floor and background along the enclosure edges without changing the product art, branding, or detail-page source. Two previously transparent sources continue to use their own transparency.
+- Products transitions from an illustrative rooftop-solar industrial campus through its forecourt into a titanium-toned catalogue. Category filtering and all model links are unchanged.
+- AI-generated architecture and workshop views are illustrative, not documentation of an Anthrise facility, machine or customer installation.
+- About uses a separate dawn scene and geographic pins. Click a country marker to focus it and reveal nearby country markers. Shenzhen's China marker is available directly. Dragging resumes a short gentle automatic rotation after a pause; no dropdown or playback controls. Reduced-motion support replaces the automated movement with direct updates.
+- Manufacturing presents ten stages with separate incoming-cell staging, busbar/BMS connections, and controlled charge/discharge views. Cell manufacture/formation is upstream; joining method and PACK test protocol depend on the model. See the [module and PACK process benchmark from VDMA/PEM](https://www.vdma.eu/documents/34570/35405938/Production%2BProcess%2Bof%2BBattery%2BModules%2Band%2BBattery%2BPacks%2B%282026-03%29.pdf/c0b5ed59-8713-074d-5db2-fab4fee69410).

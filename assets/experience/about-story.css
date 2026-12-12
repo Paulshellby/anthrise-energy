@@ -107,3 +107,32 @@
  #about .aboutHero>.earth{width:min(100%,530px)!important}
  #about .about-story h1{font-size:clamp(35px,8.55vw,56px)}
 }
+
+/* Cinematic dawn on the surface behind the geographic globe. */
+#about .aboutHero{background:radial-gradient(ellipse 40% 43% at 81% 57%,#30465e55,transparent 78%),linear-gradient(130deg,#080f18,#112130 58%,#151f2c);overflow:hidden}
+#about .aboutHero::before{inset:0;background:linear-gradient(90deg,#080f18ef 2%,#080f18bf 32%,#080f1827 68%,transparent),radial-gradient(ellipse 1.2% 1.9% at 86% 71.1%,#fff3cadb 0%,#ffd19570 58%,transparent 96%),radial-gradient(ellipse 29% 7.5% at 86% 72%,#db985e72,transparent 91%),radial-gradient(ellipse 52% 17% at 87% 73%,#a16e5260,transparent 89%),linear-gradient(0deg,#080f18 0%,#101b2a 25%,#e6a57a22 28%,#9e72801a 35%,transparent 47%)}
+#about .aboutHero::after{content:"";position:absolute;inset:auto 0 0;height:27%;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#080e16 12%,#111a25b0 60%,transparent),repeating-linear-gradient(168deg,#283c5217 0 1px,transparent 1px 34px);opacity:.82;clip-path:polygon(0 9%,13% 12%,24% 5%,31% 13%,45% 8%,56% 15%,66% 10%,74% 7%,86% 0,93% 7%,100% 4%,100% 100%,0 100%)}
+#about .globe-location,#about [data-globe-motion]{display:none!important}
+#about .aboutHero>.earth{margin-bottom:76px}
+#about .globe-map-key{bottom:-48px;left:7%;right:7%;line-height:1.5;color:#c1d2db;text-align:center}
+#about .globe-country-readout{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);max-width:87%;padding:5px 12px;margin:0;border:1px solid #b5e8eb53;background:#112536;color:#f5f8ff;line-height:1.27;font-weight:650;border-radius:999px;white-space:nowrap;pointer-events:none}
+#about .globe-country-readout[hidden]{display:none}
+#about .earth-marker{touch-action:pan-y}
+#about .earth-marker[data-kind=country]{width:29px;height:29px}
+#about .earth-marker[data-location=CN]{width:38px;height:38px;z-index:2}
+#about .earth-marker[data-location=CN]::before{background:#ffca8f;border-color:#fff0d2;box-shadow:0 0 0 4px #ffb37535,0 0 13px #ffaf8c74}
+#about .earth-marker:focus-visible,#about .earth canvas:focus-visible{outline:2px solid #daf9ff;outline-offset:2px}
+@media(max-width:780px){#about .aboutHero::before{background-position:20% 0}#about .aboutHero>.earth{margin-bottom:71px}#about .globe-map-key{bottom:-48px}}
+/* Real landscape depth behind the interactive globe, separate from its geographic texture. */
+#about .aboutHero{
+ background:#0a1523 url("/assets/experience/about-solar-horizon.webp") center 58% / cover no-repeat;
+}
+#about .aboutHero::before{
+ background:linear-gradient(90deg,#08101bf0 0%,#0a1521b5 39%,#0a152122 72%),linear-gradient(0deg,#0a152196,transparent 38%);
+}
+#about .aboutHero::after{display:none}
+#about .earth-marker[aria-pressed=true]:not(:hover):not(:focus-visible)::after{display:none}
+@media(max-width:780px){
+ #about .aboutHero{background-position:65% center}
+ #about .aboutHero::before{background:linear-gradient(0deg,#091625ec 5%,#091625c4 40%,#09162510 80%)}
+}
