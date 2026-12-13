@@ -39,7 +39,8 @@
  countryLabel.setAttribute('role','status');countryLabel.setAttribute('aria-live','polite');
  const buildLink=document.createElement('a');buildLink.className='globe-build-link';
  const contactLink=document.createElement('a');contactLink.className='globe-contact-link';contactLink.href='#contact';
- readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink);
+ const buildNote=document.createElement('span');buildNote.className='globe-build-note';buildNote.hidden=true;
+ readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink,buildNote);
  const mobileLayout=matchMedia('(max-width:780px)');
  const mobileControls=document.createElement('div');
  mobileControls.className='about-orbital-controls';
@@ -96,6 +97,7 @@
   const l=locale.split('-')[0];
   const words={en:['See how we build','Contact sales'],zh:['查看我们的制造工序','联系我们'],es:['Descubre cómo fabricamos','Contactar con ventas'],ru:['Как мы производим','Связаться с отделом продаж']}[l]||['See how we build','Contact sales'];
   buildLink.textContent=words[0];contactLink.textContent=words[1];
+  buildNote.textContent=({en:'See what goes into each battery system.',zh:'看看每一套电池系统是怎么制造的。',es:'Descubre qué hay detrás de cada sistema de baterías.',ru:'Узнайте, как создаётся каждая аккумуляторная система.'})[l]||'See what goes into each battery system.';
   buildLink.href=document.documentElement.hasAttribute('data-anthrise-html-preview')?'#manufacturing':'/manufacturing'+(['zh','es','ru'].includes(l)?'-'+l:'')+'.html';
   refreshReadout();
  }
@@ -103,7 +105,7 @@
   const i=markets.findIndex(m=>m.id===selected);
   const china=selected==='CN';
   countryLabel.textContent=i<0?'':(pins[i].dataset.label||selected);
-  countryLabel.hidden=i<0;buildLink.hidden=!!selected&&!china;readout.hidden=false;
+  countryLabel.hidden=i<0;buildLink.hidden=!!selected&&!china;buildNote.hidden=buildLink.hidden;readout.hidden=false;
  }
  function select(id){
   const item=lookup.get(id);if(!item)return;

@@ -1,0 +1,27 @@
+#about .globe-build-note{
+ flex:0 0 100%; margin:0; color:#dbf4f1;
+ font:500 .76rem/1.35 system-ui; text-align:center; text-wrap:balance;
+}
+@media(min-width:781px){
+ #about .earth:has(.globe-build-note:not([hidden])) .globe-country-readout{bottom:-55px}
+ #about .earth:has(.globe-build-note:not([hidden])) .globe-map-key{bottom:-88px}
+}
+.mfg-hero .mfg-build-kicker{
+ margin:0 0 .36em; color:#c4f2e8; font-weight:670;
+}
+@media(prefers-reduced-motion:no-preference){
+ html.about-build-departing #about .earth canvas{
+  animation:anthrise-build-edge 180ms ease-out both;
+ }
+ html.about-build-arriving .mfg-hero{
+  animation:anthrise-build-arrival 390ms ease-out both;
+ }
+ @keyframes anthrise-build-edge{
+  from {filter:drop-shadow(0 0 1px #67f8db05)}
+  to {filter:drop-shadow(0 0 13px #67f8dbac)}
+ }
+ @keyframes anthrise-build-arrival{
+  from{box-shadow:inset 0 2px 0 #aefce8ca,inset 0 27px 57px -31px #60f0db9e}
+  to{box-shadow:inset 0 0 0 #60f0db00,inset 0 0 0 #60f0db00}
+ }
+}
