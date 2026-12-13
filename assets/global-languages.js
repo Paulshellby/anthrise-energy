@@ -28,7 +28,7 @@
  const homeMetadata={"en":{"title":"Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE","description":"Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE in Shenzhen.","locale":"en_US"},"zh":{"title":"储能电池、混合逆变器与太阳能照明 | 昂旭启元 ANTHRISE","description":"昂旭启元提供家用和工商储能电池、混合逆变器、便携储能及户外太阳能照明。按家庭备电、光伏自用和商业项目需求查看产品。","locale":"zh_CN"},"es":{"title":"Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE","description":"Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE en Shenzhen.","locale":"es_ES"},"ru":{"title":"Системы накопления энергии, гибридные инверторы и солнечное освещение | ANTHRISE","description":"Подберите бытовые и коммерческие накопители энергии, гибридные солнечные инверторы, портативные станции и уличное солнечное освещение ANTHRISE.","locale":"ru_RU"}};
  const retiredSections={"/energy.html":"solar","/energy-zh.html":"solar","/lighting.html":"lighting","/lighting-zh.html":"lighting","/products.html":"products","/about.html":"about","/solutions.html":"solutions"};
  let rtl=isRTL(language);
- const pattern=config.protectedPattern.replace(/\\(["'])/g,'$1').replace(/\\b/g,'(?![\\p{L}\\p{N}_])').replace('|(?:AE-','|@[A-Za-z0-9_]+|(?:AE-');
+ const pattern=config.protectedPattern.replace(/AE-\[/g,'(?:A1|AE|AR)-[').replace(/\\(["'])/g,'$1').replace(/\\b/g,'(?![\\p{L}\\p{N}_])').replace('|(?:AE-','|@[A-Za-z0-9_]+|(?:AE-');
  const protectedPattern=new RegExp(pattern,'gu'),textRecords=new WeakMap(),attributeRecords=new WeakMap();
  let pack={},ready=false,started=false,pending=false,observer,resolveReady;const readyPromise=new Promise(resolve=>resolveReady=resolve);
  function parts(raw){const values=[];const key=normalize(raw).replace(protectedPattern,value=>{values.push(value);return '__P'+(values.length-1)+'__'});return {key,values}}
@@ -156,14 +156,14 @@
   const path=location.pathname,hash=location.hash.slice(1);
   const section={solar:'products',lighting:'products','pack-process':'about','storage-range':'home','project-inquiry':'contact','site-contact-anchor':'contact'};
   const current=interactive?(hash.startsWith('product/')?'products':section[hash]||hash||'home'):
-   hash==='project-inquiry'?'contact':
+   path==='/contact.html'||hash==='project-inquiry'?'contact':
    path.includes('products')||/^\/battery-storage-guide(?:-zh)?\.html$/.test(path)||/^\/(?:energy|lighting)(?:-zh)?\.html$/.test(path)?'products':
    path.endsWith('/solutions.html')?'solutions':(path.endsWith('/about.html')||manufacturingPath.test(path))?'about':
    /^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/.test(path)?'home':'';
   const homePrefix=interactive?'':home(language);
   nav.querySelectorAll('[data-primary-page]:not([data-primary-page=insights])').forEach((link,i)=>{
    const key=link.dataset.primaryPage;
-   const target=homePrefix+'#'+key;
+   const target=key==='contact'?'/contact.html'+(language==='en'?'':'?lang='+encodeURIComponent(language)):homePrefix+'#'+key;
    if(link.textContent!==copy[i])link.textContent=copy[i];
    if(link.getAttribute('href')!==target)link.setAttribute('href',target);
    if(key===current)link.setAttribute('aria-current','page');
@@ -216,7 +216,7 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
  const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261212-ar2'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js',src+'.js?v=20261212-ar2']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ for(const path of ['/assets/anthrise-model-names.js?v=20261213-a1',src+'.js?v=20261213-a1']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
@@ -229,7 +229,7 @@
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=launch-20261212';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-a1';document.head.append(script);
  }
 })();
 
@@ -238,6 +238,6 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=launch-20261212';document.head.append(link);
  for(const id of ['detail-dossiers','product-detail']){
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=launch-20261212';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-a1';document.head.append(script);
  }
 })();
