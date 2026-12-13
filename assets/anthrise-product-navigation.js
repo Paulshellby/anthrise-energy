@@ -227,6 +227,46 @@
    [copy('Entrance and standby lighting','出入口与备用照明','Acceso e iluminación de respaldo','Входы и резервное освещение'),copy('Consider wired fixtures or battery-backed options. Define required runtime and check local rules for regulated emergency use.','可选布线或电池备用方式；先定亮灯时长，应急疏散用途另按当地规则选型。','Considere sistema cableado o batería; confirme autonomía y normativa de emergencia.','Рассмотрите проводной вариант или резервную батарею; уточните автономность и требования норм.')]
   ]
  ];
+ // Lighting remains a consultation category; these are family selectors, not product pages.
+ const lightingFamilies={
+  G01:copy('Three-head PIR wall light','三头感应壁灯','Luz de pared PIR de tres cabezales','Трёхсекционный светильник с PIR'),
+  G11:copy('Four-head wall light','四头壁灯','Luz de pared de cuatro cabezales','Четырёхсекционный настенный светильник'),
+  G04:copy('Up/down wall light','上下出光壁灯','Aplique de doble haz','Фасадный светильник вверх/вниз'),
+  G09:copy('Split-panel floodlight','分体投光灯','Proyector de panel separado','Прожектор с выносной панелью'),
+  G05:copy('Integrated pole light','一体式杆装灯','Luminaria solar de poste','Солнечный моноблок на опоре'),
+  B03:copy('Garden stake spotlight','庭院地插射灯','Foco de jardín con estaca','Садовый прожектор на колышке'),
+  B05:copy('Path bollard','步道柱灯','Baliza para senderos','Садовый столбик'),
+  A02:copy('Warm patio string light','暖光庭院串灯','Guirnalda cálida para patios','Тёплая гирлянда для террас'),
+  R03:copy('Two-light off-grid kit','离网一板两灯套装','Kit autónomo de dos luces','Автономный комплект с двумя лампами'),
+  E02:copy('Mains-powered UFO high bay','市电 UFO 工矿灯','Campana industrial UFO de red','Сетевой промышленный светильник UFO'),
+  W08:copy('Solar step wall light','台阶感应壁灯','Aplique solar para escaleras','Солнечный светильник для ступеней'),
+  E01:copy('Mains-powered outdoor floodlight','市电户外投光灯','Proyector exterior de red','Сетевой уличный прожектор'),
+  B01:copy('Solar post-top lantern','太阳能柱头灯','Farol solar para poste','Солнечный фонарь на столб'),
+  W09:copy('Shielded solar wall light','下遮光太阳能壁灯','Aplique solar apantallado','Экранированный солнечный настенный светильник'),
+  B06:copy('Solar ground marker','太阳能地面导向标灯','Baliza solar de suelo','Солнечный наземный маркер'),
+  R04:copy('Split solar linear light','分体太阳能线性灯','Luz lineal solar con panel separado','Линейный светильник с выносной панелью'),
+  R06:copy('Rechargeable work light','便携充电工作灯','Luz de trabajo recargable','Аккумуляторный рабочий светильник'),
+  B08:copy('24 V facade wall washer','24 V户外线性洗墙灯','Bañador de pared de 24 V','Фасадный светильник 24 В')
+ };
+ const lightingHotFamilies=[['B03','B05','A02','B01','B06','B08'],['G05','G09','E01','E02','R04'],['G01','G11','G04','R03','W08','W09','R06']];
+ const lightingPlanFamilies=[['B03','B05','B01'],['G01','G11','G05'],['G09','R04'],['G04','R03','R06'],['E02'],['B08','A02'],['R04','G09'],['W08','B06','E01'],['W09','G04']];
+ plans[3].push([copy('Warehouse and facility lighting','仓库与设施照明','Iluminación de naves e instalaciones','Освещение склада и цеха'),copy('Compare mains-powered high bays by mounting height and work area.','按安装高度和作业区选配市电工矿灯。','Compare campanas de red según la altura y la zona de trabajo.','Подбор сетевых светильников по высоте монтажа и рабочей зоне.')]);
+ plans[3].push([copy('Facade and terrace','建筑立面与露台','Fachadas y terrazas','Фасады и террасы'),copy('Choose controlled warm light and a mounting method for the facade.','按立面要求选择暖光、控光与安装方式。','Elija luz cálida controlada y el montaje para la fachada.','Выберите управляемый тёплый свет и монтаж по фасаду.')]);
+ plans[3].push([copy('Remote sites','远端场地','Instalaciones remotas','Удалённые площадки'),copy('Specify winter sunlight, light levels and service access.','按冬季日照、亮度及检修条件选型。','Indique sol invernal, nivel de luz y acceso de mantenimiento.','Укажите зимнюю инсоляцию, освещённость и доступ для обслуживания.')]);
+ plans[3].push([copy('Paths and parking','步道与停车场','Senderos y estacionamientos','Дорожки и парковки'),copy('Choose low-level guidance or area floodlighting based on the layout.','按布局选择低位导向或区域泛光。','Según el trazado, elija balizas o iluminación de área.','По планировке выберите низкие маркеры или заливающий свет.')]);
+ plans[3].push([copy('Architectural entrances','高端入口照明','Entradas arquitectónicas','Архитектурное освещение входов'),copy('Match optics, finish and occupancy control to the entrance.','按入口设计选配光型、外观与感应控制。','Adapte óptica, acabado y control al acceso.','Подберите оптику, отделку и датчики под входную зону.')]);
+ function lightingInquiry(code, label){
+  const a=document.createElement('a'),url=new URL('/contact.html',location.origin);
+  url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');
+  url.searchParams.set('lighting',code);a.href=url.pathname+url.search;
+  a.textContent=(lightingFamilies[code]?tx(lightingFamilies[code]):label)+' · AE-L-'+code+' ↗';
+  return a;
+ }
+ function lightingLinks(container,codes){
+  const box=document.createElement('div');box.className='ac-lighting-options';
+  for(const code of codes??[])box.append(lightingInquiry(code,''));
+  container.append(box);
+ }
  let currentPoint=-1;
  function modelLink(id){
   const item=allItems.find(p=>p.id===id);if(!item)return null;
@@ -269,7 +309,7 @@
    const p=pts[i], h=document.createElement('strong'), para=document.createElement('p'), close=document.createElement('button');
    h.textContent=tx(p.label);para.textContent=tx(p.note);close.type='button';close.className='ac-hot-close';close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>pick(-1,true);
    details.replaceChildren(close,h,para);details.setAttribute('aria-label',tx(p.label));
-   const a=p.model&&modelLink(p.model);if(a)details.append(a);animate(details);
+   const a=p.model&&modelLink(p.model);if(a)details.append(a);if(active===3)lightingLinks(details,lightingHotFamilies[i]);animate(details);
   }
   box.onkeydown=e=>{if(e.key==='Escape'&&currentPoint>=0){e.stopPropagation();pick(-1,true);}};
   box.append(details);positionPoints();
@@ -305,11 +345,11 @@
   const section=$('.sceneNav button[aria-pressed=true]').textContent;
   title.textContent=section+' · '+tx(sceneWords.recommended);title.id='ac-plan-title';intro.textContent=tx(sceneWords.concept);
   close.type='button';close.className='ac-plan-close';close.autofocus=true;close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>d.close();
-  for(const [name,copyText,model] of plans[active]){
+  for(const [j,[name,copyText,model]] of plans[active].entries()){
    const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),links=document.createElement('div');
    h.textContent=tx(name);p.textContent=tx(copyText);
    const related=model&&modelLink(model);if(related)links.append(related);
-   links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
+   if(active===3){lightingLinks(links,lightingPlanFamilies[j]);const a=document.createElement('a'),url=new URL('/contact.html',location.origin);url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');url.searchParams.set('lighting','P'+(j+1));a.href=url.pathname+url.search;a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
   }
   main.className='ac-plan-content';body.className='ac-plan-grid';main.append(title,intro,body);d.replaceChildren(close,main);d.showModal();
  }

@@ -294,3 +294,11 @@
 
 #ac-catalogue .ac-card[hidden]{display:none}
 .ac-model-search{width:min(100%,25rem);min-height:43px;padding:10px 15px;border:1px solid #71868c;background:#fff;color:#183342;border-radius:8px;font:inherit}
+
+/* Consultations selected from scene hotspots. */
+.ac-lighting-options{display:grid;gap:6px;margin:9px 0}
+.ac-lighting-options>a{display:block;padding:4px 0;line-height:1.3;font-size:.78rem;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.ac-hot-detail .ac-lighting-options>a{padding:3px 0}
+
+.ac-hot-detail .ac-lighting-options {max-height:min(215px,28vh);overflow-y:auto;overscroll-behavior:contain;}
+#ac-plan-dialog .ac-lighting-options{margin:6px 0 10px;}
