@@ -1,0 +1,60 @@
+/* The installed scene is a single original exposure-style render, not a product PNG overlay. */
+.ar-detail .ar-detail-application[data-product-scene]{
+ background-color:#112b37;
+}
+.ar-detail .ar-detail-application[data-product-scene]::before{
+ background-image:var(--ar-model-scene,var(--ar-scene));
+ background-position:var(--ar-model-focus,var(--ar-focus));
+ filter:none;
+}
+.ar-detail .ar-detail-application[data-product-scene]::after{
+ background:linear-gradient(90deg,#081e2af5 0%,#09242fe6 25%,#0b263382 44%,#102e391e 60%,transparent 73%),
+ linear-gradient(180deg,#0a1e2a38,transparent 26%,transparent 79%,#0a202944);
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{max-width:min(44vw,620px)}
+@media (max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene]{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+  align-content:start;align-items:start;gap:0;padding:0;min-height:0;
+  background:linear-gradient(150deg,#142e3a,#0e2633);
+ }
+ .ar-detail .ar-detail-application[data-product-scene]::before{
+  position:relative;inset:auto;grid-row:1;grid-column:1;
+  display:block;width:100%;height:auto;aspect-ratio:1.52;
+  z-index:0;background-position:var(--ar-mobile-focus,var(--ar-model-focus,61% 51%));
+ }
+ .ar-detail .ar-detail-application[data-product-scene]::after{
+  position:relative;inset:auto;grid-row:1;grid-column:1;align-self:end;height:34%;z-index:0;
+  background:linear-gradient(0deg,#142e3a 1%,#142e3a00 100%);
+ }
+ .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
+  grid-row:2;grid-column:1;max-width:none;padding:1.05rem max(5vw,16px) clamp(28px,6vw,42px);
+ }
+}
+
+.ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-125kw-261kwh.webp");--ar-model-focus:84% 51%}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-30kw-60kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-30kw-60kwh.webp");--ar-model-focus:83% 51%}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-50kw-112kwh.webp");--ar-model-focus:77% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-12100"]{--ar-model-scene:url("/images/product-applications/ar-12100.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-12200"]{--ar-model-scene:url("/images/product-applications/ar-12200.webp");--ar-model-focus:75% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-12314"]{--ar-model-scene:url("/images/product-applications/ar-12314.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-24100"]{--ar-model-scene:url("/images/product-applications/ar-24100.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-24200"]{--ar-model-scene:url("/images/product-applications/ar-24200.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-bp2560"]{--ar-model-scene:url("/images/product-applications/ar-bp2560.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-bs5120"]{--ar-model-scene:url("/images/product-applications/ar-bs5120.webp");--ar-model-focus:79% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ar-bs7680"]{--ar-model-scene:url("/images/product-applications/ar-bs7680.webp");--ar-model-focus:74% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ess10"]{--ar-model-scene:url("/images/product-applications/ess10.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="ess16"]{--ar-model-scene:url("/images/product-applications/ess16.webp");--ar-model-focus:76% 51%}
+.ar-detail .ar-detail-application[data-product-scene="home32"]{--ar-model-scene:url("/images/product-applications/home32.webp");--ar-model-focus:75% 51%}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"]{--ar-model-scene:url("/images/product-applications/preassembled16.webp");--ar-model-focus:75% 51%}
+.ar-detail .ar-detail-application[data-product-scene="series_ascend"]{--ar-model-scene:url("/images/product-applications/series_ascend.webp");--ar-model-focus:72% 51%}
+.ar-detail .ar-detail-application[data-product-scene="series_root"]{--ar-model-scene:url("/images/product-applications/series_root.webp");--ar-model-focus:96% 51%}
+.ar-detail .ar-detail-application[data-product-scene="series_union"]{--ar-model-scene:url("/images/product-applications/series_union.webp");--ar-model-focus:77% 51%}
+.ar-detail .ar-detail-application[data-product-scene="solvia-10"]{--ar-model-scene:url("/images/product-applications/solvia-10.webp");--ar-model-focus:70% 51%}
+.ar-detail .ar-detail-application[data-product-scene="solvia-12"]{--ar-model-scene:url("/images/product-applications/solvia-12.webp");--ar-model-focus:70% 51%}
+.ar-detail .ar-detail-application[data-product-scene="solvia-6"]{--ar-model-scene:url("/images/product-applications/solvia-6.webp");--ar-model-focus:70% 51%}
+.ar-detail .ar-detail-application[data-product-scene="solvia-8"]{--ar-model-scene:url("/images/product-applications/solvia-8.webp");--ar-model-focus:70% 51%}
+.ar-detail .ar-detail-application[data-product-scene="volt-1000"]{--ar-model-scene:url("/images/product-applications/volt-1000.webp");--ar-model-focus:82% 51%}
+.ar-detail .ar-detail-application[data-product-scene="volt-2500"]{--ar-model-scene:url("/images/product-applications/volt-2500.webp");--ar-model-focus:75% 51%}
+.ar-detail .ar-detail-application[data-product-scene="volt-500"]{--ar-model-scene:url("/images/product-applications/volt-500.webp");--ar-model-focus:71% 51%}
+.ar-detail .ar-detail-application[data-product-scene="volt-b2000"]{--ar-model-scene:url("/images/product-applications/volt-b2000.webp");--ar-model-focus:79% 51%}
