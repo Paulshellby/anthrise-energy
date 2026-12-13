@@ -79,7 +79,7 @@ function build(p){
  const heading=name.startsWith(p.model+' · ')?name.slice(p.model.length+3):name;
  const h=E('h1','',heading);h.tabIndex=-1;
  info.append(back,E('span','ar-detail-id',(p.displayModel||p.model)+' · '+tx(c[0])),h);
- if(p.id==='series_union')info.append(E('small','ar-model-alias',T('Variants: ','可选型号：','Variantes: ','Варианты: ')+(p.modelAliases||[]).filter(c=>/^A1-NEXUS-5K-/.test(c)).join(' / ')));
+ if(p.id==='series_union')info.append(E('small','ar-model-alias',T('Variants: ','可选型号：','Variantes: ','Варианты: ')+(p.modelAliases||[]).filter(c=>/^AE-NEXUS-5K-/.test(c)).join(' / ')));
  if(tx(p.desc))info.append(E('p','',tx(p.desc)));
  const chip=E('div','ar-detail-chiprow');
  const ordered=p.specs.filter(s=>/^nominal energy|rated ac|nominal voltage|max. continuous|energy class|mppt|capacity|configuration/i.test(s.label[0]));

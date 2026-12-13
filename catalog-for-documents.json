@@ -62,17 +62,17 @@
       }
     ],
     "developmentSpec": true,
-    "modelCode": "A1-HARBOR-05100-W",
+    "modelCode": "AE-HARBOR-05100-W",
     "modelCodes": [],
     "en": "5.12 kWh Wall-Mounted Home Battery",
     "zh": "5.12 kWh 壁挂式家用储能电池",
-    "descriptionEn": "A1-HARBOR-05100-W, a 5.12 kWh wall-mounted battery for home energy storage. View product photos and key specifications.",
-    "descriptionZh": "A1-HARBOR-05100-W 是一款 5.12 kWh 壁挂式家用储能电池。查看产品图片和主要规格。",
+    "descriptionEn": "AE-HARBOR-05100-W, a 5.12 kWh wall-mounted battery for home energy storage. View product photos and key specifications.",
+    "descriptionZh": "AE-HARBOR-05100-W 是一款 5.12 kWh 壁挂式家用储能电池。查看产品图片和主要规格。",
     "tags": [],
     "relatedIds": [
       "ess16"
     ],
-    "datasheet": "current/ANTHRISE_A1-HARBOR-05100-W_Specifications_V3.1_Updated.pdf",
+    "datasheet": "current/ANTHRISE_AE-HARBOR-05100-W_Specifications_V3.1_Updated.pdf",
     "applicationScenes": [
       "home",
       "terrace",
@@ -151,17 +151,17 @@
       }
     ],
     "developmentSpec": true,
-    "modelCode": "A1-HARBOR-16314-F",
+    "modelCode": "AE-HARBOR-16314-F",
     "modelCodes": [],
     "en": "16.08 kWh Floor-Mounted Home Battery",
     "zh": "16.08 kWh 落地式家用储能电池",
-    "descriptionEn": "A1-HARBOR-16314-F, a 16.08 kWh floor-mounted battery for home energy storage. View the product gallery and key specifications.",
-    "descriptionZh": "A1-HARBOR-16314-F 是一款 16.08 kWh 落地式家用储能电池。查看产品图片和主要规格。",
+    "descriptionEn": "AE-HARBOR-16314-F, a 16.08 kWh floor-mounted battery for home energy storage. View the product gallery and key specifications.",
+    "descriptionZh": "AE-HARBOR-16314-F 是一款 16.08 kWh 落地式家用储能电池。查看产品图片和主要规格。",
     "tags": [],
     "relatedIds": [
       "ess10"
     ],
-    "datasheet": "current/ANTHRISE_A1-HARBOR-16314-F_Specifications_V3.0.pdf",
+    "datasheet": "current/ANTHRISE_AE-HARBOR-16314-F_Specifications_V3.0.pdf",
     "applicationScenes": [
       "home",
       "terrace",
@@ -196,7 +196,7 @@
       "314 Ah"
     ],
     "image": "images/detail-current/preassembled16-1.webp",
-    "modelCode": "A1-READY-16",
+    "modelCode": "AE-READY-16",
     "modelCodes": [],
     "specs": [
       {
@@ -633,7 +633,7 @@
     "type": "battery",
     "zh": "32.15 kWh 落地式家用储能电池",
     "en": "32.15 kWh Floor-standing home storage battery",
-    "modelCode": "A1-READY-32",
+    "modelCode": "AE-READY-32",
     "descriptionZh": "32.15 kWh、51.2 V、628 Ah 磷酸铁锂电池。",
     "descriptionEn": "32.15 kWh, 51.2 V, 628 Ah LiFePO4 battery.",
     "tags": [
@@ -1203,7 +1203,7 @@
     "appearanceUpdated": "2026-11-22",
     "modelCodes": [
       "ANTHRISE 32kWh",
-      "A1-READY-32"
+      "AE-READY-32"
     ],
     "es": "32.15 kWh Batería residencial de suelo",
     "ru": "32.15 kWh Напольный домашний аккумулятор",
@@ -1282,12 +1282,12 @@
       }
     ],
     "developmentSpec": true,
-    "modelCode": "A1-ASCEND",
+    "modelCode": "AE-ASCEND",
     "modelCodes": [],
     "en": "High-Voltage Modular Battery Stack",
     "zh": "高压模块化堆叠储能电池",
-    "descriptionEn": "A1-ASCEND is a high-voltage modular LiFePO4 battery stack. View module and system configurations and key specifications.",
-    "descriptionZh": "A1-ASCEND 是高压模块化磷酸铁锂堆叠电池。查看电池模块、系统配置和主要规格。",
+    "descriptionEn": "AE-ASCEND is a high-voltage modular LiFePO4 battery stack. View module and system configurations and key specifications.",
+    "descriptionZh": "AE-ASCEND 是高压模块化磷酸铁锂堆叠电池。查看电池模块、系统配置和主要规格。",
     "tags": [],
     "relatedIds": [
       "series_union",
@@ -1369,18 +1369,18 @@
       }
     ],
     "developmentSpec": true,
-    "modelCode": "A1-NEXUS",
+    "modelCode": "AE-NEXUS",
     "modelCodes": [],
     "en": "NEXUS All-in-One Energy Storage System",
     "zh": "NEXUS 储能逆变一体机",
-    "descriptionEn": "A1-NEXUS combines a 5 kW hybrid inverter with modular battery storage. Compare NEXUS configurations from 5.12 to 25.60 kWh.",
-    "descriptionZh": "A1-NEXUS 集成 5 kW 混合逆变器和模块化储能电池。比较 5.12 至 25.60 kWh 的 NEXUS 配置。",
+    "descriptionEn": "AE-NEXUS combines a 5 kW hybrid inverter with modular battery storage. Compare NEXUS configurations from 5.12 to 25.60 kWh.",
+    "descriptionZh": "AE-NEXUS 集成 5 kW 混合逆变器和模块化储能电池。比较 5.12 至 25.60 kWh 的 NEXUS 配置。",
     "tags": [],
     "relatedIds": [
       "series_ascend",
       "series_root"
     ],
-    "datasheet": "current/ANTHRISE_A1-NEXUS_Specifications.pdf",
+    "datasheet": "current/ANTHRISE_AE-NEXUS_Specifications.pdf",
     "applicationScenes": [
       "home",
       "terrace",
@@ -1450,12 +1450,12 @@
       }
     ],
     "developmentSpec": true,
-    "modelCode": "A1-ANCHOR-51100-W / A1-ANCHOR-51100-B",
+    "modelCode": "AE-ANCHOR-51100-W / AE-ANCHOR-51100-B",
     "modelCodes": [],
     "en": "5.12 kWh Rack-Mount Battery",
     "zh": "5.12 kWh 机架式储能电池",
-    "descriptionEn": "Compare the A1-ANCHOR-51100-W and A1-ANCHOR-51100-B 5.12 kWh rack-mount batteries. See both configurations and key specifications.",
-    "descriptionZh": "查看 A1-ANCHOR-51100-W 和 A1-ANCHOR-51100-B 两款 5.12 kWh 机架式电池的配置、产品图片与主要规格。",
+    "descriptionEn": "Compare the AE-ANCHOR-51100-W and AE-ANCHOR-51100-B 5.12 kWh rack-mount batteries. See both configurations and key specifications.",
+    "descriptionZh": "查看 AE-ANCHOR-51100-W 和 AE-ANCHOR-51100-B 两款 5.12 kWh 机架式电池的配置、产品图片与主要规格。",
     "tags": [],
     "relatedIds": [
       "series_ascend",
@@ -1470,11 +1470,11 @@
   },
   {
     "id": "volt-500",
-    "modelCode": "A1-VOLT-500",
+    "modelCode": "AE-VOLT-500",
     "category": "portable",
     "family": "volt",
-    "en": "A1-VOLT-500 · VOLT 500 Portable Power Station",
-    "zh": "A1-VOLT-500 · VOLT 500 便携电源",
+    "en": "AE-VOLT-500 · VOLT 500 Portable Power Station",
+    "zh": "AE-VOLT-500 · VOLT 500 便携电源",
     "descriptionEn": "LiFePO₄ portable power station with 512 Wh capacity and 500 W rated output.",
     "descriptionZh": "磷酸铁锂便携电源，容量 512 Wh，额定输出 500 W。",
     "image": "images/detail-current/volt-500-1.webp",
@@ -1608,15 +1608,15 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VOLT-500_Specifications_V1.1.pdf"
+    "datasheet": "current/ANTHRISE_AE-VOLT-500_Specifications_V1.1.pdf"
   },
   {
     "id": "volt-1000",
-    "modelCode": "A1-VOLT-1000",
+    "modelCode": "AE-VOLT-1000",
     "category": "portable",
     "family": "volt",
-    "en": "A1-VOLT-1000 · VOLT 1000 Portable Power Station",
-    "zh": "A1-VOLT-1000 · VOLT 1000 便携电源",
+    "en": "AE-VOLT-1000 · VOLT 1000 Portable Power Station",
+    "zh": "AE-VOLT-1000 · VOLT 1000 便携电源",
     "descriptionEn": "LiFePO₄ portable power station with 1024 Wh capacity and 1800 W rated output.",
     "descriptionZh": "磷酸铁锂便携电源，容量 1024 Wh，额定输出 1800 W。",
     "image": "images/detail-current/volt-1000-1.webp",
@@ -1750,15 +1750,15 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VOLT-1000_Specifications_V1.1.pdf"
+    "datasheet": "current/ANTHRISE_AE-VOLT-1000_Specifications_V1.1.pdf"
   },
   {
     "id": "volt-2500",
-    "modelCode": "A1-VOLT-2500",
+    "modelCode": "AE-VOLT-2500",
     "category": "portable",
     "family": "volt",
-    "en": "A1-VOLT-2500 · VOLT 2500 Portable Power Station",
-    "zh": "A1-VOLT-2500 · VOLT 2500 便携电源",
+    "en": "AE-VOLT-2500 · VOLT 2500 Portable Power Station",
+    "zh": "AE-VOLT-2500 · VOLT 2500 便携电源",
     "descriptionEn": "LiFePO₄ portable power station with 2048 Wh capacity and 2400 W rated output.",
     "descriptionZh": "磷酸铁锂便携电源，容量 2048 Wh，额定输出 2400 W。",
     "image": "images/detail-current/volt-2500-1.webp",
@@ -1906,20 +1906,20 @@
           "扩容电池"
         ],
         "value": [
-          "1 × A1-VOLT-B2000"
+          "1 × AE-VOLT-B2000"
         ]
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VOLT-2500_Specifications_V1.1.pdf"
+    "datasheet": "current/ANTHRISE_AE-VOLT-2500_Specifications_V1.1.pdf"
   },
   {
     "id": "volt-b2000",
-    "modelCode": "A1-VOLT-B2000",
+    "modelCode": "AE-VOLT-B2000",
     "category": "portable",
     "family": "volt",
-    "en": "A1-VOLT-B2000 · VOLT B2000 Expansion Battery",
-    "zh": "A1-VOLT-B2000 · VOLT B2000 扩容电池",
+    "en": "AE-VOLT-B2000 · VOLT B2000 Expansion Battery",
+    "zh": "AE-VOLT-B2000 · VOLT B2000 扩容电池",
     "descriptionEn": "Stackable 2048 Wh LiFePO₄ expansion battery for VOLT-2500. Combined capacity is 4096 Wh.",
     "descriptionZh": "适配 VOLT-2500 的 2048 Wh 磷酸铁锂可堆叠扩容电池，组合容量为 4096 Wh。",
     "image": "images/detail-current/volt-b2000-1.webp",
@@ -1980,8 +1980,8 @@
           "适配主机"
         ],
         "value": [
-          "A1-VOLT-2500",
-          "A1-VOLT-2500"
+          "AE-VOLT-2500",
+          "AE-VOLT-2500"
         ]
       },
       {
@@ -2039,7 +2039,7 @@
           "适配主机"
         ],
         "value": [
-          "A1-VOLT-2500"
+          "AE-VOLT-2500"
         ]
       },
       {
@@ -2053,7 +2053,7 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VOLT-B2000_Specifications.pdf"
+    "datasheet": "current/ANTHRISE_AE-VOLT-B2000_Specifications.pdf"
   },
   {
     "image": "images/detail-current/solvia-6-1.webp",
@@ -2078,7 +2078,7 @@
     ],
     "showcase": "images/current-lineup/solvia-6-0.png",
     "id": "solvia-6",
-    "modelCode": "A1-SOLVIA-6",
+    "modelCode": "AE-SOLVIA-6",
     "category": "inverter",
     "family": "solvia",
     "en": "6 kW Hybrid Inverter",
@@ -2245,7 +2245,7 @@
     ],
     "showcase": "images/current-lineup/solvia-shared-0.png",
     "id": "solvia-8",
-    "modelCode": "A1-SOLVIA-8",
+    "modelCode": "AE-SOLVIA-8",
     "category": "inverter",
     "family": "solvia",
     "en": "8 kW Hybrid Inverter",
@@ -2412,7 +2412,7 @@
     ],
     "showcase": "images/current-lineup/solvia-shared-0.png",
     "id": "solvia-10",
-    "modelCode": "A1-SOLVIA-10",
+    "modelCode": "AE-SOLVIA-10",
     "category": "inverter",
     "family": "solvia",
     "en": "10 kW Hybrid Inverter",
@@ -2569,7 +2569,7 @@
     ],
     "showcase": "images/current-lineup/solvia-shared-0.png",
     "id": "solvia-12",
-    "modelCode": "A1-SOLVIA-12",
+    "modelCode": "AE-SOLVIA-12",
     "category": "inverter",
     "family": "solvia",
     "en": "12 kW Hybrid Inverter",
@@ -2715,7 +2715,7 @@
   },
   {
     "id": "anthrise-30kw-60kwh",
-    "modelCode": "A1-VAULT-30-60",
+    "modelCode": "AE-VAULT-30-60",
     "category": "storage",
     "family": "ci-ess",
     "en": "ANTHRISE 30kW / 60kWh C&I Energy Storage System",
@@ -2863,11 +2863,11 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VAULT-30-60_Specifications_V1.0.pdf"
+    "datasheet": "current/ANTHRISE_AE-VAULT-30-60_Specifications_V1.0.pdf"
   },
   {
     "id": "anthrise-50kw-112kwh",
-    "modelCode": "A1-VAULT-50-112",
+    "modelCode": "AE-VAULT-50-112",
     "category": "storage",
     "family": "ci-ess",
     "en": "ANTHRISE 50kW / 112kWh C&I Energy Storage System",
@@ -3015,11 +3015,11 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VAULT-50-112_Specifications_V1.0.pdf"
+    "datasheet": "current/ANTHRISE_AE-VAULT-50-112_Specifications_V1.0.pdf"
   },
   {
     "id": "anthrise-125kw-261kwh",
-    "modelCode": "A1-VAULT-261",
+    "modelCode": "AE-VAULT-261",
     "category": "storage",
     "family": "ci-ess",
     "en": "ANTHRISE 125kW / 261kWh C&I Energy Storage System",
@@ -3167,11 +3167,11 @@
       }
     ],
     "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_A1-VAULT-261_Specifications_V1.0.pdf"
+    "datasheet": "current/ANTHRISE_AE-VAULT-261_Specifications_V1.0.pdf"
   },
   {
     "id": "ar-bs5120",
-    "modelCode": "A1-MERIDIAN-5120",
+    "modelCode": "AE-MERIDIAN-5120",
     "category": "storage",
     "family": "balcony",
     "balcony": true,
@@ -3187,13 +3187,13 @@
     ],
     "galleryLabels": [
       [
-        "A1-MERIDIAN-5120"
+        "AE-MERIDIAN-5120"
       ],
       [
-        "A1-MERIDIAN-7680"
+        "AE-MERIDIAN-7680"
       ],
       [
-        "A1-BP2560"
+        "AE-BP2560"
       ]
     ],
     "showcase": "images/balcony-current/parameters.png",
@@ -3344,7 +3344,7 @@
   },
   {
     "id": "ar-bs7680",
-    "modelCode": "A1-MERIDIAN-7680",
+    "modelCode": "AE-MERIDIAN-7680",
     "category": "storage",
     "family": "balcony",
     "balcony": true,
@@ -3360,13 +3360,13 @@
     ],
     "galleryLabels": [
       [
-        "A1-MERIDIAN-7680"
+        "AE-MERIDIAN-7680"
       ],
       [
-        "A1-MERIDIAN-5120"
+        "AE-MERIDIAN-5120"
       ],
       [
-        "A1-BP2560"
+        "AE-BP2560"
       ]
     ],
     "showcase": "images/balcony-current/parameters.png",
@@ -3517,7 +3517,7 @@
   },
   {
     "id": "ar-bp2560",
-    "modelCode": "A1-BP2560",
+    "modelCode": "AE-BP2560",
     "category": "storage",
     "family": "balcony",
     "balcony": true,
@@ -3533,13 +3533,13 @@
     ],
     "galleryLabels": [
       [
-        "A1-BP2560"
+        "AE-BP2560"
       ],
       [
-        "A1-MERIDIAN-5120"
+        "AE-MERIDIAN-5120"
       ],
       [
-        "A1-MERIDIAN-7680"
+        "AE-MERIDIAN-7680"
       ]
     ],
     "showcase": "images/balcony-current/parameters.png",
@@ -3652,11 +3652,11 @@
   },
   {
     "id": "ar-12100",
-    "modelCode": "A1-WAYPOINT-12100",
+    "modelCode": "AE-WAYPOINT-12100",
     "category": "storage",
     "family": "deep-cycle",
-    "en": "A1-WAYPOINT-12100 · 12.8 V 100 Ah LiFePO₄ Deep Cycle Battery",
-    "zh": "A1-WAYPOINT-12100 · 12.8 V 100 Ah 磷酸铁锂深循环电池",
+    "en": "AE-WAYPOINT-12100 · 12.8 V 100 Ah LiFePO₄ Deep Cycle Battery",
+    "zh": "AE-WAYPOINT-12100 · 12.8 V 100 Ah 磷酸铁锂深循环电池",
     "descriptionEn": "BMS protection and low-temperature charge protection. Bluetooth optional.",
     "descriptionZh": "BMS 保护、低温充电保护。蓝牙可选。",
     "image": "images/detail-current/ar-12100-1.webp",
@@ -3806,11 +3806,11 @@
   },
   {
     "id": "ar-12200",
-    "modelCode": "A1-WAYPOINT-12200",
+    "modelCode": "AE-WAYPOINT-12200",
     "category": "storage",
     "family": "deep-cycle",
-    "en": "A1-WAYPOINT-12200 · 12.8 V 200 Ah LiFePO₄ Deep Cycle Battery",
-    "zh": "A1-WAYPOINT-12200 · 12.8 V 200 Ah 磷酸铁锂深循环电池",
+    "en": "AE-WAYPOINT-12200 · 12.8 V 200 Ah LiFePO₄ Deep Cycle Battery",
+    "zh": "AE-WAYPOINT-12200 · 12.8 V 200 Ah 磷酸铁锂深循环电池",
     "descriptionEn": "BMS protection and low-temperature charge protection. Bluetooth optional.",
     "descriptionZh": "BMS 保护、低温充电保护。蓝牙可选。",
     "image": "images/detail-current/ar-12200-1.webp",
@@ -3960,11 +3960,11 @@
   },
   {
     "id": "ar-12314",
-    "modelCode": "A1-WAYPOINT-12314",
+    "modelCode": "AE-WAYPOINT-12314",
     "category": "storage",
     "family": "deep-cycle",
-    "en": "A1-WAYPOINT-12314 · 12.8 V 314 Ah LiFePO₄ Deep Cycle Battery",
-    "zh": "A1-WAYPOINT-12314 · 12.8 V 314 Ah 磷酸铁锂深循环电池",
+    "en": "AE-WAYPOINT-12314 · 12.8 V 314 Ah LiFePO₄ Deep Cycle Battery",
+    "zh": "AE-WAYPOINT-12314 · 12.8 V 314 Ah 磷酸铁锂深循环电池",
     "descriptionEn": "BMS protection and low-temperature charge protection. Self-heating optional.",
     "descriptionZh": "BMS 保护、低温充电保护。自加热可选。",
     "image": "images/detail-current/ar-12314-1.webp",
@@ -4134,7 +4134,7 @@
       ]
     ],
     "id": "ar-24100",
-    "modelCode": "A1-WAYPOINT-24100",
+    "modelCode": "AE-WAYPOINT-24100",
     "category": "storage",
     "family": "deep-cycle",
     "deepCycle": true,
@@ -4199,11 +4199,11 @@
   },
   {
     "id": "ar-24200",
-    "modelCode": "A1-WAYPOINT-24200",
+    "modelCode": "AE-WAYPOINT-24200",
     "category": "storage",
     "family": "deep-cycle",
-    "en": "A1-WAYPOINT-24200 · 25.6 V 200 Ah LiFePO₄ Deep Cycle Battery",
-    "zh": "A1-WAYPOINT-24200 · 25.6 V 200 Ah 磷酸铁锂深循环电池",
+    "en": "AE-WAYPOINT-24200 · 25.6 V 200 Ah LiFePO₄ Deep Cycle Battery",
+    "zh": "AE-WAYPOINT-24200 · 25.6 V 200 Ah 磷酸铁锂深循环电池",
     "descriptionEn": "BMS protection and low-temperature charge protection. Bluetooth optional.",
     "descriptionZh": "BMS 保护、低温充电保护。蓝牙可选。",
     "image": "images/detail-current/ar-24200-1.webp",

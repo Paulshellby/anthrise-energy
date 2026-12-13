@@ -216,7 +216,7 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
  const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261212-ar2'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20261213-a1',src+'.js?v=20261213-a1']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ for(const path of ['/assets/anthrise-model-names.js?v=20261213-ae',src+'.js?v=20261213-ae']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
@@ -229,7 +229,7 @@
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-a1';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-ae';document.head.append(script);
  }
 })();
 
@@ -238,6 +238,6 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=launch-20261212';document.head.append(link);
  for(const id of ['detail-dossiers','product-detail']){
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-a1';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-ae';document.head.append(script);
  }
 })();

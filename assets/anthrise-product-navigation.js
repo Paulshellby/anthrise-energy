@@ -177,7 +177,7 @@
  const homePoints=[
   {at:'pv',label:copy('Rooftop solar','屋顶光伏','Solar en el tejado','Солнечные панели'),note:copy('Generates electricity during daylight.','白天发电，为负载供电或给电池充电。','Genera electricidad durante el día.','Вырабатывают электроэнергию днём.')},
   {at:'inv',label:copy('Hybrid inverter','混合逆变器','Inversor híbrido','Гибридный инвертор'),note:copy('Manages the flow of power between solar, the battery and household loads.','协调光伏、电池和家庭负载之间的供电。','Gestiona el flujo de energía entre la solar, la batería y las cargas domésticas.','Управляет потоком энергии между панелями, батареей и нагрузками.')},
-  {at:'bat',label:copy('16.08 kWh home battery','16.08 kWh 家储电池','Batería residencial de 16,08 kWh','Домашняя батарея 16,08 кВт·ч'),note:copy('Stores energy for evenings and backup. A1-HARBOR-16314-F is a model to explore.','储存电能，供夜间及备电使用。相关型号 A1-HARBOR-16314-F。','Almacena energía para la noche y el respaldo. Consulte el modelo A1-HARBOR-16314-F.','Запас энергии для вечера и резервного питания. Модель A1-HARBOR-16314-F.')}
+  {at:'bat',label:copy('16.08 kWh home battery','16.08 kWh 家储电池','Batería residencial de 16,08 kWh','Домашняя батарея 16,08 кВт·ч'),note:copy('Stores energy for evenings and backup. AE-HARBOR-16314-F is a model to explore.','储存电能，供夜间及备电使用。相关型号 AE-HARBOR-16314-F。','Almacena energía para la noche y el respaldo. Consulte el modelo AE-HARBOR-16314-F.','Запас энергии для вечера и резервного питания. Модель AE-HARBOR-16314-F.')}
  ];
  const sceneWords={
   recommended:copy('Recommended solutions','推荐解决方案','Soluciones recomendadas','Рекомендуемые решения'),

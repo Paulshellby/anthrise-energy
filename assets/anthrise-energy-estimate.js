@@ -15,8 +15,8 @@
     reserveFraction: 0.10
   });
   const PACKS = [
-    { model: 'A1-HARBOR-05100-W', nameplateKWh: 5.12 },
-    { model: 'A1-HARBOR-16314-F', nameplateKWh: 16.0768 }
+    { model: 'AE-HARBOR-05100-W', nameplateKWh: 5.12 },
+    { model: 'AE-HARBOR-16314-F', nameplateKWh: 16.0768 }
   ];
 
   function estimate(input) {

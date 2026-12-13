@@ -20,16 +20,16 @@ const label={
 const row=(k,...v)=>({label:label[k],value:v});
 const pdf=(file)=>'current/ANTHRISE_'+file+'_Specifications_V1.0.pdf';
 const extra={
- 'anthrise-125kw-261kwh':{sheet:pdf('A1-VAULT-261'),rows:[row('class','261 kWh'),row('power','125 kW'),row('energy','261.248 kWh'),row('dc','832 V'),row('modules','5')]},
- 'anthrise-50kw-112kwh':{sheet:pdf('A1-VAULT-50-112'),rows:[row('class','112 kWh'),row('power','50 kW'),row('energy','112.5376 kWh'),row('dc','358.4 V'),row('modules','7')]},
- 'anthrise-30kw-60kwh':{sheet:pdf('A1-VAULT-30-60'),rows:[row('class','60 kWh'),row('energy','61.44 kWh'),row('dc','307.2 V'),row('modules','6')],omitPower:true},
- 'volt-b2000':{sheet:'current/ANTHRISE_A1-VOLT-B2000_Specifications.pdf',rows:[row('energy','2048 Wh'),row('host','A1-VOLT-2500')]},
+ 'anthrise-125kw-261kwh':{sheet:pdf('AE-VAULT-261'),rows:[row('class','261 kWh'),row('power','125 kW'),row('energy','261.248 kWh'),row('dc','832 V'),row('modules','5')]},
+ 'anthrise-50kw-112kwh':{sheet:pdf('AE-VAULT-50-112'),rows:[row('class','112 kWh'),row('power','50 kW'),row('energy','112.5376 kWh'),row('dc','358.4 V'),row('modules','7')]},
+ 'anthrise-30kw-60kwh':{sheet:pdf('AE-VAULT-30-60'),rows:[row('class','60 kWh'),row('energy','61.44 kWh'),row('dc','307.2 V'),row('modules','6')],omitPower:true},
+ 'volt-b2000':{sheet:'current/ANTHRISE_AE-VOLT-B2000_Specifications.pdf',rows:[row('energy','2048 Wh'),row('host','AE-VOLT-2500')]},
  'ar-bs5120':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','5.12 kWh'),row('mount','Main unit + 1 module','主机＋1 个扩容包','Unidad principal + 1 módulo','Блок + 1 модуль')]},
  'ar-bs7680':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','7.68 kWh'),row('mount','Main unit + 2 modules','主机＋2 个扩容包','Unidad principal + 2 módulos','Блок + 2 модуля')]},
  'ar-bp2560':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','2.56 kWh'),row('mount','Expansion battery module','扩容电池模块','Módulo de expansión','Модуль расширения')]}
 };
 for(const [size,energy,power,pv,plugs] of [[500,512,500,200,1],[1000,1024,1800,600,2],[2500,2048,2400,1000,3]])extra['volt-'+size]={
- sheet:'current/ANTHRISE_A1-VOLT-'+size+'_Specifications_V1.1.pdf',
+ sheet:'current/ANTHRISE_AE-VOLT-'+size+'_Specifications_V1.1.pdf',
  rows:[row('energy',energy+' Wh'),row('power',power+' W'),row('out',plugs+' × Schuko · 230 V / 50 Hz'),row('charge',pv+' W')]
 };
 for(const [size,pv,mppt] of [[6,9,2],[8,12,3],[10,15,3],[12,18,3]])extra['solvia-'+size]={
