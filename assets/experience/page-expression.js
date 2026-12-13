@@ -6,7 +6,7 @@
  function motion(node, frames, ms=340, delay=0){
   if(!node||!node.animate||reduce.matches||document.hidden)return;
   running.get(node)?.cancel();
-  const animation=node.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.21,.65,.28,1)'});
+  const animation=node.animate(frames,{duration:ms,delay,fill:'backwards',easing:'cubic-bezier(.21,.65,.28,1)'});
   running.set(node,animation);
  }
  function onChange(node,read,change,attrs){
@@ -86,4 +86,74 @@
   form.addEventListener('input',update);form.addEventListener('change',update); update();
  }
  solution();globe();product();contact();
+ /* Viewport choreography: copy stays in the DOM, never scroll-jacked or wait-hidden. */
+ const played=new WeakSet();
+ const VIS={
+  wave:[{opacity:.4,translate:'0 10px',offset:0},{opacity:.87,translate:'0 -2px',offset:.67},{opacity:1,translate:'0 0'}],
+  water:[{opacity:.42,translate:'0 11px',offset:0},{opacity:.86,translate:'0 2px',offset:.64},{opacity:1,translate:'0 0'}],
+  lens:[{opacity:.55,translate:'10px 0'},{opacity:1,translate:'0 0'}],
+  copper:[{opacity:.61,translate:'0 6px'},{opacity:1,translate:'0 0'}],
+  pulse:[{opacity:.6,translate:'-6px 0'},{opacity:1,translate:'0 0'}],
+  soft:[{opacity:.64,translate:'0 5px'},{opacity:1,translate:'0 0'}]
+ };
+ function playGroup(items,profile,max=6){
+  if(reduce.matches||document.hidden)return;
+  [...items].slice(0,max).forEach((n,i)=>motion(n,VIS[profile],profile==='wave'?450:390,Math.min(i*56,185)));
+ }
+ function observeBatch(target,children,profile,threshold=.1){
+  if(!target||!window.IntersectionObserver)return;
+  const observer=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(!e.isIntersecting||document.hidden||played.has(e.target))continue;
+    played.add(e.target);
+    playGroup(children(e.target),profile);
+    observer.unobserve(e.target);
+   }
+  },{threshold,rootMargin:'0px 0px -3% 0px'});
+  observer.observe(target);
+ }
+ function editorial(){
+  const first=document.querySelector('body.ai-page main .ai-hero');
+  observeBatch(first,n=>n.querySelectorAll('.ai-overline,h1,p'),'wave');
+  document.querySelectorAll('body.ai-page .ai-entry').forEach(entry=>{
+   observeBatch(entry,n=>n.querySelectorAll('small,h2,p'),'wave',.19);
+  });
+  const article=document.querySelector('body.ai-page .ai-article');
+  if(!article)return;
+  let pos=0;
+  article.querySelectorAll(':scope > :is(h2,h3,p,ul,ol,figure,table,.ai-article-note)').forEach(node=>{
+   if(!window.IntersectionObserver)return;
+   const n=pos++;
+   observeBatch(node,x=>[x],/^H/.test(node.tagName)?'wave':n%3===0?'soft':'water',.08);
+  });
+ }
+ function homeCaptions(){
+  const home=document.getElementById('home'), carousel=home?.querySelector('.homeCarousel');
+  if(!carousel)return;
+  let last;
+  const paint=()=>{
+   if(home.hidden||!carousel.getClientRects().length){last=null;return;}
+   const slide=carousel.querySelector('.homeTrack > .homeScene[aria-hidden="false"]');
+   if(!slide||slide===last)return;
+   last=slide;
+   const ii=[...carousel.querySelectorAll('.homeTrack > .homeScene')].indexOf(slide);
+   playGroup(slide.querySelectorAll('.homeCaption :is(.homeEyebrow,h1,h2,p)'),['pulse','water','lens'][ii]||'pulse');
+  };
+  const o=new MutationObserver(paint);o.observe(carousel,{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
+  new MutationObserver(paint).observe(home,{attributes:true,attributeFilter:['hidden','class','style']});
+  window.addEventListener('hashchange',()=>requestAnimationFrame(paint));
+  requestAnimationFrame(paint);
+ }
+ function layoutMotion(){
+  const initial=(selector,child,profile)=>document.querySelectorAll(selector).forEach(node=>observeBatch(node,n=>n.querySelectorAll(child),profile));
+  initial('#products .shelf-heading,#products .ac-hero','h1,h2,p','lens');
+  initial('#about .about-story',':scope > :is(h1,h2,p)','soft');
+  initial('#solution-scenes .sceneText','h1,p,dl','pulse');
+  initial('.ct-hero-copy,.ct-details,.ct-card','[data-copy],h1,h2,p','copper');
+  const d=document.getElementById('ar-product-detail');
+  if(!d)return;
+  initial('.ar-detail-application-copy','h1,p','lens');
+  initial('#ar-product-detail .ar-detail-section','h2,.ar-detail-section-intro','lens');
+ }
+ editorial();homeCaptions();layoutMotion();
 })();

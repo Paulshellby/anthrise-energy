@@ -36,3 +36,32 @@
  .ac-card .ac-card-text::after,.ac-card .ac-card-image img,.ai-news-grid .ai-entry::after,.ai-news-grid .ai-entry img,.ct-completion i{transition:none}
  .ac-card:is(:hover,:focus-visible) .ac-card-image img{transform:none}
 }
+
+/* One neutral font family; page distinction comes from scale, weight and reading rhythm. */
+:root{--ae-editorial-type:system-ui,-apple-system,"Segoe UI","Noto Sans",sans-serif}
+:lang(zh){--ae-editorial-type:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#home .homeCaption :is(h1,h2),#solution-scenes .sceneText h1,#about .about-story h1,
+#products .shelf-heading h2,.ct-hero-copy h1,#ar-product-detail .ar-detail-application-copy h1,
+body.ai-page main :is(h1,h2,h3){font-family:var(--ae-editorial-type)}
+#home .homeCaption :is(h1,h2){font-weight:770;text-wrap:balance}
+#home .homeCaption p{letter-spacing:.006em}
+#solution-scenes .sceneText h1{font-weight:735;letter-spacing:-.029em;text-wrap:balance}
+#solution-scenes .sceneText p{line-height:1.58}
+#about .about-story :is(h1,h2){font-weight:705;letter-spacing:-.025em}
+#products .shelf-heading h2,#ar-product-detail .ar-detail-application-copy h1{font-weight:735;text-wrap:balance}
+.ct-hero-copy h1{font-weight:690;letter-spacing:-.027em;text-wrap:balance}
+body.ai-page .ai-hero h1{font-weight:735;line-height:1.095;letter-spacing:-.038em;text-wrap:balance}
+body.ai-page .ai-entry h2{font-weight:715;line-height:1.29;letter-spacing:-.017em}
+body.ai-page .ai-article h2{font-weight:725;line-height:1.26;letter-spacing:-.02em;scroll-margin-top:110px}
+body.ai-page .ai-article :is(p,ul,ol){font-family:var(--ae-editorial-type);line-height:1.73;overflow-wrap:anywhere}
+body.ai-page .ai-entry p{line-height:1.52}
+body.ai-page .ai-hero p{max-width:60ch}
+html:lang(zh) #home .homeCaption :is(h1,h2),
+html:lang(zh) #solution-scenes .sceneText h1,html:lang(zh) .ct-hero-copy h1,
+html:lang(zh) body.ai-page main :is(h1,h2,h3),
+html:lang(zh) #about .about-story :is(h1,h2){letter-spacing:0}
+@media(max-width:620px){
+ body.ai-page .ai-hero h1{line-height:1.14}
+ body.ai-page .ai-article :is(p,ul,ol){line-height:1.68}
+}
+@media print{body.ai-page main *{animation:none!important;opacity:1!important;translate:none!important}}

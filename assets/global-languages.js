@@ -249,9 +249,9 @@
  if(!window.ANTHRISE_PAGE?.id && !document.documentElement.hasAttribute('data-interactive-shell'))return;
  const base='/assets/experience/page-expression';
  if(!document.querySelector('link[href^="'+base+'.css"]')){
-  const css=document.createElement('link');css.rel='stylesheet';css.href=base+'.css?v=20261213-editorial';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href=base+'.css?v=20261214-typography';document.head.append(css);
  }
  if(!document.querySelector('script[src^="'+base+'.js"]')){
-  const js=document.createElement('script');js.src=base+'.js?v=20261213-editorial';document.head.append(js);
+  const js=document.createElement('script');js.src=base+'.js?v=20261214-typography';document.head.append(js);
  }
 })();

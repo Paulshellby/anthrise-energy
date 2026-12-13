@@ -203,3 +203,83 @@ body #about .earth-marker[data-location="CN"]::before{box-shadow:0 0 0 4px #ffb3
 }
 @media(prefers-reduced-motion:reduce){body #about .aboutHero::after{animation:none;opacity:.55}}
 
+
+/* On a narrow screen the illustration, location actions, and helper need separate lanes.
+   This plate has the character's head at ~65.2% and feet at ~89.6% of its height. */
+@media(max-width:780px){
+ body #about .aboutHero{
+  --orbital-mobile-top:111px;
+  --orbital-mobile-globe:min(calc(100vw - 30px),430px,46svh);
+  --orbital-mobile-plate:clamp(474px,calc(96vw + 128px),605px);
+  --orbital-mobile-head-gap:16px;
+  --orbital-mobile-plate-top:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe) + var(--orbital-mobile-head-gap) - var(--orbital-mobile-plate) * .652);
+  padding-top:var(--orbital-mobile-top);
+  grid-template-rows:auto auto auto;
+  row-gap:0;
+ }
+ body #about .aboutHero::before{
+  height:calc(var(--orbital-mobile-plate-top) + var(--orbital-mobile-plate));
+  background:
+   linear-gradient(0deg,#081922 0%,#08192200 12%,#08192200 78%,#081922 100%),
+   var(--ar-orbital-plate) 88% var(--orbital-mobile-plate-top) / auto var(--orbital-mobile-plate) no-repeat;
+ }
+ body #about .aboutHero::after{
+  height:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe));
+  background:radial-gradient(ellipse 53% 42% at 51% 56%,#6afdde16,transparent 95%);
+ }
+ body #about .aboutHero>.earth{
+  width:var(--orbital-mobile-globe)!important;
+  margin:0 auto;
+ }
+ body #about .aboutHero>.about-orbital-controls{
+  grid-column:1;
+  grid-row:2;
+  width:min(100%,550px);
+  min-width:0;
+  justify-self:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  /* Character height plus clear space above and below, in the same coordinates as the plate. */
+  padding-block-start:calc(var(--orbital-mobile-head-gap) + var(--orbital-mobile-plate) * .247 + 18px);
+ }
+ body #about .aboutHero>.about-orbital-controls .globe-country-readout,
+ body #about .aboutHero>.about-orbital-controls .globe-map-key{
+  position:static;
+  inset:auto;
+  transform:none;
+  width:auto;
+  max-width:100%;
+  margin:0;
+ }
+ body #about .aboutHero>.about-orbital-controls .globe-country-readout{
+  column-gap:8px;
+  row-gap:6px;
+  padding:6px 9px;
+  word-break:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+ }
+ body #about .aboutHero>.about-orbital-controls .globe-country-readout[hidden]{display:none}
+ body #about .aboutHero>.about-orbital-controls :is(.globe-build-link,.globe-contact-link){
+  justify-content:center;
+  text-align:center;
+  min-height:44px;
+ }
+ body #about .aboutHero>.about-orbital-controls .globe-map-key{
+  max-width:min(100%,42ch);
+  line-height:1.45;
+  text-wrap:balance;
+ }
+ body #about .aboutHero>.aboutCopy{
+  grid-row:3;
+  margin-top:32px;
+ }
+}
+@media(max-width:780px) and (orientation:landscape){
+ body #about .aboutHero{
+  --orbital-mobile-globe:min(calc(100vw - 30px),345px,61svh);
+  --orbital-mobile-plate:510px;
+ }
+}

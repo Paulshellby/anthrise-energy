@@ -40,7 +40,23 @@
  const buildLink=document.createElement('a');buildLink.className='globe-build-link';
  const contactLink=document.createElement('a');contactLink.className='globe-contact-link';contactLink.href='#contact';
  readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink);
- globe.append(legend,readout);
+ const mobileLayout=matchMedia('(max-width:780px)');
+ const mobileControls=document.createElement('div');
+ mobileControls.className='about-orbital-controls';
+ function positionControls(){
+  const focused=document.activeElement;
+  const preserveFocus=readout.contains(focused);
+  if(mobileLayout.matches){
+   if(!mobileControls.isConnected)globe.after(mobileControls);
+   mobileControls.append(readout,legend);
+  }else{
+   globe.append(legend,readout);
+   mobileControls.remove();
+  }
+  if(preserveFocus&&document.activeElement!==focused)focused.focus({preventScroll:true});
+ }
+ positionControls();
+ mobileLayout.addEventListener('change',positionControls);
  const earthImage=new Image();
  let texture=null, cached=null;
  earthImage.onload=()=>{
