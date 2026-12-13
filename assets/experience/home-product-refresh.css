@@ -247,11 +247,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel :is(.homeScene--balcony,.homeScene--stack) .photo::after{
   background:linear-gradient(0deg,#061019e0 0%,#13222a36 29%,transparent 48%),linear-gradient(180deg,#06101945,transparent 42%);
 }
-#home .homeCarousel .homeScene--balcony .homeDevice::before{background:#111414ba}
 #home .homeCarousel .homeScene--stack .homeDevice::before{background:#0a1b20d0}
-#home .homeCarousel .homeScene--balcony .homeDevice img {
-  filter:drop-shadow(0 3px 5px #08131c4d);
-}
 #home .homeCarousel .homeScene--stack .homeDevice img {
   filter:drop-shadow(0 3px 5px #06161aa1);
 }
@@ -318,4 +314,81 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
  background:#173942f5;
  outline:2px solid var(--accent,#83fff2);
  outline-offset:2px;
+}
+
+/* ASCEND: installation, ground shadow and product are in the same scene plate. */
+#home .homeCarousel .homeScene--stack .photo {
+  background-image:url("./home-stack-integrated.webp");
+  background-size:cover;
+  background-position: center 27%;
+}
+#home .homeCarousel .homeScene--stack .homeCaption {
+  width:min(55%,840px); padding-inline-start:clamp(52px,9vw,124px);
+  padding-inline-end:0; text-align:start;
+}
+#home .homeCarousel .homeScene--stack .homeSlideFact{margin-inline:0}
+@media(max-width:780px) and (orientation:portrait) {
+  #home .homeCarousel .homeScene--stack .photo {
+    background-image:url("./home-stack-integrated-mobile.webp");
+    background-position:53% 53%;
+  }
+  #home .homeCarousel .homeScene--stack .homeCaption {
+    width:100%; padding-inline:clamp(16px,6vw,44px); text-align:center;
+  }
+  #home .homeCarousel .homeScene--stack .homeSlideFact{margin-inline:auto}
+}
+
+/* A single photographic exposure keeps the product fixed to the balcony floor during motion. */
+#home .homeCarousel .homeScene--balcony .photo {
+  background-image:url("./home-balcony-integrated.webp");
+  background-position:50% 50%;
+}
+#home .homeCarousel .homeScene--balcony .photo::before {
+  opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home .homeCarousel .homeScene--balcony.moving .photo::before {
+    animation:none;
+  }
+}
+@media (max-width:780px) and (orientation:portrait) {
+  #home .homeCarousel .homeScene--balcony .photo {
+    background-image:url("./home-balcony-integrated-mobile.webp");
+    background-position:50% 85%;
+    transform:none;
+  }
+  #home .homeCarousel .homeScene--balcony.moving .photo {
+    animation:none;
+  }
+}
+@media (max-height:525px) and (orientation:landscape) {
+  #home .homeCarousel .homeScene--balcony .photo {
+    background-position:50% 100%;
+    transform:none;
+  }
+  #home .homeCarousel .homeScene--balcony.moving .photo {
+    animation:none;
+  }
+}
+/* On very short wide screens the fixed overlay otherwise shares the product's floor line. */
+@media (max-height:525px) and (min-aspect-ratio:19/10) {
+  #home .homeCarousel .homeScene--balcony .homeCaption {
+    text-align:left;
+    width:min(40vw,400px);
+    padding-inline:clamp(20px,5vw,54px) 8px;
+  }
+  #home .homeCarousel .homeScene--balcony .homeSlideFact {
+    margin-inline:0;
+  }
+}
+
+@media(max-height:540px) and (orientation:landscape){
+ #home .homeCarousel .homeScene--stack .photo{background-position:center 10%}
+}
+@media(max-width:780px) and (orientation:landscape){
+ #home .homeCarousel .homeScene--stack .photo{background-position:center 44px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #home .homeCarousel .homeScene--stack .photo,
+ #home .homeCarousel .homeScene--stack.moving .photo{animation:none;transform:none}
 }
