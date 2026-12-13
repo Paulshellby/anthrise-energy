@@ -153,7 +153,49 @@
   const d=document.getElementById('ar-product-detail');
   if(!d)return;
   initial('.ar-detail-application-copy','h1,p','lens');
-  initial('#ar-product-detail .ar-detail-section','h2,.ar-detail-section-intro','lens');
  }
  editorial();homeCaptions();layoutMotion();
+ /* Product details use position, not a once-only reveal. Moving back reverses the same curve. */
+ function detailScrollCopy(){
+  const detail=document.getElementById('ar-product-detail');
+  if(!detail||!window.requestAnimationFrame)return;
+  const selector='.ar-detail-section > :is(h2,p),.ar-detail-specs > div,.ar-detail-support > :is(h3,p),.ar-detail-related > a';
+  let nodes=[],frame=0;
+  const value=new WeakMap();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const math=(top,height)=>{
+   const start=height*.96, end=height*.68;
+   const p=Math.min(1,Math.max(0,(start-top)/Math.max(72,start-end)));
+   return p*p*(3-2*p);
+  };
+  function paint(){
+   frame=0;
+   if(reduce.matches){for(const el of nodes){el.removeAttribute('data-ae-scroll-copy');el.style.removeProperty('--ae-copy-progress');value.delete(el);}return;}
+   const height=window.innerHeight;
+   if(!height)return;
+   const drawn=nodes.map(el=>{
+    const rect=el.getBoundingClientRect();
+    return [el,el.matches(':focus-within')||el.matches(':target')||el.closest('section:target')?1:math(rect.top,height)];
+   });
+   for(const [el,p] of drawn){
+    const v=p.toFixed(3);
+    if(value.get(el)===v)continue;
+    value.set(el,v);
+    el.setAttribute('data-ae-scroll-copy','');
+    el.style.setProperty('--ae-copy-progress',v);
+   }
+  }
+  function request(){if(!frame)frame=requestAnimationFrame(paint);}
+  function refresh(){nodes=[...detail.querySelectorAll(selector)];request();}
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request,{passive:true});
+  window.addEventListener('pageshow',request);
+  window.addEventListener('hashchange',request);
+  detail.addEventListener('focusin',request);detail.addEventListener('focusout',request);
+  reduce.addEventListener?.('change',request);
+  new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1)))refresh();}).observe(detail,{subtree:true,childList:true});
+  refresh();
+ }
+ detailScrollCopy();
+
 })();

@@ -65,3 +65,19 @@ html:lang(zh) #about .about-story :is(h1,h2){letter-spacing:0}
  body.ai-page .ai-article :is(p,ul,ol){line-height:1.68}
 }
 @media print{body.ai-page main *{animation:none!important;opacity:1!important;translate:none!important}}
+
+/* Reversible scroll reveal. Keep the table grid and controls in place. */
+#ar-product-detail :is(h2,h3,p)[data-ae-scroll-copy],
+#ar-product-detail .ar-detail-specs > [data-ae-scroll-copy] > :is(dt,dd),
+#ar-product-detail .ar-detail-related > [data-ae-scroll-copy] > span{
+ opacity:calc(.18 + var(--ae-copy-progress,1) * .82);
+ clip-path:inset(0 0 calc((1 - var(--ae-copy-progress,1)) * 16%) 0);
+}
+#ar-product-detail :is([data-ae-scroll-copy]:focus-within,section:target [data-ae-scroll-copy]),
+#ar-product-detail :is([data-ae-scroll-copy]:focus-within,section:target [data-ae-scroll-copy]) > :is(dt,dd,span){opacity:1;clip-path:none}
+@media(prefers-reduced-motion:reduce){
+ #ar-product-detail [data-ae-scroll-copy], #ar-product-detail [data-ae-scroll-copy] > :is(dt,dd,span){opacity:1!important;clip-path:none!important}
+}
+@media print{
+ #ar-product-detail [data-ae-scroll-copy], #ar-product-detail [data-ae-scroll-copy] > :is(dt,dd,span){opacity:1!important;clip-path:none!important}
+}

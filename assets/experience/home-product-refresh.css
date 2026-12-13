@@ -272,3 +272,50 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   #home .homeCarousel .homeScene--balcony .photo{background-position:56% center}
   #home .homeCarousel .homeScene--stack .photo{background-position:49% center}
 }
+
+/* Each carousel's graphic is a small line glyph, never an unstyled SVG viewport. */
+#home .homeCarousel .homeProduct{
+ position:absolute;
+ z-index:4;
+ left:50%;
+ top:var(--product-y);
+ transform:translateX(-50%);
+ display:flex;
+ align-items:center;
+ gap:.58em;
+ width:max-content;
+ max-width:min(calc(100% - 28px),340px);
+ min-height:44px;
+ padding:6px 10px;
+ border:1px solid #d4f1ee69;
+ border-radius:8px;
+ background:#0c222cdb;
+ color:#f0fafa;
+ font:600 clamp(11px,1.05vw,15px)/1.18 system-ui,sans-serif;
+ text-align:start;
+ text-decoration:none;
+ text-shadow:none;
+}
+#home .homeCarousel .homeProduct svg{
+ display:block;
+ width:22px;
+ height:22px;
+ flex:0 0 22px;
+ fill:none;
+ stroke:var(--accent,#83fff2);
+ stroke-width:1.6;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+#home .homeCarousel .homeProduct strong{
+ display:block;
+ margin-top:3px;
+ color:var(--accent,#83fff2);
+ font-size:.9em;
+ letter-spacing:.045em;
+}
+#home .homeCarousel .homeProduct:is(:hover,:focus-visible){
+ background:#173942f5;
+ outline:2px solid var(--accent,#83fff2);
+ outline-offset:2px;
+}
