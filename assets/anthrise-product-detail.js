@@ -58,6 +58,7 @@ const aliasRoutes=new Map();
 for(const p of Object.values(db)){for(const code of p.modelAliases||[]){if(/^[a-z0-9_-]+$/i.test(code))aliasRoutes.set(code.toLowerCase(),p.id);}}
 const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return nativeDetail||(db[token]?token:aliasRoutes.get(token));};
 let page=nativeDetail?document.getElementById('ar-product-detail'):null,cur='',ret=null,active=false;
+const nativeExplainer=page?.querySelector?.('#visual-explainer');
 function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true});}
 function build(p){
  const name=tx(p.name),c=family[p.family]||family.residential,
@@ -106,6 +107,7 @@ function build(p){
  const specs=E('section','ar-detail-section');specs.id='ar-pd-specs';specs.append(E('h2','',key('specs')));
  const rows=E('dl','ar-detail-specs');
  rows.append(...p.specs.map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));specs.append(rows);
+ if(nativeExplainer&&p.id===nativeDetail)specs.append(nativeExplainer);
  if(p.dev)specs.append(E('p','',key('dev')));
  if(p.powerClarification)specs.append(E('p','',key('power')));
  const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));

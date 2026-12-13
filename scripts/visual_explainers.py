@@ -33,7 +33,7 @@ FIG = {
 'es':('¿Qué cambia al añadir módulos en serie?',[('Módulos en serie','Las tensiones se suman'),('Capacidad en Ah','Se mantiene'),('Energía nominal en kWh','Aumenta con la tensión')],'Comprueba la configuración permitida y el rango de tensión del inversor para cada sistema.'),
 'ru':('Что меняется при добавлении модулей последовательно?',[('Модули последовательно','Напряжения складываются'),('Ёмкость в А·ч','Не меняется'),('Номинальная энергия в кВт·ч','Растёт с напряжением')],'Для конкретной системы проверьте допустимую конфигурацию и диапазон напряжения инвертора.'),
 }}
-CSS='<link rel="stylesheet" href="/assets/visual-explainers.css?v=20261214-1">'
+CSS='<link rel="stylesheet" href="/assets/visual-explainers.css?v=20261214-motion"><script defer src="/assets/visual-explainers.js?v=20261214-motion"></script>'
 def figure(key, lang):
     title, items, note = FIG[key][lang]
     bars=key=='solar-output-by-site-and-season'
