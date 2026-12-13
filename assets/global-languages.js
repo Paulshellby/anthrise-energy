@@ -242,3 +242,16 @@
   const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-direct';document.head.append(script);
  }
 })();
+
+/* Product details and the catalogue share an optional presentation enhancement; core content is static. */
+(() => {
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview')||/^\/manufacturing(?:-[a-z]+)?\.html$/.test(location.pathname))return;
+ if(!window.ANTHRISE_PAGE?.id && !document.documentElement.hasAttribute('data-interactive-shell'))return;
+ const base='/assets/experience/page-expression';
+ if(!document.querySelector('link[href^="'+base+'.css"]')){
+  const css=document.createElement('link');css.rel='stylesheet';css.href=base+'.css?v=20261213-editorial';document.head.append(css);
+ }
+ if(!document.querySelector('script[src^="'+base+'.js"]')){
+  const js=document.createElement('script');js.src=base+'.js?v=20261213-editorial';document.head.append(js);
+ }
+})();

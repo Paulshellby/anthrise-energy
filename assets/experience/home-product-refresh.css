@@ -187,3 +187,88 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   #home .homeCarousel .homeSlideFact{margin-top:4px;font-size:.68rem}
   #home .homeCarousel .homeProduct{--product-y:calc(var(--home-header) + 6px)}
 }
+
+/* Build the same engineering visual language into three different applications:
+   a restrained instrument grid at the edges, and a lighting movement unique to each scene. */
+#home .homeCarousel .homeScene {
+  --home-grid-ink: #b7e9eb3a;
+  --home-grid-wash: #54cdd4;
+  --home-grid-space: clamp(34px,4.2vw,66px);
+  --home-grid-reach: 29%;
+  --home-grid-top: 12%;
+}
+#home .homeCarousel .homeScene--balcony {
+  --home-grid-ink: #edd8b63d;
+  --home-grid-wash: #e8ac69;
+  --home-grid-top: 23%;
+}
+#home .homeCarousel .homeScene--stack {
+  --home-grid-ink: #a2ebea43;
+  --home-grid-wash: #71e3d8;
+  --home-grid-top: 19%;
+}
+#home .homeCarousel .homeScene::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:var(--home-grid-top) 0 12%;
+  background:
+    linear-gradient(to right,var(--home-grid-ink) 1px,transparent 1px) center / var(--home-grid-space) var(--home-grid-space),
+    linear-gradient(to bottom,var(--home-grid-ink) 1px,transparent 1px) center / var(--home-grid-space) var(--home-grid-space);
+  mask-image:linear-gradient(to right,#000,transparent var(--home-grid-reach),transparent calc(100% - var(--home-grid-reach)),#000);
+  opacity:.38;
+}
+#home .homeCarousel .homeScene--balcony .photo,
+#home .homeCarousel .homeScene--stack .photo {
+  /* The live geometry and photo masks are unchanged; lighting always sits below product pixels. */
+  transform: scale(1.015);
+}
+#home .homeCarousel .homeScene--balcony .photo{
+  background-image:url("./home-balcony-blue-hour.webp");
+}
+#home .homeCarousel .homeScene--stack .photo{
+  background-image:url("./home-stack-atelier.webp");
+}
+#home .homeCarousel :is(.homeScene--balcony,.homeScene--stack) .photo::before {
+  content:""; display:block; position:absolute; inset:0;
+  pointer-events:none; mix-blend-mode:screen;
+  background:radial-gradient(ellipse at var(--home-light-origin),var(--home-grid-wash),transparent 68%);
+  opacity:.13;
+}
+#home .homeCarousel .homeScene--balcony .photo {
+  --home-light-origin:83% 47%;
+  background-position:center;
+}
+#home .homeCarousel .homeScene--stack .photo {
+  --home-light-origin:14% 32%;
+  background-position:center;
+}
+#home .homeCarousel :is(.homeScene--balcony,.homeScene--stack) .photo::after{
+  background:linear-gradient(0deg,#061019e0 0%,#13222a36 29%,transparent 48%),linear-gradient(180deg,#06101945,transparent 42%);
+}
+#home .homeCarousel .homeScene--balcony .homeDevice::before{background:#111414ba}
+#home .homeCarousel .homeScene--stack .homeDevice::before{background:#0a1b20d0}
+#home .homeCarousel .homeScene--balcony .homeDevice img {
+  filter:drop-shadow(0 3px 5px #08131c4d);
+}
+#home .homeCarousel .homeScene--stack .homeDevice img {
+  filter:drop-shadow(0 3px 5px #06161aa1);
+}
+@media(prefers-reduced-motion:no-preference) {
+  #home .homeCarousel .homeScene--balcony.moving .photo {animation:homeBalconyDrift 6s cubic-bezier(.24,.56,.38,1) both}
+  #home .homeCarousel .homeScene--balcony.moving .photo::before {animation:homeWarmHorizon 6s ease-out both}
+  #home .homeCarousel .homeScene--stack.moving .photo {animation:homeAtelierArrival 6s cubic-bezier(.2,.5,.38,1) both}
+  #home .homeCarousel .homeScene--stack.moving .photo::before {animation:homeAtelierLight 6s ease-in-out both}
+  #home .homeCarousel .homeScene.moving::before {animation:homeBlueprintReveal 1.35s ease-out both}
+}
+@keyframes homeBlueprintReveal {from{opacity:.05}to{opacity:.38}}
+@keyframes homeBalconyDrift {from{transform:translateX(-.35%) scale(1.02)}to{transform:translateX(.25%) scale(1.048)}}
+@keyframes homeAtelierArrival {from{transform:translateX(.28%) scale(1.035)}to{transform:translateX(-.2%) scale(1.015)}}
+@keyframes homeWarmHorizon {from{opacity:.03}to{opacity:.14}}
+@keyframes homeAtelierLight {0%{opacity:.04}45%{opacity:.16}100%{opacity:.10}}
+@media(max-width:640px) {
+  #home .homeCarousel .homeScene {--home-grid-reach:17%;--home-grid-space:34px}
+  #home .homeCarousel .homeScene--balcony .photo{background-position:56% center}
+  #home .homeCarousel .homeScene--stack .photo{background-position:49% center}
+}

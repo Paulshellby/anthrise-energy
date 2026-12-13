@@ -1,0 +1,38 @@
+/* Several editorial behaviors, one restrained teal accent. */
+[data-solution-expression] :is(h1,#solution-title){position:relative}
+[data-solution-expression] :is(h1,#solution-title)::after{
+ content:"";display:block;width:clamp(33px,7vw,105px);height:2px;margin-top:.21em;
+ background:linear-gradient(90deg,#a2f2e8,#a2f2e81c);
+}
+[data-solution-expression="commercial"] :is(h1,#solution-title)::after{background:repeating-linear-gradient(90deg,#a2f2e8 0 11px,transparent 11px 15px)}
+[data-solution-expression="offgrid"] :is(h1,#solution-title)::after{width:clamp(29px,5vw,76px);background:linear-gradient(90deg,#96dfde45,#a2f2e8)}
+[data-solution-expression="outdoor"] :is(h1,#solution-title)::after{background:linear-gradient(90deg,#f3c58a,#f3c58a1a)}
+/* Products: show inspection intent on the selected view, not a second scroll narrative. */
+.ar-detail-angles button[aria-pressed="true"]{box-shadow:inset 3px 0 #116b60}
+.ac-card .ac-card-text{position:relative}
+.ac-card .ac-card-text::after{
+ content:"";position:absolute;inset:auto 0 -2px;height:1px;background:linear-gradient(90deg,#218779,#2187790e);
+ transform:scaleX(0);transform-origin:left;transition:transform .23s ease;
+}
+.ac-card:is(:hover,:focus-visible) .ac-card-text::after{transform:scaleX(1)}
+.ac-card .ac-card-image img{transition:transform .30s cubic-bezier(.21,.65,.28,1)}
+.ac-card:is(:hover,:focus-visible) .ac-card-image img{transform:scale(1.035)}
+/* Insights: editorial scan line travels toward the article being selected. */
+.ai-news-grid .ai-entry{position:relative}
+.ai-news-grid .ai-entry::after{
+ content:"";position:absolute;inset:auto 14px 0;height:2px;background:linear-gradient(90deg,#1d8d7f,#1d8d7f18);
+ transform:scaleX(.03);transform-origin:left;opacity:0;transition:transform .26s ease,opacity .18s ease;pointer-events:none
+}
+.ai-news-grid .ai-entry:is(:hover,:focus-within)::after{transform:scaleX(1);opacity:1}
+.ai-news-grid .ai-entry img{transition:filter .24s ease}
+.ai-news-grid .ai-entry:is(:hover,:focus-within) img{filter:saturate(1.09) brightness(1.03)}
+/* Contact: feedback tied to supplied details; no delays or automatic submission. */
+.ct-completion{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1px}
+.ct-completion i{height:3px;background:#c9dbd7;border-radius:2px;transition:background .19s ease}
+.ct-completion i[data-field-ready]{background:#08746a}
+.ct-card label[data-field-ready] :is(input,textarea){border-color:#2f8b7d}
+.ct-card label:focus-within>span{color:#096b5f}
+@media(prefers-reduced-motion:reduce){
+ .ac-card .ac-card-text::after,.ac-card .ac-card-image img,.ai-news-grid .ai-entry::after,.ai-news-grid .ai-entry img,.ct-completion i{transition:none}
+ .ac-card:is(:hover,:focus-visible) .ac-card-image img{transform:none}
+}
