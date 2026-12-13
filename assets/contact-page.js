@@ -29,6 +29,18 @@ if(initial==='lighting'&&!lightMessage.value&&(modelCodes.includes(lightCode)||p
  const picked=modelCodes.includes(lightCode)?'AE-L-'+lightCode:(useNames[lightLang]||useNames.en)[Number(lightCode[1])-1];
  lightMessage.value=[lightWords[0]+picked,'',...lightWords.slice(1)].join('\n');
 }
+const spec=qs.get('spec')||'';
+const specRequest=/^[A-Z0-9][A-Z0-9-]{1,59}(?: \/ [A-Z0-9][A-Z0-9-]{1,59})?$/i.test(spec)&&spec;
+const specWords={
+ en:['Please send the product datasheet for ','Country / destination: ','Intended application: '],
+ zh:['请提供此型号的产品规格书：','国家／目的地：','应用场景：'],
+ es:['Por favor, envíen la ficha técnica del modelo ','País / destino: ','Aplicación prevista: '],
+ ru:['Просьба прислать технический паспорт модели ','Страна / место поставки: ','Область применения: ']
+};
+if(specRequest&&!lightMessage.value){
+ const words=specWords[lightLang]||specWords.en;
+ lightMessage.value=[words[0]+specRequest,'',...words.slice(1)].join('\n');
+}
 const defaults=fields.map(k=>document.querySelector('[data-copy="'+k+'"]').textContent);
 function localize(){
  const wanted=window.ANTHRISE_I18N?.language||qs.get('lang')||document.documentElement.lang;
@@ -43,7 +55,7 @@ form.addEventListener('submit',event=>{
  event.preventDefault();
  const values=new FormData(form);
  const body=['Application: '+values.get('topic'),'','Project notes:',values.get('message'),'','Name: '+values.get('name'),'Email: '+values.get('email')].join('\n');
- location.href='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE project inquiry')+'&body='+encodeURIComponent(body);
+ location.href='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent(specRequest?'ANTHRISE · '+specRequest+' · Datasheet':'ANTHRISE project inquiry')+'&body='+encodeURIComponent(body);
 });
 addEventListener('anthrise:language-ready',localize);
 localize();

@@ -62,7 +62,7 @@ ${ld?'<script type="application/ld+json">'+ld+'</script>':''}
 <script defer src="/assets/locale-config.js?v=20261122-locale1"></script>
 <script defer src="/assets/global-languages.js?v=20261213-direct"></script>
 <script defer src="/assets/anthrise-detail-dossiers.js?v=20261213-direct"></script>
-<script defer src="/assets/anthrise-product-detail.js?v=20261213-direct"></script>
+<script defer src="/assets/anthrise-product-detail.js?v=20261214-datasheet"></script>
 <script defer src="/assets/site-contact.js?v=20261213-direct"></script>
 </head><body class="ar-native-detail" data-ar-page="detail">
 <header id="site-header"><div class="header-inner"><a class="brand-link" href="${home}#home" aria-label="ANTHRISE"><img src="/assets/brand/anthrise-manufacturing-dark.webp" alt="ANTHRISE" width="145" height="34"></a><nav aria-label="${menu[5]}">${links.map((l,i)=>`<a href="${l}"${i===1?' aria-current="page"':''}>${menu[i]}</a>`).join(' ')}</nav></div></header>

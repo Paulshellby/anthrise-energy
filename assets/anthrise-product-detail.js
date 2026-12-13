@@ -17,7 +17,7 @@ const label={
  documentation:['Documents & selection','资料与选型','Documentos y selección','Документы и подбор'],
  back:['Back to catalogue','返回产品导览','Volver al catálogo','В каталог'],
  inquiry:['Ask about this model','咨询此型号','Consultar este modelo','Запросить эту модель'],
- pdf:['Open the ANTHRISE PDF','打开昂旭产品 PDF','Abrir PDF de ANTHRISE','Открыть PDF ANTHRISE'],
+ datasheet:['Request a product datasheet', '索取产品规格书', 'Solicitar ficha técnica', 'Запросить технический паспорт'],
  dev:['Confirm the order configuration and market requirements with the ANTHRISE team.','订购配置及市场准入请与昂旭团队确认。','Confirma la configuración del pedido y los requisitos del mercado con ANTHRISE.','Уточните конфигурацию заказа и требования рынка у ANTHRISE.'],
  production:['Dimensions, compatibility, warranty and approvals must be confirmed for the exact order configuration and market.','实际尺寸、兼容、质保和认证按订货配置和市场确认。','Confirma dimensiones, compatibilidad, garantía y certificaciones de la configuración y del mercado.','Сверьте габариты, совместимость, гарантию и допуски для вашей конфигурации и рынка.'],
  related:['Related models','同系列／相关型号','Modelos relacionados','Связанные модели'],
@@ -111,7 +111,7 @@ function build(p){
  const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
  const links=E('div','ar-detail-actions');links.append(aLink(key('inquiry'),mail,'ar-detail-action primary'));
- if(p.sheet){const pdf=aLink(key('pdf')+' ↗',url('downloads/'+p.sheet),'ar-detail-action secondary');pdf.target='_blank';pdf.rel='noopener';links.append(pdf);}
+ links.append(aLink(key('datasheet'),url('contact.html?lang='+lang()+'&spec='+encodeURIComponent(p.model)+'#inquiry'),'ar-detail-action secondary'));
  note.append(links);support.append(note);wrap.append(gallery,specs,support);
  if(p.related.length){
   const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
