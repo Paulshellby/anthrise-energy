@@ -1458,7 +1458,7 @@
       return (
         parsed.origin === window.location.origin ||
         parsed.hostname === 'anthrise-tech.com' ||
-        parsed.hostname === 'www.anthrise-tech.com'
+        parsed.hostname.replace(/^www\./, '') === 'anthrise-tech.com'
       );
     } catch {
       return false;

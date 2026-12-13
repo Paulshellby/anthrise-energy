@@ -59,7 +59,7 @@ ANTHRISE（昂旭新能源）双语静态展示官网。主页：`index.html`，
 1. 进入 **[本仓库 Pages 设置](https://github.com/Paulshellby/anthrise-energy/settings/pages)**。
 2. 在 **Build and deployment → Source** 中选择 **Deploy from a branch**。
 3. **Branch** 选择 `main`，目录选择 `/(root)`，点击 **Save**。
-4. 部署完成后，在 Chrome 打开：**https://paulshellby.github.io/anthrise-energy/**。
+4. 部署完成后，在 Chrome 打开：**https://anthrise-tech.com/**。
 5. 日后更新 `main/index.html` 或 `images/`，网页会跟随发布设置更新。
 
 GitHub 官方教程：[Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
@@ -72,7 +72,6 @@ GitHub 官方教程：[Configuring a publishing source](https://docs.github.com/
 - **只下载单个 HTML 文件时**：请保持联网（产品图片位于 GitHub，不在 HTML 文件内）；Logo 与部分内嵌插画可能仍可离线显示。
 - **需要完全离线查看所有产品图片时**：请使用 [完整项目 ZIP](https://github.com/Paulshellby/anthrise-energy/archive/refs/heads/main.zip)，解压后保留 `index.html`、`lighting.html`、`energy.html`、`product.html` 与 `images/` 的同级目录结构，再用 Chrome 打开 HTML。
 - 如果图片仍不可见，检查是否能访问 `raw.githubusercontent.com`，以及本地网络或代理是否阻止 GitHub 图片。
-- GitHub 页面链接 `https://paulshellby.github.io/anthrise-energy/` **只有启用 Pages 并完成部署后才能使用**；当前需要仓库管理员在 Settings → Pages 中启用。
 
 ## 下载源码 / Download Source
 

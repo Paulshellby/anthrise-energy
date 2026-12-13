@@ -594,11 +594,9 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "displaySpecs": []
   },
   "anthrise-50kw-112kwh": {
-    "image": "images/detail-current/anthrise-50kw-112kwh-1.webp",
+    "image": "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp",
     "gallery": [
-      "images/detail-current/anthrise-50kw-112kwh-1.webp",
-      "images/detail-current/anthrise-50kw-112kwh-2.webp",
-      "images/detail-current/anthrise-50kw-112kwh-3.webp"
+      "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp"
     ],
     "galleryLabels": [
       [

@@ -21,7 +21,7 @@ const row=(k,...v)=>({label:label[k],value:v});
 const pdf=(file)=>'current/ANTHRISE_'+file+'_Specifications_V1.0.pdf';
 const extra={
  'anthrise-125kw-261kwh':{sheet:pdf('AE-VAULT-261'),rows:[row('class','261 kWh'),row('power','125 kW'),row('energy','261.248 kWh'),row('dc','832 V'),row('modules','5')]},
- 'anthrise-50kw-112kwh':{sheet:pdf('AE-VAULT-50-112'),rows:[row('class','112 kWh'),row('power','50 kW'),row('energy','112.5376 kWh'),row('dc','358.4 V'),row('modules','7')]},
+ 'anthrise-50kw-112kwh':{sheet:null,rows:[row('class','112 kWh'),row('power','50 kW'),row('energy','112.5376 kWh'),row('dc','358.4 V'),row('modules','7')]},
  'anthrise-30kw-60kwh':{sheet:pdf('AE-VAULT-30-60'),rows:[row('class','60 kWh'),row('energy','61.44 kWh'),row('dc','307.2 V'),row('modules','6')],omitPower:true},
  'volt-b2000':{sheet:'current/ANTHRISE_AE-VOLT-B2000_Specifications.pdf',rows:[row('energy','2048 Wh'),row('host','AE-VOLT-2500')]},
  'ar-bs5120':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','5.12 kWh'),row('mount','Main unit + 1 module','主机＋1 个扩容包','Unidad principal + 1 módulo','Блок + 1 модуль')]},
@@ -51,7 +51,7 @@ for(const card of items){
  const descr=p.id==='ar-bp2560'?['2.56 kWh expansion battery module. Confirm the intended host before ordering.','2.56 kWh 扩容电池模块，订货前请核对适配主机。','Módulo de expansión de 2,56 kWh. Confirma la unidad principal antes de pedir.','Модуль расширения 2,56 кВт·ч. Уточните совместимый блок перед заказом.']:
   [p.descriptionEn,p.descriptionZh,p.descriptionEs,p.descriptionRu];
  db[p.id]={id:p.id,model:p.modelCode,name:p.id==='ar-bp2560'?['2.56 kWh Expansion Battery','2.56 kWh 扩容电池','Batería de expansión de 2,56 kWh','Модуль расширения 2,56 кВт·ч']:[p.en,p.zh,card.names?.es,card.names?.ru],desc:descr,family:cat(p),gallery,labels:p.family==='ci-ess'?[['Closed cabinet','关柜外观','Armario cerrado','Закрытый шкаф']]:(p.galleryLabels||[]),specs,related:(p.relatedIds||[]).filter(x=>items.some(i=>i.id===x)).slice(0,4),
- sheet:e?.sheet||p.datasheet||'',dev:!!e||['series_union','series_ascend','series_root'].includes(p.id),
+ sheet:p.id==='anthrise-50kw-112kwh'?'':e?.sheet||p.datasheet||'',dev:!!e||['series_union','series_ascend','series_root'].includes(p.id),
  powerClarification:!!e?.omitPower,
  displayModel:window.ANTHRISE_MODEL_NAMES[p.id]?.model||p.modelCode,
  modelAliases:window.ANTHRISE_MODEL_NAMES[p.id]?.aliases||[p.modelCode]};

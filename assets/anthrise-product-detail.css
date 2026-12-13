@@ -139,3 +139,20 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
 
 
 .ar-model-alias{display:block;margin:8px 0 0;color:#e0f3f5;font:550 .84rem/1.4 system-ui}
+
+/* First paint uses the canonical product template; never display an obsolete fallback frame. */
+body.ar-native-detail{margin:0}
+.ar-native-detail #site-header{position:sticky;top:0;z-index:20;background:#fff;color:#122b36;border-bottom:1px solid #cbd9db}
+.ar-native-detail #site-header .header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,56px)}
+.ar-native-detail .brand-link img{width:clamp(108px,14vw,188px);height:auto;display:block}
+.ar-native-detail #site-header nav a{white-space:nowrap;color:inherit;text-decoration:none;font-weight:620}
+.ar-native-detail .ar-detail-page-nav{background:#e9f1f3;overflow:auto hidden;flex-wrap:nowrap;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.ar-native-detail .ar-detail-page-nav :is(button,a){font:650 .88rem/1.25 system-ui,sans-serif;white-space:nowrap;flex:none;min-height:40px;color:#173941}
+.ar-native-detail .ar-detail-section{scroll-margin-top:146px}
+.ar-native-detail .ar-detail-hero{padding-top:clamp(38px,9vw,118px)}
+.ar-native-detail [data-static-jump] :is(a,button), .ar-native-detail .ar-detail-page-nav a{color:inherit}
+@media(max-width:780px){
+ .ar-native-detail .ar-detail-hero{padding-top:28px}
+ .ar-native-detail #site-header nav:not(.anthrise-primary-nav){display:flex;flex-wrap:wrap;gap:7px 11px;font-size:.8rem}
+ .ar-native-detail .ar-detail-section{scroll-margin-top:164px}
+}

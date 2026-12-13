@@ -236,8 +236,9 @@
 /* Per-model previews extend the catalogue shell; published canonical detail pages are untouched. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=launch-20261212';document.head.append(link);
+ if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20261213-direct';document.head.append(link);}
  for(const id of ['detail-dossiers','product-detail']){
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-ae';document.head.append(script);
+  if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-direct';document.head.append(script);
  }
 })();
