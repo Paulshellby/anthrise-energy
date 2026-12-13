@@ -13,6 +13,7 @@
  function highlight(index) {
   if (current === index) return;
   current = index;
+  nav.style.setProperty("--mfg-progress",String((index+1)/links.length));
   links.forEach((link, i) => {
    link.parentElement.toggleAttribute('data-visited', i < index);
    if(i === index) link.setAttribute('aria-current','step');
@@ -44,6 +45,15 @@
   document.documentElement.style.setProperty('--mfg-route-height', nav.offsetHeight + 'px');
   schedule();
  }).observe(nav);
+ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer=new IntersectionObserver(entries => {
+   for (const e of entries) if (e.isIntersecting) {
+    e.target.closest('.mfg-stage')?.setAttribute('data-mfg-entered','');
+    observer.unobserve(e.target);
+   }
+  },{threshold:.16,rootMargin:'-8% 0px -7% 0px'});
+  sections.forEach(s=>{const c=s?.querySelector('.mfg-stage-copy');if(c)observer.observe(c)});
+ }
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('hashchange',schedule);
  schedule();
