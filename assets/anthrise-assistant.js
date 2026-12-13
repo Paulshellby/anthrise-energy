@@ -176,7 +176,7 @@ function open(which='calc',mode){
 window.ANTHRISE_openAdvisor=open;
 
 function addLinks(){
- const nav=document.querySelector('.anthrise-nav-links');if(!nav)return;
+ const nav=document.querySelector('.anthrise-nav-links');if(!nav||nav.hasAttribute('data-insights-nav'))return;
  let a=nav.querySelector('.ai-navlink');if(!a){a=el('a','ai-navlink');a.dataset.primaryPage='insights'; a.dataset.noTranslate='';nav.querySelector('[data-primary-page="contact"]')?.before(a);}
  a.textContent=by('Insights','行业洞察','Guías','Материалы');
  if(preview&&/^#insights(?:[/-]|$)/.test(location.hash))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

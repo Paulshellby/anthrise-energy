@@ -1,4 +1,4 @@
-"""Build readable, language-specific Insights HTML pages for the preview branch."""
+"""Build readable, language-specific Insights HTML pages for the public site."""
 from pathlib import Path
 import html, json, subprocess
 root=Path(__file__).resolve().parents[1]
@@ -13,12 +13,38 @@ local={
 }
 def path(lang,slug=''):
     return '/insights/'+ (lang+'/' if lang!='en' else '') + (slug+'/' if slug else '')
+nav_copy={
+    'en':('Products','About us','Contact','Main navigation','Choose language'),
+    'zh':('产品','关于我们','联系我们','主导航','选择语言'),
+    'es':('Productos','Empresa','Contacto','Navegación principal','Elegir idioma'),
+    'ru':('Продукция','О компании','Связаться','Основная навигация','Выбрать язык'),
+}
+globe='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="16" cy="16" r="10.5"/><ellipse cx="16" cy="16" rx="5" ry="10.5"/><path d="M6 16h20M8 11.5h16M8 20.5h16"/></svg>'
+def navigation(lang, slug, navbase, name, home, solutions):
+    products,about,contact,primary,choose=nav_copy[lang]
+    switch=''.join('<a href="'+path(k,slug)+'"'+(' aria-current="page"' if k==lang else '')+' lang="'+v[-1]+'" hreflang="'+v[-1]+'">'+n+'</a>' for (k,v),n in zip(local.items(),['English','简体中文','Español','Русский']))
+    links=[]
+    for key,label in [('home',home),('products',products),('solutions',solutions),('about',about),('insights',name),('contact',contact)]:
+        if key=='insights':
+            links.append('<a class="ai-navlink" data-primary-page="insights" href="'+path(lang)+'" aria-current="'+('location' if slug else 'page')+'">'+esc(label)+'</a>')
+        else:
+            links.append('<a data-primary-page="'+key+'" href="'+(navbase if key=='home' else navbase+'#'+key)+'">'+esc(label)+'</a>')
+    return (
+        '<header class="anthrise-unified-header anthrise-nav-frame ai-insights-header">'
+        '<a class="anthrise-nav-brand" href="'+navbase+'" aria-label="ANTHRISE: '+esc(home)+'">'
+        '<img width="198" height="44" src="/assets/experience/anthrise-header-wordmark.svg" data-brand-vector alt="ANTHRISE"></a>'
+        '<nav class="anthrise-primary-nav" aria-label="'+esc(primary)+'" data-no-translate>'
+        '<div class="anthrise-nav-links" data-insights-nav>'+''.join(links)+'</div>'
+        '<details class="site-language-picker"><summary aria-label="'+esc(choose)+'">'+globe+
+        '<span class="site-language-code">'+('中' if lang=='zh' else lang.upper())+'</span><span aria-hidden="true">⌄</span></summary>'
+        '<div class="global-language-panel"><strong>'+esc(choose)+'</strong><div class="global-language-grid">'+switch+'</div></div>'
+        '</details></nav></header>'
+    )
 def write(lang, art=None):
     name,head,desc,read,back,advisor,home,solutions,contact,doclang=local[lang]
     slug=art['slug'] if art else ''
     url=path(lang,slug)
     navbase='/' if lang=='en' else '/home-'+lang+'.html'
-    switch=''.join('<a href="'+path(k,slug)+'"'+(' aria-current="page"' if k==lang else '')+' lang="'+v[-1]+'">'+n+'</a>' for (k,v),n in zip(local.items(),['English','简体中文','Español','Русский']))
     h=art['title'] if art else head
     d=art['excerpt'] if art else desc
     if art:
@@ -28,7 +54,7 @@ def write(lang, art=None):
     related='<p class="ai-row"><button type="button" class="ai-cta" data-open-advisor>'+esc(advisor)+'</button><a href="'+navbase+'#solutions">'+esc(solutions)+'</a><a href="'+navbase+'#contact">'+esc(contact)+'</a></p>'
     alternates=''.join('<link rel="alternate" hreflang="'+v[-1]+'" href="https://anthrise-tech.com'+path(k,slug)+'">' for k,v in local.items())
     alternates+='<link rel="alternate" hreflang="x-default" href="https://anthrise-tech.com'+path('en',slug)+'">'
-    text='<!DOCTYPE html>\n<html lang="'+doclang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+esc((h if art else name)+' | ANTHRISE')+'</title><meta name="description" content="'+esc(d)+'"><link rel="canonical" href="https://anthrise-tech.com'+url+'">'+alternates+'<link rel="stylesheet" href="/assets/anthrise-insights.css"><script defer src="/assets/anthrise-energy-estimate.js"></script><script defer src="/assets/anthrise-assistant.js"></script></head><body class="ai-page"><nav class="ai-static-nav"><a href="'+navbase+'#home">ANTHRISE · '+esc(home)+'</a><span>'+switch+'</span></nav><main><header class="ai-hero"><span class="ai-overline">'+esc('ANTHRISE · '+(art['tag'] if art else name))+'</span><h1>'+esc(h)+'</h1><p>'+esc(d)+'</p></header><div class="ai-insight-wrap">'+listing+related+'</div></main></body></html>\n'
+    text='<!DOCTYPE html>\n<html lang="'+doclang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+esc((h if art else name)+' | ANTHRISE')+'</title><meta name="description" content="'+esc(d)+'"><link rel="canonical" href="https://anthrise-tech.com'+url+'">'+alternates+'<link rel="stylesheet" href="/assets/locale.css"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/assets/anthrise-product-navigation.css?v=20261212-ar2"><link rel="stylesheet" href="/assets/anthrise-insights.css?v=20261213-nav"><script defer src="/assets/anthrise-product-navigation.js?v=20261212-ar2"></script><script defer src="/assets/anthrise-energy-estimate.js"></script><script defer src="/assets/anthrise-assistant.js?v=20261213-nav"></script></head><body class="ai-page">'+navigation(lang,slug,navbase,name,home,solutions)+'<main><header class="ai-hero"><span class="ai-overline">'+esc('ANTHRISE · '+(art['tag'] if art else name))+'</span><h1>'+esc(h)+'</h1><p>'+esc(d)+'</p></header><div class="ai-insight-wrap">'+listing+related+'</div></main></body></html>\n'
     dst=root/url.lstrip('/')/'index.html';dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(text,'utf-8')
 for loc, entries in locale_data.items():
     write(loc)
