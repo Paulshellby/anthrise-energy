@@ -1,6 +1,7 @@
 """Build readable, language-specific Insights HTML pages for the public site."""
 from pathlib import Path
 import html, json, subprocess
+from visual_explainers import FIG, CSS, figure
 root=Path(__file__).resolve().parents[1]
 esc=lambda x:html.escape(x,quote=True)
 src=root/'assets/anthrise-insights-content.js'
@@ -48,13 +49,14 @@ def write(lang, art=None):
     h=art['title'] if art else head
     d=art['excerpt'] if art else desc
     if art:
-        listing='<article class="ai-article"><a href="'+path(lang)+'">‹ '+esc(back)+'</a>'+''.join('<h2>'+esc(s['heading'])+'</h2><p>'+esc(s['body'])+'</p>' for s in art['sections'])+'</article>'
+        visual = FIG.get(slug)
+        listing='<article class="ai-article"><a href="'+path(lang)+'">‹ '+esc(back)+'</a>'+''.join('<h2>'+esc(s['heading'])+'</h2><p>'+esc(s['body'])+'</p>'+(figure(slug,lang) if i==1 and visual and lang in visual else '') for i,s in enumerate(art['sections']))+'</article>'
     else:
         listing='<div class="ai-readings"><h2>'+esc(back)+'</h2></div><section class="ai-entries ai-news-grid">'+''.join('<a class="ai-entry" href="'+path(lang,a['slug'])+'"><small>'+esc(a['tag'])+'</small><h2>'+esc(a['title'])+'</h2><p>'+esc(a['excerpt'])+'</p><span>'+esc(read)+' ↗</span></a>' for a in locale_data[lang])+'</section>'
     related='<p class="ai-row"><button type="button" class="ai-cta" data-open-advisor>'+esc(advisor)+'</button><a href="'+navbase+'#solutions">'+esc(solutions)+'</a><a href="'+navbase+'#contact">'+esc(contact)+'</a></p>'
     alternates=''.join('<link rel="alternate" hreflang="'+v[-1]+'" href="https://anthrise-tech.com'+path(k,slug)+'">' for k,v in local.items())
     alternates+='<link rel="alternate" hreflang="x-default" href="https://anthrise-tech.com'+path('en',slug)+'">'
-    text='<!DOCTYPE html>\n<html lang="'+doclang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+esc((h if art else name)+' | ANTHRISE')+'</title><meta name="description" content="'+esc(d)+'"><link rel="canonical" href="https://anthrise-tech.com'+url+'">'+alternates+'<link rel="stylesheet" href="/assets/locale.css"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/assets/anthrise-product-navigation.css?v=20261212-ar2"><link rel="stylesheet" href="/assets/anthrise-insights.css?v=20261214-support"><script defer src="/assets/anthrise-product-navigation.js?v=20261212-ar2"></script><script defer src="/assets/anthrise-energy-estimate.js"></script><script defer src="/assets/anthrise-assistant.js?v=20261214-support"></script></head><body class="ai-page">'+navigation(lang,slug,navbase,name,home,solutions)+'<main><header class="ai-hero"><span class="ai-overline">'+esc('ANTHRISE · '+(art['tag'] if art else name))+'</span><h1>'+esc(h)+'</h1><p>'+esc(d)+'</p></header><div class="ai-insight-wrap">'+listing+related+'</div></main></body></html>\n'
+    text='<!DOCTYPE html>\n<html lang="'+doclang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+esc((h if art else name)+' | ANTHRISE')+'</title><meta name="description" content="'+esc(d)+'"><link rel="canonical" href="https://anthrise-tech.com'+url+'">'+alternates+'<link rel="stylesheet" href="/assets/locale.css"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/assets/anthrise-product-navigation.css?v=20261212-ar2"><link rel="stylesheet" href="/assets/anthrise-insights.css?v=20261214-support">'+(CSS if art and slug in FIG else '')+'<script defer src="/assets/anthrise-product-navigation.js?v=20261212-ar2"></script><script defer src="/assets/anthrise-energy-estimate.js"></script><script defer src="/assets/anthrise-assistant.js?v=20261214-support"></script><link rel="stylesheet" href="/assets/experience/page-expression.css?v=20261214-typography">\n<script defer src="/assets/experience/page-expression.js?v=20261214-typography"></script>\n</head><body class="ai-page">'+navigation(lang,slug,navbase,name,home,solutions)+'<main><header class="ai-hero"><span class="ai-overline">'+esc('ANTHRISE · '+(art['tag'] if art else name))+'</span><h1>'+esc(h)+'</h1><p>'+esc(d)+'</p></header><div class="ai-insight-wrap">'+listing+related+'</div></main></body></html>\n'
     dst=root/url.lstrip('/')/'index.html';dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(text,'utf-8')
 for loc, entries in locale_data.items():
     write(loc)

@@ -81,3 +81,41 @@ html:lang(zh) #about .about-story :is(h1,h2){letter-spacing:0}
 @media print{
  #ar-product-detail [data-ae-scroll-copy], #ar-product-detail [data-ae-scroll-copy] > :is(dt,dd,span){opacity:1!important;clip-path:none!important}
 }
+
+/* About: one editorial hierarchy, with the orbital scene and its controls untouched. */
+#about .aboutHero>.aboutCopy>.eyebrow{
+ display:flex;
+ align-items:center;
+ gap:.8em;
+ margin-block-end:1.05em;
+ font-weight:740;
+}
+#about .aboutHero>.aboutCopy>.eyebrow::before{
+ content:"";
+ width:clamp(19px,3.2vw,40px);
+ height:2px;
+ flex:none;
+ background:linear-gradient(90deg,#66dec5,#b5efe7);
+}
+#about .aboutHero>.aboutCopy .about-story h1{
+ color:#f4fcfb;
+ font-weight:775;
+ overflow-wrap:anywhere;
+}
+#about .aboutHero>.aboutCopy .about-story h1>span+span{
+ color:#a5f0e1;
+ font-weight:680;
+}
+#about .aboutHero>.aboutCopy .about-story > h2{
+ color:#d9fbf4;
+ font-weight:720;
+}
+#about .aboutHero>.aboutCopy .about-story > p{
+ color:#e0ebee;
+}
+#about .aboutHero>.aboutCopy .about-story .aboutFacts li{
+ border-block-start-color:#a6ead582;
+}
+@media(max-width:780px){
+ #about .aboutHero>.aboutCopy>.eyebrow{gap:.62em;margin-block-end:.75em}
+}

@@ -1,0 +1,13 @@
+.explain-figure{box-sizing:border-box;margin:1.6rem 0 2.25rem;padding:clamp(1rem,3vw,1.7rem);border:1px solid #b6d8d2;border-radius:1rem;background:#edf6f4;color:#102f31;text-align:start}
+.explain-figure figcaption{color:#143e3e;font-size:clamp(1.08rem,2.5vw,1.4rem);font-weight:720;line-height:1.32;margin:0 0 1rem;text-wrap:balance}
+.explain-figure ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.explain-figure li{box-sizing:border-box;display:grid;align-content:start;gap:.45rem;min-width:0;padding:.85rem;border-radius:.65rem;background:white;border:1px solid #cbe1dd;overflow-wrap:anywhere}
+.explain-figure li span{font-size:.86rem;line-height:1.35;color:#365654}
+.explain-figure li strong{font-size:clamp(.93rem,1.75vw,1.16rem);font-variant-numeric:tabular-nums;color:#07564e;line-height:1.35}
+.explain-figure p,.ai-article .explain-figure p{font-size:.87rem;line-height:1.55;margin:.85rem 0 0;color:#365654;opacity:1;transform:none;clip-path:none;animation:none}
+.explain-bars ol{grid-template-columns:1fr}
+.explain-track{height:.5rem;background:#dcece9;border-radius:1rem;overflow:hidden}
+.explain-fill{display:block;height:100%;width:100%;background:#258579;border-radius:inherit}
+.explain-short{width:36.67%}
+@media(max-width:600px){.explain-figure ol{grid-template-columns:1fr;gap:.5rem}.explain-figure li{padding:.65rem .8rem}}
+@media print{.explain-figure{break-inside:avoid}}
