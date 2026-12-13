@@ -103,3 +103,87 @@
   #home .homeCarousel .homeTrack {transition:none}
   #home .homeCarousel .homeScene--ci .photo > .cabinet {animation:none}
 }
+
+/* Mobile browser chrome changes visual viewport height; keep the Home scene within it. */
+html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
+  overflow: hidden;
+  overscroll-behavior-y: none;
+}
+#home {
+  --home-header: 78px;
+  --home-frame: 100svh;
+  --home-free: calc(var(--home-frame) - var(--home-header));
+  height: var(--home-frame);
+  min-height: 0;
+  overflow: hidden;
+}
+@supports (height:100dvh){#home{--home-frame:100dvh}}
+#home .homeSequence.homeCarousel {height:var(--home-frame);min-height:0;margin:0;padding:0}
+#home .homeCarousel .homeStage {height:var(--home-frame);min-height:0}
+#home .homeCarousel .homeProduct {--product-y:calc(var(--home-header) + clamp(10px,2.7vh,25px))}
+#home .homeCarousel .homeCaption {padding:0 clamp(16px,9vw,124px) calc(58px + env(safe-area-inset-bottom,0px))}
+#home .homeCarousel .homeCaption :is(h1,h2){font-size:clamp(24px,min(4.4vw,7vh),60px)}
+#home .homeCarousel .homeSlideFact {
+  margin:.7em auto 0; color:#e1f3f3; font-size:clamp(.77rem,1.55vw,1rem);
+  line-height:1.35; max-width:44ch; text-wrap:balance;
+  letter-spacing:.022em; text-shadow:0 1px 7px #081520,0 1px 13px #081520;
+}
+#home .homeCarousel .homeScene--ci .photo > .cabinet {width:min(41vw,calc(var(--home-free) * .73),590px);bottom:calc(var(--home-free)*.27)}
+#home .homeCarousel .homeDevice {width:min(43vw,calc(var(--home-free)*.70),560px);bottom:calc(var(--home-free)*.28)}
+#home .homeCarousel .homeDevice--stack {width:min(36vw,calc(var(--home-free)*.68),510px);bottom:calc(var(--home-free)*.27)}
+#home .homeCarousel .homeCarouselControl {
+  --spot:clamp(44px,4.1vw,60px);
+  width:var(--spot); height:var(--spot); top:calc(var(--home-header) + var(--home-free)*.45);
+  color:#f1fdfb; padding:0; z-index:5;
+  background:radial-gradient(circle at 32% 23%,#50797a86,#102329e0 69%);
+  border:1px solid #e5fffa8f;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 7px 28px #03101656,inset 0 0 0 3px #e4fffa15;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#home .homeCarousel .homeCarouselControl:is(:hover,:focus-visible){
+  background:#183e45eb;border-color:#abf2e9;box-shadow:0 0 0 4px #8ef5df27,0 7px 24px #03101660;
+}
+#home .homeCarousel .homeCarouselControl svg,#home .homeCarousel .homeCarouselPause svg {
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;
+}
+#home .homeCarousel .homeCarouselPrev {left:max(11px,calc(50% - min(27vw,418px)))}
+#home .homeCarousel .homeCarouselNext {right:max(11px,calc(50% - min(27vw,418px)))}
+#home .homeCarousel .homeCarouselTimeline {
+  display:flex; align-items:center; gap:11px; position:absolute; z-index:5;
+  left:50%; bottom:calc(10px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%);
+}
+#home .homeCarousel .homeCarouselRail {display:flex;align-items:center;gap:6px}
+#home .homeCarousel .homeCarouselMeter {
+  display:block;width:clamp(37px,7vw,76px);height:3px;overflow:hidden;
+  background:#e5fffb50;position:relative;
+}
+#home .homeCarousel .homeCarouselMeter i {
+  display:block;position:absolute;inset:0;background:#a8ffeb;
+  transform:scaleX(var(--fill,0));transform-origin:left center;
+}
+#home .homeCarousel .homeCarouselMeter.is-active {background:#d9fff598}
+#home .homeCarousel .homeCarouselPause {
+  display:grid;place-items:center;padding:0;width:38px;height:38px;color:#f2fffb;
+  opacity:.9;border-radius:50%;background:#07182080;border:1px solid #d5fdf55c;
+}
+#home .homeCarousel .homeCarouselPause .playGlyph,
+#home .homeCarousel .homeCarouselPause.is-paused .pauseGlyph {display:none}
+#home .homeCarousel .homeCarouselPause.is-paused .playGlyph {display:block}
+@media(max-width:780px){
+  #home{--home-header:112px}
+  #home .homeCarousel .homeScene--ci .photo > .cabinet {width:min(68vw,calc(var(--home-free)*.58));bottom:calc(var(--home-free)*.30)}
+  #home .homeCarousel .homeDevice {width:min(69vw,calc(var(--home-free)*.64));bottom:calc(var(--home-free)*.30)}
+  #home .homeCarousel .homeDevice--stack {width:min(64vw,calc(var(--home-free)*.53));bottom:calc(var(--home-free)*.30)}
+  #home .homeCarousel .homeCarouselPrev{left:max(10px,env(safe-area-inset-left,0px))}
+  #home .homeCarousel .homeCarouselNext{right:max(10px,env(safe-area-inset-right,0px))}
+  #home .homeCarousel .homeCarouselPause{width:44px;height:44px}
+  #home .homeCarousel .homeCaption{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))}
+  #home .homeCarousel .homeCarouselTimeline{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-height:540px){
+  #home .homeCarousel .homeCaption{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  #home .homeCarousel .homeCaption :is(h1,h2){font-size:clamp(17px,4vw,29px)}
+  #home .homeCarousel .homeSlideFact{margin-top:4px;font-size:.68rem}
+  #home .homeCarousel .homeProduct{--product-y:calc(var(--home-header) + 6px)}
+}
