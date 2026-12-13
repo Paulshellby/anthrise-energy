@@ -1,0 +1,105 @@
+/* Home uses the same, current product photography as the corresponding detail pages. */
+#home .homeStage .homeScene--ci .photo {
+  background-image: url("./home-ci-plate-a1.webp");
+  background-position: center;
+}
+#home .homeStage .homeScene--ci .photo > .cabinet {
+  inset: auto;
+  left: 50%;
+  bottom: 23%;
+  width: min(42vw, 68svh, 635px);
+  transform: translateX(-50%);
+  background: none;
+  animation: homeCurrentCabinetHover 6s ease-in-out infinite;
+}
+.homeScene--ci .cabinet .homeCabinetPicture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  visibility: hidden;
+}
+.homeScene--ci .cabinet .homeCabinetPicture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: visible;
+  clip-path: url(#ci-device-mask);
+}
+.homeScene--ci .cabinet .homeCabinetPicture--reflection {
+  position: absolute;
+  inset: 0;
+  transform: translateY(65.4%) scaleY(-1);
+  opacity: .15;
+  mask-image: linear-gradient(0deg, transparent 30%, #000 83%, transparent 93%);
+  filter: blur(1.1px) saturate(.68) brightness(.62);
+}
+@keyframes homeCurrentCabinetHover {
+  0%,100% {transform:translate(-50%,0)}
+  50% {transform:translate(-50%,-.55svh)}
+}
+
+
+/* Three independent scenes; no sticky vertical or wheel-driven carousel. */
+#home .homeSequence.homeCarousel {min-height:0; background:#0e1721}
+#home .homeCarousel .homeStage {position:relative; top:auto; min-height:0; height:100svh; overflow:hidden; isolation:isolate; touch-action:pan-y pinch-zoom}
+#home .homeCarousel .homeTrack {display:flex; height:100%; transform:translateX(calc(var(--home-index,0) * -100%)); transition:transform 640ms cubic-bezier(.23,.71,.23,1)}
+#home .homeCarousel .homeScene {position:relative; inset:auto; height:100%; min-height:0; flex:0 0 100%; overflow:hidden; isolation:isolate}
+#home .homeCarousel .homeScene .photo {position:absolute; inset:0; width:100%; height:100%; background-position:center; background-repeat:no-repeat; background-size:cover; mask-image:none}
+#home .homeCarousel .homeScene--balcony .photo {background-color:#4e5d61; background-image:url("./home-balcony-plate-a1.webp")}
+#home .homeCarousel .homeScene--stack .photo {background-color:#2e383b; background-image:url("./home-stack-plate-a1.webp")}
+#home .homeCarousel .homeScene--balcony .photo::after,
+#home .homeCarousel .homeScene--stack .photo::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#07131bd2 0%,transparent 40%),linear-gradient(90deg,#10212c31,transparent 48%);
+  pointer-events:none;
+}
+#home .homeCarousel .homeScene::before {content:none}
+#home .homeCarousel .homeDevice {
+  position:absolute; z-index:1; inset:auto; left:50%; transform:translateX(-50%);
+  width:min(43vw,65svh,580px); bottom:17%;
+}
+#home .homeCarousel .homeDevice--stack {width:min(39vw,57svh,565px); bottom:16%}
+#home .homeCarousel .homeDevice img {height:auto}
+#home .homeCarousel .homeDevice::before {
+  left:13%;right:10%;bottom:11%;height:5%;background:#060912ad;filter:blur(clamp(5px,1.25vw,17px));
+}
+#home .homeCarousel .homeDevice--stack::before {left:23%;right:20%;bottom:9%}
+#home .homeCarousel .homeProduct {--product-x:50%;--product-y:max(93px,14%);max-width:min(82vw,460px)}
+#home .homeCarousel .homeCaption {
+  z-index:2; position:absolute; inset:auto 0 0; width:100%; max-width:none; transform:none;
+  margin:0; padding:0 min(14vw,144px) max(74px,9svh); text-align:center;
+  background:none; pointer-events:none;
+}
+#home .homeCarousel .homeCaption :is(h1,h2) {
+  margin:0; font-size:clamp(25px,4.3vw,61px); letter-spacing:-.035em;
+  line-height:1.08; text-wrap:balance; text-shadow:0 2px 18px #06121d;
+}
+#home .homeCarousel .homeCaption a {pointer-events:auto}
+#home .homeCarousel .homeCaption .cta {margin-top:10px}
+#home .homeCarousel .homeCaption > .homeProductStatus {
+  position:static; display:block; transform:none; text-align:center; margin:0 0 8px;
+}
+#home .homeCarousel .homeCarouselControl,
+#home .homeCarousel .homeCarouselDot {
+  display:grid; place-items:center; min-width:44px; min-height:44px; border-radius:50%;
+  color:#fff; background:#07131bd9; border:1px solid #e0eee982; cursor:pointer;
+}
+#home .homeCarousel .homeCarouselControl:hover,
+#home .homeCarousel .homeCarouselDot:hover {background:#244854}
+#home .homeCarousel .homeCarouselControl {position:absolute; z-index:3; top:50%; transform:translateY(-50%); font-size:26px}
+#home .homeCarousel .homeCarouselPrev {left:clamp(9px,3vw,44px)}
+#home .homeCarousel .homeCarouselNext {right:clamp(9px,3vw,44px)}
+#home .homeCarousel .homeCarouselDots {position:absolute; z-index:3; left:50%; bottom:max(12px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:8px}
+#home .homeCarousel .homeCarouselDot {font-size:14px; font-variant-numeric:tabular-nums}
+#home .homeCarousel .homeCarouselDot[aria-pressed=true] {color:#132426; background:#b1f1e4; border-color:#b1f1e4}
+#home .homeCarousel .homeCarouselStatus {position:absolute; width:1px;height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media(max-width:780px) {
+  #home .homeCarousel .homeProduct {--product-y:max(79px,16%)}
+  #home .homeCarousel .homeDevice {width:min(77vw,55svh); bottom:22%}
+  #home .homeCarousel .homeDevice--stack {width:min(71vw,45svh); bottom:22%}
+  #home .homeCarousel .homeScene--ci .photo > .cabinet {width:min(84vw,59svh); bottom:24%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #home .homeCarousel .homeTrack {transition:none}
+  #home .homeCarousel .homeScene--ci .photo > .cabinet {animation:none}
+}
