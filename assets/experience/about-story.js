@@ -3,8 +3,8 @@
  const copy = {
   "en": {
     "lines": [
-      "Designing for the hours solar can’t cover",
-      "From energy demand to field-ready systems",
+      "Clean energy to help people thrive",
+      "Built around how people use energy",
       "Solar generation and electricity demand rarely peak at the same time. Storage shifts surplus generation into high-demand hours. The inverter determines how that stored energy is converted and delivered when the load calls for it.",
       "From load profile to production line",
       "Anthrise brings together around 200 people across dedicated R&D, engineering and production teams. We begin with the load and installation conditions, then design and integrate the battery, inverter or solar lighting system. Assembly and functional testing follow before the product is handed over for deployment.",
@@ -40,8 +40,8 @@
   },
   "zh": {
     "lines": [
-      "为光伏出力以外的时段设计",
-      "从用电需求到现场交付",
+      "以清洁能源，助人类向上",
+      "从日常用电出发，把能源系统做得更实用",
       "光伏出力和用电负荷的峰值往往错开。储能把富余电量移到需求高峰，逆变器则决定电池侧的直流电如何转换为负载需要的交流电。容量、功率和控制策略需要结合实际工况一起设计。",
       "从负荷曲线走到产线",
       "昂旭启元约有 200 人，设有独立的研发、工程和生产团队。我们从负荷、安装条件和使用场景出发，完成储能、混合逆变器和太阳能照明的方案设计与系统集成，再通过装配和功能测试把方案落实到交付。",
@@ -77,8 +77,8 @@
   },
   "es": {
     "lines": [
-      "Energía para las horas en que el sol no alcanza",
-      "De la demanda eléctrica a la puesta en servicio",
+      "Energía limpia para vivir mejor",
+      "Diseñada en torno al uso real de la energía",
       "La generación solar y el consumo rara vez alcanzan su máximo al mismo tiempo. Las baterías trasladan el excedente a las horas de mayor demanda. El inversor convierte y entrega esa energía cuando la carga la necesita.",
       "Del perfil de consumo a la línea de producción",
       "Anthrise cuenta con unas 200 personas y equipos especializados en I+D, ingeniería y producción. Partimos de la carga y las condiciones de instalación para diseñar e integrar sistemas de almacenamiento, inversores híbridos e iluminación solar. El montaje y las pruebas funcionales preceden a la entrega.",
@@ -114,8 +114,8 @@
   },
   "ru": {
     "lines": [
-      "Энергия в часы, когда солнца недостаточно",
-      "От профиля потребления до поставки системы",
+      "Чистая энергия для лучшей жизни",
+      "С учётом того, как люди пользуются энергией",
       "Пики солнечной выработки и потребления редко совпадают. Накопитель переносит избыток энергии на часы повышенного спроса, а инвертор преобразует и подаёт её в соответствии с нагрузкой.",
       "От расчёта нагрузки до серийной сборки",
       "В Anthrise работает около 200 человек. Команды разработки, инженерии и производства анализируют нагрузку и условия монтажа, проектируют и интегрируют накопители, гибридные инверторы и солнечное освещение. Перед поставкой изделия проходят сборку и функциональные испытания.",
