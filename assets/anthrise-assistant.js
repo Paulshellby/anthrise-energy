@@ -66,7 +66,15 @@ const routeHints=[
 ];
 let dialog,tab='calc',calc=null,last=null,place='',use=0;
 let rows=[],chosen={},notes='';
-const svg='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M13 3 4 16h8l-1 9 13-15h-8l2-7z"/><path d="M21 1v6m-3-3h6"/></svg>';
+const svg='<svg class="ar-support-avatar" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path class="ar-face-outline" d="M8.8 5.3h14.4a5 5 0 0 1 5 5v9.5a5 5 0 0 1-5 5h-8.4l-6.4 4.3v-4.3a5 5 0 0 1-4.6-5v-9.5a5 5 0 0 1 5-5Z"/><circle class="ar-face-eye" cx="12" cy="14" r="1.45"/><circle class="ar-face-eye" cx="20" cy="14" r="1.45"/><path class="ar-face-smile" d="M12.4 18.4a5.1 5.1 0 0 0 7.2 0"/><path class="ar-face-mark" d="M21.7 5.3h3.4"/></svg>';
+const supportText=()=>by('Support','智能客服','Asistencia','Поддержка');
+const supportIntro=()=>by('Hi! I can help you estimate system size, find answers, or contact our sales team.','你好！你可以先估算储能容量、查常见问题，也可以联系销售。','¡Hola! Puedes calcular el tamaño del sistema, consultar respuestas o contactar con ventas.','Здравствуйте! Здесь можно подобрать ёмкость, найти ответы или связаться с отделом продаж.');
+const welcomeItems=()=>[
+ ['calc',by('Estimate system size','估算系统容量','Calcular el tamaño','Рассчитать ёмкость')],
+ ['faq',by('Browse common questions','查看常见问题','Ver preguntas frecuentes','Частые вопросы')],
+ ['sales',t('sales')]
+];
+function face(){const x=el('span','ar-support-face');x.setAttribute('aria-hidden','true');x.innerHTML=svg;return x}
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,classes,text)=>{const x=document.createElement(tag);if(classes)x.className=classes;if(text)x.textContent=text;return x;};
 const button=(label,classes,action)=>{const b=el('button',classes,label);b.type='button';b.onclick=action;return b};
@@ -163,15 +171,35 @@ function buildSales(panel){
 }
 function closeBtn(d){const x=button('×','ai-close',()=>d.close());x.ariaLabel=t('close');return x}
 function paint(which){
- tab=which;calc=null;dialog.replaceChildren(closeBtn(dialog));const hd=el('div','ai-heading');const h=el('h2','',t('title'));h.id='ar-advisor-title';hd.append(h,el('p','',t('sub')));dialog.append(hd);
+ tab=which;calc=null;dialog.dataset.mode=which;dialog.replaceChildren(closeBtn(dialog));
+ const hd=el('div','ai-heading');const title=el('div','ar-support-heading');
+ const h=el('h2','',which==='welcome'?supportText():t('title'));h.id='ar-advisor-title';
+ title.append(face(),h);hd.append(title);
+ if(which!=='welcome')hd.append(el('p','',t('sub')));
+ dialog.append(hd);
+ if(which==='welcome'){
+  const pane=el('div','ai-pane ar-support-welcome');
+  pane.append(el('p','ar-support-bubble',supportIntro()));
+  const choices=el('div','ar-support-choices');
+  for(const [id,label] of welcomeItems()){
+   const opt=button(label,'ar-support-choice',()=>{paint(id);dialog.querySelector('.ai-close')?.focus({preventScroll:true});});
+   choices.append(opt);
+  }
+  pane.append(choices);dialog.append(pane);return;
+ }
  const pane=el('div','ai-pane');const tabs=el('div','ai-tabs');tabs.setAttribute('role','group');
  for(const k of ['calc','faq','sales']){const b=button(t(k),'',()=>{snapshot();paint(k)});b.setAttribute('aria-pressed',String(tab===k));tabs.append(b)}pane.append(tabs);dialog.append(pane);
  if(which==='calc')buildCalc(pane);if(which==='faq')buildFAQ(pane);if(which==='sales')buildSales(pane);
 }
 function open(which='calc',mode){
  if(mode!==undefined&&mode!==use){snapshot();use=mode;last=null;}else snapshot();
- if(!dialog){dialog=el('dialog','ai-dialog');dialog.id='ar-advisor';dialog.setAttribute('aria-labelledby','ar-advisor-title');document.body.append(dialog);}
+ if(!dialog){
+  dialog=el('dialog','ai-dialog');dialog.id='ar-advisor';dialog.setAttribute('aria-labelledby','ar-advisor-title');document.body.append(dialog);
+  dialog.addEventListener('close',()=>document.getElementById('ar-advisor-launch')?.setAttribute('aria-expanded','false'));
+  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
+ }
  paint(which);if(!dialog.open)dialog.showModal();
+ document.getElementById('ar-advisor-launch')?.setAttribute('aria-expanded','true');
 }
 window.ANTHRISE_openAdvisor=open;
 
@@ -185,8 +213,11 @@ function addLinks(){
 }
 function mount(){
  if(!document.body)return;addLinks();
- let b=document.getElementById('ar-advisor-launch');if(!b){b=button('','ai-launch',()=>open());b.id='ar-advisor-launch';document.body.append(b)}
- b.setAttribute('aria-label',t('title'));b.title=t('title');b.dataset.noTranslate='';b.innerHTML=svg;b.append(el('span','',t('title')));
+ let b=document.getElementById('ar-advisor-launch');if(!b){b=button('','ai-launch',()=>open('welcome'));b.id='ar-advisor-launch';document.body.append(b)}
+ b.setAttribute('aria-label',supportText());b.title=supportText();b.dataset.noTranslate='';
+ b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','ar-advisor');
+ b.setAttribute('aria-expanded',String(!!dialog?.open));
+ b.replaceChildren(face(),el('span','ar-support-label',supportText()));
  const s=document.getElementById('solution-scenes');
  if(s&&!s.querySelector('#ar-advisor-entry')){
   const box=el('div','ai-row');box.id='ar-advisor-entry';
