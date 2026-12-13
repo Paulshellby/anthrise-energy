@@ -58,3 +58,26 @@
 .ar-detail .ar-detail-application[data-product-scene="volt-2500"]{--ar-model-scene:url("/images/product-applications/volt-2500.webp");--ar-model-focus:75% 51%}
 .ar-detail .ar-detail-application[data-product-scene="volt-500"]{--ar-model-scene:url("/images/product-applications/volt-500.webp");--ar-model-focus:71% 51%}
 .ar-detail .ar-detail-application[data-product-scene="volt-b2000"]{--ar-model-scene:url("/images/product-applications/volt-b2000.webp");--ar-model-focus:79% 51%}
+
+
+/* Keep the whole application visible: no title, controls or tint across the photo on phones. */
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+ display:none;position:absolute;inset:0;width:100%;height:100%;max-width:none;
+ object-fit:cover;object-position:var(--ar-model-focus,center);z-index:-3;
+}
+.ar-detail .ar-detail-application.ar-detail-scene-ready[data-product-scene] .ar-detail-scene-photo{display:block}
+.ar-detail .ar-detail-application.ar-detail-scene-ready[data-product-scene]::before{display:none}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene]{--ar-full-scene-ratio:1672 / 941}
+ .ar-detail .ar-detail-application[data-product-scene^="volt-"]{--ar-full-scene-ratio:3 / 2}
+ .ar-detail .ar-detail-application[data-product-scene="solvia-12"]{--ar-full-scene-ratio:1600 / 819}
+ .ar-detail .ar-detail-application[data-product-scene]::before{
+  aspect-ratio:var(--ar-full-scene-ratio);background-position:center;background-size:contain;
+ }
+ .ar-detail .ar-detail-application[data-product-scene]::after{display:none}
+ .ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+  grid-row:1;grid-column:1;position:relative;inset:auto;z-index:0;
+  width:100%;height:auto;aspect-ratio:var(--ar-full-scene-ratio);
+  object-fit:contain;object-position:center;align-self:start;
+ }
+}

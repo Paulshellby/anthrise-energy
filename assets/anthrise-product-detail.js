@@ -69,6 +69,20 @@ function build(p){
  hero.dataset.scenario=scenario;
  if(['anthrise-125kw-261kwh','anthrise-30kw-60kwh','anthrise-50kw-112kwh','ar-12100','ar-12200','ar-12314','ar-24100','ar-24200','ar-bp2560','ar-bs5120','ar-bs7680','ess10','ess16','home32','preassembled16','series_ascend','series_root','series_union','solvia-10','solvia-12','solvia-6','solvia-8','volt-1000','volt-2500','volt-500','volt-b2000'].includes(p.id))hero.dataset.productScene=p.id;
 
+ // The application photo is a real hero image, not a transparent product over a background.
+ if(nativeDetail&&hero.dataset.productScene){
+  const scene=E('img','ar-detail-scene-photo');
+  scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
+  scene.decoding='async';
+  scene.hidden=true; // New CSS displays this only when the decoded image is ready.
+  scene.fetchPriority='high';
+  const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
+  scene.addEventListener('load',showScene,{once:true});
+  scene.src='/images/product-applications/'+p.id+'.webp';
+  hero.append(scene);
+  if(scene.complete)showScene();
+ }
+
  const back=aLink('‹ '+key('back'),catalogueURL(),'ar-detail-back');back.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(ret&&ret.hash==='#products'){
