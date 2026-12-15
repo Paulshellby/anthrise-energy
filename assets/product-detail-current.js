@@ -758,8 +758,8 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "斜视"
       ],
       [
-        "Side view",
-        "侧面"
+        "Left three-quarter",
+        "左前斜视"
       ]
     ]
   },
@@ -802,8 +802,8 @@ window.ANTHRISE_DETAIL_CURRENT = {
         "斜视"
       ],
       [
-        "Side view",
-        "侧面"
+        "Alternate front view",
+        "另一张正面图"
       ]
     ]
   }
