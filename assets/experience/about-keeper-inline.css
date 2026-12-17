@@ -11,7 +11,7 @@
 .ar-practical a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em;color:#153c47;font-weight:650}
 @media(max-width:600px){.ar-practical__steps{grid-template-columns:1fr;gap:18px}}
 /* The original globe's grid, size, renderer and hotspot projection are unchanged. */
-body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-corona-keeper-plate.webp");}
+body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-corona-keeper-grounded.webp");}
 body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;}
 .ar-artisan-stage{position:absolute;width:var(--ar-stage-w,100%);height:var(--ar-stage-h,100%);left:var(--ar-stage-x,0px);top:var(--ar-stage-y,0px);}
 .ar-ember-field{position:absolute;inset:0;background:url("/assets/experience/about-keeper-solar-motion.svg?v=20261218-artisan") 50% 50%/100% 100% no-repeat;mix-blend-mode:screen;}
@@ -25,9 +25,9 @@ body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;p
 /* Keep the taller painted figure below the unchanged mobile globe. Height follows the plate. */
 @media(max-width:780px){
  body #about .aboutHero{
-  --orbital-mobile-plate-top:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe) + var(--orbital-mobile-head-gap) - var(--orbital-mobile-plate) * .563);
+  --orbital-mobile-plate-top:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe) + var(--orbital-mobile-head-gap) - var(--orbital-mobile-plate) * .628);
  }
  body #about .aboutHero>.about-orbital-controls{
-  padding-block-start:calc(var(--orbital-mobile-head-gap) + var(--orbital-mobile-plate) * .342 + 18px);
+  padding-block-start:calc(var(--orbital-mobile-head-gap) + var(--orbital-mobile-plate) * .278 + 18px);
  }
 }
