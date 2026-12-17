@@ -1,0 +1,58 @@
+/* About only; animated spheres are deliberately illustrative, not a live solar model. */
+#about .ar-orbit{--sand:#ffd49b;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(280px,5fr) minmax(0,7fr);align-items:center;min-height:min(750px,95svh);padding:clamp(120px,13vh,156px) clamp(24px,6.2vw,108px) 65px;background:radial-gradient(ellipse at 77% 60%,#1a273b,#0b1425 43%,#080f1b 71%);color:#f7f4ed}
+.ar-orbit__copy{position:relative;z-index:3;max-width:610px;margin:0}
+.ar-orbit__eyebrow{margin:0 0 17px;color:#a6d4d1;font-size:.76rem;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+.ar-orbit h1{margin:0;font:560 clamp(3rem,6.4vw,7.4rem)/.97 Georgia,serif;letter-spacing:-.052em;text-wrap:balance}
+.ar-orbit h1 span{display:block;color:var(--sand);margin-top:.11em}
+.ar-orbit__lead{color:#c7d6de;font-size:clamp(.98rem,1.25vw,1.19rem);line-height:1.62;max-width:39ch;margin:24px 0 0}
+.ar-orbit__down,.ar-practical a{display:inline-flex;align-items:center;gap:.75em;min-height:44px;font-weight:690;color:inherit;text-decoration:underline;text-underline-offset:.30em}
+.ar-orbit__down{margin-top:20px;color:#f5ddbf}
+.ar-orbit__visual{position:absolute;z-index:1;inset:0 0 0 35%;min-width:0;overflow:hidden}
+.ar-orbit__world{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:1}
+.ar-orbit__visual::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0a132277,transparent 45%),linear-gradient(0deg,#080f1b6e,transparent 13%)}
+.ar-orbit__fallback{position:absolute;inset:0;pointer-events:none}
+.ar-orbit__fallback::before,.ar-orbit__fallback::after{position:absolute;content:"";display:block;border-radius:50%}
+.ar-orbit__fallback::before{top:15%;right:20%;width:min(25vw,320px);aspect-ratio:1;background:radial-gradient(circle at 75% 70%,#749cb32e,#071122d9 75%),url("/assets/experience/about-earth/earth.jpg") 45% 43%/auto 155%;box-shadow:0 0 16px #77a9da55,inset 0 0 16px #acd8ff52}
+.ar-orbit__fallback::after{top:66%;left:43%;width:100%;aspect-ratio:1;background:radial-gradient(ellipse at 44% 18%,#f5c17b,#d16d37 26%,#6e2420 65%,#060c15);box-shadow:0 0 48px #d78849aa}
+.ar-orbit.is-ready .ar-orbit__fallback{visibility:hidden}
+.ar-orbit__keeper{position:absolute;z-index:3;width:clamp(43px,5.1vw,81px);height:auto;top:var(--keeper-y,61%);left:var(--keeper-x,68%);transform:translate(-50%,-100%);overflow:visible}
+.ar-orbit__keeper .keeper-head{transform-origin:37px 23px;animation:ar-keeper-look 7.2s ease-in-out infinite}
+.ar-orbit__keeper .keeper-coat{transform-origin:44px 42px;animation:ar-keeper-coat 5.2s ease-in-out infinite}
+@keyframes ar-keeper-look{0%,100%{transform:rotate(-3deg)}45%,60%{transform:rotate(7deg) translateX(1px)}}
+@keyframes ar-keeper-coat{0%,100%{transform:skewX(-1deg)}46%,60%{transform:skewX(10deg) translateX(2px)}}
+.ar-orbit:not(.is-playing) .ar-orbit__keeper *{animation-play-state:paused}
+.ar-orbit__motion{position:absolute;z-index:4;right:clamp(13px,2.6vw,42px);bottom:16px;min-height:44px;padding:7px 13px;border-radius:6px;border:1px solid #f5d1a26a;background:#111b29ed;color:#fff2df;cursor:pointer;font:650 .78rem/1.2 system-ui,sans-serif}
+.ar-orbit__motion[hidden]{display:none}
+.ar-orbit__motion:focus-visible,.ar-orbit__down:focus-visible{outline:2px solid white;outline-offset:4px}
+#about .ar-practical{padding:clamp(48px,7vw,100px) clamp(24px,6.2vw,108px);background:#eef3f2;color:#102835}
+.ar-practical__inner{max-width:1250px;margin:auto}
+.ar-practical h2{font-size:clamp(2rem,4.3vw,4.3rem);line-height:1.04;letter-spacing:-.047em;margin:0 0 25px;max-width:23ch;text-wrap:balance}
+.ar-practical__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.ar-practical__steps article{border-top:1px solid #9aadae;padding-top:16px;min-width:0}
+.ar-practical__steps h3{font-size:1.1rem;margin:0 0 8px}
+.ar-practical__steps p{margin:0;line-height:1.6;color:#354f59}
+.ar-practical a{margin-top:23px}
+#about .ar-practical{scroll-margin-top:105px}
+@media(max-width:820px){
+ #about .ar-orbit{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:122px 0 0}
+ .ar-orbit__copy{padding:0 7vw;max-width:580px}
+ .ar-orbit h1{font-size:clamp(2.55rem,10.5vw,4.6rem)}
+ .ar-orbit__lead{margin-top:14px}
+ .ar-orbit__down{margin-top:8px}
+ .ar-orbit__visual{position:relative;inset:auto;height:clamp(308px,87vw,565px);margin-top:-5px}
+ .ar-orbit__visual::after{background:linear-gradient(180deg,#0b1424 0%,transparent 22%,transparent 89%,#0b14245e)}
+ .ar-orbit__fallback::before{width:min(45vw,280px);top:10%;right:18%}
+ .ar-orbit__fallback::after{top:69%;left:28%;width:112%}
+ .ar-orbit__keeper{width:clamp(41px,10vw,64px)}
+ .ar-orbit__motion{bottom:10px}
+}
+@media(max-width:600px){.ar-practical__steps{grid-template-columns:1fr;gap:18px}.ar-orbit__eyebrow{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce){.ar-orbit__keeper *{animation:none!important}}
+#about .aboutHero{background:#0e1b29}
+#about .aboutHero::before{background:radial-gradient(ellipse at 76% 41%,#30475c80,transparent 58%)}
+#about .aboutHero::after{display:none}
+#about .about-story .ar-orbit__legacy-title{font-size:clamp(1.9rem,3.1vw,3.6rem);line-height:1.1;margin-top:0}
+.ar-orbit__legacy-title span{display:block}
+.ar-orbit__legacy-title span+span{color:#a1e6d9;font-size:.64em;margin-top:8px}
+
+.ar-orbit:not(.is-ready) .ar-orbit__world{visibility:hidden}
