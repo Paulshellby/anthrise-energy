@@ -1,17 +1,6 @@
-#about .ar-practical{padding:clamp(48px,7vw,100px) clamp(24px,6.2vw,108px);background:#eef3f2;color:#102835}
-.ar-practical__inner{max-width:1250px;margin:auto}
-.ar-practical h2{font-size:clamp(2rem,4.3vw,4.3rem);line-height:1.04;letter-spacing:-.047em;margin:0 0 25px;max-width:23ch;text-wrap:balance}
-.ar-practical__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
-.ar-practical__steps article{border-top:1px solid #9aadae;padding-top:16px;min-width:0}
-.ar-practical__steps h3{font-size:1.1rem;margin:0 0 8px}
-.ar-practical__steps p{margin:0;line-height:1.6;color:#354f59}
-.ar-practical a{margin-top:23px}
-#about .ar-practical{scroll-margin-top:105px}
 
-.ar-practical a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em;color:#153c47;font-weight:650}
-@media(max-width:600px){.ar-practical__steps{grid-template-columns:1fr;gap:18px}}
 /* The original globe's grid, size, renderer and hotspot projection are unchanged. */
-body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-corona-keeper-grounded.webp");}
+body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-deep-sky-keeper.webp");}
 body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;}
 .ar-artisan-stage{position:absolute;width:var(--ar-stage-w,100%);height:var(--ar-stage-h,100%);left:var(--ar-stage-x,0px);top:var(--ar-stage-y,0px);}
 .ar-ember-field{position:absolute;inset:0;background:url("/assets/experience/about-keeper-solar-motion.svg?v=20261218-artisan") 50% 50%/100% 100% no-repeat;mix-blend-mode:screen;}
@@ -29,5 +18,14 @@ body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;p
  }
  body #about .aboutHero>.about-orbital-controls{
   padding-block-start:calc(var(--orbital-mobile-head-gap) + var(--orbital-mobile-plate) * .278 + 18px);
+ }
+}
+/* Framing and the existing Earth viewport stay in place; only the artwork and bottom whitespace change. */
+body #about .aboutHero{background-color:#080f1b;padding-bottom:38px}
+@media(max-width:780px){
+ body #about .aboutHero{padding-bottom:20px}
+ body #about .aboutHero::before{
+  background:linear-gradient(0deg,#080f1b 0%,#080f1b00 10%,#080f1b00 82%,#080f1b 100%),
+   var(--ar-orbital-plate) 88% var(--orbital-mobile-plate-top) / auto var(--orbital-mobile-plate) no-repeat;
  }
 }
