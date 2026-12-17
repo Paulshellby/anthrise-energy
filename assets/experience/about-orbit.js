@@ -99,7 +99,7 @@
   if(!gl||!ready)return;
   const [w,h]=size;const aspect=w/h,m=small.matches;
   const globe={x:m?.62:.63,y:m?.36:.35,r:Math.min(m?.25:.33,aspect*(m?.23:.20))};
-  const sun={x:m?.86:.87,y:m?1.21:1.28,r:m?.57:.72};
+  const sun={x:m?.86:.87,y:m?1.17:1.12,r:m?.57:.72};
   const vx=(f)=>(2*f-1)*aspect, vy=f=>1-2*f;
   const set2=(u,x,y)=>gl.uniform2f(uniforms[u],x,y);
   gl.useProgram(program);set2('uRes',canvas.width,canvas.height);set2('uEarth',vx(globe.x),vy(globe.y));set2('uSun',vx(sun.x),vy(sun.y));set2('uDrift',x,y);
