@@ -143,3 +143,12 @@
  }
  .ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-application-copy{max-width:none}
 }
+
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-scene-photo {
+ object-fit:contain;object-position:right center;
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-scene-photo {
+  aspect-ratio:1492 / 1054;object-position:center;
+ }
+}
