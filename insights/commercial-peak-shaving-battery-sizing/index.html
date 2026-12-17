@@ -1,6 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How to Size a Battery for Commercial Peak Shaving | ANTHRISE</title><meta name="robots" content="index,follow,max-image-preview:large"><meta name="description" content="Use interval meter data to estimate the battery power and usable energy needed to lower billed demand. Includes a worked commercial peak-shaving example."><link rel="canonical" href="https://anthrise-tech.com/insights/commercial-peak-shaving-battery-sizing/"><meta property="og:type" content="article"><meta property="og:title" content="How to size a battery for commercial peak shaving"><meta property="og:description" content="Use interval meter data to estimate the battery power and usable energy needed to lower billed demand. Includes a worked commercial peak-shaving example."><meta property="og:url" content="https://anthrise-tech.com/insights/commercial-peak-shaving-battery-sizing/"><meta property="og:site_name" content="ANTHRISE"><meta property="article:published_time" content="2026-12-17"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to size a battery for commercial peak shaving","description":"Use interval meter data to estimate the battery power and usable energy needed to lower billed demand. Includes a worked commercial peak-shaving example.","datePublished":"2026-12-17","mainEntityOfPage":"https://anthrise-tech.com/insights/commercial-peak-shaving-battery-sizing/","inLanguage":"en","image":"https://anthrise-tech.com/insights/commercial-peak-shaving-battery-sizing/intervals.svg","author":{"@type":"Organization","name":"ANTHRISE","url":"https://anthrise-tech.com/"},"publisher":{"@type":"Organization","name":"ANTHRISE","url":"https://anthrise-tech.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://anthrise-tech.com/insights/"},{"@type":"ListItem","position":2,"name":"How to size a battery for commercial peak shaving","item":"https://anthrise-tech.com/insights/commercial-peak-shaving-battery-sizing/"}]}]}</script><link rel="stylesheet" href="/assets/locale.css"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/assets/anthrise-product-navigation.css?v=20261212-ar2"><link rel="stylesheet" href="/assets/anthrise-insights.css?v=20261214-support"><script defer src="/assets/anthrise-product-navigation.js?v=20261213-ae"></script><script defer src="/assets/anthrise-energy-estimate.js?v=20261213-ae"></script><script defer src="/assets/anthrise-assistant.js?v=20261214-support"></script><link rel="stylesheet" href="/assets/experience/page-expression.css?v=20261214-typography">
-<script defer src="/assets/experience/page-expression.js?v=20261214-typography"></script><style>.ai-peak-figure{margin:1.35rem 0;padding:clamp(.7rem,3vw,1.25rem);border:1px solid #d7e7e3;border-radius:12px;background:#fff;color:#173943}.ai-peak-figure img{display:block;width:100%;height:auto}.ai-peak-figure figcaption{font-size:.88rem;margin:.55rem 0}.ai-peak-figure table{width:100%;border-collapse:collapse;font-size:.88rem}.ai-peak-figure th,.ai-peak-figure td{padding:.35rem .25rem;text-align:left;border-bottom:1px solid #d7e7e3}.ai-peak-lead{border-left:3px solid #258778;padding-left:1rem}</style></head>
+<script defer src="/assets/experience/page-expression.js?v=20261214-typography"></script><style>.ai-peak-figure{margin:1.35rem 0;padding:clamp(.7rem,3vw,1.25rem);border:1px solid #d7e7e3;border-radius:12px;background:#fff;color:#173943}.ai-peak-figure img{display:block;width:100%;height:auto}.ai-peak-figure figcaption{font-size:.88rem;margin:.55rem 0}.ai-peak-figure table{width:100%;border-collapse:collapse;font-size:.88rem}.ai-peak-figure th,.ai-peak-figure td{padding:.35rem .25rem;text-align:left;border-bottom:1px solid #d7e7e3}.ai-peak-lead{border-left:3px solid #258778;padding-left:1rem}
+.ps-lab{margin:.15rem 0 1rem;padding:clamp(.65rem,2.8vw,1.2rem);background:#f2f7f7;border:1px solid #dce7e7;border-radius:10px;line-height:1.45}
+.ps-lab[hidden],.ai-peak-figure img[hidden]{display:none}
+.ps-lab h3{margin:0 0 .25rem;font-size:1.1rem;color:#173943}.ps-lab p{margin:.3rem 0 .75rem}
+.ps-options,.ps-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.55rem 0 .75rem}
+.ps-options button,.ps-interval{font:inherit;color:#173943;background:#fff;border:1px solid #829d9e;min-height:44px;cursor:pointer}
+.ps-options button{padding:.35rem .8rem;border-radius:6px;font-weight:650}
+.ps-options button[aria-pressed=true]{background:#1c5b58;color:#fff;border-color:#1c5b58}
+.ps-lab button:focus-visible{outline:3px solid #a04000;outline-offset:2px}
+.ps-legend{gap:.35rem .8rem;font-size:.78rem;color:#294d54}
+.ps-legend span{display:inline-flex;align-items:center;gap:.35rem}.ps-legend i{width:.7rem;height:.7rem;border-radius:2px;background:#547585}
+.ps-legend .ps-bkey{background:#297369}.ps-legend .ps-tkey{height:.85rem;width:3px;border-radius:0;background:#a04000}
+.ps-interval{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:.22rem .65rem;margin:.35rem 0;padding:.45rem .55rem;border-radius:6px}
+.ps-interval[aria-pressed=true]{border-color:#2c756b;background:#e8f3ef;box-shadow:inset 3px 0 #2c756b}
+.ps-interval strong,.ps-interval small{line-height:1.25}.ps-interval small{text-align:right;font-size:.77rem}
+.ps-track{display:block;position:relative;grid-column:1/-1;height:.7rem;border-radius:4px;background:#dce7e9;margin:.15rem .08rem}
+.ps-track i{position:absolute;top:0;bottom:0}.ps-grid{left:0;width:var(--grid);background:#547585;border-radius:4px 0 0 4px}
+.ps-battery{left:var(--grid);width:var(--battery);background:#297369;border-radius:0 4px 4px 0}
+.ps-target{left:var(--target);width:3px;transform:translateX(-1px);top:-3px!important;bottom:-3px!important;background:#a04000;border-radius:2px}
+.ps-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.75rem 0}
+.ps-numbers>span{background:white;border:1px solid #d6e3e3;border-radius:6px;padding:.45rem .55rem;font-size:.78rem}
+.ps-numbers strong{display:block;font-size:clamp(1.1rem,4vw,1.55rem);font-variant-numeric:tabular-nums}
+.ps-lab .ps-detail{min-height:3em;margin:0;padding:.45rem .55rem;border-inline-start:3px solid #297369;font-size:.82rem;background:#fff}
+.ai-peak-figure tr.ps-current td{background:#edf6f2}
+@media(prefers-reduced-motion:no-preference){.ps-grid,.ps-battery{transition:left .32s ease,width .32s ease}.ps-target{transition:left .32s ease}.ps-options button,.ps-interval{transition:background-color .16s ease,border-color .16s ease}}
+@media print{.ps-lab button{box-shadow:none}.ps-lab,.ai-peak-figure{break-inside:avoid}}
+</style></head>
 <body class="ai-page"><header class="anthrise-unified-header anthrise-nav-frame ai-insights-header"><a class="anthrise-nav-brand" href="/" aria-label="ANTHRISE: Home"><img width="198" height="44" src="/assets/experience/anthrise-header-wordmark.svg" data-brand-vector alt="ANTHRISE"></a><nav class="anthrise-primary-nav" aria-label="Main navigation" data-no-translate><div class="anthrise-nav-links" data-insights-nav><a data-primary-page="home" href="/">Home</a><a data-primary-page="products" href="/#products">Products</a><a data-primary-page="solutions" href="/#solutions">Solutions</a><a data-primary-page="about" href="/#about">About us</a><a class="ai-navlink" data-primary-page="insights" href="/insights/" aria-current="location">Insights</a><a data-primary-page="contact" href="/#contact">Contact</a></div><details class="site-language-picker"><summary aria-label="Choose language"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="16" cy="16" r="10.5"/><ellipse cx="16" cy="16" rx="5" ry="10.5"/><path d="M6 16h20M8 11.5h16M8 20.5h16"/></svg><span class="site-language-code">EN</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong>Choose language</strong><div class="global-language-grid"><a href="/insights/commercial-peak-shaving-battery-sizing/" aria-current="page" lang="en" hreflang="en">English</a><a href="/insights/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/insights/es/" lang="es" hreflang="es">Español</a><a href="/insights/ru/" lang="ru" hreflang="ru">Русский</a></div></div></details></nav></header><main><header class="ai-hero"><span class="ai-overline">ANTHRISE · Commercial storage</span><h1>How to size a battery for commercial peak shaving</h1><p>Use interval meter data to estimate the battery power and usable energy needed to lower billed demand. Includes a worked commercial peak-shaving example.</p></header><div class="ai-insight-wrap"><article class="ai-article"><a href="/insights/">‹ All guides</a>
 <p class="ai-peak-lead"><strong>Start with your meter data and the tariff, not the cabinet capacity.</strong> For a first pass, the largest gap above your target import gives you the AC discharge power to investigate. Add up the energy in consecutive above-target intervals to estimate how much usable energy the battery must deliver before it can recharge.</p>
 <h2>1. Find the peak your utility actually bills</h2>
@@ -8,10 +34,65 @@
 <p>If the file reports interval energy rather than average power, divide each reading in kWh by the interval length in hours. A reading of 22.5 kWh over 15 minutes is 90 kW on average. The example below assumes an interval-average tariff in kW, not a kVA-based or instantaneous demand limit.</p>
 <h2>2. Test a target import limit</h2>
 <p>Assume a 60 kW grid-import target and three consecutive 15-minute periods at 72, 90 and 78 kW. The battery would need to offset averages of 12, 30 and 18 kW. That is <strong>30 kW of average AC output in the highest interval</strong> and <strong>15 kWh of AC energy across these three periods</strong>, with no recharge between them. This is an illustrative calculation, not a cabinet specification or a savings estimate.</p>
-<figure class="ai-peak-figure" aria-labelledby="figcap"><img src="/insights/commercial-peak-shaving-battery-sizing/intervals.svg" alt="At loads of 72, 90 and 78 kW, the battery supplies 12, 30 and 18 kW above a 60 kW grid-import target, totaling 15 kWh over the event." width="560" height="230"><figcaption id="figcap">Worked example: 15-minute average demand, 60 kW grid-import target and no recharge during the event.</figcaption>
+<figure class="ai-peak-figure" aria-labelledby="figcap"><div class="ps-lab" hidden>
+<h3>Try a different grid-import target</h3><p>Same site loads, different target. Select an interval to see its share of the battery energy.</p>
+<div class="ps-options" role="group" aria-label="Grid-import target"><button type="button" data-target="60" aria-pressed="true">60 kW</button><button type="button" data-target="70" aria-pressed="false">70 kW</button></div>
+<div class="ps-legend" aria-hidden="true"><span><i></i> Grid import</span><span><i class="ps-bkey"></i> Battery output</span><span><i class="ps-tkey"></i> Target</span></div>
+<div role="group" aria-label="Select one of three 15-minute intervals"><button type="button" class="ps-interval" data-interval="0" aria-pressed="false"><strong>Interval 1</strong><small>72 kW load · 12 kW battery</small><span class="ps-track" aria-hidden="true"><i class="ps-grid"></i><i class="ps-battery"></i><i class="ps-target"></i></span></button><button type="button" class="ps-interval" data-interval="1" aria-pressed="true"><strong>Interval 2</strong><small>90 kW load · 30 kW battery</small><span class="ps-track" aria-hidden="true"><i class="ps-grid"></i><i class="ps-battery"></i><i class="ps-target"></i></span></button><button type="button" class="ps-interval" data-interval="2" aria-pressed="false"><strong>Interval 3</strong><small>78 kW load · 18 kW battery</small><span class="ps-track" aria-hidden="true"><i class="ps-grid"></i><i class="ps-battery"></i><i class="ps-target"></i></span></button></div>
+<div class="ps-numbers" role="status" aria-atomic="true"><span><strong data-peak>30 kW</strong>Peak 15-minute average AC output</span><span><strong data-energy>15 kWh</strong>AC energy across all three intervals</span></div>
+<p class="ps-detail" data-detail aria-live="polite">Interval 2: 90 − 60 = 30 kW from the battery. Over 15 minutes: 7.5 kWh AC.</p></div><img src="/insights/commercial-peak-shaving-battery-sizing/intervals.svg" alt="At loads of 72, 90 and 78 kW, the battery supplies 12, 30 and 18 kW above a 60 kW grid-import target, totaling 15 kWh over the event." width="560" height="230"><figcaption id="figcap">Worked example: 15-minute average demand, 60 kW grid-import target and no recharge during the event.</figcaption>
 <table><thead><tr><th scope="col">Period</th><th scope="col">Site load</th><th scope="col">Battery output</th><th scope="col">AC energy</th></tr></thead><tbody><tr><td>1</td><td>72 kW</td><td>12 kW</td><td>3 kWh</td></tr><tr><td>2</td><td>90 kW</td><td>30 kW</td><td>7.5 kWh</td></tr><tr><td>3</td><td>78 kW</td><td>18 kW</td><td>4.5 kWh</td></tr></tbody></table></figure>
 <h2>3. Replay the bill before choosing equipment</h2>
 <p>Run the same calculation across a full billing cycle, ideally across months that capture the site's seasonal loads. Make sure the battery can recharge without creating a new peak. Then check output at the expected operating conditions, short spikes that are not visible in the interval averages, the usable state-of-charge window, conversion losses, and any energy reserved for outages. If the tariff applies a demand minimum based on previous months, a lower measured peak may not immediately lower the bill.</p>
 <p>For an initial review, bring the tariff name or a sample bill, interval readings, and the loads you cannot reschedule. Explore our <a href="https://anthrise-tech.com/?scene=commercial#solutions">commercial storage solutions</a> and the <a href="https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html">AE-VAULT-261 product page</a> as project starting points, not substitutes for sizing. Use the <a href="https://anthrise-tech.com/selection-tools.html">selection tools</a> to organize your inputs or <a href="https://anthrise-tech.com/contact.html">send them to our team</a>.</p>
 <h2>Further reading</h2><p><a href="https://www.energy.gov/cmei/femp/evaluating-your-utility-rate-options">U.S. Department of Energy: Evaluating Your Utility Rate Options</a></p>
-</article><p class="ai-row"><button type="button" class="ai-cta" data-open-advisor>Open energy advisor</button><a href="/#solutions">Solutions</a><a href="/#contact">Contact</a></p></div></main></body></html>
+</article><p class="ai-row"><button type="button" class="ai-cta" data-open-advisor>Open energy advisor</button><a href="/#solutions">Solutions</a><a href="/#contact">Contact</a></p></div></main><script>
+(() => {
+  'use strict';
+  const figure = document.querySelector('.ai-peak-figure');
+  if (!figure) return;
+  const lab = figure.querySelector('.ps-lab');
+  const targets = [...lab.querySelectorAll('[data-target]')];
+  const controls = [...lab.querySelectorAll('[data-interval]')];
+  const rows = [...figure.querySelectorAll('tbody tr')];
+  const image = figure.querySelector('img');
+  const caption = figure.querySelector('figcaption');
+  const load = [72, 90, 78];
+  const hours = .25;
+  const scale = 100;
+  let target = 60;
+  let selected = 1;
+  const pct = value => String(value / scale * 100) + '%';
+  function calculate(limit) {
+    const discharge = load.map(value => Math.max(0, value - limit));
+    return {discharge, peak: Math.max(...discharge), energy: discharge.reduce((a,b) => a+b,0) * hours};
+  }
+  function render() {
+    const {discharge, peak, energy} = calculate(target);
+    lab.style.setProperty('--target', pct(target));
+    targets.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.target) === target)));
+    controls.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === selected));
+      button.style.setProperty('--grid', pct(load[i] - discharge[i]));
+      button.style.setProperty('--battery', pct(discharge[i]));
+      button.querySelector('small').textContent = load[i] + ' kW load · ' + discharge[i] + ' kW battery';
+      rows[i].classList.toggle('ps-current', i === selected);
+      rows[i].cells[2].textContent = discharge[i] + ' kW';
+      rows[i].cells[3].textContent = discharge[i] * hours + ' kWh';
+    });
+    lab.querySelector('[data-peak]').textContent = peak + ' kW';
+    lab.querySelector('[data-energy]').textContent = energy + ' kWh';
+    lab.querySelector('[data-detail]').textContent = 'Interval ' + (selected+1) + ': ' + load[selected] + ' − ' + target + ' = ' + discharge[selected] + ' kW from the battery. Over 15 minutes: ' + discharge[selected] * hours + ' kWh AC.';
+    caption.textContent = 'Worked example: 15-minute average demand, ' + target + ' kW grid-import target and no recharge during the event.';
+  }
+  targets.forEach(button => button.addEventListener('click', () => {
+    const next = Number(button.dataset.target);
+    if (next !== target) { target = next; render(); }
+  }));
+  controls.forEach((button,i) => button.addEventListener('click', () => {
+    if (i !== selected) { selected = i; render(); }
+  }));
+  render();
+  image.hidden = true;
+  lab.hidden = false;
+})();</script></body></html>
