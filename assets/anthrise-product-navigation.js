@@ -17,10 +17,10 @@
   copy('Portable Power','便携电源','Energía portátil','Портативное питание')
  ];
  const blurbs=[
-  copy('Residential batteries and commercial systems','家用电池与工商业系统','Baterías residenciales y sistemas comerciales','Батареи для дома и коммерческие системы'),
-  copy('Hybrid models from 6 to 12 kW','6–12 kW 混合逆变器','Modelos híbridos de 6 a 12 kW','Гибридные модели от 6 до 12 кВт'),
-  copy('LiFePO₄ deep-cycle batteries','磷酸铁锂深循环电池','Baterías LiFePO₄ de ciclo profundo','Тяговые аккумуляторы LiFePO₄'),
-  copy('Power stations and expansion batteries','移动电源与扩容电池','Estaciones portátiles y baterías de expansión','Портативные станции и батареи расширения')
+  copy('Home & business','家用与工商业','Hogar y negocios','Дом и бизнес'),
+  copy('6–12 kW','6–12 kW','6–12 kW','6–12 кВт'),
+  copy('Deep-cycle power','深循环供电','Energía de ciclo profundo','Питание глубокого цикла'),
+  copy('On-the-go power','随行供电','Energía en movimiento','Энергия в пути')
  ];
  const drawings=[
  '<rect x="7" y="3.5" width="17" height="26" rx="2.5"/><rect x="12" y="8.5" width="7" height="3.5" rx=".6"/><path d="M12 26.5H20m4-13h3v6h-3M11 29.5v2m9-2v2"/>',
