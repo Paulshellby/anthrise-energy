@@ -166,7 +166,7 @@ export function createCampusTextures(renderer: THREE.WebGLRenderer): TextureBund
   const productPaths = [
     '/assets/images/stage-battery.png',
     '/assets/images/stage-inverter.png',
-    '/images/detail-current/anthrise-50kw-112kwh-compact-closed.webp',
+    '/images/detail-current/anthrise-50kw-112kwh-white.webp',
     '/images/detail-current/solvia-12-1.webp',
     '/images/detail-current/ar-24100-1.webp',
     '/images/detail-current/volt-1000-1.webp',

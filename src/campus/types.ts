@@ -291,7 +291,7 @@ export const CAMPUS_HOTSPOTS: HotspotDef[] = [
     worldPos: [12.95, 2.25, -3.25],
     skuId: "anthrise-50kw-112kwh",
     modelCode: "AE-C-VAULT-50-112",
-    img: "/images/detail-current/anthrise-50kw-112kwh-compact-closed.webp",
+    img: "/images/detail-current/anthrise-50kw-112kwh-white.webp",
     topic: 'business',
     hrefEn: "/products/anthrise-50kw-112kwh-en.html",
     hrefZh: "/products/anthrise-50kw-112kwh-zh.html",

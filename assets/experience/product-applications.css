@@ -33,8 +33,7 @@
 }
 
 .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-125kw-261kwh.webp");--ar-model-focus:84% 51%}
-.ar-detail .ar-detail-application[data-product-scene="anthrise-30kw-60kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-30kw-60kwh.webp");--ar-model-focus:83% 51%}
-.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{--ar-model-scene:url("/images/product-applications/anthrise-50kw-112kwh.webp");--ar-model-focus:77% 51%}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{--ar-model-scene:url("/images/detail-current/anthrise-50kw-112kwh-white.webp");--ar-model-focus:77% 51%}
 .ar-detail .ar-detail-application[data-product-scene="ar-12100"]{--ar-model-scene:url("/images/product-applications/ar-12100.webp");--ar-model-focus:76% 51%}
 .ar-detail .ar-detail-application[data-product-scene="ar-12200"]{--ar-model-scene:url("/images/product-applications/ar-12200.webp");--ar-model-focus:75% 51%}
 .ar-detail .ar-detail-application[data-product-scene="ar-12314"]{--ar-model-scene:url("/images/product-applications/ar-12314.webp");--ar-model-focus:76% 51%}
@@ -80,4 +79,18 @@
   width:100%;height:auto;aspect-ratio:var(--ar-full-scene-ratio);
   object-fit:contain;object-position:center;align-self:start;
  }
+}
+
+/* 112 kWh: keep the single white studio image intact, including canopy and base. */
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::before{
+ inset:0 0 0 48%;background-color:#fff;background-size:contain;background-repeat:no-repeat;background-position:center;
+}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::after{display:none}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] .ar-detail-scene-photo{
+ left:48%;width:52%;object-fit:contain;object-position:center;background:#fff;
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{--ar-full-scene-ratio:4 / 5}
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::before{inset:auto}
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] .ar-detail-scene-photo{left:auto;width:100%}
 }

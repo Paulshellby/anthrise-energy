@@ -2714,158 +2714,6 @@
     "datasheet": "current/ANTHRISE_SOLVIA_Hybrid_Inverter_Specifications_V1.0.pdf"
   },
   {
-    "id": "anthrise-30kw-60kwh",
-    "modelCode": "AE-VAULT-30-60",
-    "category": "storage",
-    "family": "ci-ess",
-    "en": "ANTHRISE 30kW / 60kWh C&I Energy Storage System",
-    "zh": "ANTHRISE 30 kW / 60 kWh 工商业储能系统",
-    "descriptionEn": "Designed for small commercial facilities and distributed energy storage. The proposed system features a modular battery architecture, single-door cabinet and an integrated monitoring and control concept.",
-    "descriptionZh": "面向小型商业设施与分布式储能应用。拟采用模块化电池、单门柜体及集成式监测与控制方案。",
-    "image": "images/detail-current/anthrise-30kw-60kwh-1.webp",
-    "gallery": [
-      "images/detail-current/anthrise-30kw-60kwh-1.webp",
-      "images/detail-current/anthrise-30kw-60kwh-2.webp",
-      "images/detail-current/anthrise-30kw-60kwh-3.webp"
-    ],
-    "galleryLabels": [
-      [
-        "Closed cabinet",
-        "关柜正面"
-      ],
-      [
-        "Open cabinet",
-        "开柜结构"
-      ],
-      [
-        "Interior detail",
-        "柜内局部"
-      ]
-    ],
-    "featuresEn": [],
-    "featuresZh": [],
-    "applicationScenes": [
-      "industrial",
-      "business",
-      "workshop"
-    ],
-    "imageNotes": [
-      "Concept rendering. Final specifications and configuration are subject to engineering confirmation.",
-      "概念效果图。最终规格与配置以工程确认为准。"
-    ],
-    "specs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄",
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Energy class",
-          "容量档位"
-        ],
-        "value": [
-          "60 kWh",
-          "60 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Calculated nominal energy",
-          "计算标称能量"
-        ],
-        "value": [
-          "61.44 kWh",
-          "61.44 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC power (development target)",
-          "额定交流功率（开发目标）"
-        ],
-        "value": [
-          "30 kW",
-          "30 kW"
-        ]
-      },
-      {
-        "label": [
-          "Nominal DC voltage (development target)",
-          "标称直流电压（开发目标）"
-        ],
-        "value": [
-          "307.2 V",
-          "307.2 V"
-        ]
-      },
-      {
-        "label": [
-          "Cooling concept",
-          "温控方案"
-        ],
-        "value": [
-          "Cabinet air cooling",
-          "柜体空调风冷"
-        ]
-      }
-    ],
-    "tags": [
-      "30 kW",
-      "60 kWh"
-    ],
-    "showcase": "images/vault-current/vault-60-open.png",
-    "relatedIds": [
-      "anthrise-50kw-112kwh",
-      "anthrise-125kw-261kwh"
-    ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy (calculated)",
-          "标称能量（计算值）"
-        ],
-        "value": [
-          "61.44 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Rated AC power",
-          "额定交流功率"
-        ],
-        "value": [
-          "30 kW"
-        ]
-      },
-      {
-        "label": [
-          "Nominal DC voltage",
-          "标称直流电压"
-        ],
-        "value": [
-          "307.2 V"
-        ]
-      }
-    ],
-    "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_AE-VAULT-30-60_Specifications_V1.0.pdf"
-  },
-  {
     "id": "anthrise-50kw-112kwh",
     "modelCode": "AE-VAULT-50-112",
     "category": "storage",
@@ -2874,9 +2722,9 @@
     "zh": "ANTHRISE 50 kW / 112 kWh 工商业储能系统",
     "descriptionEn": "Designed for commercial facilities with higher energy storage requirements. The proposed system features a modular battery architecture, single-door cabinet and an integrated monitoring and control concept.",
     "descriptionZh": "面向储能需求更高的商业设施。拟采用模块化电池、单门柜体及集成式监测与控制方案。",
-    "image": "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp",
+    "image": "images/detail-current/anthrise-50kw-112kwh-white.webp",
     "gallery": [
-      "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp"
+      "images/detail-current/anthrise-50kw-112kwh-white.webp"
     ],
     "galleryLabels": [
       [
@@ -2969,9 +2817,8 @@
       "50 kW",
       "112 kWh"
     ],
-    "showcase": "images/vault-current/vault-112-open.png",
+    "showcase": "images/detail-current/anthrise-50kw-112kwh-white.webp",
     "relatedIds": [
-      "anthrise-30kw-60kwh",
       "anthrise-125kw-261kwh"
     ],
     "displaySpecs": [
@@ -3122,7 +2969,6 @@
     ],
     "showcase": "images/vault-current/vault-261-open.png",
     "relatedIds": [
-      "anthrise-30kw-60kwh",
       "anthrise-50kw-112kwh"
     ],
     "displaySpecs": [

@@ -22,7 +22,6 @@ const pdf=(file)=>'current/ANTHRISE_'+file+'_Specifications_V1.0.pdf';
 const extra={
  'anthrise-125kw-261kwh':{sheet:pdf('AE-VAULT-261'),rows:[row('class','261 kWh'),row('power','125 kW'),row('energy','261.248 kWh'),row('dc','832 V'),row('modules','5')]},
  'anthrise-50kw-112kwh':{sheet:null,rows:[row('class','112 kWh'),row('power','50 kW'),row('energy','112.5376 kWh'),row('dc','358.4 V'),row('modules','7')]},
- 'anthrise-30kw-60kwh':{sheet:pdf('AE-VAULT-30-60'),rows:[row('class','60 kWh'),row('energy','61.44 kWh'),row('dc','307.2 V'),row('modules','6')],omitPower:true},
  'volt-b2000':{sheet:'current/ANTHRISE_AE-VOLT-B2000_Specifications.pdf',rows:[row('energy','2048 Wh'),row('host','AE-VOLT-2500')]},
  'ar-bs5120':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','5.12 kWh'),row('mount','Main unit + 1 module','主机＋1 个扩容包','Unidad principal + 1 módulo','Блок + 1 модуль')]},
  'ar-bs7680':{sheet:'current/ANTHRISE_Balcony_ESS_Specifications.pdf',rows:[row('energy','7.68 kWh'),row('mount','Main unit + 2 modules','主机＋2 个扩容包','Unidad principal + 2 módulos','Блок + 2 модуля')]},
@@ -46,7 +45,6 @@ for(const card of items){
  const gallery=p.family==='ci-ess'?sourceGallery.slice(0,1):sourceGallery;
  const full=p.specs?.length?p.specs:[];
  const specs=[...(e?.rows||p.displaySpecs||[]),...(!e?full:[])].filter((r,i,a)=>a.findIndex(x=>x.label[0]===r.label[0])===i);
- // The 60 kWh sheet is explicitly a development target and pending reconciliation.
  // Do not infer AC power from the historical URL or model spelling.
  const descr=p.id==='ar-bp2560'?['2.56 kWh expansion battery module. Confirm the intended host before ordering.','2.56 kWh 扩容电池模块，订货前请核对适配主机。','Módulo de expansión de 2,56 kWh. Confirma la unidad principal antes de pedir.','Модуль расширения 2,56 кВт·ч. Уточните совместимый блок перед заказом.']:
   [p.descriptionEn,p.descriptionZh,p.descriptionEs,p.descriptionRu];

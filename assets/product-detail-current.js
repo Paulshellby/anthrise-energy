@@ -570,33 +570,10 @@ window.ANTHRISE_DETAIL_CURRENT = {
     ],
     "displaySpecs": []
   },
-  "anthrise-30kw-60kwh": {
-    "image": "images/detail-current/anthrise-30kw-60kwh-1.webp",
-    "gallery": [
-      "images/detail-current/anthrise-30kw-60kwh-1.webp",
-      "images/detail-current/anthrise-30kw-60kwh-2.webp",
-      "images/detail-current/anthrise-30kw-60kwh-3.webp"
-    ],
-    "galleryLabels": [
-      [
-        "Closed cabinet",
-        "关柜正面"
-      ],
-      [
-        "Open cabinet",
-        "开柜结构"
-      ],
-      [
-        "Interior detail",
-        "柜内局部"
-      ]
-    ],
-    "displaySpecs": []
-  },
   "anthrise-50kw-112kwh": {
-    "image": "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp",
+    "image": "images/detail-current/anthrise-50kw-112kwh-white.webp",
     "gallery": [
-      "images/detail-current/anthrise-50kw-112kwh-compact-closed.webp"
+      "images/detail-current/anthrise-50kw-112kwh-white.webp"
     ],
     "galleryLabels": [
       [
