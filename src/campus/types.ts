@@ -296,7 +296,7 @@ export const CAMPUS_HOTSPOTS: HotspotDef[] = [
     hrefEn: "/products/anthrise-50kw-112kwh-en.html",
     hrefZh: "/products/anthrise-50kw-112kwh-zh.html",
     kicker: { en: "AE-C-VAULT-50-112", zh: "AE-C-VAULT-50-112" },
-    title: { en: "ANTHRISE 50kW / 112kWh C&I Energy Storage System", zh: "ANTHRISE 50 kW / 112 kWh 工商业储能系统" },
+    title: { en: "60–112 kWh Commercial Energy Storage", zh: "60–112 kWh 工商业储能" },
     usage: {
       en: "Designed for commercial facilities with higher energy storage requirements. The proposed system features a modular battery architecture, single-door cabinet and an integrated monitoring and control concept.",
       zh: "面向储能需求更高的商业设施。拟采用模块化电池、单门柜体及集成式监测与控制方案。",
