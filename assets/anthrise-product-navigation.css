@@ -8,11 +8,10 @@
 .ac-mega{position:fixed;inset:80px clamp(12px,3vw,54px) auto auto;z-index:50;width:min(830px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:18px;gap:9px;background:#f7fafb;color:var(--ac-ink);border:1px solid #d7e5e8;border-radius:16px;box-shadow:0 20px 46px #07141f38}
 .ac-mega a{text-decoration:none!important;color:var(--ac-ink)!important}
 .ac-mega .ac-all-link{grid-column:1/-1;justify-self:start;padding:8px 10px 12px;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700}
-.ac-menu-card{display:grid!important;align-content:start;gap:9px;min-width:0;min-height:116px;padding:13px!important;border:1px solid #dbe7e9;border-radius:10px;white-space:normal!important;background:#fff}
+.ac-menu-card{display:grid!important;align-content:center;gap:9px;min-width:0;min-height:86px;padding:13px!important;border:1px solid #dbe7e9;border-radius:10px;white-space:normal!important;background:#fff}
 .ac-menu-card svg{width:27px;height:27px;color:var(--ac-accent)}
-.ac-menu-card strong,.ac-menu-card small{display:block}
+.ac-menu-card strong{display:block}
 .ac-menu-card strong{font-size:14px;line-height:1.25}
-.ac-menu-card small{margin-top:5px;font-size:12px;line-height:1.35;color:var(--ac-sub)}
 .ac-menu-card:is(:hover,:focus-visible){border-color:#60a99c;background:#eff8f6}
 .ac-ready :is(.ac-mega a,[data-ac-toggle],.ac-filter,.ac-card,.ac-hot,.ac-hot-detail a,.ac-hot-close):focus-visible{outline:3px solid #15927f;outline-offset:3px}
 .ac-ready #products .portals,.ac-ready #products .shelf,.ac-ready .sceneNext{display:none!important}
@@ -59,7 +58,7 @@
  [data-ac-toggle]{font-size:clamp(11px,2.8vw,14px);gap:3px}
  [data-ac-toggle] svg{width:7px}
  .ac-mega{inset:112px 12px auto;max-height:calc(100dvh - 120px);width:auto;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
- .ac-menu-card{min-height:96px;padding:9px!important}
+ .ac-menu-card{min-height:72px;padding:9px!important}
  .ac-ready #products .hero{padding-top:136px}
  .ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ac-category-row,.ac-sub-row{gap:5px}

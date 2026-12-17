@@ -16,11 +16,11 @@
   copy('12V / 24V Batteries','12V / 24V 电池','Baterías de 12 V / 24 V','Аккумуляторы 12 / 24 В'),
   copy('Portable Power','便携电源','Energía portátil','Портативное питание')
  ];
- const blurbs=[
-  copy('Home & business','家用与工商业','Hogar y negocios','Дом и бизнес'),
-  copy('6–12 kW','6–12 kW','6–12 kW','6–12 кВт'),
-  copy('Deep-cycle power','深循环供电','Energía de ciclo profundo','Питание глубокого цикла'),
-  copy('On-the-go power','随行供电','Energía en movimiento','Энергия в пути')
+ const menuTitle=[
+  title[0],
+  copy('Hybrid Systems','混合系统','Sistemas híbridos','Гибридные системы'),
+  copy('Solar Photovoltaic Batteries','光伏电池','Baterías solares fotovoltaicas','Аккумуляторы для солнечных систем'),
+  title[3]
  ];
  const drawings=[
  '<rect x="7" y="3.5" width="17" height="26" rx="2.5"/><rect x="12" y="8.5" width="7" height="3.5" rx=".6"/><path d="M12 26.5H20m4-13h3v6h-3M11 29.5v2m9-2v2"/>',
@@ -124,7 +124,7 @@
   const over=document.createElement('a');over.className='ac-all-link';over.href=href();over.dataset.acFamily='';over.textContent=tx(copy('View all products','查看全部产品','Ver todos los productos','Все продукты'))+' ↗';panel.append(over);
   ids.forEach((f,i)=>{
    const a=document.createElement('a');a.className='ac-menu-card';a.href=href(f);a.dataset.acFamily=f;
-   a.innerHTML=icon(i)+'<span><strong></strong><small></small></span>';putText($('strong',a),tx(title[i]));putText($('small',a),tx(blurbs[i]));panel.append(a);
+   a.innerHTML=icon(i)+'<strong></strong>';putText($('strong',a),tx(menuTitle[i]));panel.append(a);
   });
   updateNav();
  }
