@@ -268,3 +268,42 @@
   object-position:center;
  }
 }
+
+/* NEXUS AIO only: one real contact plane on browse and detail, three original configurations. */
+#ac-catalogue .ac-card[data-model="series_union"] .ac-card-image[data-grounded-ready] img{
+ object-fit:cover;object-position:78% 55%;mix-blend-mode:normal;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"] {
+ background:#202c2b;
+ min-height:clamp(480px,44vw,650px);
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"]::before {
+ background-size:auto 100%;background-repeat:no-repeat;background-position:right center;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"]::after {
+ background:linear-gradient(90deg,#202c2b 0%,#202c2bf2 26%,#202c2bc6 42%,#202c2b26 59%,transparent 73%);
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"] .ar-detail-scene-photo {
+ object-fit:contain;object-position:right center;
+}
+.ar-detail:has([data-product-scene="series_union"]) .ar-detail-gallery figure {
+ background:#edf3f4;
+}
+.ar-detail:has([data-product-scene="series_union"]) .ar-detail-gallery figure img {
+ display:block;box-sizing:border-box;width:100%;height:auto;max-height:540px;
+ padding:8px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.035);
+ mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(0deg,transparent,#000 5%,#000 96%,transparent);
+ mask-composite:intersect;
+}
+.ar-detail:has([data-product-scene="series_union"]) .ar-detail-angles img {
+ mix-blend-mode:multiply;filter:brightness(1.035);
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="series_union"]{
+  min-height:0;--ar-full-scene-ratio:1672 / 941;
+ }
+ .ar-detail .ar-detail-application[data-product-scene="series_union"]::before{background-size:contain;background-position:center}
+ .ar-detail .ar-detail-application[data-product-scene="series_union"] .ar-detail-scene-photo{object-position:center}
+ .ar-detail:has([data-product-scene="series_union"]) #ar-pd-gallery{scroll-margin-top:200px}
+ .ar-detail:has([data-product-scene="series_union"]) .ar-detail-gallery figure img{max-height:385px}
+}
