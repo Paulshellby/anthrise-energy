@@ -75,7 +75,7 @@ function build(p){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=true; // New CSS displays this only when the decoded image is ready.
+  scene.hidden=p.id!=='anthrise-125kw-261kwh'; // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
