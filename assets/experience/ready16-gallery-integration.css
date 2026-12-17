@@ -17,3 +17,9 @@ img:is([src*="/detail-current/preassembled16-1.webp"],
   object-fit: contain;
   object-position: center;
 }
+
+/* The catalogue's scene sprite has its own blending context. Override its
+   later generic image reset only for this model, not neighboring cards. */
+.ac-card-image > img[src*="/detail-current/preassembled16-"] {
+  mix-blend-mode: multiply !important;
+}
