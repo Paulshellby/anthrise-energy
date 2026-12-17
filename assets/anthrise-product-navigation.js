@@ -61,6 +61,12 @@
  let mounted=false,lastPage='',pendingFocus=false;
  function useCategory(f='',s='',focus=true){
   const path=href(f,s);
+  // An inline detail is a separate view; native navigation lets all route
+  // listeners close it instead of silently changing history underneath it.
+  if(!manualPreview && location.hash.startsWith('#product/')){
+   location.assign(path);
+   return;
+  }
   if(location.hash==='#products' && selected().f===f && selected().s===s){if(focus)$('#ac-catalogue')?.scrollIntoView({block:'start'});return;}
   history.pushState(manualPreview?{ac:{f,s}}:{},'',path);
   if(typeof route==='function')route();
@@ -98,7 +104,17 @@
    host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();close(true);}});
    host.addEventListener('focusout',e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget))close();});
    document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close();});
-   panel.addEventListener('click',e=>{if(e.target.closest('a'))close();});
+   panel.addEventListener('click',e=>{
+    const link=e.target.closest('a[href]');
+    if(!link)return;
+    // Keep normal browser behavior for modified clicks. On detail pages use
+    // the actual catalogue URL; do not rely on a hidden menu link's default.
+    if(!nativeShell&&plainClick(e)&&!e.defaultPrevented){
+     e.preventDefault();
+     location.assign(link.href);
+    }
+    close();
+   });
    window.addEventListener('hashchange',()=>close());
   }
   const panel=$('.ac-mega',host); if(panel.dataset.locale===language()){updateNav();return;}
