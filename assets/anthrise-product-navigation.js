@@ -133,7 +133,12 @@
  function positionCatalogueProduct(figure,image,id){
   const matte=catalogueMatte[id];
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}
-  if(id==='home32'||id==='preassembled16')figure.dataset.originalScene=id==='home32'?'utility':'shelf';
+  // READY card photos already contain their supporting floor/platform and shadow.
+  // Do not overlay the cutout on a separate background plane for these two cards.
+  if(id==='home32'||id==='preassembled16'){
+   figure.dataset.groundedReady=id;
+   image.src='/images/product-applications/'+id+'.webp';
+  }
   figure.append(image);
  }
  function renderCatalogue(force=false){

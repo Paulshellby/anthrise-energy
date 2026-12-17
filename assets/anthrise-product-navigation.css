@@ -302,3 +302,9 @@
 
 .ac-hot-detail .ac-lighting-options {max-height:min(215px,28vh);overflow-y:auto;overscroll-behavior:contain;}
 #ac-plan-dialog .ac-lighting-options{margin:6px 0 10px;}
+
+/* READY scene photos are a single layer; keep the contact plane in the card crop. */
+#ac-catalogue .ac-card-image[data-grounded-ready] img{
+ width:100%;height:100%;margin:0;object-fit:cover;object-position:96% 55%;
+ mix-blend-mode:normal;
+}
