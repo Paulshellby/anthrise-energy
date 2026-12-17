@@ -2870,24 +2870,14 @@
     "zh": "ANTHRISE 125 kW / 261 kWh 工商业储能系统",
     "descriptionEn": "Designed for larger commercial and industrial energy storage applications. The proposed system features five high-capacity battery packs, a liquid-cooled battery architecture, integrated power conversion and separate functional equipment zones.",
     "descriptionZh": "面向较大规模的工商业储能应用。拟采用五个大容量电池包、液冷电池架构、集成式功率变换及独立功能设备分区。",
-    "image": "images/detail-current/anthrise-125kw-261kwh-1.webp",
+    "image": "images/detail-current/anthrise-125kw-261kwh-front.webp",
     "gallery": [
-      "images/detail-current/anthrise-125kw-261kwh-1.webp",
-      "images/detail-current/anthrise-125kw-261kwh-2.webp",
-      "images/detail-current/anthrise-125kw-261kwh-3.webp"
+      "images/detail-current/anthrise-125kw-261kwh-front.webp"
     ],
     "galleryLabels": [
       [
         "Closed cabinet",
         "关柜正面"
-      ],
-      [
-        "Open cabinet",
-        "开柜结构"
-      ],
-      [
-        "Interior detail",
-        "柜内局部"
       ]
     ],
     "featuresEn": [],
@@ -2967,7 +2957,7 @@
       "125 kW",
       "261 kWh"
     ],
-    "showcase": "images/vault-current/vault-261-open.png",
+    "showcase": "images/detail-current/anthrise-125kw-261kwh-front.webp",
     "relatedIds": [
       "anthrise-50kw-112kwh"
     ],

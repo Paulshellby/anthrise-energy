@@ -592,24 +592,14 @@ window.ANTHRISE_DETAIL_CURRENT = {
     "displaySpecs": []
   },
   "anthrise-125kw-261kwh": {
-    "image": "images/detail-current/anthrise-125kw-261kwh-1.webp",
+    "image": "images/detail-current/anthrise-125kw-261kwh-front.webp",
     "gallery": [
-      "images/detail-current/anthrise-125kw-261kwh-1.webp",
-      "images/detail-current/anthrise-125kw-261kwh-2.webp",
-      "images/detail-current/anthrise-125kw-261kwh-3.webp"
+      "images/detail-current/anthrise-125kw-261kwh-front.webp"
     ],
     "galleryLabels": [
       [
         "Closed cabinet",
         "关柜正面"
-      ],
-      [
-        "Open cabinet",
-        "开柜结构"
-      ],
-      [
-        "Interior detail",
-        "柜内局部"
       ]
     ],
     "displaySpecs": []
