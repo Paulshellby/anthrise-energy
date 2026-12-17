@@ -1,9 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none">
-<!-- Only a low-opacity moving photosphere texture. The original geographic globe is not drawn here. -->
 <defs>
- <radialGradient id="maskFade"><stop offset=".05" stop-color="white" stop-opacity=".74"/><stop offset=".74" stop-color="white" stop-opacity=".34"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
- <mask id="safe"><ellipse cx="1320" cy="923" rx="435" ry="83" fill="url(#maskFade)"/></mask>
- <filter id="solar"><feTurbulence type="fractalNoise" baseFrequency=".015 .055" numOctaves="3" seed="32"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 .5 0 0 0 0 .16 1.38 0 0 0 -.66"/></filter>
+ <linearGradient id="hot" x2="0" y1="1" y2="0"><stop stop-color="#ffd864"/><stop offset=".24" stop-color="#ff8e2a"/><stop offset=".72" stop-color="#f74c21" stop-opacity=".7"/><stop offset="1" stop-color="#ff7020" stop-opacity="0"/></linearGradient>
+ <radialGradient id="fade"><stop offset=".15" stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="limb"><ellipse cx="1260" cy="901" rx="585" ry="108" fill="url(#fade)"/></mask>
+ <filter id="distort" x="-30%" width="160%" y="-45%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".028 .04" numOctaves="2" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="19"/><feGaussianBlur stdDeviation="1.5"/></filter>
+ <filter id="wide"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="surface"><feTurbulence type="fractalNoise" baseFrequency=".016 .064" numOctaves="3" seed="32"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 .45 0 0 0 0 .07 1.73 0 0 0 -.69"/></filter>
+ <path id="p1" d="M0 38C12 24 7 16 18 -1C17 11 33 4 30 -17C44 0 40 10 48 16C60 2 65 2 70 -8C74 12 66 26 91 38Z"/>
+ <path id="p2" d="M0 38C13 29 22 22 17 4C37 19 35 0 40 -24C48 -14 53 3 58 9C69 22 76 15 74 2C87 15 82 28 98 38Z"/>
+ <path id="p3" d="M0 38C6 16 19 16 16 -8C26 -3 34 15 42 13C56 10 54 -6 63 -13C66 13 80 15 83 23L100 38Z"/>
 </defs>
-<g mask="url(#safe)" opacity=".47"><g><animateTransform attributeName="transform" type="translate" values="0 0;85 -5;0 0" dur="22s" repeatCount="indefinite"/><rect x="760" y="797" width="1100" height="180" filter="url(#solar)"/></g></g>
+<g mask="url(#limb)">
+ <g opacity=".46"><animateTransform attributeName="transform" type="translate" values="0 0;111 3;214 -8;0 0" dur="24s" repeatCount="indefinite"/><rect x="510" y="828" width="1250" height="165" filter="url(#surface)"/></g>
+ <path d="M640 881Q1060 806 1550 825L1690 847Q1250 823 750 911Z" fill="#ff7426" opacity=".4" filter="url(#wide)"><animate attributeName="opacity" values=".29;.49;.36;.43;.29" dur="6.5s" repeatCount="indefinite"/></path>
+ <g transform="translate(915 820)"><g fill="url(#hot)" filter="url(#distort)" opacity=".76"><animateTransform attributeName="transform" type="scale" values=".9 .65;1 1.35;1.07 .78;.9 .65" dur="3.7s" repeatCount="indefinite"/><use href="#p1"/></g></g>
+ <g transform="translate(1045 802)"><g fill="url(#hot)" filter="url(#distort)" opacity=".84"><animateTransform attributeName="transform" type="scale" values="1 .65;1.15 1.24;1 .84;1 .65" dur="4.9s" begin="-.9s" repeatCount="indefinite"/><use href="#p2"/></g></g>
+ <g transform="translate(1350 795)"><g fill="url(#hot)" filter="url(#distort)" opacity=".85"><animateTransform attributeName="transform" type="scale" values="1 .68;1.05 1.59;1.12 .91;1 .68" dur="4.3s" begin="-2.8s" repeatCount="indefinite"/><use href="#p1"/></g></g>
+ <g transform="translate(1461 811)"><g fill="url(#hot)" filter="url(#distort)" opacity=".8"><animateTransform attributeName="transform" type="scale" values="1 .78;1.21 1.35;1.06 .91;1 .78" dur="5.6s" begin="-1.9s" repeatCount="indefinite"/><use href="#p3"/></g></g>
+</g>
 </svg>

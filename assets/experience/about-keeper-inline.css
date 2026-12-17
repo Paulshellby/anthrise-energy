@@ -10,18 +10,20 @@
 
 .ar-practical a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em;color:#153c47;font-weight:650}
 @media(max-width:600px){.ar-practical__steps{grid-template-columns:1fr;gap:18px}}
-/* The legacy globe's grid placement, controls, size and projection are deliberately untouched. */
-body #about .aboutHero { --ar-orbital-plate:url("/assets/experience/about-keeper-solar-plate.webp"); }
-body #about .aboutHero > .ar-keeper-solar {
- position:absolute;inset:0;z-index:-1;pointer-events:none;
- opacity:.62;mix-blend-mode:screen;
- background:url("/assets/experience/about-keeper-solar-motion.svg") 50% 50%/cover no-repeat;
+/* The original globe's grid, size, renderer and hotspot projection are unchanged. */
+body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-artisan-burning-plate.webp");}
+body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;}
+.ar-artisan-stage{position:absolute;width:var(--ar-stage-w,100%);height:var(--ar-stage-h,100%);left:var(--ar-stage-x,0px);top:var(--ar-stage-y,0px);}
+.ar-ember-field{position:absolute;inset:0;background:url("/assets/experience/about-keeper-solar-motion.svg?v=20261218-artisan") 50% 50%/100% 100% no-repeat;mix-blend-mode:screen;}
+.ar-artisan-hover{position:absolute;left:75.5%;bottom:10.3%;width:11.2%;height:25.4%;transform:translate(-50%,-1.2%);animation:ar-artisan-hover 5.5s ease-in-out infinite;will-change:transform;}
+.ar-artisan-hover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(1px 1px 3px #d95d2850);}
+.ar-artisan-shadow{position:absolute;left:75.6%;top:90.1%;width:5.2%;height:.55%;border-radius:50%;background:#541b0f;filter:blur(3px);opacity:.64;transform:translate(-50%,-50%) rotate(-3deg);animation:ar-artisan-shadow 5.5s ease-in-out infinite;}
+@keyframes ar-artisan-hover{0%,100%{transform:translate(-50%,-.7%)}50%{transform:translate(-50%,-7%)}}
+@keyframes ar-artisan-shadow{0%,100%{opacity:.70;scale:1}50%{opacity:.42;scale:1.15}}
+@media(min-width:781px) and (max-width:1660px){
+ body #about .aboutHero .globe-country-readout{translate:-6% 0;max-width:76%;}
 }
 @media(max-width:780px){
- body #about .aboutHero > .ar-keeper-solar{
-  inset:0 0 auto;height:calc(var(--orbital-mobile-plate-top) + var(--orbital-mobile-plate));
-  background-position:88% var(--orbital-mobile-plate-top);
-  background-size:auto var(--orbital-mobile-plate);
- }
+ .ar-artisan-stage{height:var(--orbital-mobile-plate);width:calc(var(--orbital-mobile-plate) * 1.776833);top:var(--orbital-mobile-plate-top);left:calc((100% - var(--orbital-mobile-plate) * 1.776833) * .88);}
 }
-@media(prefers-reduced-motion:reduce){body #about .aboutHero > .ar-keeper-solar{display:none}}
+@media(prefers-reduced-motion:reduce){.ar-ember-field{display:none}.ar-artisan-hover,.ar-artisan-shadow{animation:none!important}}
