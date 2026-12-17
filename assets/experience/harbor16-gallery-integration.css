@@ -1,0 +1,20 @@
+/* A light neutral stage keeps the HARBOR enclosure white, without a pasted-on photo edge. */
+.ac-card-image:has(img[src*="/detail-current/ess16-"]) {
+  background: radial-gradient(ellipse at 49% 56%, #fdfefe 12%, #f3f6f7 72%, #edf2f4 100%) !important;
+}
+img[src*="/detail-current/ess16-"] {
+  background: transparent;
+  filter: brightness(1.008);
+  mix-blend-mode: multiply;
+}
+.ac-card-image > img[src*="/detail-current/ess16-"] {
+  mix-blend-mode: multiply !important;
+}
+.ar-detail-gallery figure:has(img[src*="/detail-current/ess16-"]) {
+  background: #f8fafb;
+}
+.ar-detail-gallery figure img[src*="/detail-current/ess16-"] {
+  height: clamp(290px, 61vh, 570px);
+  object-fit: contain;
+  padding: clamp(8px, 1.4vw, 16px);
+}
