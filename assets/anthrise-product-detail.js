@@ -50,8 +50,8 @@ const key=k=>tx(label[k]);
 const asset=p=>p?.startsWith('data:')?p:p?'/'+p.replace(/^\//,''):'';
 const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
 const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
-const ascendStudio=["images/detail-current/series-ascend-stack-studio.webp","images/detail-current/series-ascend-control-studio.webp","images/detail-current/series-ascend-module-studio.webp"];
-const cover=(p,index)=>nativeDetail&&p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
+const ascendStudio=["images/detail-current/ascend-stack-off-20261218.webp","images/detail-current/ascend-control-off-20261218.webp","images/detail-current/ascend-module-off-20261218.webp"];
+const cover=(p,index)=>p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
 const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
@@ -81,11 +81,11 @@ function build(p){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=!['anthrise-125kw-261kwh','preassembled16','series_root'].includes(p.id); // New CSS displays this only when the decoded image is ready.
+  scene.hidden=!['anthrise-125kw-261kwh','preassembled16','series_root','series_ascend'].includes(p.id); // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
+  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
