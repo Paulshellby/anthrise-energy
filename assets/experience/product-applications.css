@@ -62,7 +62,7 @@
 .ar-detail .ar-detail-application[data-product-scene="solvia-6"]{--ar-model-scene:url("/images/product-applications/solvia-6.webp");--ar-model-focus:70% 51%}
 .ar-detail .ar-detail-application[data-product-scene="solvia-8"]{--ar-model-scene:url("/images/product-applications/solvia-8.webp");--ar-model-focus:70% 51%}
 .ar-detail .ar-detail-application[data-product-scene="volt-1000"]{--ar-model-scene:url("/images/product-applications/volt-1000-field-work-20261217.webp");--ar-model-focus:73% 51%;--ar-mobile-focus:82% 51%}
-.ar-detail .ar-detail-application[data-product-scene="volt-2500"]{--ar-model-scene:url("/images/product-applications/volt-2500.webp");--ar-model-focus:75% 51%}
+.ar-detail .ar-detail-application[data-product-scene="volt-2500"]{--ar-model-scene:url("/images/product-applications/volt-2500-coffee-stand-20261217.webp");--ar-model-focus:73% 51%;--ar-mobile-focus:82% 51%}
 .ar-detail .ar-detail-application[data-product-scene="volt-500"]{--ar-model-scene:url("/images/product-applications/volt-500-camp-lantern-20261217.webp");--ar-model-focus:73% 51%;--ar-mobile-focus:82% 51%}
 .ar-detail .ar-detail-application[data-product-scene="volt-b2000"]{--ar-model-scene:url("/images/product-applications/volt-b2000.webp");--ar-model-focus:79% 51%}
 
@@ -111,3 +111,5 @@
  .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]{--ar-full-scene-ratio:1.25}
  .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"] .ar-detail-scene-photo{left:auto;width:100%}
 }
+
+@media (min-width:861px){.ar-detail .ar-detail-application[data-product-scene="volt-2500"] .ar-detail-application-copy{max-width:min(32vw,490px)}}
