@@ -113,3 +113,33 @@
 }
 
 @media (min-width:861px){.ar-detail .ar-detail-application[data-product-scene="volt-2500"] .ar-detail-application-copy{max-width:min(32vw,490px)}}
+
+/* READY-16 detail only: show the complete tiered arrangement and floor contact.
+   The catalogue card intentionally retains the single-unit image. */
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"] {
+ --ar-model-scene:url("/images/product-applications/preassembled16-stacked-20261217.webp");
+ min-height:clamp(540px,51vw,720px);
+ background:#102631;
+}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before {
+ background-color:#102631;
+ background-size:auto 100%;
+ background-position:right center;
+ background-repeat:no-repeat;
+}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"]::after {
+ background:linear-gradient(90deg,#102631 0%,#102631fa 25%,#102631c9 42%,#10263134 59%,transparent 70%);
+}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-application-copy {
+ max-width:min(42vw,560px);
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"]{min-height:0}
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before{
+  aspect-ratio:1492 / 1054;background-size:contain;background-position:center;
+ }
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::after{
+  height:0;background:none;
+ }
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-application-copy{max-width:none}
+}
