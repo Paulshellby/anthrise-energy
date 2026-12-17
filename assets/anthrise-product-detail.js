@@ -52,7 +52,9 @@ const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
 const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
 const ascendStudio=["images/detail-current/ascend-stack-off-20261218.webp","images/detail-current/ascend-control-off-20261218.webp","images/detail-current/ascend-module-off-20261218.webp"];
 const smart12314=['front','right','left'].map(a=>'images/detail-current/ae-12314-smart-tan-'+a+'-20261218.webp');
-const cover=(p,index)=>p.id==='ar-12314'&&smart12314[index]?url(smart12314[index]):p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
+const waySmartIds=new Set(['ar-12100','ar-12200','ar-24100','ar-24200']);
+const waySmartAsset=(id,index)=>'images/detail-current/'+id+'-smart-tan-'+(index+1)+'-20261218.webp';
+const cover=(p,index)=>waySmartIds.has(p.id)?url(waySmartAsset(p.id,index)):p.id==='ar-12314'&&smart12314[index]?url(smart12314[index]):p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
 const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
@@ -82,11 +84,11 @@ function build(p){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=!['anthrise-125kw-261kwh','preassembled16','series_root','series_ascend','ar-12314'].includes(p.id); // New CSS displays this only when the decoded image is ready.
+  scene.hidden=!waySmartIds.has(p.id)&&!['anthrise-125kw-261kwh','preassembled16','series_root','series_ascend','ar-12314'].includes(p.id); // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
+  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
