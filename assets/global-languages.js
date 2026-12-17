@@ -264,7 +264,7 @@
  if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20261213-direct';document.head.append(link);}
  for(const id of ['detail-dossiers','product-detail']){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v=20261213-direct';document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='product-detail'?'20261217-volt-inline':'20261213-direct');document.head.append(script);
  }
 })();
 

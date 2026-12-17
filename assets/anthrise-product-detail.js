@@ -55,6 +55,11 @@ const cover=(p,index)=>nativeDetail&&p.id==='series_ascend'&&ascendStudio[index]
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
 const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
+const publishedVoltScenes={
+ 'volt-500':'/images/product-applications/volt-500-camp-lantern-20261217.webp',
+ 'volt-1000':'/images/product-applications/volt-1000-field-work-20261217.webp',
+ 'volt-2500':'/images/product-applications/volt-2500-coffee-stand-20261217.webp'
+};
 const aliasRoutes=new Map();
 for(const p of Object.values(db)){for(const code of p.modelAliases||[]){if(/^[a-z0-9_-]+$/i.test(code))aliasRoutes.set(code.toLowerCase(),p.id);}}
 const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return nativeDetail||(db[token]?token:aliasRoutes.get(token));};
@@ -80,7 +85,7 @@ function build(p){
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':'/images/product-applications/'+p.id+'.webp';
+  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
