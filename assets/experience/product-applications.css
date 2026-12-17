@@ -102,3 +102,12 @@
  .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::before{inset:auto}
  .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] .ar-detail-scene-photo{left:auto;width:100%}
 }
+
+/* VAULT 261: match the responsive fallback when the real image has loaded. */
+.ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"] .ar-detail-scene-photo{
+ left:44%;width:56%;object-fit:contain;object-position:center;background:#eceaf6
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]{--ar-full-scene-ratio:1.25}
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"] .ar-detail-scene-photo{left:auto;width:100%}
+}

@@ -79,7 +79,7 @@ function build(p){
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':'/images/product-applications/'+p.id+'.webp';
+  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':'/images/product-applications/'+p.id+'.webp';
   hero.append(scene);
   if(scene.complete)showScene();
  }
