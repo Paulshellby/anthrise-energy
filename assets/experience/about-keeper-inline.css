@@ -22,3 +22,12 @@ body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;p
  .ar-artisan-stage{height:var(--orbital-mobile-plate);width:calc(var(--orbital-mobile-plate) * 1.776833);top:var(--orbital-mobile-plate-top);left:calc((100% - var(--orbital-mobile-plate) * 1.776833) * .88);}
 }
 @media(prefers-reduced-motion:reduce){.ar-ember-field{display:none}}
+/* Keep the taller painted figure below the unchanged mobile globe. Height follows the plate. */
+@media(max-width:780px){
+ body #about .aboutHero{
+  --orbital-mobile-plate-top:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe) + var(--orbital-mobile-head-gap) - var(--orbital-mobile-plate) * .563);
+ }
+ body #about .aboutHero>.about-orbital-controls{
+  padding-block-start:calc(var(--orbital-mobile-head-gap) + var(--orbital-mobile-plate) * .342 + 18px);
+ }
+}
