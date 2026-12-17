@@ -1,0 +1,27 @@
+#about .ar-practical{padding:clamp(48px,7vw,100px) clamp(24px,6.2vw,108px);background:#eef3f2;color:#102835}
+.ar-practical__inner{max-width:1250px;margin:auto}
+.ar-practical h2{font-size:clamp(2rem,4.3vw,4.3rem);line-height:1.04;letter-spacing:-.047em;margin:0 0 25px;max-width:23ch;text-wrap:balance}
+.ar-practical__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.ar-practical__steps article{border-top:1px solid #9aadae;padding-top:16px;min-width:0}
+.ar-practical__steps h3{font-size:1.1rem;margin:0 0 8px}
+.ar-practical__steps p{margin:0;line-height:1.6;color:#354f59}
+.ar-practical a{margin-top:23px}
+#about .ar-practical{scroll-margin-top:105px}
+
+.ar-practical a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em;color:#153c47;font-weight:650}
+@media(max-width:600px){.ar-practical__steps{grid-template-columns:1fr;gap:18px}}
+/* The legacy globe's grid placement, controls, size and projection are deliberately untouched. */
+body #about .aboutHero { --ar-orbital-plate:url("/assets/experience/about-keeper-solar-plate.webp"); }
+body #about .aboutHero > .ar-keeper-solar {
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ opacity:.62;mix-blend-mode:screen;
+ background:url("/assets/experience/about-keeper-solar-motion.svg") 50% 50%/cover no-repeat;
+}
+@media(max-width:780px){
+ body #about .aboutHero > .ar-keeper-solar{
+  inset:0 0 auto;height:calc(var(--orbital-mobile-plate-top) + var(--orbital-mobile-plate));
+  background-position:88% var(--orbital-mobile-plate-top);
+  background-size:auto var(--orbital-mobile-plate);
+ }
+}
+@media(prefers-reduced-motion:reduce){body #about .aboutHero > .ar-keeper-solar{display:none}}
