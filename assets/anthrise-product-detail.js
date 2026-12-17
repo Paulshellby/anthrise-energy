@@ -51,7 +51,7 @@ const asset=p=>p?.startsWith('data:')?p:p?'/'+p.replace(/^\//,''):'';
 const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
 const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
 const ascendStudio=["images/detail-current/series-ascend-stack-studio.webp","images/detail-current/series-ascend-control-studio.webp","images/detail-current/series-ascend-module-studio.webp"];
-const cover=(p,index)=>nativeDetail&&p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
+const cover=(p,index)=>nativeDetail&&p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
 const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
