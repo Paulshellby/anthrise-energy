@@ -152,8 +152,6 @@ body[data-ar-page=insights]{background:#edf3f4}
 .ai-insights-header .anthrise-nav-brand img{display:block}
 .ai-insights-header .ac-mega{box-sizing:border-box}
 .ai-insights-header .site-language-picker summary svg{color:currentColor;filter:none}
-.ai-insights-header .global-language-panel{width:min(272px,calc(100vw - 32px));padding:16px}
-.ai-insights-header .global-language-grid{gap:4px}
 .ai-insights-header [data-primary-page=insights][aria-current]::after{content:"";position:absolute;inset:auto 0 3px;height:3px;border-radius:4px;background:#30cfaf}
 @media(min-width:961px) and (max-width:1100px){
  .ai-page > .ai-insights-header{gap:14px!important}
@@ -166,13 +164,13 @@ body[data-ar-page=insights]{background:#edf3f4}
  .ai-page > .ai-insights-header{background:#0e202d;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:44px 36px;align-content:center;gap:8px 14px!important;height:112px!important;min-height:112px!important;padding:10px 18px!important}
  .ai-insights-header .anthrise-nav-brand{grid-column:1;grid-row:1}
  .ai-insights-header .anthrise-nav-brand img{width:145px!important;max-height:40px}
- .ai-insights-header .anthrise-primary-nav{display:contents!important}
- .ai-insights-header .anthrise-primary-nav>.anthrise-nav-links{grid-row:2;grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch;gap:3px!important}
+ .ai-insights-header .anthrise-primary-nav{display:grid!important;grid-row:2;grid-column:1/-1;grid-template-columns:minmax(0,1fr) 44px;width:100%;gap:4px!important;align-items:center}
+ .ai-insights-header .anthrise-primary-nav >.anthrise-nav-links{grid-row:1;grid-column:1;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch;gap:3px!important}
  .ai-insights-header .anthrise-nav-links :is([data-primary-page],[data-ac-toggle]){min-height:36px;min-width:0;justify-content:center;text-align:center;font-size:clamp(9px,2.35vw,14px)!important;line-height:1.18;white-space:normal;padding:0!important}
  .ai-insights-header .anthrise-nav-links .ac-menu-host{justify-content:center;min-width:0}
  .ai-insights-header .ac-mega{inset:112px 12px auto;width:auto;max-height:calc(100dvh - 120px);grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
  .ai-insights-header .anthrise-primary-nav>.site-language-picker{grid-row:1;grid-column:2}
- .ai-insights-header .anthrise-primary-nav>.site-language-picker .global-language-panel{position:fixed;left:16px;right:16px;top:64px;width:auto;max-height:calc(100dvh - 84px)}
+ .ai-insights-header .anthrise-primary-nav>.site-language-picker .global-language-panel{position:fixed;left:16px!important;right:16px!important;top:108px;width:auto;max-height:calc(100dvh - 128px)}
  .ai-insights-header [data-primary-page=insights][aria-current]::after{bottom:0;height:2px}
  .ai-page .ai-hero{padding-top:max(146px,17vh);grid-template-columns:minmax(0,1fr)}
  .ai-page .ai-hero :is(h1,p){min-width:0;overflow-wrap:anywhere;hyphens:auto}
@@ -182,6 +180,7 @@ body[data-ar-page=insights]{background:#edf3f4}
  .ai-insights-header .anthrise-primary-nav>.anthrise-nav-links{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1px!important}
  .ai-insights-header .anthrise-nav-links :is([data-primary-page],[data-ac-toggle]){font-size:11px!important}
  .ai-insights-header .ac-mega{top:145px;max-height:calc(100dvh - 153px)}
+ .ai-insights-header .anthrise-primary-nav>.site-language-picker .global-language-panel{top:143px;max-height:calc(100dvh - 160px)}
  .ai-page .ai-hero{padding-top:max(174px,19vh)}
 }
 
@@ -229,3 +228,5 @@ body[data-ar-page=insights]{background:#edf3f4}
 @keyframes ar-support-pop{from{opacity:.2;transform:translateY(9px) scale(.95)}to{opacity:1;transform:none}}
 @media(max-width:780px){#ar-advisor-launch{bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));font-size:12px}}
 @media(prefers-reduced-motion:reduce){#ar-advisor[data-mode=welcome][open]{animation:none}}
+
+.ai-locale-notice{margin:0 auto;padding:.65rem clamp(18px,4vw,48px);background:#e0eeea;color:#173e34;font-size:.9rem}.ai-locale-notice[hidden]{display:none}

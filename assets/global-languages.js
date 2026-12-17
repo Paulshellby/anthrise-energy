@@ -24,6 +24,16 @@
  const fallback=normalizeLocale(pageLanguage||(document.documentElement.hasAttribute('data-page-locale')?document.documentElement.lang:saved)||document.documentElement.lang);
  let language=Object.hasOwn(names,explicit)?explicit:Object.hasOwn(names,fallback)?fallback:'en';
  const nativePaths={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'};
+ const insightsPage=location.pathname.startsWith('/insights/');
+ const insightsNative=new Set(['en','zh','es','ru']);
+ function insightsTarget(url,code){
+  const links=[...document.querySelectorAll('link[rel="alternate"][hreflang]')];
+  const hrefFor=locale=>links.find(link=>normalizeLocale(link.hreflang)===locale)?.getAttribute('href');
+  const published=hrefFor(code);
+  if(published){const local=new URL(published,url.origin);if(local.origin===url.origin)url.pathname=local.pathname;url.searchParams.delete('lang');}
+  else{const fallback=hrefFor('en');if(fallback){const local=new URL(fallback,url.origin);if(local.origin===url.origin)url.pathname=local.pathname;}url.searchParams.set('lang',code);}
+  return url.pathname+url.search+url.hash;
+ }
  const nativeHome=/^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/;
  const homeMetadata={"en":{"title":"Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE","description":"Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE in Shenzhen.","locale":"en_US"},"zh":{"title":"储能电池、混合逆变器与太阳能照明 | 昂旭启元 ANTHRISE","description":"昂旭启元提供家用和工商储能电池、混合逆变器、便携储能及户外太阳能照明。按家庭备电、光伏自用和商业项目需求查看产品。","locale":"zh_CN"},"es":{"title":"Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE","description":"Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE en Shenzhen.","locale":"es_ES"},"ru":{"title":"Системы накопления энергии, гибридные инверторы и солнечное освещение | ANTHRISE","description":"Подберите бытовые и коммерческие накопители энергии, гибридные солнечные инверторы, портативные станции и уличное солнечное освещение ANTHRISE.","locale":"ru_RU"}};
  const retiredSections={"/energy.html":"solar","/energy-zh.html":"solar","/lighting.html":"lighting","/lighting-zh.html":"lighting","/products.html":"products","/about.html":"about","/solutions.html":"solutions"};
@@ -38,7 +48,7 @@
  function home(code=language){return nativePaths[code]||'/?lang='+encodeURIComponent(code)}
  const manufacturingPath=/^\/manufacturing(?:-(?:zh|es|ru))?\.html$/;
  const manufacturingFor=code=>'/manufacturing'+(['zh','es','ru'].includes(code)?'-'+code:'')+'.html';
- function targetFor(code){const url=new URL(location.href);if(preview){url.searchParams.set('lang',code);return url.href;}if(nativeHome.test(url.pathname))url.pathname=nativePaths[code]||'/';else if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(code);else if(/^\/battery-storage-guide(?:-zh)?\.html$/.test(url.pathname))url.pathname=code==='zh'?'/battery-storage-guide-zh.html':'/battery-storage-guide.html';else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[code]?code:'en')+'.html');url.searchParams.set('lang',code);return url.pathname+url.search+url.hash}
+ function targetFor(code){const url=new URL(location.href);if(preview){url.searchParams.set('lang',code);return url.href;}if(insightsPage)return insightsTarget(url,code);if(nativeHome.test(url.pathname))url.pathname=nativePaths[code]||'/';else if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(code);else if(/^\/battery-storage-guide(?:-zh)?\.html$/.test(url.pathname))url.pathname=code==='zh'?'/battery-storage-guide-zh.html':'/battery-storage-guide.html';else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[code]?code:'en')+'.html');url.searchParams.set('lang',code);return url.pathname+url.search+url.hash}
  let languageRequest=0;
  const pendingPacks=new Map();
  function loadPack(code){
@@ -118,7 +128,7 @@
  function translateNode(node){if(!node.parentElement||node.parentElement.closest(excluded))return;const actual=node.nodeValue,previous=textRecords.get(node),source=previous&&actual===previous.last?previous.source:actual;if(!normalize(source))return;const result=lookup(source);if(!result.needed)return;const value=(source.match(/^\s*/)?.[0]||'')+result.value+(source.match(/\s*$/)?.[0]||'');textRecords.set(node,{source,last:value});if(actual!==value)node.nodeValue=value}
  const attributes=['aria-label','title','placeholder','alt','data-tooltip'];
  function translateAttributes(element){if(element.closest(excluded))return;let records=attributeRecords.get(element);if(!records){records={};attributeRecords.set(element,records)}for(const name of attributes){const actual=element.getAttribute(name);if(!actual)continue;const old=records[name],source=old&&actual===old.last?old.source:actual,result=lookup(source);records[name]={source,last:result.value};if(actual!==result.value)element.setAttribute(name,result.value)}}
- function updateLinks(root){if(preview)return;const nodes=root.matches?.('a')?[root,...root.querySelectorAll('a')]:[...root.querySelectorAll('a')];for(const a of nodes){if(a.matches('[hreflang]')||a.closest('.global-language-panel,.anthrise-primary-nav')||((interactive||document.documentElement.hasAttribute('data-page-locale'))&&a.getAttribute('href')?.startsWith('#')))continue;let url;try{url=new URL(a.href,location.href)}catch{continue}if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&url.pathname!=='/'))continue;if(Object.hasOwn(retiredSections,url.pathname)){url.hash=url.hash==='#pack-process'?'pack-process':retiredSections[url.pathname];url.pathname=nativePaths[language]||'/';}else if(nativeHome.test(url.pathname))url.pathname=nativePaths[language]||'/';if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(language);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[language]?language:'en')+'.html');url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value)}}
+ function updateLinks(root){if(preview)return;const nodes=root.matches?.('a')?[root,...root.querySelectorAll('a')]:[...root.querySelectorAll('a')];for(const a of nodes){if(a.matches('[hreflang]')||a.closest('.global-language-panel,.anthrise-primary-nav')||((interactive||document.documentElement.hasAttribute('data-page-locale'))&&a.getAttribute('href')?.startsWith('#')))continue;let url;try{url=new URL(a.href,location.href)}catch{continue}if(url.origin!==location.origin)continue;if(insightsPage&&url.pathname.startsWith('/insights/')&&!insightsNative.has(language)){url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value);continue;}if(!url.pathname.endsWith('.html')&&url.pathname!=='/')continue;if(Object.hasOwn(retiredSections,url.pathname)){url.hash=url.hash==='#pack-process'?'pack-process':retiredSections[url.pathname];url.pathname=nativePaths[language]||'/';}else if(nativeHome.test(url.pathname))url.pathname=nativePaths[language]||'/';if(manufacturingPath.test(url.pathname))url.pathname=manufacturingFor(language);else if(url.pathname.startsWith('/products/'))url.pathname=url.pathname.replace(/-(?:[a-z]{2,3}|zh-Hant|pt-BR)\.html$/,'-'+(nativePaths[language]?language:'en')+'.html');url.searchParams.set('lang',language);const value=url.pathname+url.search+url.hash;if(a.getAttribute('href')!==value)a.setAttribute('href',value)}}
  function translateRoot(root){if(root.nodeType===Node.TEXT_NODE){translateNode(root);return}if(root.nodeType!==Node.ELEMENT_NODE)return;if(!root.closest(excluded)){translateAttributes(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())translateNode(node);root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(translateAttributes)}updateLinks(root)}
  function enforceLanguage(){const lang=language==='zh'?'zh-Hans':language;if(document.documentElement.lang!==lang)document.documentElement.lang=lang;if(document.documentElement.dir!==(rtl?'rtl':'ltr'))document.documentElement.dir=rtl?'rtl':'ltr';if(document.documentElement.dataset.siteLocale!==language)document.documentElement.dataset.siteLocale=language}
  function apply(){if(!ready||!document.body)return;enforceLanguage();translateRoot(document.body);const value=lookup(document.title);if(value.covered&&document.title!==value.value)document.title=value.value}
@@ -164,12 +174,27 @@
   nav.querySelectorAll('[data-primary-page]:not([data-primary-page=insights])').forEach((link,i)=>{
    const key=link.dataset.primaryPage;
    const target=key==='contact'?'/contact.html'+(language==='en'?'':'?lang='+encodeURIComponent(language)):homePrefix+'#'+key;
-   if(link.textContent!==copy[i])link.textContent=copy[i];
+   const title=insightsPage?copy[['home','products','solutions','about','contact'].indexOf(key)]:copy[i];if(title&&link.textContent!==title)link.textContent=title;
    if(link.getAttribute('href')!==target)link.setAttribute('href',target);
    if(key===current)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   });
 
+  if(insightsPage){
+   const insightLink=nav.querySelector('[data-primary-page=insights]');
+   if(insightLink){
+    const names={en:'Insights',zh:'行业洞察',es:'Artículos',ru:'Аналитика'};
+    insightLink.textContent=names[language]||text('Insights');
+    insightLink.href=insightsNative.has(language)?'/insights/'+(language==='en'?'':language+'/'):'/insights/?lang='+encodeURIComponent(language);
+    insightLink.setAttribute('aria-current','page');
+   }
+   const notice=document.querySelector('.ai-locale-notice');
+   const articleLanguage=normalizeLocale(document.querySelector('.ai-page main')?.lang);
+   if(notice&&articleLanguage){
+    notice.textContent='This '+(document.querySelector('.ai-article')?'article':'guide list')+' is available in '+(config.names[articleLanguage]||articleLanguage)+'.';
+    notice.hidden=articleLanguage===language;
+   }
+  }
  }
  function mountPicker(){const header=document.querySelector('#site-header,.planning-header,body>header.header,body>header');if(!header)return;let picker=header.querySelector('.site-language-picker');if(!picker){picker=document.createElement('details');picker.className='site-language-picker';(header.querySelector('.nav-tools,.header-actions,.planning-nav')||header.querySelector('.header-inner')||header).append(picker)}picker.dataset.globalLocale='';
   const open=picker.open,code={zh:'中','zh-Hant':'繁','pt-BR':'PT'}[language]||language.toUpperCase();picker.innerHTML='<summary>'+config.globe+'<span class="site-language-code">'+code+'</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong></strong><input type="search" class="global-language-search"><div class="global-language-grid"></div></div>';picker.open=open;
