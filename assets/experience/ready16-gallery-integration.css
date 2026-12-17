@@ -1,0 +1,19 @@
+/* READY-16 photographs have an almost-white (#fefefe) studio backdrop.
+   Correct only that top tone so multiply leaves the surface behind it intact. */
+img:is([src*="/detail-current/preassembled16-1.webp"],
+       [src*="/detail-current/preassembled16-2.webp"],
+       [src*="/detail-current/preassembled16-3.webp"]) {
+  background-color: transparent;
+  filter: brightness(1.008);
+  mix-blend-mode: multiply;
+}
+
+/* All three READY-16 views are wider than they are tall. Keep a shared
+   responsive stage while avoiding tall letterbox bands on phones. */
+.ar-detail-gallery figure:has(img[src*="/detail-current/preassembled16-"]) img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: clamp(8px, 1.8vw, 20px);
+  object-fit: contain;
+  object-position: center;
+}
