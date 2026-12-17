@@ -70,14 +70,14 @@
   updateNav();
  }
  function getProductLink(e){
-  const a=e.target.closest('a[data-ac-family],a[data-primary-page="products"], a[href="#solar"],a[href="#products"]');
+  const a=e.target.closest('a[data-ac-family],a[data-primary-page="products"], a[href="#products"]');
   if(!a)return null;
   if(a.matches('[data-ac-family]'))return [a.dataset.acFamily||'',a.dataset.acSub||''];
   if(a.matches('.sceneProducts')){const scene=$('.sceneNav button[aria-pressed=true]');return ['storage',scene=== $('.sceneNav button:nth-child(2)')?'commercial':scene=== $('.sceneNav button:first-child')?'residential':''];}
   return ['',''];
  }
  function updateNav(){
-  const current=['#products','#solar'].includes(location.hash);
+  const current=location.hash==='#products';
   $('button[data-ac-toggle]')?.classList.toggle('ac-current',current);
  }
  function installMenu(){
@@ -360,7 +360,7 @@
   for(const key of ['meta[name=description]','meta[property="og:description"]']){const m=$(key);if(m&&m.content!==d)m.content=d;}
   if($('meta[property="og:title"]'))$('meta[property="og:title"]').content=t;
   putText($('#products .hero h1'),tx(productLine));putText($('#products .hero p'),tx(productDesc));putText($('#home h1'),tx(homeLine));
-  const cta=$('#home .homeScene a.cta[href="#solar"],#home .homeScene a[data-ac-family]');if(cta){cta.dataset.acFamily='';putText(cta,tx(copy('Explore Products','查看产品','Ver productos','Смотреть продукцию'))+' ↗');putLink(cta,href());}
+  const cta=$('#home .homeScene a[data-ac-family]');if(cta){cta.dataset.acFamily='';putText(cta,tx(copy('Explore Products','查看产品','Ver productos','Смотреть продукцию'))+' ↗');putLink(cta,href());}
   const landing=[
    ['.homeProductStatus--ci',copy('Commercial & industrial storage','工商业储能','Almacenamiento comercial e industrial','Коммерческие накопители')],
    ['.homeProductStatus--balcony',copy('Balcony battery storage','阳台储能','Almacenamiento para balcón','Балконные накопители')],
@@ -394,7 +394,7 @@
   if(related){related.dataset.acFamily='storage';related.dataset.acSub=active===0?'residential':active===1?'commercial':'';putLink(related,href('storage',related.dataset.acSub));}
   putText($('#contact form button'),tx(copy('Open email draft','打开邮件草稿','Abrir borrador de correo','Открыть черновик письма'))+' ↗');
   putText($('#contact .contactIntro p'),tx(copy('Tell our Shenzhen sales team what you need to power, or ask about a specific model.','告诉我们需要供电的设备，或咨询你关注的型号。','Cuéntenos qué necesita alimentar o consulte un modelo con nuestro equipo comercial en Shenzhen.','Расскажите нашей команде в Шэньчжэне о нагрузках или уточните конкретную модель.')));
-  const resource=$('.siteResources a[href="#solar"],.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
+  const resource=$('.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
  }
  function stableScenes(){
   const root=$('#solution-scenes'),stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
@@ -490,9 +490,6 @@
  function refresh(){installHeaderWordmark();installMenu();renderCatalogue();renderPoints();updateCopy();updateNav();}
  function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();});}
  function routeChanged(){
-  if(nativeShell&&location.hash==='#solar'){
-    const url=href(); history.replaceState({},'',url);if(typeof route==='function')route();renderCatalogue(true);
-  }
   refresh();
   if(nativeShell&&location.hash==='#products'&&new URLSearchParams(location.search).get('back')==='1'){
    const q=new URLSearchParams(location.search);q.delete('back');

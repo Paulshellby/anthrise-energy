@@ -11,8 +11,8 @@ window.ANTHRISE_HOME_COPY={
       "Explore solar lighting"
     ],
     "nav": [
-      "Solar Power",
-      "Smart Lighting",
+      "Energy Storage",
+      "Lighting Solutions",
       "Collections",
       "Play",
       "Pause",
