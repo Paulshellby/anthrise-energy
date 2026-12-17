@@ -318,7 +318,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 
 /* ASCEND: installation, ground shadow and product are in the same scene plate. */
 #home .homeCarousel .homeScene--stack .photo {
-  background-image:url("./home-stack-integrated.webp");
+  background-image:url("./home-stack-clear-desktop.webp");
   background-size:cover;
   background-position: center 27%;
 }
@@ -329,7 +329,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeScene--stack .homeSlideFact{margin-inline:0}
 @media(max-width:780px) and (orientation:portrait) {
   #home .homeCarousel .homeScene--stack .photo {
-    background-image:url("./home-stack-integrated-mobile.webp");
+    background-image:url("./home-stack-clear-mobile.webp");
     background-position:53% 53%;
   }
   #home .homeCarousel .homeScene--stack .homeCaption {
