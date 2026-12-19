@@ -8,7 +8,7 @@
     const meters = Array.from(carousel.querySelectorAll(".homeCarouselMeter"));
     const toggle = carousel.querySelector(".homeCarouselPause");
     const status = carousel.querySelector(".homeCarouselStatus");
-    if (slides.length !== 3 || meters.length !== 3 || !toggle) return;
+    if (slides.length < 2 || meters.length !== slides.length || !toggle) return;
     carousel.dataset.ready = "true";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const ms = 6000;
@@ -34,7 +34,7 @@
       });
     }
     function move(position, manual) {
-      const dest = (position + slides.length) % slides.length;
+      const dest = ((position % slides.length) + slides.length) % slides.length;
       const moveFocus = dest !== active && slides[active].contains(document.activeElement);
       active = dest; spent = 0; last = null;
       carousel.style.setProperty("--home-index", String(active));
