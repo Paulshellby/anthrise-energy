@@ -330,7 +330,7 @@ function route(){
   seekSolution(Math.max(0,sceneIndex),true);
  }else if(hash==='storage-range'){
   requestAnimationFrame(()=>{
-   document.dispatchEvent(new CustomEvent('anthrise-home-product-slide',{detail:1}));
+   document.dispatchEvent(new CustomEvent('anthrise-home-product-slide',{detail:0}));
    scrollTo({top:0,behavior:'instant'});
   });
  }else if(!products){
