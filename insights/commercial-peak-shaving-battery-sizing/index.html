@@ -33,7 +33,7 @@
 <p>Check the demand line on the bill. Confirm the interval length, the time window that counts, whether the charge uses kW or kVA, and whether prior months can set a minimum billed demand. Download the matching interval data. Monthly kWh totals cannot tell you whether the demand peak lasted fifteen minutes or two hours.</p>
 <p>If the file reports interval energy rather than average power, divide each reading in kWh by the interval length in hours. A reading of 22.5 kWh over 15 minutes is 90 kW on average. The example below assumes an interval-average tariff in kW, not a kVA-based or instantaneous demand limit.</p>
 <h2>2. Test a target import limit</h2>
-<p>Assume a 60 kW grid-import target and three consecutive 15-minute periods at 72, 90 and 78 kW. The battery would need to offset averages of 12, 30 and 18 kW. That is <strong>30 kW of average AC output in the highest interval</strong> and <strong>15 kWh of AC energy across these three periods</strong>, with no recharge between them. This is an illustrative calculation, not a cabinet specification or a savings estimate.</p>
+<p>Assume a 60 kW grid-import target and three consecutive 15-minute periods at 72, 90 and 78 kW. The battery would need to offset averages of 12, 30 and 18 kW. That is <strong>30 kW of average AC output in the highest interval</strong> and <strong>15 kWh of AC energy across these three periods</strong>, with no recharge between them. This calculation explains the sizing method; it does not calculate savings or specify a cabinet.</p>
 <figure class="ai-peak-figure" aria-labelledby="figcap"><div class="ps-lab" hidden>
 <h3>Try a different grid-import target</h3><p>Same site loads, different target. Select an interval to see its share of the battery energy.</p>
 <div class="ps-options" role="group" aria-label="Grid-import target"><button type="button" data-target="60" aria-pressed="true">60 kW</button><button type="button" data-target="70" aria-pressed="false">70 kW</button></div>
@@ -68,8 +68,8 @@
     return {discharge, peak: Math.max(...discharge), energy: discharge.reduce((a,b) => a+b,0) * hours};
   }
   function render() {
-    const {discharge, peak, energy} = calculate(target);
-    lab.style.setProperty('--target', pct(target));
+    const {discharge, peak, energy} = calculate;
+    lab.style.setProperty('--target', pct);
     targets.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.target) === target)));
     controls.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === selected));
