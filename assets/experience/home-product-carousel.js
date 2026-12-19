@@ -6,11 +6,9 @@
     if (!carousel || carousel.dataset.ready) return;
     const slides = Array.from(carousel.querySelectorAll(".homeTrack > .homeScene"));
     const meters = Array.from(carousel.querySelectorAll(".homeCarouselMeter"));
-    const previous = carousel.querySelector(".homeCarouselPrev");
-    const next = carousel.querySelector(".homeCarouselNext");
     const toggle = carousel.querySelector(".homeCarouselPause");
     const status = carousel.querySelector(".homeCarouselStatus");
-    if (slides.length !== 3 || meters.length !== 3 || !previous || !next || !toggle) return;
+    if (slides.length !== 3 || meters.length !== 3 || !toggle) return;
     carousel.dataset.ready = "true";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const ms = 6000;
@@ -37,9 +35,7 @@
     }
     function move(position, manual) {
       const dest = (position + slides.length) % slides.length;
-      if (dest !== active && slides[active].contains(document.activeElement)) {
-        next.focus({preventScroll:true});
-      }
+      const moveFocus = dest !== active && slides[active].contains(document.activeElement);
       active = dest; spent = 0; last = null;
       carousel.style.setProperty("--home-index", String(active));
       slides.forEach((slide, i) => {
@@ -47,6 +43,7 @@
         slide.setAttribute("aria-hidden", String(i !== active));
         slide.classList.toggle("moving", i === active);
       });
+      if (moveFocus) (manual && keyboard ? slides[active].querySelector('a[href]') || toggle : toggle).focus({preventScroll:true});
       paintProgress();
       if (manual && status) status.textContent = slides[active].getAttribute("aria-label");
     }
@@ -63,8 +60,6 @@
       if (running()) { if (!frame) frame = requestAnimationFrame(tick); }
       else { if (frame) cancelAnimationFrame(frame); frame = 0; last = null; }
     }
-    previous.addEventListener("click",()=>{move(active-1,true);sync();});
-    next.addEventListener("click",()=>{move(active+1,true);sync();});
     toggle.addEventListener("click",()=>{
       paused = !paused; overrideHover = !paused;
       paintControl();sync();
