@@ -93,7 +93,7 @@ body[data-ar-page=detail]{background:#e8eff1;color:#122b36}
  min-height:clamp(620px,88svh,1000px);padding:115px max(6vw,26px) 60px;
  background:#142c34;overflow:hidden;
 }
-.ar-detail .ar-detail-application[data-scenario=balcony]{--ar-scene:url("/assets/experience/detail-concept-balcony.webp");--ar-focus:73% 58%}
+.ar-detail .ar-detail-application[data-scenario=balcony]{--ar-scene:url("/images/product-applications/meridian-stardust-balcony.webp");--ar-focus:73% 58%}
 .ar-detail .ar-detail-application[data-scenario=utility]{--ar-scene:url("/assets/experience/detail-concept-residential.webp");--ar-focus:71% 55%}
 .ar-detail .ar-detail-application[data-scenario=rv]{--ar-scene:url("/assets/experience/detail-concept-deepcycle.webp");--ar-focus:69% 53%}
 .ar-detail .ar-detail-application[data-scenario=portable]{--ar-scene:url("/assets/experience/detail-concept-portable.webp");--ar-focus:75% 56%}

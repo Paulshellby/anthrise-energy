@@ -3012,24 +3012,32 @@
     "en": "5.12 kWh Balcony Storage System",
     "descriptionEn": "Modular balcony storage with main unit + 1 expansion battery.",
     "descriptionZh": "主机 + 1 个扩容包，标称能量 5.12 kWh。",
-    "image": "images/detail-current/ar-bs5120-1.webp",
+    "image": "images/detail-current/meridian-stardust-front.webp",
     "gallery": [
-      "images/detail-current/ar-bs5120-1.webp",
-      "images/detail-current/ar-bs5120-2.webp",
-      "images/detail-current/ar-bs5120-3.webp"
+      "images/detail-current/meridian-stardust-front.webp",
+      "images/detail-current/meridian-stardust-left.webp",
+      "images/detail-current/meridian-stardust-right.webp"
     ],
     "galleryLabels": [
       [
-        "AE-MERIDIAN-5120"
+        "Front",
+        "正面",
+        "Frontal",
+        "Вид спереди"
       ],
       [
-        "AE-MERIDIAN-7680"
+        "Front-left",
+        "左前斜视",
+        "Vista frontal izquierda",
+        "Спереди слева"
       ],
       [
-        "AE-BP2560"
+        "Front-right",
+        "右前斜视",
+        "Vista frontal derecha",
+        "Спереди справа"
       ]
     ],
-    "showcase": "images/balcony-current/parameters.png",
     "specs": [
       {
         "label": [
@@ -3164,324 +3172,12 @@
       "terrace",
       "home"
     ],
-    "relatedIds": [
-      "ar-bs7680",
-      "ar-bp2560"
-    ],
+    "relatedIds": [],
     "tags": [
       "5.12 kWh",
       "LiFePO₄"
     ],
-    "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_Balcony_ESS_Specifications.pdf"
-  },
-  {
-    "id": "ar-bs7680",
-    "modelCode": "AE-MERIDIAN-7680",
-    "category": "storage",
-    "family": "balcony",
-    "balcony": true,
-    "zh": "7.68 kWh 阳台储能三层组合",
-    "en": "7.68 kWh Balcony Storage System",
-    "descriptionEn": "Modular balcony storage with main unit + 2 expansion batteries.",
-    "descriptionZh": "主机 + 2 个扩容包，标称能量 7.68 kWh。",
-    "image": "images/detail-current/ar-bs7680-1.webp",
-    "gallery": [
-      "images/detail-current/ar-bs7680-1.webp",
-      "images/detail-current/ar-bs7680-2.webp",
-      "images/detail-current/ar-bs7680-3.webp"
-    ],
-    "galleryLabels": [
-      [
-        "AE-MERIDIAN-7680"
-      ],
-      [
-        "AE-MERIDIAN-5120"
-      ],
-      [
-        "AE-BP2560"
-      ]
-    ],
-    "showcase": "images/balcony-current/parameters.png",
-    "specs": [
-      {
-        "label": [
-          "Configuration",
-          "配置"
-        ],
-        "value": [
-          "Main unit + 2 expansion batteries",
-          "主机 + 2 个扩容包"
-        ]
-      },
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄",
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "7.68 kWh",
-          "7.68 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage",
-          "标称电压"
-        ],
-        "value": [
-          "51.2 V",
-          "51.2 V"
-        ]
-      },
-      {
-        "label": [
-          "Nominal capacity",
-          "标称容量"
-        ],
-        "value": [
-          "150 Ah",
-          "150 Ah"
-        ]
-      },
-      {
-        "label": [
-          "Total PV input",
-          "光伏总输入"
-        ],
-        "value": [
-          "2,000 W",
-          "2,000 W"
-        ]
-      },
-      {
-        "label": [
-          "Grid output",
-          "并网输出"
-        ],
-        "value": [
-          "800 VA",
-          "800 VA"
-        ]
-      }
-    ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "7.68 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 150 Ah"
-        ]
-      },
-      {
-        "label": [
-          "Max. PV input",
-          "最大光伏输入"
-        ],
-        "value": [
-          "2,000 W"
-        ]
-      },
-      {
-        "label": [
-          "Grid output",
-          "并网输出"
-        ],
-        "value": [
-          "800 VA"
-        ]
-      }
-    ],
-    "featuresEn": [],
-    "featuresZh": [],
-    "imageNotes": [
-      "Product specifications.",
-      "产品参数。"
-    ],
-    "notice": [
-      "Product specifications.",
-      "产品参数。"
-    ],
-    "applicationScenes": [
-      "balcony",
-      "terrace",
-      "home"
-    ],
-    "relatedIds": [
-      "ar-bs5120",
-      "ar-bp2560"
-    ],
-    "tags": [
-      "7.68 kWh",
-      "LiFePO₄"
-    ],
-    "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_Balcony_ESS_Specifications.pdf"
-  },
-  {
-    "id": "ar-bp2560",
-    "modelCode": "AE-BP2560",
-    "category": "storage",
-    "family": "balcony",
-    "balcony": true,
-    "zh": "2.56 kWh 专用扩容包",
-    "en": "2.56 kWh Expansion Battery",
-    "descriptionEn": "Dedicated expansion battery for the balcony storage platform.",
-    "descriptionZh": "专用扩容包，标称能量 2.56 kWh。",
-    "image": "images/detail-current/ar-bp2560-1.webp",
-    "gallery": [
-      "images/detail-current/ar-bp2560-1.webp",
-      "images/detail-current/ar-bp2560-2.webp",
-      "images/detail-current/ar-bp2560-3.webp"
-    ],
-    "galleryLabels": [
-      [
-        "AE-BP2560"
-      ],
-      [
-        "AE-MERIDIAN-5120"
-      ],
-      [
-        "AE-MERIDIAN-7680"
-      ]
-    ],
-    "showcase": "images/balcony-current/parameters.png",
-    "specs": [
-      {
-        "label": [
-          "Configuration",
-          "配置"
-        ],
-        "value": [
-          "Dedicated expansion battery",
-          "专用扩容包"
-        ]
-      },
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄",
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2.56 kWh",
-          "2.56 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage",
-          "标称电压"
-        ],
-        "value": [
-          "51.2 V",
-          "51.2 V"
-        ]
-      },
-      {
-        "label": [
-          "Nominal capacity",
-          "标称容量"
-        ],
-        "value": [
-          "50 Ah",
-          "50 Ah"
-        ]
-      }
-    ],
-    "displaySpecs": [
-      {
-        "label": [
-          "Battery chemistry",
-          "电池类型"
-        ],
-        "value": [
-          "LiFePO₄"
-        ]
-      },
-      {
-        "label": [
-          "Nominal energy",
-          "标称能量"
-        ],
-        "value": [
-          "2.56 kWh"
-        ]
-      },
-      {
-        "label": [
-          "Nominal voltage / capacity",
-          "标称电压／容量"
-        ],
-        "value": [
-          "51.2 V / 50 Ah"
-        ]
-      }
-    ],
-    "featuresEn": [],
-    "featuresZh": [],
-    "imageNotes": [
-      "Product specifications.",
-      "产品参数。"
-    ],
-    "notice": [
-      "Product specifications.",
-      "产品参数。"
-    ],
-    "applicationScenes": [
-      "balcony",
-      "terrace",
-      "home"
-    ],
-    "relatedIds": [
-      "ar-bs5120",
-      "ar-bs7680"
-    ],
-    "tags": [
-      "2.56 kWh",
-      "LiFePO₄"
-    ],
-    "developmentSpec": true,
-    "datasheet": "current/ANTHRISE_Balcony_ESS_Specifications.pdf"
+    "developmentSpec": true
   },
   {
     "id": "ar-12100",

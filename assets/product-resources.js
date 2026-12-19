@@ -21,7 +21,7 @@
   };
   function applicationKeys(p) {
     if (/^ar-(?:12|24)/.test(p.id))return ['camp','worksite','rural'];
-    if(p.id.startsWith('ar-bs')||p.id==='ar-bp2560')return ['balcony','terrace','home'];
+    if(p.id==='ar-bs5120')return ['balcony','terrace','home'];
     if (p.id.startsWith('anthrise-')) return ['industrial','business','workshop'];
     if (p.category==='portable'||/origAER(60|100|200)|origAESK1/.test(p.id)) return ['camp','worksite','rural'];
     if(p.category!=='lighting') return ['home','business','rural'];

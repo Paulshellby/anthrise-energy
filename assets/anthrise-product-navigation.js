@@ -35,7 +35,7 @@
  const asset=(src)=>manualPreview&&!src.startsWith('data:')?publicURL+src:src;
  const prettyModel=(p)=>p.names?.[language()]||p.name;
  const family=(id)=>id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
- const sub=(id)=>id.startsWith('anthrise-')?'commercial':id.startsWith('ar-bs')||id.startsWith('ar-bp')?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
+ const sub=(id)=>id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
  const filters={
   storage:{residential:copy('Residential','家用储能','Residencial','Для дома'),commercial:copy('Commercial & industrial','工商业储能','Comercial e industrial','Коммерческие и промышленные'),balcony:copy('Balcony','阳台储能','Balcón','Для балкона')},
   batteries:{'12v':copy('12 V class','12V 系列','Serie de 12 V','Серия 12 В'),'24v':copy('24 V class','24V 系列','Serie de 24 V','Серия 24 В')}
@@ -129,7 +129,7 @@
   updateNav();
  }
  function animate(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&el.animate)el.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});}
- const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#dae2dd","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-bp2560":["#fefefe","#fefefe"],"ar-bs7680":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
+ const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#dae2dd","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
  function positionCatalogueProduct(figure,image,id){
   const matte=catalogueMatte[id];
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}

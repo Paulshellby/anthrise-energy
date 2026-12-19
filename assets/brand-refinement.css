@@ -30,17 +30,7 @@ html:not([lang^="zh"]) .brand .brand-cn,html:not([lang^="zh"]) .brand .corporate
  --detail-edge: #bacfc3;
 }
 .product-layout:has(#thumbnails > :nth-child(2)[aria-current="true"]:not([data-model])),
-.product-layout:has(#thumbnails > [aria-current="true"][data-model="ar-bs7680"]) {
- --detail-accent: #8a5228;
- --detail-surface: #f1e4d5;
- --detail-edge: #dbc6ae;
-}
 .product-layout:has(#thumbnails > :nth-child(3)[aria-current="true"]:not([data-model])),
-.product-layout:has(#thumbnails > [aria-current="true"][data-model="ar-bp2560"]) {
- --detail-accent: #345b79;
- --detail-surface: #e2eaf1;
- --detail-edge: #baccdb;
-}
 .product-layout #pictureArea {
  display:grid;
  place-items:center;

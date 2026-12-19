@@ -77,18 +77,18 @@ function build(p){
  const scenario=({commercial:'industrial',balcony:'balcony',inverter:'inverter',deepcycle:'rv',portable:'portable'})[p.family]||
   (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='home32'?'utility':'home');
  hero.dataset.scenario=scenario;
- if(['anthrise-125kw-261kwh','anthrise-50kw-112kwh','ar-12100','ar-12200','ar-12314','ar-24100','ar-24200','ar-bp2560','ar-bs5120','ar-bs7680','ess10','ess16','home32','preassembled16','series_ascend','series_root','series_union','solvia-10','solvia-12','solvia-6','solvia-8','volt-1000','volt-2500','volt-500','volt-b2000'].includes(p.id))hero.dataset.productScene=p.id;
+ if(['anthrise-125kw-261kwh','anthrise-50kw-112kwh','ar-12100','ar-12200','ar-12314','ar-24100','ar-24200','ar-bs5120','ess10','ess16','home32','preassembled16','series_ascend','series_root','series_union','solvia-10','solvia-12','solvia-6','solvia-8','volt-1000','volt-2500','volt-500','volt-b2000'].includes(p.id))hero.dataset.productScene=p.id;
 
  // The application photo is a real hero image, not a transparent product over a background.
  if(nativeDetail&&hero.dataset.productScene){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=!waySmartIds.has(p.id)&&!['anthrise-125kw-261kwh','preassembled16','series_root','series_ascend','series_union','ar-12314'].includes(p.id); // New CSS displays this only when the decoded image is ready.
+  scene.hidden=!waySmartIds.has(p.id)&&!['ar-bs5120','anthrise-125kw-261kwh','preassembled16','series_root','series_ascend','series_union','ar-12314'].includes(p.id); // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
+  scene.src=p.id==='ar-bs5120'?'/images/product-applications/meridian-stardust-balcony.webp':p.id==='anthrise-125kw-261kwh'?'/images/detail-current/anthrise-125kw-261kwh-front.webp':p.id==='anthrise-50kw-112kwh'?'/images/detail-current/anthrise-50kw-112kwh-white.webp':p.id==='preassembled16'?'/images/product-applications/preassembled16-stacked-20261217.webp':p.id==='series_root'?'/images/product-applications/anchor-white-rack-20261218.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
@@ -112,7 +112,7 @@ function build(p){
  const hits=capacity?[{label:capacity.rangeLabel,value:[capacity.range]}]:[...ordered,...p.specs.filter(s=>!ordered.includes(s))].slice(0,3);
  for(const s of hits){const x=E('div');x.append(E('span','',tx(s.label)),E('strong','',tx(s.value)));chip.append(x)}
  info.append(chip);
- if(p.dev&&!capacity)info.append(E('small','ar-detail-note',key('dev')));
+ if(p.dev&&!capacity&&p.id!=='ar-bs5120')info.append(E('small','ar-detail-note',key('dev')));
  const topActions=E('div','ar-detail-actions');
  topActions.append(aLink(quoteLabel,mail,'ar-detail-action primary'));info.append(topActions);hero.append(info);
  const nav=E('nav','ar-detail-page-nav');nav.ariaLabel=T('Product sections','详情页目录','Secciones','Разделы');
@@ -133,7 +133,7 @@ function build(p){
  const rows=E('dl','ar-detail-specs');
  rows.append(...(capacity?capacity.rows.map(r=>({label:[r.label],value:r.text})):p.specs).map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));specs.append(rows);
  if(nativeExplainer&&p.id===nativeDetail)specs.append(nativeExplainer);
- if(p.dev&&!capacity)specs.append(E('p','',key('dev')));
+ if(p.dev&&!capacity&&p.id!=='ar-bs5120')specs.append(E('p','',key('dev')));
  if(p.powerClarification)specs.append(E('p','',key('power')));
  const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
