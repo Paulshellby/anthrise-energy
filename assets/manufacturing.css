@@ -12,7 +12,7 @@ a{color:inherit;text-underline-offset:.25em}
 #site-header[data-over-hero] .anthrise-nav-links [aria-current=page]::after{background:#54d8c4}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:10px clamp(15px,4vw,72px)}
 .header-inner img{display:block;width:clamp(118px,14vw,175px);height:auto}
-.mfg-hero{--mfg-facade-art:linear-gradient(125deg,#10232b 0%,#1c3b42 68%,#31565a 100%);--mfg-facade-pos:65% 37%;display:flex;align-items:flex-end;margin-top:calc(-1 * var(--mfg-header));min-height:calc(clamp(450px,63svh,650px) + var(--mfg-header));padding:calc(var(--mfg-header) + 28px) clamp(28px,6vw,96px) clamp(28px,6vw,96px);color:#fff;background:linear-gradient(180deg,#091b24bd 0%,#091b2400 31%),linear-gradient(90deg,#091b24f5 0%,#0a1d27db 30%,#0a1d2736 66%,#0a1d2712 100%),var(--mfg-facade-art) var(--mfg-facade-pos)/cover no-repeat}
+.mfg-hero{--mfg-facade-art:url("/images/manufacturing/factory-exterior-sign-hd.webp");--mfg-facade-pos:65% 37%;display:flex;align-items:flex-end;margin-top:calc(-1 * var(--mfg-header));min-height:calc(clamp(450px,63svh,650px) + var(--mfg-header));padding:calc(var(--mfg-header) + 28px) clamp(28px,6vw,96px) clamp(28px,6vw,96px);color:#fff;background:linear-gradient(180deg,#091b24bd 0%,#091b2400 31%),linear-gradient(90deg,#091b24f5 0%,#0a1d27db 30%,#0a1d2736 66%,#0a1d2712 100%),var(--mfg-facade-art) var(--mfg-facade-pos)/cover no-repeat}
 .mfg-hero h1{max-width:17ch;margin:.25em 0 .27em;font:500 clamp(2.6rem,5vw,5.5rem)/.97 Georgia,serif;letter-spacing:-.044em}
 .mfg-hero p{max-width:48ch;font-size:clamp(.99rem,1.7vw,1.25rem);color:#eef5f0}
 .mfg-breadcrumb{font-size:.9rem}
@@ -173,10 +173,3 @@ body{--paper:#e6edf1;--ink:#172c36;--steel-edge:#bacbd4;--steel-active:#176c62;b
  .mfg-stage[data-mfg-entered] .mfg-handoff{animation:mfg-type-in .46s .14s ease-out both}
  @keyframes mfg-type-in{from{opacity:.18;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
-
-/* Process overview: use a restrained illustrated field, not an unverified facility facade. */
-.mfg-hero,.mfg-page .mfg-hero{background:linear-gradient(110deg,#0b1e27 12%,#17363d 73%,#25484b 100%)}
-.mfg-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;animation:none;opacity:.35;
-  background-image:linear-gradient(90deg,#92c8c81c 1px,transparent 1px),linear-gradient(#92c8c81c 1px,transparent 1px);
-  background-size:40px 40px;mask-image:linear-gradient(90deg,transparent 32%,#000 100%)}
-@media(max-width:700px){.mfg-hero::before{background-size:32px 32px;opacity:.27}}

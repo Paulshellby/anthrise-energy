@@ -1,6 +1,6 @@
 /* Home uses the same, current product photography as the corresponding detail pages. */
 #home .homeStage .homeScene--ci .photo {
-  background-image: url("./home-ci-yard-20261219.webp");
+  background-image: url("./home-ci-plate-a1.webp");
   background-position: center;
 }
 #home .homeStage .homeScene--ci .photo > .cabinet {
@@ -391,25 +391,4 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 @media(max-height:540px) and (orientation:landscape){
  #home .homeCarousel .homeScene--stack .photo,
  #home .homeCarousel .homeScene--stack.moving .photo{animation:none;transform:none}
-}
-
-/* VAULT is stationary. Integrate the approved cabinet with the matte ground plane. */
-#home .homeCarousel .homeScene--ci .photo{
-  background-image:linear-gradient(90deg,#101a24a8 0%,#14233638 48%,#13213114 100%),url("/assets/experience/home-ci-yard-20261219.webp");
-  background-position:center,center 65%;
-}
-#home .homeCarousel .homeScene--ci .photo > .ambient.lake,
-#home .homeCarousel .homeScene--ci .homeCabinetPicture--reflection{display:none}
-#home .homeCarousel .homeScene--ci .photo > .cabinet{
-  animation:none;transform:translateX(-50%);
-  bottom:calc(var(--home-free)*.20)
-}
-#home .homeCarousel .homeScene--ci .photo > .cabinet::before{
-  content:"";position:absolute;pointer-events:none;left:9%;right:8%;height:4.7%;bottom:14.4%;
-  border-radius:50%;filter:blur(clamp(5px,1.15vw,16px));background:#1418208c
-}
-#home .homeCarousel .homeScene--ci .homeCabinetPicture img{position:relative;z-index:1}
-@media (max-width:760px){
-  #home .homeCarousel .homeScene--ci .photo{background-position:center,59% center}
-  #home .homeCarousel .homeScene--ci .photo > .cabinet{bottom:calc(var(--home-free)*.26)}
 }
