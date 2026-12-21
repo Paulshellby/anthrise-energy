@@ -315,3 +315,27 @@
 .ac-usecases a:hover{color:#103a33}
 .ac-usecases a:focus-visible{outline:2px solid #147b6d;outline-offset:3px}
 @media(max-width:600px){.ac-usecases span{flex-basis:100%}.ac-usecases a{min-height:44px}}
+
+/* Catalogue-only studio stage. Match the existing MERIDIAN neutral photo area. */
+#ac-catalogue .ac-card-image[data-catalogue-studio]{background:#fefefe;overflow:hidden}
+#ac-catalogue .ac-card-image[data-catalogue-studio] img{
+ width:92%;height:91%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.013)
+}
+#ac-catalogue .ac-card-image[data-catalogue-studio="home32"] img{
+ width:82%;height:89%;mix-blend-mode:normal;filter:drop-shadow(0 7px 5px #18212819)
+}
+#ac-catalogue .ac-card-image[data-catalogue-studio="series_union"] img{width:96%;height:94%}
+#ac-catalogue .ac-card-image[data-catalogue-studio="ar-12314"] img{width:96%;height:94%}
+#ac-catalogue .ac-studio-cutout{display:block;width:88%;filter:drop-shadow(0 6px 5px #16202527)}
+#ac-catalogue .ac-card-image[data-catalogue-studio="series_root"] .ac-studio-cutout img{
+ width:100%;height:auto;aspect-ratio:1600/711;mix-blend-mode:normal;filter:none;
+ clip-path:polygon(3.35% 24.5%,3.8% 22.7%,6.2% 21.8%,35.9% 4.7%,37.9% 4.5%,96.9% 9%,97.55% 10.6%,97.7% 54.9%,97.15% 56.35%,82.2% 80.4%,82.2% 86.7%,81.4% 88.45%,78.8% 88.7%,7.7% 79.5%,4.3% 78.5%,3.35% 76.8%)
+}
+
+#ac-catalogue .ac-card-image[data-catalogue-studio="volt-500"] img{width:88%;height:87%;filter:brightness(1.03)}
+#ac-catalogue .ac-card-image[data-catalogue-studio="volt-1000"] img{width:88%;height:87%;filter:brightness(1.018)}
+#ac-catalogue .ac-card-image[data-catalogue-studio="volt-2500"] img{width:96%;height:95%}
+#ac-catalogue .ac-card-image[data-catalogue-studio="volt-b2000"] .ac-studio-cutout img{
+ width:100%;height:auto;aspect-ratio:1649/954;mix-blend-mode:normal;filter:none;
+ clip-path:polygon(5.4% 21%,7.9% 14.5%,8.8% 11.9%,11.7% 10.5%,72% 6.4%,76.3% 6.4%,80% 7.4%,89.7% 12.4%,91% 13.7%,94.1% 22.2%,94.2% 76.6%,92.8% 83.5%,92% 84.5%,91.8% 87%,91.1% 88.3%,85% 89.3%,82.2% 88.9%,79.8% 88%,79.2% 85.8%,32% 90%,30.5% 93.2%,27.4% 94.6%,22% 94.8%,19.8% 93.7%,18.5% 90.4%,14.3% 88.2%,12.7% 86.6%,8.4% 87.3%,7.5% 86.2%,7.15% 82.8%,6.7% 81.9%,5.4% 75%)
+}

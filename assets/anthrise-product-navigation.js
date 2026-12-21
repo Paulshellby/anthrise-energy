@@ -131,15 +131,29 @@
  }
  function animate(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&el.animate)el.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});}
  const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#dae2dd","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
+ const studioCards={
+  'anthrise-125kw-261kwh':'/images/catalogue-studio/vault-261.webp',
+  series_ascend:'/images/catalogue-studio/ascend.webp',
+  series_root:'/images/detail-current/series_root-1.webp',
+  series_union:'/images/catalogue-studio/nexus-5.webp',
+  preassembled16:'/images/detail-current/preassembled16-1.webp',
+  home32:'/images/detail-current/home32-1.webp',
+  ...Object.fromEntries(['500','1000','2500','b2000'].map(n=>['volt-'+n,'/images/detail-current/volt-'+n+'-1.webp'])),
+  ...Object.fromEntries(['12100','12200','12314','24100','24200'].map(n=>['ar-'+n,'/images/catalogue-studio/waypoint-'+n+'.webp']))
+ };
  function positionCatalogueProduct(figure,image,id){
+  const studio=studioCards[id];
+  if(studio){
+   figure.dataset.catalogueStudio=id;
+   image.src=asset(studio);
+   if(id==='series_root'||id==='volt-b2000'){
+    const frame=document.createElement('span');frame.className='ac-studio-cutout';
+    frame.append(image);figure.append(frame);
+   }else figure.append(image);
+   return;
+  }
   const matte=catalogueMatte[id];
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}
-  // READY card photos already contain their supporting floor/platform and shadow.
-  // Do not overlay the cutout on a separate background plane for these two cards.
-  if(id==='home32'||id==='preassembled16'||id==='series_union'){
-   figure.dataset.groundedReady=id;
-   image.src='/images/product-applications/'+id+'.webp';
-  }
   figure.append(image);
  }
  function renderCatalogue(force=false){
