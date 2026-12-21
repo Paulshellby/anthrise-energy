@@ -234,3 +234,41 @@ if(document.readyState!=='loading')mount();
 addEventListener('anthrise:language-ready',mount);addEventListener('hashchange',()=>requestAnimationFrame(mount));
 document.addEventListener('click',e=>{if(e.target.closest('[data-open-advisor]')){e.preventDefault();open()}});
 })();
+
+
+/* A fine pointer can nudge the orb before hovering; it never changes button behavior. */
+(() => {
+ const eligible=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ let frame=0,point=null,active=null;
+ function reset(){
+  if(active){
+   for(const k of ['x','y','rot','sx','sy'])active.style.removeProperty('--orb-'+k);
+   active.removeAttribute('data-orb-near');active=null;
+  }
+ }
+ function paint(){
+  frame=0;
+  const launch=document.getElementById('ar-advisor-launch');
+  const orb=launch?.querySelector('.ar-support-face');
+  if(!eligible.matches||!point||!orb||launch.getAttribute('aria-expanded')==='true'){reset();return}
+  if(active&&active!==orb)reset();
+  const r=launch.getBoundingClientRect(),length=orb.offsetWidth;
+  const dx=point.x-(r.right-length/2),dy=point.y-(r.top+r.height/2);
+  const distance=Math.hypot(dx,dy),radius=105;
+  if(distance>=radius){reset();return}
+  active=orb;
+  const weight=(1-distance/radius)**1.4,ux=dx/Math.max(distance,1),uy=dy/Math.max(distance,1);
+  const values={x:5*ux*weight+'px',y:4*uy*weight+'px',rot:(13*ux-6*uy)*weight+'deg',sx:1+(.085+.05*Math.abs(ux))*weight,sy:1+.09*(Math.abs(uy)-.72)*weight};
+  for(const [k,v] of Object.entries(values))orb.style.setProperty('--orb-'+k,v);
+  orb.setAttribute('data-orb-near','');
+ }
+ addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  if(!eligible.matches){reset();return}
+  point={x:e.clientX,y:e.clientY};if(!frame)frame=requestAnimationFrame(paint);
+ },{passive:true});
+ for(const [host,event] of [[document.documentElement,'pointerleave'],[window,'blur']]){
+  host.addEventListener(event,()=>{point=null;reset()},{passive:true});
+ }
+ eligible.addEventListener('change',()=>{point=null;reset()});
+})();

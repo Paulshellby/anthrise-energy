@@ -230,3 +230,87 @@ body[data-ar-page=insights]{background:#edf3f4}
 @media(prefers-reduced-motion:reduce){#ar-advisor[data-mode=welcome][open]{animation:none}}
 
 .ai-locale-notice{margin:0 auto;padding:.65rem clamp(18px,4vw,48px);background:#e0eeea;color:#173e34;font-size:.9rem}.ai-locale-notice[hidden]{display:none}
+
+/* Energy advisor: an asymmetrical jade gel bead, independent of the dialog's face. */
+#ar-advisor-launch.ai-launch {
+  --advisor-orb-size:52px;
+  min-width:var(--advisor-orb-size);min-height:var(--advisor-orb-size);
+  padding:0!important;
+  gap:8px;
+  border:0!important;
+  border-radius:999px;
+  background:transparent!important;
+  box-shadow:none;
+}
+#ar-advisor-launch.ai-launch:is(:hover,:focus-visible) {background:transparent!important}
+#ar-advisor-launch.ai-launch:focus-visible {outline:2px solid #9af4d6;outline-offset:5px}
+#ar-advisor-launch .ar-support-face {
+  position:relative;
+  order:2;
+  width:var(--advisor-orb-size);height:var(--advisor-orb-size);
+  isolation:isolate;pointer-events:none;
+}
+#ar-advisor-launch .ar-support-face .ar-support-avatar {display:none}
+#ar-advisor-launch .ar-support-face::before {
+  content:"";
+  position:absolute;inset:3px 2px 2px 3px;
+  border-radius:54% 46% 56% 44% / 48% 55% 45% 52%;
+  background:
+    radial-gradient(ellipse at 68% 65%,#e3ab54ad,transparent 27%),
+    radial-gradient(ellipse at 28% 20%,#e1ffdb 0%,#80e4b6 16%,#51bb92 36%,transparent 67%),
+    radial-gradient(ellipse at 74% 31%,#37aa9d 0%,#087f77 46%,#15524d 83%);
+  box-shadow:inset 2px 2px 4px #ecffda7c,inset -3px -5px 8px #0a342d99,0 4px 13px #041c2094;
+  transform-origin:50% 56%;
+}
+#ar-advisor-launch .ar-support-face::after {
+  content:"";
+  position:absolute;left:22%;top:17%;width:30%;height:13%;
+  border-radius:55% 45% 63% 37%;
+  background:#edffeac7;
+  filter:blur(1.3px);
+  transform:rotate(-23deg);
+}
+#ar-advisor-launch .ar-support-label {
+  order:1;
+  border-radius:999px;
+  padding:6px 9px;
+  background:#102c32;
+  color:#effcfa;
+  border:1px solid #9ce9d34d;
+  box-shadow:0 2px 12px #04171959;
+}
+#ar-advisor-launch:is(:hover,:focus-visible) .ar-support-label {background:#184147}
+@media (max-width:540px) {
+  #ar-advisor-launch.ai-launch {--advisor-orb-size:50px}
+  #ar-advisor-launch .ar-support-label {
+    position:absolute!important;width:1px!important;height:1px!important;
+    margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;
+    clip-path:inset(50%);white-space:nowrap;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #ar-advisor-launch .ar-support-face::before {animation:anthrise-jade-breathe 6.4s ease-in-out 2 both}
+  #ar-advisor-launch:is(:hover,:focus-visible) .ar-support-face::before {animation:anthrise-jade-hello .75s cubic-bezier(.27,.68,.35,1) both}
+  @keyframes anthrise-jade-breathe {
+    0%,100%{transform:scale(1);border-radius:54% 46% 56% 44% / 48% 55% 45% 52%}
+    46%{transform:scale(1.047,.963) rotate(3deg);border-radius:49% 51% 46% 54% / 56% 48% 52% 44%}
+  }
+  @keyframes anthrise-jade-hello {
+    0%,100%{transform:scale(1)}
+    36%{transform:scale(1.08,.94) rotate(-4deg);border-radius:48% 52% 45% 55% / 57% 46% 54% 43%}
+  }
+}
+@media (forced-colors:active) {
+  #ar-advisor-launch .ar-support-face::before{background:ButtonFace;box-shadow:none;border:2px solid ButtonText}
+  #ar-advisor-launch .ar-support-face::after,
+  #ar-advisor-launch .ar-support-label{background:ButtonFace;color:ButtonText}
+  #ar-advisor-launch .ar-support-face .ar-support-avatar{display:block;z-index:1;forced-color-adjust:none}
+  #ar-advisor-launch:focus-visible{outline-color:Highlight}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #ar-advisor-launch .ar-support-face {
+    transform:translate(var(--orb-x,0),var(--orb-y,0)) rotate(var(--orb-rot,0deg)) scale(var(--orb-sx,1),var(--orb-sy,1));
+    transition:transform .68s cubic-bezier(.2,1.52,.42,1);
+  }
+  #ar-advisor-launch .ar-support-face[data-orb-near] {transition-duration:.22s;transition-timing-function:ease-out}
+}
