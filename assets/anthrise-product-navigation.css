@@ -226,8 +226,8 @@
  background-image:url("/assets/experience/catalogue-scenes-installed.webp");background-position:100% 0;
 }
 #ac-catalogue .ac-card-image[data-original-scene] img{width:74%;height:78%;align-self:end;margin-bottom:9%}
-/* Browse page only: fold the architectural hero into the catalogue's titanium surface. */
-.ac-ready #products{background:#dbe4e8}
+/* Browse page only: let the architectural hero dissolve into the white catalogue. */
+.ac-ready #products{background:#fff}
 .ac-ready #products .productPanoramas{height:clamp(420px,64vh,640px);z-index:0}
 .ac-ready #products .productPanorama--solar{
  background:#24414d url("/assets/experience/catalogue-titanium-campus.webp") 64% 58% / cover no-repeat!important;
@@ -244,12 +244,12 @@
 .ac-ready #products .hero :is(h1,p){color:inherit;text-shadow:0 2px 12px #06131b50}
 #ac-catalogue{
  z-index:1;position:relative;isolation:isolate;
- background:linear-gradient(180deg,#dbe4e800,#dbe4e8 104px,#edf2f3 430px,#e6eef0);
+ background:#fff;
  padding-top:20px;scroll-margin-top:calc(var(--header-h,80px) + 4px)
 }
 #ac-catalogue::before{
- content:"";position:absolute;inset:-122px 0 auto;height:162px;z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,transparent,#dbe4e8 91%)
+ content:"";position:absolute;inset:auto 0 100%;height:clamp(85px,13vh,142px);z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#fff0 0%,#fff1 24%,#fff5 47%,#fffb 72%,#fffe 92%,#fff 100%)
 }
 #ac-heading,.ac-category-row,.ac-sub-row,.ac-result,.ac-scene-note,.ac-grid{position:relative}
 #ac-catalogue .ac-card{background:#f1f5f6;border-color:#c1d1d7}
@@ -257,7 +257,7 @@
  .ac-ready #products .productPanoramas{height:490px}
  .ac-ready #products .productPanorama--solar{background-position:61% center!important}
  .ac-ready #products .hero{min-height:337px;padding-bottom:95px}
- #ac-catalogue::before{inset-block-start:-104px;height:145px}
+ #ac-catalogue::before{height:clamp(76px,12vh,105px)}
 }
 
 /* Walkthrough: one landscape stage is held in view while page scroll moves the camera. */
