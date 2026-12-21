@@ -134,6 +134,7 @@
  const studioCards={
   'anthrise-125kw-261kwh':'/images/catalogue-studio/vault-261.webp',
   series_ascend:'/images/catalogue-studio/ascend.webp',
+  ess10:'/images/catalogue-studio/harbor-05100-w.webp',
   series_root:'/images/detail-current/series_root-1.webp',
   series_union:'/images/catalogue-studio/nexus-5.webp',
   preassembled16:'/images/detail-current/preassembled16-1.webp',
