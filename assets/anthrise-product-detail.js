@@ -139,6 +139,7 @@ function build(p){
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
  const links=E('div','ar-detail-actions');links.append(aLink(quoteLabel,mail,'ar-detail-action primary'));
  links.append(aLink(key('datasheet'),url('contact.html?lang='+lang()+'&spec='+encodeURIComponent(p.model)+'#inquiry'),'ar-detail-action secondary'));
+ if(p.family==='commercial')links.append(aLink(T('Commercial peak-shaving sizing guide','工商业削峰容量选型指南（英文）','Guía de dimensionamiento para reducir picos de demanda (en inglés)','Руководство по подбору накопителя для снижения пиков (на английском)'),url('/insights/commercial-peak-shaving-battery-sizing/'),'ar-detail-action secondary'));
  note.append(links);support.append(note);wrap.append(gallery,specs,support);
  if(p.related.length){
   const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
@@ -183,9 +184,9 @@ function enter(id,source){
 }
 window.ANTHRISE_openProduct=enter;
 document.addEventListener('click',e=>{
- const item=e.target.closest('a[href^="#product/"]');
+ const item=e.target.closest('a.ac-card[data-model],a[href^="#product/"]');
  if(nativeDetail||!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
- const id=item.hash.slice(9);
+ const id=item.dataset.model||item.hash.slice(9);
  if(!db[id])return;e.preventDefault();enter(id,item.closest('.ac-card'));
 },true);
 addEventListener('hashchange',()=>route({scroll:!!readId()}));

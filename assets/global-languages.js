@@ -241,8 +241,8 @@
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261218-nexus-aio'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20261213-ae',src+'.js?v=20261218-nexus-aio']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261221-usecases'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20261213-ae',src+'.js?v=20261221-usecases']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
@@ -265,7 +265,7 @@
  if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20261213-direct';document.head.append(link);}
  for(const id of ['detail-dossiers','product-detail']){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='product-detail'?'20261217-volt-inline':'20261213-direct');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='product-detail'?'20261221-usecase-links':'20261213-direct');document.head.append(script);
  }
 })();
 

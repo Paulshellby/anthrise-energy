@@ -219,6 +219,8 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   mask-image:linear-gradient(to right,#000,transparent var(--home-grid-reach),transparent calc(100% - var(--home-grid-reach)),#000);
   opacity:.38;
 }
+/* Keep the balcony photograph clean; the grid is a separate presentation layer. */
+#home .homeCarousel .homeScene--balcony::before {content:none}
 #home .homeCarousel .homeScene--balcony .photo,
 #home .homeCarousel .homeScene--stack .photo {
   /* The live geometry and photo masks are unchanged; lighting always sits below product pixels. */

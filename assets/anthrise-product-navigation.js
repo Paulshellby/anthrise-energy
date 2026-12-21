@@ -48,7 +48,8 @@
   params.set('lang',language()); if(f)params.set('family',f);else params.delete('family');if(s)params.set('sub',s);else params.delete('sub');
   return (nativeShell?'':homePath())+'?'+params.toString()+'#products';
  };
- const modelHref=(_page,p)=>'#product/'+encodeURIComponent(p.id);
+ const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html';
+ const usecaseNav=$('#ac-catalogue > .ac-usecases');
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
  const facts={ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
@@ -152,7 +153,7 @@
   const filterbar=document.createElement('div');filterbar.className='ac-category-row';filterbar.setAttribute('role','group');filterbar.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
   const showAll=button('',tx(copy('All products','全部产品','Todos los productos','Все продукты')),!p.f,x=>useCategory(x));showAll.classList.add('ac-category');filterbar.append(showAll);
   ids.forEach((f,i)=>{const b=button(f,tx(title[i]),p.f===f,x=>useCategory(x));b.classList.add('ac-category');b.insertAdjacentHTML('afterbegin',icon(i));filterbar.append(b);});
-  root.replaceChildren(heading,filterbar);
+  root.replaceChildren(heading,...(usecaseNav?[usecaseNav]:[]),filterbar);
   if(filters[p.f]){
    const controls=document.createElement('div');controls.className='ac-sub-row';controls.setAttribute('role','group');controls.setAttribute('aria-label',tx(copy('Product type','产品细分','Tipo de producto','Тип изделия')));
    const add=(k,label)=>{const b=button(k,label,p.s===k,x=>useCategory(p.f,x));b.classList.add('ac-sub');controls.append(b);};
