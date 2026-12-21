@@ -91,6 +91,7 @@
   const nav=$('.anthrise-nav-links')||$('body>header>nav:not(.anthrise-nav-retired)');
   if(!nav)return;
   let host=$('.ac-menu-host',nav);
+  const showcase=nativeShell && !manualPreview;
   if(!host){
    const existing=$('a[data-primary-page="products"], a[href$="#products"]',nav);
    if(!existing)return;
@@ -100,8 +101,28 @@
    const panel=document.createElement('div');panel.id='ac-products-mega';panel.className='ac-mega';panel.hidden=true;
    existing.before(host);host.append(existing,toggle,panel);
    existing.classList.add('ac-nav-fallback'); existing.tabIndex=-1;existing.setAttribute('aria-hidden','true');
-   function close(restore=false){if(panel.hidden)return;panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus();}
-   toggle.addEventListener('click',()=>{if(!panel.hidden){close();return;}panel.hidden=false;toggle.setAttribute('aria-expanded','true');});
+   let pinned=false, exitTimer;
+   const fine=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)').matches;
+   function align(){
+    const header=host.closest('header')||nav;
+    const edge=Math.max(toggle.getBoundingClientRect().bottom,header.getBoundingClientRect().bottom);
+    panel.style.setProperty('--ac-menu-top',Math.max(0,Math.round(edge))+'px');
+   }
+   function open(){
+    if(showcase){align();populateShowcase(panel);}
+    panel.hidden=false;toggle.setAttribute('aria-expanded','true');
+   }
+   function close(restore=false){clearTimeout(exitTimer);pinned=false;if(panel.hidden)return;panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus();}
+   toggle.addEventListener('click',()=>{
+    if(!showcase){if(panel.hidden)open();else close();return;}
+    if(!panel.hidden&&pinned){close();return;}
+    pinned=true;open();
+   });
+   if(showcase){
+    host.addEventListener('pointerenter',e=>{clearTimeout(exitTimer);if(e.pointerType==='mouse'&&fine()&&panel.hidden)open();});
+    host.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned&&!panel.contains(document.activeElement))exitTimer=setTimeout(()=>close(),160);});
+    window.addEventListener('resize',()=>{if(!panel.hidden)align();},{passive:true});
+   }
    host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();close(true);}});
    host.addEventListener('focusout',e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget))close();});
    document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close();});
@@ -122,6 +143,11 @@
   panel.dataset.locale=language();
   putText($('button span',host),tx(copy('Products','产品','Productos','Продукция')));
   panel.replaceChildren();
+  if(showcase){
+   panel.classList.add('ac-showcase');
+   if(!panel.hidden)populateShowcase(panel);
+   updateNav();return;
+  }
   const over=document.createElement('a');over.className='ac-all-link';over.href=href();over.dataset.acFamily='';over.textContent=tx(copy('View all products','查看全部产品','Ver todos los productos','Все продукты'))+' ↗';panel.append(over);
   ids.forEach((f,i)=>{
    const a=document.createElement('a');a.className='ac-menu-card';a.href=href(f);a.dataset.acFamily=f;
@@ -156,6 +182,60 @@
   const matte=catalogueMatte[id];
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}
   image.src=asset(fallback);figure.append(image);
+ }
+ function populateShowcase(panel){
+  if(panel.firstElementChild)return;
+  const entries=[
+   ['', '', copy('All products','全部产品','Todos los productos','Все продукты')],
+   ['storage','balcony',filters.storage.balcony],
+   ['storage','residential',filters.storage.residential],
+   ['storage','commercial',filters.storage.commercial],
+   ['portable','',title[3]],
+   ['batteries','',title[2]],
+   ['inverters','',title[1]]
+  ];
+  const priority=['ar-bs5120','ess10','ess16','anthrise-125kw-261kwh','anthrise-50kw-112kwh','volt-1000','ar-12100','solvia-8'];
+  const first=priority.map(id=>allItems.find(item=>item.id===id)).filter(Boolean);
+  const layout=document.createElement('div');layout.className='ac-showcase-layout';
+  const groups=document.createElement('div');groups.className='ac-showcase-groups';groups.setAttribute('role','group');groups.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
+  const main=document.createElement('div');main.className='ac-showcase-main';
+  const top=document.createElement('div');top.className='ac-showcase-top';
+  const heading=document.createElement('h2');
+  const more=document.createElement('a');more.className='ac-showcase-more';
+  more.textContent=tx(copy('View all','查看全部','Ver todos','Смотреть все'))+' →';
+  const grid=document.createElement('div');grid.className='ac-showcase-grid';grid.setAttribute('aria-live','polite');
+  top.append(heading,more);main.append(top,grid);layout.append(groups,main);panel.append(layout);
+  const cache=new Map();
+  let active=-1;
+  function activate(index){
+   if(index===active)return;
+   active=index;
+   const [f,subtype,label]=entries[index];
+   groups.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
+   heading.textContent=tx(label);
+   more.href=href(f,subtype);
+   more.dataset.acFamily=f;more.dataset.acSub=subtype;
+   const models=f?allItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
+   const cards=models.map(x=>{
+    if(cache.has(x.id))return cache.get(x.id);
+    const a=document.createElement('a');a.className='ac-showcase-card';a.href=modelHref(null,x);
+    const photo=document.createElement('span');photo.className='ac-showcase-photo';
+    const img=new Image();img.alt='';img.decoding='async';img.width=260;img.height=146;img.draggable=false;
+    img.addEventListener('error',()=>{const fallback=asset(x.previewImg||x.img);if(img.getAttribute('src')!==fallback)img.src=fallback;},{once:true});
+    img.src=asset(studioCards[x.id]||x.previewImg||x.img);
+    photo.append(img);
+    const name=document.createElement('strong');name.textContent=prettyModel(x);
+    const model=document.createElement('small');model.textContent=fact(x)||modelTable[x.id]?.model||x.code||'';
+    a.append(photo,name,model);cache.set(x.id,a);return a;
+   });
+   grid.replaceChildren(...cards);
+  }
+  entries.forEach(([, , label],i)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=tx(label);
+   groups.append(b);b.addEventListener('click',()=>activate(i));
+   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)').matches)activate(i);});
+  });
+  activate(0);
  }
  function renderCatalogue(force=false){
   if(!nativeShell)return;
