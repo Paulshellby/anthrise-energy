@@ -141,7 +141,7 @@
   ...Object.fromEntries(['500','1000','2500','b2000'].map(n=>['volt-'+n,'/images/detail-current/volt-'+n+'-1.webp'])),
   ...Object.fromEntries(['12100','12200','12314','24100','24200'].map(n=>['ar-'+n,'/images/catalogue-studio/waypoint-'+n+'.webp']))
  };
- function positionCatalogueProduct(figure,image,id){
+ function positionCatalogueProduct(figure,image,id,fallback){
   const studio=studioCards[id];
   if(studio){
    figure.dataset.catalogueStudio=id;
@@ -154,7 +154,7 @@
   }
   const matte=catalogueMatte[id];
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}
-  figure.append(image);
+  image.src=asset(fallback);figure.append(image);
  }
  function renderCatalogue(force=false){
   if(!nativeShell)return;
@@ -179,8 +179,8 @@
   const grid=document.createElement('div');grid.className='ac-grid';
   cards.forEach((x,n)=>{
    const a=document.createElement('a');a.className='ac-card';a.dataset.model=x.id;a.href=modelHref(p,x);
-   const img=new Image();img.src=asset(x.previewImg||x.img);img.alt='';img.width=340;img.height=230;img.loading=n<4?'eager':'lazy';img.decoding='async';
-   const figure=document.createElement('span');figure.className='ac-card-image';positionCatalogueProduct(figure,img,x.id);
+   const img=new Image();img.alt='';img.width=340;img.height=230;img.loading=n<8?'eager':'lazy';img.decoding='async';
+   const figure=document.createElement('span');figure.className='ac-card-image';positionCatalogueProduct(figure,img,x.id,x.previewImg||x.img);
    const info=document.createElement('span');info.className='ac-card-text';
    const model=document.createElement('small');model.textContent=modelTable[x.id]?.model||x.code;const name=document.createElement('strong');name.textContent=prettyModel(x);
    const tail=document.createElement('span');tail.className='ac-spec';tail.textContent=tx(copy('View specifications','查看规格','Ver especificaciones','Характеристики'))+' ↗';

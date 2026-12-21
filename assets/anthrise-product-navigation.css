@@ -228,7 +228,12 @@
 #ac-catalogue .ac-card-image[data-original-scene] img{width:74%;height:78%;align-self:end;margin-bottom:9%}
 /* Browse page only: let the architectural hero dissolve into the white catalogue. */
 .ac-ready #products{background:#fff}
-.ac-ready #products .productPanoramas{height:clamp(420px,64vh,640px);z-index:0}
+.ac-ready #products .productPanoramas{
+ height:clamp(420px,64vh,640px);z-index:0;
+ /* Fade the photo itself to the same white as the catalogue, even when
+    the heading wraps and the catalogue starts below the photo edge. */
+ mask-image:linear-gradient(180deg,#000 0%,#000 77%,#000e 83%,#0008 91%,#0002 97%,#0000 100%);
+}
 .ac-ready #products .productPanorama--solar{
  background:#24414d url("/assets/experience/catalogue-titanium-campus.webp") 64% 58% / cover no-repeat!important;
  filter:none;animation:none
@@ -247,17 +252,12 @@
  background:#fff;
  padding-top:20px;scroll-margin-top:calc(var(--header-h,80px) + 4px)
 }
-#ac-catalogue::before{
- content:"";position:absolute;inset:auto 0 100%;height:clamp(85px,13vh,142px);z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,#fff0 0%,#fff1 24%,#fff5 47%,#fffb 72%,#fffe 92%,#fff 100%)
-}
 #ac-heading,.ac-category-row,.ac-sub-row,.ac-result,.ac-scene-note,.ac-grid{position:relative}
 #ac-catalogue .ac-card{background:#f1f5f6;border-color:#c1d1d7}
 @media(max-width:780px){
  .ac-ready #products .productPanoramas{height:490px}
  .ac-ready #products .productPanorama--solar{background-position:61% center!important}
  .ac-ready #products .hero{min-height:337px;padding-bottom:95px}
- #ac-catalogue::before{height:clamp(76px,12vh,105px)}
 }
 
 /* Walkthrough: one landscape stage is held in view while page scroll moves the camera. */
