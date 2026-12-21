@@ -92,7 +92,7 @@
   const nav=$('.anthrise-nav-links')||$('body>header>nav:not(.anthrise-nav-retired)');
   if(!nav)return;
   let host=$('.ac-menu-host',nav);
-  const showcase=(nativeShell||canonicalDetail) && !manualPreview;
+  const showcase=(nativeShell||canonicalDetail||nav.matches('.anthrise-nav-links')) && !manualPreview;
   if(!host){
    const existing=$('a[data-primary-page="products"], a[href$="#products"]',nav);
    if(!existing)return;
@@ -209,7 +209,7 @@
  }
  function populateShowcase(panel){
   if(panel.firstElementChild)return;
-  if(canonicalDetail&&!detailMenuItems){
+  if(!nativeShell&&!detailMenuItems){
    const wait=document.createElement('p');
    wait.setAttribute('role','status');
    wait.className='ac-showcase-top';
@@ -229,7 +229,7 @@
    });
    return;
   }
-  const menuItems=canonicalDetail?detailMenuItems:allItems;
+  const menuItems=nativeShell?allItems:detailMenuItems;
   const entries=[
    ['', '', copy('All products','全部产品','Todos los productos','Все продукты')],
    ['storage','balcony',filters.storage.balcony],
