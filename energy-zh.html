@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<html lang="zh"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>ANTHRISE</title>
 <script>const q=new URLSearchParams(location.search),code=q.get('lang')||"zh";
 const home={"en":"/","zh":"/home-zh.html","es":"/home-es.html","ru":"/home-ru.html"};
-const url=new URL(Object.hasOwn(home,code)?home[code]:'/',location.origin);
+const url=new URL(Object.hasOwn(home,code)?home[code]:'/',"https://anthrise-tech.com");
 url.search=location.search;
 if(!Object.hasOwn(home,code))url.searchParams.set('lang',code);
 const target="products",hash=location.hash.slice(1);
@@ -12,4 +12,4 @@ if(target==='solutions'&&['home','commercial','offgrid','outdoor'].includes(scen
 url.hash=hash==='pack-process'&&target==='about'?'pack-process':target;
 location.replace(url.href);</script>
 <meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/home-zh.html#products">
-<link rel="canonical" href="https://anthrise-tech.com/home-zh.html"></head><body><a href="https://anthrise-tech.com/home-zh.html#products">ANTHRISE</a></body></html>
+<link rel="canonical" href="https://anthrise-tech.com/home-zh.html"></head><body></body></html>

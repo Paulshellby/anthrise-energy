@@ -5,7 +5,7 @@ window.ANTHRISE_LOCALE_CONFIG={"aliases":{"园区场景，可横向拖动探索�
   'use strict';
   const key = 'anthrise-image-guard';
   if (document.getElementById(key)) return;
-  const media = 'img, picture, svg, canvas, svg image, input[type="image"], [data-image-guard]';
+  const media = 'img, picture, svg, canvas, svg image, input[type="image"], [data-image-guard], .productPanorama, .solutionBacks > .photo, .slidePicture';
   const rasterHref = /\.(?:avif|webp|jpe?g|png|gif|svg|bmp|tiff?|ico)(?:[?#]|$)/i;
   const style = document.createElement('style');
   style.id = key;

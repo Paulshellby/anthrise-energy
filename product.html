@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>ANTHRISE</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>ANTHRISE</title>
 <script>const q=new URLSearchParams(location.search),language=q.get('lang')||'en';
 const homes={en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'};
 const home=Object.hasOwn(homes,language)?homes[language]:'/';
-const url=new URL(home,location.origin);
+const url=new URL(home,"https://anthrise-tech.com");
 const products={"ess10":"ess10","ae-lv05100-w":"ess10","5.12 kwh wall-mounted home battery":"ess10","ess16":"ess16","ae-lv16314-f":"ess16","16.08 kwh floor-mounted home battery":"ess16","preassembled16":"preassembled16","ae-e-ready-16":"preassembled16","16.08 kwh pre-assembled storage battery":"preassembled16","home32":"home32","ae-e-ready-32":"home32","anthrise 32kwh":"home32","32.15 kwh floor-standing home storage battery":"home32","series_ascend":"series_ascend","ae-e-ascend":"series_ascend","high-voltage modular battery stack":"series_ascend","series_union":"series_union","ae-nexus":"series_union","nexus all-in-one energy storage system":"series_union","series_root":"series_root","ar-r51100-w / ar-r51100-b":"series_root","5.12 kwh rack-mount battery":"series_root","volt-500":"volt-500","ae-e-volt-500":"volt-500","volt 500":"volt-500","volt-1000":"volt-1000","ae-e-volt-1000":"volt-1000","volt 1000":"volt-1000","volt-2500":"volt-2500","ae-e-volt-2500":"volt-2500","volt 2500":"volt-2500","volt-b2000":"volt-b2000","ae-e-volt-b2000":"volt-b2000","volt b2000":"volt-b2000","solvia-6":"solvia-6","ae-i-solvia-6":"solvia-6","solvia 6":"solvia-6","solvia-8":"solvia-8","ae-i-solvia-8":"solvia-8","solvia 8":"solvia-8","solvia-10":"solvia-10","ae-i-solvia-10":"solvia-10","solvia 10":"solvia-10","solvia-12":"solvia-12","ae-i-solvia-12":"solvia-12","solvia 12":"solvia-12","anthrise-50kw-112kwh":"anthrise-50kw-112kwh","ae-c-vault-50-112":"anthrise-50kw-112kwh","anthrise-125kw-261kwh":"anthrise-125kw-261kwh","ae-c-vault-261":"anthrise-125kw-261kwh","ar-bs5120":"ar-bs5120","ar-12100":"ar-12100","ar-12200":"ar-12200","ar-12314":"ar-12314","ar-24100":"ar-24100","25.6 v 100 ah lifepo₄ deep cycle battery":"ar-24100","ar-24200":"ar-24200"};
 const key=(q.get('id')||q.get('model')||'').trim().toLowerCase();
 if(Object.hasOwn(products,key)){
@@ -16,4 +16,4 @@ if(Object.hasOwn(products,key)){
 url.search=q;
 location.replace(url.href);</script>
 <meta http-equiv="refresh" content="0; url=https://anthrise-tech.com/">
-<link rel="canonical" href="https://anthrise-tech.com/"></head><body><a href="https://anthrise-tech.com/">ANTHRISE</a></body></html>
+<link rel="canonical" href="https://anthrise-tech.com/"></head><body></body></html>
