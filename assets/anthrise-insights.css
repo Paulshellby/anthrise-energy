@@ -233,7 +233,7 @@ body[data-ar-page=insights]{background:#edf3f4}
 
 /* Energy advisor: an asymmetrical jade gel bead, independent of the dialog's face. */
 #ar-advisor-launch.ai-launch {
-  --advisor-orb-size:52px;
+  --advisor-orb-size:72px;
   min-width:var(--advisor-orb-size);min-height:var(--advisor-orb-size);
   padding:0!important;
   gap:8px;
@@ -243,7 +243,7 @@ body[data-ar-page=insights]{background:#edf3f4}
   box-shadow:none;
 }
 #ar-advisor-launch.ai-launch:is(:hover,:focus-visible) {background:transparent!important}
-#ar-advisor-launch.ai-launch:focus-visible {outline:2px solid #9af4d6;outline-offset:5px}
+#ar-advisor-launch.ai-launch:focus-visible {outline:2px solid #abbcf2;outline-offset:5px}
 #ar-advisor-launch .ar-support-face {
   position:relative;
   order:2;
@@ -256,17 +256,18 @@ body[data-ar-page=insights]{background:#edf3f4}
   position:absolute;inset:3px 2px 2px 3px;
   border-radius:54% 46% 56% 44% / 48% 55% 45% 52%;
   background:
-    radial-gradient(ellipse at 68% 65%,#e3ab54ad,transparent 27%),
-    radial-gradient(ellipse at 28% 20%,#e1ffdb 0%,#80e4b6 16%,#51bb92 36%,transparent 67%),
-    radial-gradient(ellipse at 74% 31%,#37aa9d 0%,#087f77 46%,#15524d 83%);
-  box-shadow:inset 2px 2px 4px #ecffda7c,inset -3px -5px 8px #0a342d99,0 4px 13px #041c2094;
+    radial-gradient(ellipse at 73% 63%,#e9cf9fb3 0%,#c5a77e8a 6%,#a3866f2e 17%,transparent 30%),
+    radial-gradient(ellipse at 22% 22%,#ced6e1c9 0%,#a0b0c9a6 13%,#6b809e63 34%,transparent 56%),
+    radial-gradient(ellipse at 77% 28%,#797386df 0%,#535069 32%,transparent 65%),
+    radial-gradient(ellipse at 46% 63%,#4f6485 0%,#263a61 59%,#19263d 100%);
+  box-shadow:inset 1px 2px 5px #e7eafa53,inset -3px -6px 12px #141b30ab,0 5px 14px #131b3980;
   transform-origin:50% 56%;
 }
 #ar-advisor-launch .ar-support-face::after {
   content:"";
   position:absolute;left:22%;top:17%;width:30%;height:13%;
   border-radius:55% 45% 63% 37%;
-  background:#edffeac7;
+  background:linear-gradient(110deg,#e8ebf2cf,#e6d3ab58);
   filter:blur(1.3px);
   transform:rotate(-23deg);
 }
@@ -281,7 +282,7 @@ body[data-ar-page=insights]{background:#edf3f4}
 }
 #ar-advisor-launch:is(:hover,:focus-visible) .ar-support-label {background:#184147}
 @media (max-width:540px) {
-  #ar-advisor-launch.ai-launch {--advisor-orb-size:50px}
+  #ar-advisor-launch.ai-launch {--advisor-orb-size:62px}
   #ar-advisor-launch .ar-support-label {
     position:absolute!important;width:1px!important;height:1px!important;
     margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;
@@ -289,7 +290,7 @@ body[data-ar-page=insights]{background:#edf3f4}
   }
 }
 @media (prefers-reduced-motion:no-preference) {
-  #ar-advisor-launch .ar-support-face::before {animation:anthrise-jade-breathe 6.4s ease-in-out 2 both}
+  #ar-advisor-launch .ar-support-face::before {animation:anthrise-jade-breathe 7.4s ease-in-out infinite both}
   #ar-advisor-launch:is(:hover,:focus-visible) .ar-support-face::before {animation:anthrise-jade-hello .75s cubic-bezier(.27,.68,.35,1) both}
   @keyframes anthrise-jade-breathe {
     0%,100%{transform:scale(1);border-radius:54% 46% 56% 44% / 48% 55% 45% 52%}
@@ -313,4 +314,19 @@ body[data-ar-page=insights]{background:#edf3f4}
     transition:transform .68s cubic-bezier(.2,1.52,.42,1);
   }
   #ar-advisor-launch .ar-support-face[data-orb-near] {transition-duration:.22s;transition-timing-function:ease-out}
+}
+
+/* Keep the larger helper clear of controls on the tightest phone layouts. */
+@media (max-width:350px) {
+  #ar-advisor-launch.ai-launch {--advisor-orb-size:58px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #ar-advisor-launch .ar-support-face::after {
+    animation:anthrise-orb-refraction 9.8s ease-in-out infinite;
+  }
+  @keyframes anthrise-orb-refraction{
+    0%,100% {transform:translate(0,0) rotate(-23deg) scale(.95,1);opacity:.78}
+    51% {transform:translate(6px,3px) rotate(-13deg) scale(1.06,1.08);opacity:.55}
+    76% {transform:translate(2px,1px) rotate(-28deg) scale(.9,1.08);opacity:.68}
+  }
 }
