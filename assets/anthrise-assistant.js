@@ -310,7 +310,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-open-advisor]')
  let frame=0,point=null,active=null;
  function reset(){
   if(active){
-   for(const k of ['x','y','rot','sx','sy'])active.style.removeProperty('--orb-'+k);
+   for(const k of ['x','y','rot','sx','sy','skew','shape'])active.style.removeProperty('--orb-'+k);
    active.removeAttribute('data-orb-near');active=null;
   }
  }
@@ -318,15 +318,18 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-open-advisor]')
   frame=0;
   const launch=document.getElementById('ar-advisor-launch');
   const orb=launch?.querySelector('.ar-support-face');
-  if(!eligible.matches||!point||!orb||launch.getAttribute('aria-expanded')==='true'){reset();return}
+  if(!eligible.matches||!point||!orb||document.getElementById('ar-advisor')?.matches(':not([hidden])')){reset();return}
   if(active&&active!==orb)reset();
-  const r=launch.getBoundingClientRect(),length=orb.offsetWidth;
-  const dx=point.x-(r.right-length/2),dy=point.y-(r.top+r.height/2);
+  const r=launch.getBoundingClientRect();
+  const dx=point.x-(r.left+r.width/2),dy=point.y-(r.top+r.height/2);
   const distance=Math.hypot(dx,dy),radius=105;
   if(distance>=radius){reset();return}
   active=orb;
-  const weight=(1-distance/radius)**1.4,ux=dx/Math.max(distance,1),uy=dy/Math.max(distance,1);
-  const values={x:5*ux*weight+'px',y:4*uy*weight+'px',rot:(13*ux-6*uy)*weight+'deg',sx:1+(.085+.05*Math.abs(ux))*weight,sy:1+.09*(Math.abs(uy)-.72)*weight};
+  const weight=(1-distance/radius)**.91,ux=dx/Math.max(distance,1),uy=dy/Math.max(distance,1);
+  const angle=Math.atan2(dy,dx),strength=Math.min(1,weight*1.42);
+  const horizontal=[0,.5,1,1.5],vertical=[.5,1,1.5,2];
+  const profile=angles=>angles.map((f,i)=>Math.round(50+strength*(27*Math.sin(angle+f*Math.PI)+15*Math.cos(angle*2+f*Math.PI+.8)+(i%2?6:-6)))+'%').join(' ');
+  const values={x:9*ux*strength+'px',y:8*uy*strength+'px',rot:(10*ux-5*uy)*strength+'deg',skew:(14*ux+6*uy)*strength+'deg',sx:1+(.19+.14*Math.abs(ux))*strength,sy:1+(.19*Math.abs(uy)-.18)*strength,shape:profile(horizontal)+' / '+profile(vertical)};
   for(const [k,v] of Object.entries(values))orb.style.setProperty('--orb-'+k,v);
   orb.setAttribute('data-orb-near','');
  }

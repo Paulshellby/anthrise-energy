@@ -310,7 +310,7 @@ body[data-ar-page=insights]{background:#edf3f4}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   #ar-advisor-launch .ar-support-face {
-    transform:translate(var(--orb-x,0),var(--orb-y,0)) rotate(var(--orb-rot,0deg)) scale(var(--orb-sx,1),var(--orb-sy,1));
+    transform:translate(var(--orb-x,0),var(--orb-y,0)) rotate(var(--orb-rot,0deg)) skewX(var(--orb-skew,0deg)) scale(var(--orb-sx,1),var(--orb-sy,1));
     transition:transform .68s cubic-bezier(.2,1.52,.42,1);
   }
   #ar-advisor-launch .ar-support-face[data-orb-near] {transition-duration:.22s;transition-timing-function:ease-out}
@@ -436,4 +436,18 @@ body[data-ar-page=insights]{background:#edf3f4}
 }
 @media(forced-colors:active){
  #ar-advisor-launch .ar-orb-gaze{display:none!important}
+}
+
+
+/* The surface deforms independently from the launcher's fixed hit area. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ #ar-advisor-launch .ar-support-face::before,
+ #ar-advisor-launch:is(:hover,:focus-visible) .ar-support-face::before{
+  animation:none;
+  border-radius:var(--orb-shape,50%);
+  transition:border-radius .58s cubic-bezier(.21,1.31,.39,1);
+ }
+ #ar-advisor-launch .ar-support-face[data-orb-near]::before{
+  transition-duration:.22s;transition-timing-function:cubic-bezier(.17,.78,.36,1);
+ }
 }
