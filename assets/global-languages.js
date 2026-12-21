@@ -197,7 +197,65 @@
    }
   }
  }
- function mountPicker(){const header=document.querySelector('#site-header,.planning-header,body>header.header,body>header');if(!header)return;let picker=header.querySelector('.site-language-picker');if(!picker){picker=document.createElement('details');picker.className='site-language-picker';(header.querySelector('.nav-tools,.header-actions,.planning-nav')||header.querySelector('.header-inner')||header).append(picker)}picker.dataset.globalLocale='';
+ // Flags below are representative visual accents, not restrictions on where a language is spoken.
+ const B=(colors,vertical=false)=>colors.map((c,i)=>'<rect '+(vertical?'x="'+(32*i/colors.length)+'" width="'+(32/colors.length+.12)+'" height="32"':'y="'+(32*i/colors.length)+'" width="32" height="'+(32/colors.length+.12)+'"')+' fill="'+c+'"/>').join('');
+ const R=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+ const C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const P=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+ const S=(x,y,r,c)=>'<path transform="translate('+x+' '+y+') scale('+r+')" d="M0 -1 .24 -.32 .95 -.32 .38 .12 .59 .81 0 .39 -.59 .81 -.38 .12 -.95 -.32 -.24 -.32Z" fill="'+c+'"/>';
+ const red='#d53b4c',navy='#2c477a',gold='#f6c95d',white='#f4f6f9',green='#21865d';
+ const trident=P('M0 3 6 3 32 29 32 32 27 32 0 6 Z M32 3 26 3 0 29 0 32 5 32 32 6Z',white)+R(13,0,6,32,white)+R(0,13,32,6,white)+R(14.4,0,3.2,32,red)+R(0,14.4,32,3.2,red);
+ const uk=R(0,0,32,32,navy)+trident;
+ const br=R(0,0,32,32,green)+P('M3 16 16 5 29 16 16 27Z',gold)+C(16,16,6,navy)+P('M10 14 Q15 12 22 17 L22 19 Q15 15 10 16Z',white);
+ const moon=(bg,fg,x=13,y=15)=>C(x,y,7,fg)+C(x+3,y-2,5.8,bg)+S(x+6,y+1,3.7,fg);
+ const us=B([red,white,red,white,red,white,red,white,red])+R(0,0,17,16,navy)+[5,10,15].map(x=>[5,9,13].map(y=>S(x,y,1.1,white)).join('')).join('');
+ const au=R(0,0,32,32,navy)+'<g transform="scale(.53)">'+uk+'</g>'+S(11,21,3.8,white)+S(23,9,2.2,white)+S(26,15,2.9,white)+S(23,22,2.3,white);
+ const ca=R(0,0,32,32,red)+R(8,0,16,32,white)+P('M16 7 18 13 22 12 21 16 24 17 18 21 17 25 15 25 14 21 8 17 11 16 10 12 14 13Z',red);
+ const flag={
+  en:uk,fr:B([navy,white,red],true),de:B(['#252938',red,gold]),it:B([green,white,red],true),nl:B([red,white,navy]),pl:B([white,red]),ru:B([white,navy,red]),
+  tr:R(0,0,32,32,red)+moon(red,white),zh:R(0,0,32,32,red)+S(9,9,4,gold)+[[15,6],[18,9],[18,13],[15,16]].map(([x,y])=>S(x,y,1.5,gold)).join(''),
+  'zh-Hant':R(0,0,32,32,red)+R(0,0,18,17,navy)+C(10,10,4,white)+S(10,10,6,white),
+  ja:R(0,0,32,32,white)+C(16,16,7.4,red),ko:R(0,0,32,32,white)+C(16,16,7,red)+P('M9 16 Q13 21 16 16 Q19 12 23 16 A7 7 0 1 1 9 16','#3267a2')+P('M5 8 9 4 12 6 8 10 Z M24 7 28 10 26 13 22 9 Z M5 23 8 20 12 24 9 27Z M24 24 28 20 30 22 26 26Z','#262b35'),
+  hi:B(['#f4a14a',white,green])+C(16,16,4.3,navy)+C(16,16,2.8,white)+C(16,16,1.1,navy),bn:R(0,0,32,32,green)+C(14,16,7.5,red),
+  ur:R(0,0,32,32,'#205e48')+R(0,0,7,32,white)+moon('#205e48',white,18,17),
+  id:B([red,white]),ms:B([red,white,red,white,red,white,red,white])+R(0,0,17,16,navy)+'<g transform="scale(.65)">'+moon(navy,gold,11,12)+'</g>',
+  vi:R(0,0,32,32,red)+S(16,16,9,gold),th:B([red,white,navy,navy,white,red]),
+  fil:B([navy,red])+P('M0 0 17 16 0 32Z',white)+C(6.5,16,2.7,gold)+S(6.5,16,4.6,gold),
+  ar:R(0,0,32,32,'#2d875d')+P('M5 12 Q12 9 26 12 L25 14 H6Z M6 19 Q16 20 26 18 L25 20 Q14 22 6 21Z',white),
+  fa:B([green,white,red])+C(16,16,3.5,red)+C(16,15.2,2.4,white)+R(15.3,12,1.4,7,red),
+  he:R(0,0,32,32,white)+R(0,6,32,3,navy)+R(0,23,32,3,navy)+P('M16 10 22 21 10 21Z M16 22 10 12 22 12Z',navy)+P('M16 13 19 16 16 19 13 16Z',white),
+  sw:B([green,'#1e2734','#388bb3'])+P('M0 23 26 0 32 0 32 7 7 32 0 32Z',gold)+P('M0 27 29 0 32 0 32 4 4 32 0 32Z','#1e2734'),
+  ha:B([green,white,green],true),zu:B([red,'#2e4e9a'])+P('M0 3 14 13 32 13 32 19 14 19 0 29Z',white)+P('M0 7 13 15 32 15 32 17 13 17 0 25Z',green)+P('M0 8 12 16 0 24Z',gold)+P('M0 11 7 16 0 21Z','#252938'),
+  es:B([red,gold,gold,red])+R(8,13,4,6,red),'pt-BR':br,mi:R(0,0,32,32,navy)+'<g transform="scale(.53)">'+uk+'</g>'+S(23,9,2.8,white)+S(23,9,1.8,red)+S(27,16,2.5,white)+S(27,16,1.6,red)+S(21,22,3.1,white)+S(21,22,2,red)
+ };
+ const regionalFlag={
+  '002':{en:B([green,white,red,'#252938'])+P('M0 11 13 16 0 21Z',gold),fr:B([green,gold,red])+S(16,16,4,green),'pt-BR':B([red,'#262732'])+C(16,16,4,gold),ar:B([red,white,'#252938'])+C(16,16,3.6,gold),af:null},
+  '019':{en:us,fr:ca},'009':{en:au,fr:B(['#286eae',red,green])+C(16,16,5,gold)}
+ };
+ regionalFlag['002'].af=flag.zu;
+ let ballId=0;
+ function countryBall(code,region){
+  const id='ar-countryball-'+(++ballId),colors=regionalFlag[region]?.[code]||flag[code]||B([navy,white,green]);
+  return '<svg class="countryball-art" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><defs><clipPath id="'+id+'"><circle cx="16" cy="16" r="14.3"/></clipPath></defs><ellipse cx="17" cy="32" rx="9" ry="1.5" fill="#173c35" opacity=".16"/><g transform="translate(1 1)"><g clip-path="url(#'+id+')">'+colors+'<path d="M0 20 Q16 33 32 20 V34 H0Z" fill="#101b34" opacity=".14"/><path d="M6 9 Q12 3 18 5" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="16" cy="16" r="14.3" fill="none" stroke="#24353f" stroke-width="1.05"/><rect x="8.7" y="12.3" width="5" height="7.2" rx="2.5" fill="white" stroke="#23343d" stroke-width=".85"/><rect x="18.2" y="12" width="5" height="7.2" rx="2.5" fill="white" stroke="#23343d" stroke-width=".85"/></g></svg>';
+ }
+ function mountCountryballStyle(){
+  if(document.getElementById('ar-countryball-style'))return;
+  const style=document.createElement('style');style.id='ar-countryball-style';
+  style.textContent=`
+.site-language-picker .global-language-grid a.countryball{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-direction:column;min-width:44px;min-height:47px;padding:4px;border:1px solid transparent;border-radius:10px;gap:3px;box-sizing:border-box;line-height:1.2}
+.site-language-picker .global-language-grid a.countryball[aria-current=page]{border-color:#369c89;background:#e1f1eb}
+.site-language-picker .global-language-grid a.countryball:focus-visible{outline:2px solid #156c5e;outline-offset:1px;z-index:4}
+.site-language-picker .global-language-grid .countryball-art{width:34px;height:34px;flex:none;overflow:visible}
+.site-language-picker .global-language-grid .countryball-name{position:absolute;z-index:5;inset:auto auto calc(100% - 1px) 50%;max-width:134px;width:max-content;transform:translateX(-50%);white-space:normal;padding:5px 7px;border-radius:6px;color:#f2fffa;background:#173c3a;font-size:11px;text-align:center;opacity:0;pointer-events:none}
+.site-language-picker .global-language-grid a.countryball:is(:hover,:focus-visible){z-index:3}
+.site-language-picker .global-language-grid a.countryball:is(:hover,:focus-visible) .countryball-name{opacity:1}
+.site-language-picker .global-language-grid a.countryball[hidden]{display:none!important}
+@media(hover:none),(pointer:coarse){.site-language-picker .global-language-grid a.countryball{min-width:58px;max-width:82px;min-height:62px;justify-content:flex-start}.site-language-picker .global-language-grid .countryball-name{position:static;transform:none;color:#234d45;background:none;opacity:1;width:auto;padding:0;font-size:10px;word-break:normal;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.site-language-picker .global-language-grid .countryball-art{transition:transform .18s ease}.site-language-picker .global-language-grid a.countryball:hover .countryball-art{transform:translateY(-2px) rotate(-6deg)}}
+`;
+  document.head.append(style);
+ }
+ function mountPicker(){const header=document.querySelector('#site-header,.planning-header,body>header.header,body>header');if(!header)return;mountCountryballStyle();let picker=header.querySelector('.site-language-picker');if(!picker){picker=document.createElement('details');picker.className='site-language-picker';(header.querySelector('.nav-tools,.header-actions,.planning-nav')||header.querySelector('.header-inner')||header).append(picker)}picker.dataset.globalLocale='';
   const open=picker.open,code={zh:'中','zh-Hant':'繁','pt-BR':'PT'}[language]||language.toUpperCase();picker.innerHTML='<summary>'+config.globe+'<span class="site-language-code">'+code+'</span><span aria-hidden="true">⌄</span></summary><div class="global-language-panel"><strong></strong><input type="search" class="global-language-search"><div class="global-language-grid"></div></div>';picker.open=open;
   picker.querySelector('summary').setAttribute('aria-label',text('Choose language')+' · '+names[language]);picker.querySelector('.global-language-panel>strong').textContent=text('Region & language')+' · '+names[language];const search=picker.querySelector('input');search.placeholder=text('Search languages');search.setAttribute('aria-label',text('Search languages'));
   if(preview){
@@ -210,9 +268,10 @@
   for(const [region,codes] of config.groups){
    const choices=codes.filter(code=>Object.hasOwn(names,code));if(!choices.length)continue;
    const section=document.createElement('section'),heading=document.createElement('h3');
-   heading.textContent=displayNames?.of(region)||regionDefaults[region]||region;
+   const localized=displayNames?.of(region);
+   heading.textContent=localized&&!/^\d+$/.test(localized)?localized:(regionDefaults[region]||region);
    section.append(heading);
-   for(const code of choices){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dir='auto';a.dataset.language=code;a.textContent=names[code];if(code===language)a.setAttribute('aria-current','page');section.append(a)}
+   for(const code of choices){const a=document.createElement('a');a.href=targetFor(code);a.lang=code;a.dir='auto';a.dataset.language=code;a.className='countryball';a.setAttribute('aria-label',names[code]);a.innerHTML=countryBall(code,region);const label=document.createElement('span');label.className='countryball-name';label.textContent=names[code];a.append(label);if(code===language)a.setAttribute('aria-current','page');section.append(a)}
    picker.querySelector('.global-language-grid').append(section);
   }
   search.oninput=()=>{const query=search.value.trim().toLocaleLowerCase();picker.querySelectorAll('.global-language-grid a').forEach(a=>a.hidden=!a.textContent.toLocaleLowerCase().includes(query)&&!a.dataset.language.toLowerCase().includes(query));picker.querySelectorAll('.global-language-grid section').forEach(s=>s.hidden=![...s.querySelectorAll('a')].some(a=>!a.hidden))};
