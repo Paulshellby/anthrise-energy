@@ -26,21 +26,18 @@
  const lookup=new Map(markets.map(item=>[item.id,item]));
  globe.querySelector('.globe-location')?.remove();
  section.querySelectorAll('[data-globe-motion]').forEach(node=>node.remove());
- canvas.tabIndex=0; canvas.setAttribute('aria-describedby','globe-instructions');
+ canvas.tabIndex=0;
  let selected="CN",currentLon=114.0579,currentLat=22.5431,turn=null,drag=null,hover=false,dragEndedAt=-Infinity;
  const now=()=>performance.now();
  let resumeAfter=now()+7800, spinUntil=Infinity;
  function resume(delay=500){resumeAfter=now()+delay;spinUntil=Infinity;}
- const legend=document.createElement('p');
- legend.id='globe-instructions';legend.className='globe-map-key';
  const readout=document.createElement('div');
  readout.className='globe-country-readout';readout.hidden=true;
  const countryLabel=document.createElement('span');countryLabel.className='globe-country-name';
  countryLabel.setAttribute('role','status');countryLabel.setAttribute('aria-live','polite');
  const buildLink=document.createElement('a');buildLink.className='globe-build-link';
  const contactLink=document.createElement('a');contactLink.className='globe-contact-link';contactLink.href='#contact';
- const buildNote=document.createElement('span');buildNote.className='globe-build-note';buildNote.hidden=true;
- readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink,buildNote);
+ readout.dataset.noTranslate='';readout.append(countryLabel,buildLink,contactLink);
  const mobileLayout=matchMedia('(max-width:780px)');
  const mobileControls=document.createElement('div');
  mobileControls.className='about-orbital-controls';
@@ -49,9 +46,9 @@
   const preserveFocus=readout.contains(focused);
   if(mobileLayout.matches){
    if(!mobileControls.isConnected)globe.after(mobileControls);
-   mobileControls.append(readout,legend);
+   mobileControls.append(readout);
   }else{
-   globe.append(legend,readout);
+   globe.append(readout);
    mobileControls.remove();
   }
   if(preserveFocus&&document.activeElement!==focused)focused.focus({preventScroll:true});
@@ -86,7 +83,6 @@
  });
  function localizePins(){
   const {locale='en',markets:names=[]}=window.ANTHRISE_GLOBE_COPY||{};
-  legend.textContent=({en:'Drag or use arrow keys. Select a marker to explore geography.',zh:'拖动或用方向键旋转；选择球上标记探索地理位置。',es:'Arrastra o usa las flechas. Selecciona un punto para explorar.',ru:'Перетащите глобус или нажмите стрелки. Выберите точку на карте.'})[locale]||'Drag or use arrow keys. Select a geographic marker.';
   canvas.setAttribute('aria-label',globe.getAttribute('aria-label')||'Geographic globe');
   let countries;try{countries=new Intl.DisplayNames([locale],{type:'region'});}catch{}
   markets.forEach(({id,code,index},i)=>{
@@ -97,7 +93,6 @@
   const l=locale.split('-')[0];
   const words={en:['See how we build','Contact sales'],zh:['查看我们的制造工序','联系我们'],es:['Descubre cómo fabricamos','Contactar con ventas'],ru:['Как мы производим','Связаться с отделом продаж']}[l]||['See how we build','Contact sales'];
   buildLink.textContent=words[0];contactLink.textContent=words[1];
-  buildNote.textContent=({en:'See what goes into each battery system.',zh:'看看每一套电池系统是怎么制造的。',es:'Descubre qué hay detrás de cada sistema de baterías.',ru:'Узнайте, как создаётся каждая аккумуляторная система.'})[l]||'See what goes into each battery system.';
   buildLink.href=document.documentElement.hasAttribute('data-anthrise-html-preview')?'#manufacturing':'/manufacturing'+(['zh','es','ru'].includes(l)?'-'+l:'')+'.html';
   refreshReadout();
  }
@@ -105,7 +100,7 @@
   const i=markets.findIndex(m=>m.id===selected);
   const china=selected==='CN';
   countryLabel.textContent=i<0?'':(pins[i].dataset.label||selected);
-  countryLabel.hidden=i<0;buildLink.hidden=!!selected&&!china;buildNote.hidden=buildLink.hidden;readout.hidden=false;
+  countryLabel.hidden=i<0;buildLink.hidden=!!selected&&!china;readout.hidden=false;
  }
  function select(id){
   const item=lookup.get(id);if(!item)return;
