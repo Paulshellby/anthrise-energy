@@ -214,8 +214,8 @@
    const [f,subtype,label]=entries[index];
    groups.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
    heading.textContent=tx(label);
-   more.href=href(f,subtype);
-   more.dataset.acFamily=f;more.dataset.acSub=subtype;
+   more.href=href();
+   more.dataset.acFamily='';more.dataset.acSub='';
    const models=f?allItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
    const cards=models.map(x=>{
     if(cache.has(x.id))return cache.get(x.id);
@@ -245,19 +245,22 @@
   if(key===lastPage&&!force)return;lastPage=key;
   const root=$('#ac-catalogue')||document.createElement('section');
   if(!root.id){root.id='ac-catalogue';root.dataset.noTranslate='';root.setAttribute('aria-labelledby','ac-heading');$('.shelf',$('#products')).after(root);}
-  const heading=document.createElement('h2');heading.id='ac-heading';heading.tabIndex=-1;heading.textContent=tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции'));
-  const filterbar=document.createElement('div');filterbar.className='ac-category-row';filterbar.setAttribute('role','group');filterbar.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
-  const showAll=button('',tx(copy('All products','全部产品','Todos los productos','Все продукты')),!p.f,x=>useCategory(x));showAll.classList.add('ac-category');filterbar.append(showAll);
-  ids.forEach((f,i)=>{const b=button(f,tx(title[i]),p.f===f,x=>useCategory(x));b.classList.add('ac-category');b.insertAdjacentHTML('afterbegin',icon(i));filterbar.append(b);});
-  root.replaceChildren(heading,...(usecaseNav?[usecaseNav]:[]),filterbar);
-  if(filters[p.f]){
-   const controls=document.createElement('div');controls.className='ac-sub-row';controls.setAttribute('role','group');controls.setAttribute('aria-label',tx(copy('Product type','产品细分','Tipo de producto','Тип изделия')));
-   const add=(k,label)=>{const b=button(k,label,p.s===k,x=>useCategory(p.f,x));b.classList.add('ac-sub');controls.append(b);};
-   add('',tx(copy('All types','全部类型','Todos los tipos','Все типы')));Object.entries(filters[p.f]).forEach(([k,v])=>add(k,tx(v)));
-   root.append(controls);
-  }
-  const cards=allItems.filter(x=>(!p.f||family(x.id)===p.f)&&(!p.s||sub(x.id)===p.s));const summary=document.createElement('p');summary.className='ac-result';summary.setAttribute('role','status');summary.textContent=cards.length+' '+tx(copy('models','款产品','modelos','моделей'));root.append(summary);
-  const context=document.createElement('p');context.className='ac-scene-note';context.textContent=tx(copy('Original product photos. Scenes shown are illustrative.','使用产品原图，部分搭配示意场景。','Fotos originales de los productos. Las escenas son ilustrativas.','Оригинальные фото продукции. Сцены приведены для иллюстрации.'));root.append(context);
+  const cards=allItems;
+  const aside=document.createElement('aside');aside.className='ac-catalog-search';
+  const label=document.createElement('label');label.htmlFor='ac-full-search';
+  label.textContent=tx(copy('Find a product','搜索产品','Buscar un producto','Найти продукт'));
+  const search=document.createElement('input');search.id='ac-full-search';search.type='search';search.className='ac-model-search';
+  search.placeholder=tx(copy('Keyword, model or use','输入关键词、型号或用途','Palabra, modelo o uso','Слово, модель или назначение'));
+  search.autocomplete='off';search.setAttribute('aria-controls','ac-search-results');
+  const hint=document.createElement('p');hint.className='ac-search-hint';
+  hint.textContent=tx(copy('Try: HARBOR, 12 V, or home backup.','例如：HARBOR、12V、家庭备电。','Ej.: HARBOR, 12 V o respaldo doméstico.','Например: HARBOR, 12 В или резерв для дома.'));
+  aside.append(label,search,hint);
+  const main=document.createElement('div');main.className='ac-catalog-results';
+  const heading=document.createElement('h2');heading.id='ac-heading';heading.tabIndex=-1;
+  heading.textContent=tx(copy('All products','全部产品','Todos los productos','Вся продукция'));
+  const summary=document.createElement('p');summary.className='ac-search-count';summary.setAttribute('role','status');
+  const bar=document.createElement('div');bar.className='ac-search-top';bar.append(heading,summary);
+  root.replaceChildren(aside,main);main.append(bar);
   const grid=document.createElement('div');grid.className='ac-grid';
   cards.forEach((x,n)=>{
    const a=document.createElement('a');a.className='ac-card';a.dataset.model=x.id;a.href=modelHref(p,x);
@@ -269,17 +272,50 @@
    info.append(model,name);if(fact(x)){const f=document.createElement('small');f.className='ac-facts';f.textContent=fact(x);info.append(f);}info.append(tail);a.append(figure,info);grid.append(a);
 
   });
-  const search=document.createElement('input');search.type='search';search.className='ac-model-search';
-  search.placeholder=tx(copy('Find by model or product','按型号或产品搜索','Buscar por modelo o producto','Поиск по модели или продукту'));
-  search.setAttribute('aria-label',search.placeholder);
-  root.insertBefore(search,summary);
-  const norm=s=>s.toLowerCase().replace(/[\s‐‑–—-]/g,'');
+  grid.id='ac-search-results';main.append(grid);
+  const empty=document.createElement('p');empty.className='ac-search-empty';
+  empty.textContent=tx(copy('No products match. Try a shorter keyword or a model number.','没找到匹配产品。试试更短的关键词，或者直接搜型号。','No hay coincidencias. Prueba una palabra más corta o el modelo.','Совпадений нет. Попробуйте более короткий запрос или модель.'));
+  empty.hidden=true;main.append(empty);
+  const compact=(s)=>String(s??'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,'');
+  const uses={
+   residential:'家庭 家用 住宅 家庭备电 家用备电 停电备用 停电备电 光伏自用 家储 home backup home battery residential solar self consumption respaldo doméstico respaldo residencial batería hogar резерв для дома домашний резерв',
+   commercial:'工商业 工商储 工商业储能 削峰填谷 削峰 需量管理 工厂园区 商业备电 commercial industrial c&i peak shaving demand management empresa industrial gestión de picos коммерческое промышленное сглаживание пиков',
+   balcony:'阳台 阳台储能 微逆 光伏阳台 公寓 balcony solar plug in apartment solar balcón apartamento solar балкон квартира',
+   portable:'户外露营 露营 户外用电 便携电源 便携储能 停电应急 portable camping power station outdoor emergency energía portátil camping estación de energía кемпинг переносная портативный портативная электростанция',
+   batteries:'房车 房车电池 船用 船舶 深循环 12V 24V 低压 rv camper caravan motorhome marine boat deep cycle autocaravana barco ciclo profundo автодом лодка глубокого цикла',
+   inverters:'逆变器 混合逆变器 光储混合 光伏并离网 逆变 inverter hybrid solar híbrido inversor fotovoltaico гибридный инвертор солнечный'
+  };
+  const extra={
+   series_root:'机架 机柜 rack mount server gabinete rack стойка',
+   series_ascend:'高压 堆叠 stack modular high voltage alta tensión apilable высоковольтный модульный',
+   series_union:'一体机 逆储一体 5+5 all in one aio todo en uno всё в одном',
+   preassembled16:'预装 DIY 16度 16度电 kit preassembled premontado комплект',
+   home32:'预装 DIY 32度 32度电 double capacidad premontado комплект',
+   ess10:'5度 5度电 壁挂 wall mount mural настенный',
+   ess16:'16度 16度电 落地 floor standing de pie напольный',
+   'harbor-16-pro':'16度 16度电 落地 低温预热 加热 IP65 floor standing preheat heating calefacción подогрев'
+  };
+  const searchKeys=cards.map(x=>{
+   const f=family(x.id),s=f==='storage'?sub(x.id):f;
+   return [x.id,x.code,x.name,...Object.values(x.names||{}),fact(x),modelTable[x.id]?.model,...(modelTable[x.id]?.aliases||[]),uses[s],extra[x.id]].map(compact).filter(Boolean);
+  });
+  const modelKeys=cards.map(x=>[x.id,x.code,modelTable[x.id]?.model,...(modelTable[x.id]?.aliases||[])]
+   .map(compact).flatMap(k=>[k,k.replace(/^ae/,'')]).filter(Boolean));
   function applySearch(){
-   let visible=0;const query=norm(search.value);
-   [...grid.children].forEach((node,i)=>{const x=cards[i], keys=[prettyModel(x),x.code,fact(x),...(modelTable[x.id]?.aliases||[])];node.hidden=!!query&&!keys.some(k=>norm(String(k||'')).includes(query));if(!node.hidden)visible++;});
-   summary.textContent=visible+' '+tx(copy('models','款产品','modelos','моделей'));
+   const raw=search.value.trim(), query=compact(raw);
+   const terms=raw.split(/[\s,，]+/u).map(compact).filter(Boolean);
+   const active=!!query;
+   const exact=active&&modelKeys.some(keys=>keys.includes(query));
+   let visible=0;
+   [...grid.children].forEach((node,i)=>{const keys=searchKeys[i];
+    const match=!active||(exact?modelKeys[i].includes(query):keys.some(k=>k.includes(query))||(terms.length>1&&terms.every(term=>keys.some(k=>k.includes(term)))));
+    node.hidden=!match;if(match)visible++;
+   });
+   heading.textContent=active?tx(copy('Search results','搜索结果','Resultados','Результаты поиска')):tx(copy('All products','全部产品','Todos los productos','Вся продукция'));
+   summary.textContent=visible+' '+tx(copy('products','款产品','productos','позиций'));
+   empty.hidden=visible!==0;
   }
-  search.addEventListener('input',applySearch);root.append(grid);if(force)animate(grid);
+  search.addEventListener('input',applySearch);applySearch();if(force)animate(grid);
  }
  const homeLine=copy('Battery storage from home to industry.','从家庭到工商业的储能系统。','Almacenamiento en baterías, del hogar a la industria.','Аккумуляторные системы для дома и бизнеса.');
  const productLine=copy('Battery storage, hybrid inverters and portable power.','储能电池、混合逆变器与便携电源。','Baterías, inversores híbridos y energía portátil.','Аккумуляторы, гибридные инверторы и портативное питание.');

@@ -406,3 +406,33 @@
 .ac-mega.ac-showcase .ac-showcase-top h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ac-catalogue > :is(#ac-heading,.ac-usecases,.ac-category-row,.ac-sub-row,.ac-model-search,.ac-result,.ac-scene-note){display:none!important}
 #ac-catalogue{padding-top:clamp(20px,3vw,38px)}
+
+/* Product overview: one focused search column and the complete catalogue. */
+#ac-catalogue{
+ display:grid;grid-template-columns:clamp(210px,17vw,290px) minmax(0,1fr);
+ gap:clamp(23px,2.6vw,46px);align-items:start;padding-inline:max(3.4vw,20px);
+}
+#ac-catalogue .ac-catalog-search{
+ position:sticky;top:calc(var(--header-h,80px) + 17px);min-width:0;
+ padding:16px 16px 13px;border:1px solid #d9e5e6;border-radius:12px;background:#f6f9f9;
+}
+#ac-catalogue .ac-catalog-search label{display:block;color:#142932;font:720 1.05rem/1.3 system-ui;margin:0 0 11px}
+#ac-catalogue .ac-catalog-search .ac-model-search{
+ display:block;width:100%;max-width:none;margin:0;min-height:44px;padding:8px 11px;
+ border:1px solid #9fb5b8;border-radius:7px;background:#fff;color:#142932;font:550 .92rem/1.4 system-ui;
+}
+#ac-catalogue .ac-catalog-search .ac-model-search:focus-visible{outline:2px solid #176c63;outline-offset:2px}
+#ac-catalogue .ac-search-hint{color:#506771;font:500 .77rem/1.45 system-ui;margin:9px 0 0}
+#ac-catalogue .ac-catalog-results{min-width:0}
+#ac-catalogue .ac-search-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+#ac-catalogue .ac-search-top #ac-heading{margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem)}
+#ac-catalogue :is(.ac-search-count,.ac-search-empty){color:#4b6570}
+#ac-catalogue .ac-search-count{margin:0;text-align:end;white-space:nowrap;font-size:.83rem}
+#ac-catalogue .ac-search-empty{border-top:1px solid #d9e5e6;margin:0;padding:24px 0}
+@media(max-width:1170px){#ac-catalogue .ac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#ac-catalogue .ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ #ac-catalogue{grid-template-columns:minmax(0,1fr);gap:18px}
+ #ac-catalogue .ac-catalog-search{position:static;padding:12px}
+ #ac-catalogue .ac-catalog-search .ac-model-search{font-size:16px}
+}
