@@ -109,10 +109,12 @@
     panel.style.setProperty('--ac-menu-top',Math.max(0,Math.round(edge))+'px');
    }
    function open(){
+    document.dispatchEvent(new CustomEvent('anthrise:products-menu-open'));
     if(showcase){align();populateShowcase(panel);}
     panel.hidden=false;toggle.setAttribute('aria-expanded','true');
    }
    function close(restore=false){clearTimeout(exitTimer);pinned=false;if(panel.hidden)return;panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus();}
+   document.addEventListener('anthrise:solutions-menu-open',()=>close());
    toggle.addEventListener('click',()=>{
     if(!showcase){if(panel.hidden)open();else close();return;}
     if(!panel.hidden&&pinned){close();return;}
