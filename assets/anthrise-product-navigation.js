@@ -5,6 +5,7 @@
  const modelTable=window.ANTHRISE_MODEL_NAMES||{};
  const catalogueSource=$('#data');
  const nativeShell=!!(catalogueSource&&$('#products .hero')&&$('#solution-scenes'));
+ const canonicalDetail=!!$('[data-canonical-product]');
  const ids=['storage','inverters','batteries','portable'];
  const letters=['en','zh','es','ru'];
  const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
@@ -91,7 +92,7 @@
   const nav=$('.anthrise-nav-links')||$('body>header>nav:not(.anthrise-nav-retired)');
   if(!nav)return;
   let host=$('.ac-menu-host',nav);
-  const showcase=nativeShell && !manualPreview;
+  const showcase=(nativeShell||canonicalDetail) && !manualPreview;
   if(!host){
    const existing=$('a[data-primary-page="products"], a[href$="#products"]',nav);
    if(!existing)return;
@@ -186,8 +187,49 @@
   if(matte){figure.style.setProperty('--photo-left',matte[0]);figure.style.setProperty('--photo-right',matte[1]);}
   image.src=asset(fallback);figure.append(image);
  }
+ let detailMenuItems, detailMenuRequest;
+ function detailShowcaseItems(){
+  if(!detailMenuRequest){
+   // Read the exact same current product list as Home without importing or executing its page.
+   detailMenuRequest=fetch('/',{credentials:'same-origin'}).then(r=>{
+    if(!r.ok)throw Error('Catalogue not available');
+    return r.text();
+   }).then(html=>{
+    const payload=html.match(/<script\b[^>]*\bid=["']data["'][^>]*>([\s\S]*?)<\/script>/i);
+    const items=JSON.parse(payload?.[1]||'{}').items;
+    if(!Array.isArray(items)||!items.length)throw Error('Invalid catalogue');
+    return items;
+   }).catch(()=>{
+    // The canonical detail page already carries the last local product dossier.
+    const local=Object.values(window.ANTHRISE_DETAIL_DOSSIERS||{}).filter(x=>x?.id&&x.name?.[0]&&x.gallery?.[0]);
+    return local.map(x=>({id:x.id,code:x.model,name:x.name[0],names:{zh:x.name[1],es:x.name[2],ru:x.name[3]},img:'/'+x.gallery[0].replace(/^\/+/, '')}));
+   }).then(items=>detailMenuItems=items);
+  }
+  return detailMenuRequest;
+ }
  function populateShowcase(panel){
   if(panel.firstElementChild)return;
+  if(canonicalDetail&&!detailMenuItems){
+   const wait=document.createElement('p');
+   wait.setAttribute('role','status');
+   wait.className='ac-showcase-top';
+   wait.style.paddingInline='20px';
+   wait.textContent=tx(copy('Loading products…','正在载入产品…','Cargando productos…','Загрузка продукции…'));
+   panel.append(wait);
+   detailShowcaseItems().then(items=>{
+    if(wait.parentElement!==panel)return;
+    wait.remove();
+    if(!items.length){
+     const fallback=document.createElement('a');
+     fallback.className='ac-all-link';fallback.href=href();
+     fallback.textContent=tx(copy('View all products','查看全部产品','Ver todos los productos','Все продукты'));
+     panel.append(fallback);return;
+    }
+    populateShowcase(panel);
+   });
+   return;
+  }
+  const menuItems=canonicalDetail?detailMenuItems:allItems;
   const entries=[
    ['', '', copy('All products','全部产品','Todos los productos','Все продукты')],
    ['storage','balcony',filters.storage.balcony],
@@ -198,7 +240,7 @@
    ['inverters','',title[1]]
   ];
   const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','anthrise-50kw-112kwh','volt-1000','ar-12100','solvia-8'];
-  const first=priority.map(id=>allItems.find(item=>item.id===id)).filter(Boolean);
+  const first=priority.map(id=>menuItems.find(item=>item.id===id)).filter(Boolean);
   const layout=document.createElement('div');layout.className='ac-showcase-layout';
   const groups=document.createElement('div');groups.className='ac-showcase-groups';groups.setAttribute('role','group');groups.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
   const main=document.createElement('div');main.className='ac-showcase-main';
@@ -218,7 +260,7 @@
    heading.textContent=tx(label);
    more.href=href();
    more.dataset.acFamily='';more.dataset.acSub='';
-   const models=f?allItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
+   const models=f?menuItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
    const cards=models.map(x=>{
     if(cache.has(x.id))return cache.get(x.id);
     const a=document.createElement('a');a.className='ac-showcase-card';a.href=modelHref(null,x);

@@ -457,3 +457,16 @@
  .ac-mega.ac-showcase .ac-showcase-groups button{gap:5px}
  .ac-showcase-glyph{width:15px;height:15px;flex-basis:15px}
 }
+
+/* Same product contour as the catalogue rack card, with no rectangular studio matte. */
+.ac-showcase-photo:has(>img[src*="/series_root-1.webp"]){
+ filter:drop-shadow(0 4px 4px #172a3338);
+}
+.ac-showcase-photo>img[src*="/series_root-1.webp"]{
+ width:min(100%,clamp(193.5px,20.25vw,292.5px));height:auto;aspect-ratio:1600/711;
+ object-fit:contain;mix-blend-mode:normal;
+ clip-path:polygon(3.35% 24.5%,3.8% 22.7%,6.2% 21.8%,35.9% 4.7%,37.9% 4.5%,96.9% 9%,97.55% 10.6%,97.7% 54.9%,97.15% 56.35%,82.2% 80.4%,82.2% 86.7%,81.4% 88.45%,78.8% 88.7%,7.7% 79.5%,4.3% 78.5%,3.35% 76.8%);
+}
+@media(max-width:780px){
+ .ac-showcase-photo>img[src*="/series_root-1.webp"]{width:min(100%,200px)}
+}
