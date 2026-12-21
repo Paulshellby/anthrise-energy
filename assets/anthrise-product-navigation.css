@@ -436,3 +436,24 @@
  #ac-catalogue .ac-catalog-search{position:static;padding:12px}
  #ac-catalogue .ac-catalog-search .ac-model-search{font-size:16px}
 }
+
+/* Delicate original line drawings sit beside the tabs, never over the text. */
+.ac-mega.ac-showcase .ac-showcase-groups button{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+}
+.ac-showcase-glyph{
+ display:inline-grid;place-items:center;width:17px;height:17px;flex:0 0 17px;
+ color:#3d6870;opacity:.76;pointer-events:none;
+}
+.ac-showcase-glyph svg{width:100%;height:100%;display:block;overflow:visible}
+.ac-showcase-label{white-space:nowrap;pointer-events:none}
+.ac-mega.ac-showcase .ac-showcase-groups button:is(:hover,:focus-visible,[aria-pressed=true]) .ac-showcase-glyph{color:#176c63;opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .ac-showcase-glyph{transition:transform .23s cubic-bezier(.2,.75,.25,1),opacity .18s}
+ .ac-mega.ac-showcase .ac-showcase-groups button:is(:hover,:focus-visible) .ac-showcase-glyph{transform:translateY(-2px) rotate(-7deg)}
+ .ac-mega.ac-showcase .ac-showcase-groups button:active .ac-showcase-glyph{transform:scale(.9)}
+}
+@media(max-width:780px){
+ .ac-mega.ac-showcase .ac-showcase-groups button{gap:5px}
+ .ac-showcase-glyph{width:15px;height:15px;flex-basis:15px}
+}

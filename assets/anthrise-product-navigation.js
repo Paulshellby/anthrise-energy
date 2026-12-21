@@ -233,8 +233,21 @@
    });
    grid.replaceChildren(...cards);
   }
+  const glyphs=[
+   '<rect x="3" y="3" width="6.5" height="6.5" rx="1.4"/><rect x="12.5" y="3" width="6.5" height="6.5" rx="1.4"/><rect x="3" y="12.5" width="6.5" height="6.5" rx="1.4"/><rect x="12.5" y="12.5" width="6.5" height="6.5" rx="1.4"/>',
+   '<path d="M3 18.5h16M4.5 18.5V9.8m4 8.7v-5.8m5 5.8v-5.8m4 5.8V9.8M3 10.3h16M7.5 10.3l2-5.7h6.6l2 5.7m-9-2.8h8"/>',
+   '<path d="M2.8 10.6 11 4l8.2 6.6M5 9.5v8.8h12V9.5m-7 8.8v-4.7h3v4.7"/>',
+   '<path d="M3.2 19h15.7M5 19V4.6h5.2V19m1-10.5H17V19M7.3 8h.8m-.8 3.4h.8m-.8 3.4h.8m5.3-3.4h1.1m-1.1 3.4h1.1"/>',
+   '<rect x="3.5" y="8" width="15" height="10" rx="2"/><path d="M7.6 8V5.6c0-.7.4-1.1 1.1-1.1h4.6c.7 0 1.1.4 1.1 1.1V8m-7.7 4h3.8v2.6H6.7zm6.5.5h2.6m-1.3-1.3v2.6"/>',
+   '<rect x="2.8" y="6.9" width="15.5" height="8.9" rx="2"/><path d="M18.3 9.3h1.9v4.1h-1.9M6.3 11.3h3.8m-1.9-1.9v3.8m4.1-1.9h2.8"/>',
+   '<rect x="3.5" y="4.1" width="15" height="13" rx="2"/><path d="M6.6 17.2V20m8.8-2.8V20m-9-9.1h2.3l1.2-2 2.2 4.5 1.2-2.5h2.2"/>'
+  ];
   entries.forEach(([, , label],i)=>{
-   const b=document.createElement('button');b.type='button';b.textContent=tx(label);
+   const b=document.createElement('button');b.type='button';
+   const icon=document.createElement('span');icon.className='ac-showcase-glyph';icon.setAttribute('aria-hidden','true');
+   icon.innerHTML='<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+glyphs[i]+'</svg>';
+   const name=document.createElement('span');name.className='ac-showcase-label';name.textContent=tx(label);
+   b.append(icon,name);
    groups.append(b);b.addEventListener('click',()=>activate(i));
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)').matches)activate(i);});
   });
