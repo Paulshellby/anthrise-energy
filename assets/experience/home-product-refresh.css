@@ -394,3 +394,49 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
  #home .homeCarousel .homeScene--stack .photo,
  #home .homeCarousel .homeScene--stack.moving .photo{animation:none;transform:none}
 }
+
+/* HARBOR 16 PRO: use the approved brochure scene unaltered, including the original cabinet and light. */
+#home .homeCarousel .homeScene--harbor .photo {
+  background-color:#121d1f;
+  background-image:url('./home-harbor-16-pro.webp');
+  background-size:auto 100%;
+  background-position:right center;
+}
+#home .homeCarousel .homeScene--harbor .photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#06131bd4,transparent 35%),linear-gradient(90deg,#142021 0%,#1420215c 27%,transparent 57%);
+  pointer-events:none;
+}
+#home .homeCarousel .homeScene--harbor .homeCaption {
+  width:min(48%,745px);
+  text-align:start;
+  padding-inline-start:clamp(32px,8.5vw,124px);
+  padding-inline-end:0;
+}
+#home .homeCarousel .homeScene--harbor .homeSlideFact {margin-inline:0}
+@media (max-width:780px) and (orientation:portrait) {
+  #home .homeCarousel .homeScene--harbor .photo {
+    background-size:auto min(72%,170vw);
+    background-position:76% 46%;
+    background-color:#101a1d;
+  }
+  #home .homeCarousel .homeScene--harbor .photo::after {
+    background:linear-gradient(180deg,#101a1d 0%,#101a1d7a 12%,transparent 25%),
+               linear-gradient(0deg,#101a1d 0%,#101a1d 12%,#101a1da6 26%,transparent 44%);
+  }
+  #home .homeCarousel .homeScene--harbor .homeCaption {
+    width:100%;
+    text-align:center;
+    padding-inline:clamp(16px,6vw,44px);
+  }
+  #home .homeCarousel .homeScene--harbor .homeSlideFact {margin-inline:auto}
+}
+#home .homeCarousel .homeScene--harbor::before {content:none}
+@media (min-width:781px) {
+  #home .homeCarousel .homeScene--harbor .homeProduct {--product-x:31%}
+}
+#home .homeCarousel .homeProduct--harbor .homeHarborArrow {
+  width:14px; height:14px; flex:0 0 14px;
+}

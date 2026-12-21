@@ -1,0 +1,19 @@
+/* Scope photography and layout to the AE-HARBOR 16 PRO product pages. */
+.ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]{
+ --ar-model-scene:url("/images/detail-current/harbor-16-pro-evening.webp");
+ --ar-model-focus:72% 48%;
+ --ar-mobile-focus:70% 52%;
+ --ar-full-scene-ratio:1440 / 1018;
+}
+.harbor-pro .ar-detail-application-copy{overflow-wrap:anywhere}
+.harbor-pro .ar-detail-page-nav a{min-height:38px;background:transparent;border-color:#b9c9ce}
+.harbor-pro .harbor-pro-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.harbor-pro .harbor-pro-gallery figure{background:#fff}
+.harbor-pro-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:17px}
+.harbor-pro-features article{background:#f8fbfc;border:1px solid #c9dade;border-radius:14px;overflow:hidden}
+.harbor-pro-features img{display:block;width:100%;height:auto;aspect-ratio:1440/1018;object-fit:cover}
+.harbor-pro-features article>div{padding:clamp(14px,2vw,22px)}
+.harbor-pro-features p{margin-top:9px;color:#375768}
+@media(max-width:780px){
+ .harbor-pro-features,.harbor-pro .harbor-pro-gallery{grid-template-columns:minmax(0,1fr)}
+}

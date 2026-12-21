@@ -51,7 +51,7 @@
  const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html';
  const usecaseNav=$('#ac-catalogue > .ac-usecases');
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
- const facts={ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
+ const facts={'harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
  const plainClick=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
@@ -123,7 +123,7 @@
     host.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned&&!panel.contains(document.activeElement))exitTimer=setTimeout(()=>close(),160);});
     window.addEventListener('resize',()=>{if(!panel.hidden)align();},{passive:true});
    }
-   host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();close(true);}});
+   (showcase?document:host).addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();close(true);}});
    host.addEventListener('focusout',e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget))close();});
    document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close();});
    panel.addEventListener('click',e=>{
@@ -158,6 +158,7 @@
  function animate(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&el.animate)el.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});}
  const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#dae2dd","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
  const studioCards={
+  'harbor-16-pro':'/images/detail-current/harbor-16-pro-front.webp',
   'anthrise-125kw-261kwh':'/images/catalogue-studio/vault-261.webp',
   series_ascend:'/images/catalogue-studio/ascend.webp',
   ess10:'/images/catalogue-studio/harbor-05100-w.webp',
@@ -194,7 +195,7 @@
    ['batteries','',title[2]],
    ['inverters','',title[1]]
   ];
-  const priority=['ar-bs5120','ess10','ess16','anthrise-125kw-261kwh','anthrise-50kw-112kwh','volt-1000','ar-12100','solvia-8'];
+  const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','anthrise-50kw-112kwh','volt-1000','ar-12100','solvia-8'];
   const first=priority.map(id=>allItems.find(item=>item.id===id)).filter(Boolean);
   const layout=document.createElement('div');layout.className='ac-showcase-layout';
   const groups=document.createElement('div');groups.className='ac-showcase-groups';groups.setAttribute('role','group');groups.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
