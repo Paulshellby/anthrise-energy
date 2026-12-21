@@ -173,7 +173,7 @@ function route({scroll=false,focus=false}={}){
  const changed=cur!==id+'|'+lang();const title=changed?build(p):page.querySelector('h1');
  cur=id+'|'+lang();active=true;
  const localizedName=tx(p.name),publicCode=p.displayModel||p.model;
- document.title=(localizedName.startsWith(publicCode+' · ')?localizedName:[publicCode,localizedName].filter(Boolean).join(' · '))+' | ANTHRISE';
+ if(!nativeDetail||!document.documentElement.hasAttribute('data-native-seo-title'))document.title=(localizedName.startsWith(publicCode+' · ')?localizedName:[publicCode,localizedName].filter(Boolean).join(' · '))+' | ANTHRISE';
  if(scroll)window.scrollTo({top:0,behavior:'instant'});if(focus)title?.focus({preventScroll:true});return title;
 }
 function enter(id,source){
