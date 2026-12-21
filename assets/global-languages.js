@@ -250,12 +250,12 @@
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const shell=document.documentElement.hasAttribute('data-interactive-shell');
  if(!document.querySelector('link[href^="/assets/anthrise-insights.css"]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20261221-advisor-panel';document.head.append(link);
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20261222-orb-expression';document.head.append(link);
  }
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='assistant'?'20261221-advisor-panel':'20261213-ae');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='assistant'?'20261222-orb-expression':'20261213-ae');document.head.append(script);
  }
 })();
 

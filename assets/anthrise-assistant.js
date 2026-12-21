@@ -74,7 +74,11 @@ const welcomeItems=()=>[
  ['faq',by('Product questions','产品与技术答疑','Dudas sobre productos','Вопросы о продукции'),by('Check compatibility and sizing basics.','查看兼容性和选型常见问题。','Consulta compatibilidad y dimensionamiento.','Совместимость и подбор оборудования.')],
  ['sales',by('Discuss a project','咨询项目方案','Consultar un proyecto','Обсудить проект'),by('Prepare an enquiry for the sales team.','整理需求，联系项目团队。','Prepara una consulta para ventas.','Подготовьте запрос для отдела продаж.') ]
 ];
-function face(){const x=el('span','ar-support-face');x.setAttribute('aria-hidden','true');x.innerHTML=svg;return x}
+function face(){
+ const x=el('span','ar-support-face');x.setAttribute('aria-hidden','true');
+ x.innerHTML=svg+'<span class="ar-orb-gaze"><svg class="ar-orb-expression" viewBox="0 0 40 14" width="40" height="14" fill="none" aria-hidden="true" focusable="false"><g><path d="M5 8c1.5-1.4 4-1.4 5.5 0m18 0c1.5-1.4 4-1.4 5.5 0"/><path class="ar-orb-eye-glint" d="M7 7.4h1.4m22.1 0h1.4"/></g></svg></span>';
+ return x;
+}
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,classes,text)=>{const x=document.createElement(tag);if(classes)x.className=classes;if(text)x.textContent=text;return x;};
 const button=(label,classes,action)=>{const b=el('button',classes,label);b.type='button';b.onclick=action;return b};
