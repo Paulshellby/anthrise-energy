@@ -405,23 +405,23 @@ body[data-ar-page=insights]{background:#edf3f4}
 #ar-advisor .ai-hint{background:#e9edf8;border-left-color:#7185b2}
 @media(prefers-reduced-motion:reduce){#ar-advisor-peek:not([hidden]){animation:none}}
 
-/* Small mineral-white eyes read like status lights, without a cartoon mouth. */
+/* Half-lidded, asymmetric gaze; no mouth or brow. */
 #ar-advisor-launch .ar-orb-gaze {
  display:block!important;position:absolute;z-index:2;
- width:39%;height:15%;left:30.5%;top:43%;
+ width:41%;height:15%;left:30%;top:45%;
  pointer-events:none;opacity:.78;
 }
 #ar-advisor-launch svg.ar-orb-expression{
  display:block;width:100%;height:100%;overflow:visible;stroke:#e2e7f2;
- stroke-width:1.8;stroke-linecap:round;
+ stroke-width:1.45;stroke-linecap:round;
  filter:drop-shadow(0 0 1.2px #7491ce8f);
 }
 #ar-advisor-launch .ar-orb-expression .ar-orb-eye-glint{
- stroke:#f3dcae;stroke-width:.85;opacity:.62;
+ stroke:#f3dcae;stroke-width:1;opacity:.77;
 }
 @media(prefers-reduced-motion:no-preference){
  #ar-advisor-launch .ar-orb-gaze {
-  transform:translate(calc(var(--orb-x,0px) * .65),calc(var(--orb-y,0px) * .48));
+  transform:translate(calc(var(--orb-x,0px) * .65),calc(var(--orb-y,0px) * .26)) rotate(-2deg);
   transition:transform .38s cubic-bezier(.2,.7,.25,1),opacity .22s;
  }
  #ar-advisor-launch .ar-support-face[data-orb-near] .ar-orb-gaze{opacity:1}
