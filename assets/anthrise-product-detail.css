@@ -156,3 +156,45 @@ body.ar-native-detail{margin:0}
  .ar-native-detail #site-header nav:not(.anthrise-primary-nav){display:flex;flex-wrap:wrap;gap:7px 11px;font-size:.8rem}
  .ar-native-detail .ar-detail-section{scroll-margin-top:164px}
 }
+
+/* Gallery-only: keep each source view intact on a shared, continuous studio surface. */
+#ar-pd-gallery{
+ --ar-studio-h:clamp(320px,54vh,600px);
+ --ar-photo-margin:clamp(8px,1.5vw,22px);
+}
+#ar-pd-gallery .ar-detail-gallery > figure{
+ display:grid;grid-template-rows:var(--ar-studio-h) auto;justify-items:center;align-items:center;
+ min-width:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:visible;
+ background:radial-gradient(ellipse 63% 58% at 50% 46%,#fff 18%,#fff 46%,#fbfcfc85 74%,#ffffff00 100%)!important;
+}
+#ar-pd-gallery .ar-detail-gallery > figure > img{
+ grid-row:1;display:block;align-self:center;justify-self:center;
+ width:auto!important;height:auto!important;
+ max-width:calc(100% - var(--ar-photo-margin)*2)!important;
+ max-height:calc(var(--ar-studio-h) - var(--ar-photo-margin)*2)!important;
+ aspect-ratio:auto!important;padding:0!important;margin:0!important;
+ object-fit:contain!important;object-position:center!important;
+ background:transparent!important;box-shadow:none!important;border-radius:0!important;
+ mix-blend-mode:multiply!important;filter:none!important;
+ mask-image:linear-gradient(90deg,transparent,#0005 2%,#000 7%,#000 93%,#0005 98%,transparent),
+            linear-gradient(180deg,transparent,#0005 1.5%,#000 5%,#000 95%,#0005 98.5%,transparent)!important;
+ mask-composite:intersect!important;
+}
+/* The wall-mounted HARBOR views have extra neutral studio space around the enclosure. */
+#ar-pd-gallery .ar-detail-gallery > figure > img[src*="/ess10-"]{
+ mask-image:linear-gradient(90deg,transparent,#0004 4%,#000 14%,#000 86%,#0004 96%,transparent),
+            linear-gradient(180deg,transparent,#0004 3%,#000 11%,#000 89%,#0004 97%,transparent)!important;
+}
+#ar-pd-gallery .ar-detail-gallery > figure > figcaption{
+ grid-row:2;box-sizing:border-box;width:100%;margin:0;
+ padding:6px 8px 12px;background:transparent!important;border:0;box-shadow:none;
+}
+#ar-pd-gallery .ar-detail-angles button > img{
+ background:transparent!important;filter:none!important;border-radius:3px;
+ mask-image:radial-gradient(ellipse 80% 80%,#000 50%,#0000 100%);
+}
+#ar-pd-gallery .harbor-pro-gallery{--ar-studio-h:clamp(220px,39vh,445px)}
+@media(max-width:780px){
+ #ar-pd-gallery{--ar-studio-h:clamp(235px,42vh,415px);--ar-photo-margin:6px}
+ #ar-pd-gallery .harbor-pro-gallery{--ar-studio-h:clamp(210px,38vh,360px)}
+}

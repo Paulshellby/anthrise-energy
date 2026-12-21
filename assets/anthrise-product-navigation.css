@@ -390,3 +390,19 @@
  .ac-showcase .ac-showcase-card{min-height:145px}
  .ac-showcase-photo{height:89px}
 }
+
+/* Keep the catalogue grid, with product families in the main menu above the cards. */
+.ac-mega.ac-showcase .ac-showcase-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.ac-mega.ac-showcase .ac-showcase-groups{
+ flex-direction:row;gap:3px;overflow:auto hidden;overscroll-behavior-inline:contain;
+ border:0;border-bottom:1px solid #dce8e6;padding:0 0 3px;scrollbar-width:thin
+}
+.ac-mega.ac-showcase .ac-showcase-groups button{
+ flex:0 0 auto;width:auto!important;white-space:nowrap!important;word-break:normal!important;
+ border:0;border-bottom:2px solid transparent;border-radius:7px 7px 0 0;padding:7px clamp(10px,1.24vw,18px)
+}
+.ac-mega.ac-showcase .ac-showcase-groups button[aria-pressed="true"]{border-bottom-color:var(--ac-accent)}
+.ac-mega.ac-showcase .ac-showcase-top{justify-content:flex-end;min-height:28px;margin-bottom:8px}
+.ac-mega.ac-showcase .ac-showcase-top h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#ac-catalogue > :is(#ac-heading,.ac-usecases,.ac-category-row,.ac-sub-row,.ac-model-search,.ac-result,.ac-scene-note){display:none!important}
+#ac-catalogue{padding-top:clamp(20px,3vw,38px)}
