@@ -432,3 +432,13 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeProduct--harbor .homeHarborArrow {
   width:14px; height:14px; flex:0 0 14px;
 }
+
+/* The static scene is draggable on fine pointers; links and playback remain normal controls. */
+@media (hover:hover) and (pointer:fine) {
+  #home .homeCarousel .homeScene {
+    cursor:grab;user-select:none;-webkit-user-select:none;
+  }
+  #home .homeCarousel .homeScene a {cursor:pointer}
+  #home .homeCarousel.is-mouse-dragging,
+  #home .homeCarousel.is-mouse-dragging .homeScene {cursor:grabbing}
+}

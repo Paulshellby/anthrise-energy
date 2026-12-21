@@ -14,13 +14,13 @@
     const ms = 6000;
     let active = 0, touch = null, paused = reduced.matches, hovering = false;
     let overrideHover = false, spent = 0, last = null, frame = 0;
-    let keyboard = false;
+    let keyboard = false, mouse = null;
     function isHome() {
       const hash = location.hash.slice(1);
       return !home.hidden && (!hash || hash === "home" || hash === "storage-range");
     }
     function running() {
-      return !paused && !document.hidden && isHome() && (!hovering || overrideHover) && !touch;
+      return !paused && !document.hidden && isHome() && (!hovering || overrideHover) && !touch && !mouse;
     }
     function paintControl() {
       const label = paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel;
@@ -76,6 +76,51 @@
       if(dest===undefined||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
       e.preventDefault(); paused=true;paintControl();move(dest,true);sync();
     });
+    // Mouse swipes are deliberately separate from the existing touch handlers.
+    const mouseInteractive='a,button,input,select,textarea,label,summary,[role="button"],[role="link"],[tabindex],[contenteditable]';
+    let eatMouseClickUntil=0;
+    carousel.addEventListener("pointerdown",e=>{
+      if(e.pointerType!=="mouse"||e.button!==0||!e.isPrimary)return;
+      eatMouseClickUntil=0;
+      if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!isHome()||
+         e.target.closest(mouseInteractive)||!e.target.closest(".homeStage"))return;
+      mouse={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null};
+      sync();
+    });
+    function endMouse(e,commit){
+      if(!mouse||(e&&e.pointerId!==mouse.id))return;
+      const state=mouse;mouse=null;
+      carousel.classList.remove("is-mouse-dragging");
+      if(commit&&state.axis!=="y"){
+        const dx=e.clientX-state.x,dy=e.clientY-state.y;
+        if(Math.abs(dx)>=52&&Math.abs(dx)>Math.abs(dy)*1.35){
+          eatMouseClickUntil=performance.now()+180;
+          move(active+(dx<0?1:-1),true);
+        }
+      }
+      sync();
+    }
+    addEventListener("pointermove",e=>{
+      if(!mouse||e.pointerId!==mouse.id)return;
+      if(!(e.buttons&1)){endMouse(e,false);return}
+      if(mouse.axis)return;
+      const dx=Math.abs(e.clientX-mouse.x),dy=Math.abs(e.clientY-mouse.y);
+      if(dy>=13&&dy>=dx*1.28){mouse.axis="y";return}
+      if(dx<12||dx<=dy*1.25)return;
+      mouse.axis="x";
+      carousel.classList.add("is-mouse-dragging");
+      try{carousel.setPointerCapture(e.pointerId)}catch{}
+    },{passive:true});
+    addEventListener("pointerup",e=>endMouse(e,true),{passive:true});
+    addEventListener("pointercancel",e=>endMouse(e,false),{passive:true});
+    carousel.addEventListener("lostpointercapture",e=>endMouse(e,false));
+    addEventListener("blur",()=>endMouse(null,false));
+    carousel.addEventListener("dragstart",e=>{if(mouse)e.preventDefault()});
+    carousel.addEventListener("click",e=>{
+      if(e.detail>0&&performance.now()<eatMouseClickUntil){
+        eatMouseClickUntil=0;e.preventDefault();e.stopImmediatePropagation();
+      }
+    },true);
     carousel.addEventListener("touchstart",e=>{
       const t=e.touches[0];
       touch=e.touches.length===1?{id:t.identifier,x:t.clientX,y:t.clientY}:null;
