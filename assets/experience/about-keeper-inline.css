@@ -1,16 +1,12 @@
 
 /* The original globe's grid, size, renderer and hotspot projection are unchanged. */
-body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-deep-sky-keeper.webp");}
-body #about .aboutHero > .ar-keeper-solar{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;}
-.ar-artisan-stage{position:absolute;width:var(--ar-stage-w,100%);height:var(--ar-stage-h,100%);left:var(--ar-stage-x,0px);top:var(--ar-stage-y,0px);}
-.ar-ember-field{position:absolute;inset:0;background:url("/assets/experience/about-keeper-solar-motion.svg?v=20261218-artisan") 50% 50%/100% 100% no-repeat;mix-blend-mode:screen;}
+body #about .aboutHero{--ar-orbital-plate:url("/assets/experience/about-keeper-quiet-horizon.webp");}
+body #about .aboutHero > .ar-keeper-solar{display:none;}
 @media(min-width:781px) and (max-width:1660px){
  body #about .aboutHero .globe-country-readout{translate:-20% 0;width:min(415px,77%);max-width:77%;}
 }
 @media(max-width:780px){
- .ar-artisan-stage{height:var(--orbital-mobile-plate);width:calc(var(--orbital-mobile-plate) * 1.776833);top:var(--orbital-mobile-plate-top);left:calc((100% - var(--orbital-mobile-plate) * 1.776833) * .88);}
 }
-@media(prefers-reduced-motion:reduce){.ar-ember-field{display:none}}
 /* Keep the taller painted figure below the unchanged mobile globe. Height follows the plate. */
 @media(max-width:780px){
  body #about .aboutHero{
