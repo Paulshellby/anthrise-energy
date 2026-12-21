@@ -339,3 +339,12 @@
  width:100%;height:auto;aspect-ratio:1649/954;mix-blend-mode:normal;filter:none;
  clip-path:polygon(5.4% 21%,7.9% 14.5%,8.8% 11.9%,11.7% 10.5%,72% 6.4%,76.3% 6.4%,80% 7.4%,89.7% 12.4%,91% 13.7%,94.1% 22.2%,94.2% 76.6%,92.8% 83.5%,92% 84.5%,91.8% 87%,91.1% 88.3%,85% 89.3%,82.2% 88.9%,79.8% 88%,79.2% 85.8%,32% 90%,30.5% 93.2%,27.4% 94.6%,22% 94.8%,19.8% 93.7%,18.5% 90.4%,14.3% 88.2%,12.7% 86.6%,8.4% 87.3%,7.5% 86.2%,7.15% 82.8%,6.7% 81.9%,5.4% 75%)
 }
+
+/* Use HARBOR 16's white studio-to-caption treatment across the catalogue.
+   The page behind the cards stays white. Keep the approved HARBOR 16 card unchanged. */
+#ac-catalogue .ac-card:not([data-model="ess16"]) .ac-card-image{
+ background:linear-gradient(180deg,#fefefe 0%,#fefefe 42%,#fbfcfc 61%,#f5f8f8 83%,#f1f5f6 100%);
+}
+#ac-catalogue .ac-card:not([data-model="ess16"]) .ac-card-image:not([data-catalogue-studio]) img{
+ mix-blend-mode:multiply;filter:brightness(1.012);
+}
