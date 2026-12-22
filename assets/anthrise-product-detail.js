@@ -84,11 +84,11 @@ function build(p){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=!waySmartIds.has(p.id)&&!['ar-bs5120','anthrise-125kw-261kwh','anthrise-50kw-112kwh','preassembled16','series_root','series_ascend','series_union','ar-12314'].includes(p.id); // New CSS displays this only when the decoded image is ready.
+  scene.hidden=!waySmartIds.has(p.id)&&!['ar-bs5120','anthrise-125kw-261kwh','anthrise-50kw-112kwh','preassembled16','series_root','series_ascend','series_union','ar-12314','ess16'].includes(p.id); // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
-  const showScene=()=>{if(scene.naturalWidth)hero.classList.add('ar-detail-scene-ready');};
+  const showScene=()=>{if(scene.naturalWidth&&!scene.hidden)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='series_union'?'/images/product-applications/nexus-utility-off-20261222.webp':p.id==='ar-bs5120'?'/images/product-applications/meridian-stardust-balcony.webp':p.id==='anthrise-125kw-261kwh'?'/images/product-applications/vault261-industrial-yard-20261222.webp':p.id==='anthrise-50kw-112kwh'?'/images/product-applications/vault112-industrial-yard-20261222.webp':p.id==='preassembled16'?'/images/product-applications/ready16-full-rack-20261222.webp':p.id==='series_root'?'/images/product-applications/anchor-full-rack-20261222.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
+  scene.src=p.id==='ess16'?'/images/product-applications/harbor16-standard-utility-20261222.webp':p.id==='series_union'?'/images/product-applications/nexus-utility-off-20261222.webp':p.id==='ar-bs5120'?'/images/product-applications/meridian-stardust-balcony.webp':p.id==='anthrise-125kw-261kwh'?'/images/product-applications/vault261-industrial-yard-20261222.webp':p.id==='anthrise-50kw-112kwh'?'/images/product-applications/vault112-industrial-yard-20261222.webp':p.id==='preassembled16'?'/images/product-applications/ready16-full-rack-20261222.webp':p.id==='series_root'?'/images/product-applications/anchor-full-rack-20261222.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
