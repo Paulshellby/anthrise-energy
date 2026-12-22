@@ -198,3 +198,50 @@ body.ar-native-detail{margin:0}
  #ar-pd-gallery{--ar-studio-h:clamp(235px,42vh,415px);--ar-photo-margin:6px}
  #ar-pd-gallery .harbor-pro-gallery{--ar-studio-h:clamp(210px,38vh,360px)}
 }
+
+
+/* Product details: the underlying application image is the only hero surface.
+   Keep typography legible without a tinted scrim, coloured tile or solid CTA fill. */
+.ar-detail .ar-detail-application[data-product-scene]::after{
+ display:none!important;background:none!important;opacity:0!important;
+}
+.ar-detail .ar-detail-application[data-product-scene]::before{
+ filter:none!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note){
+ text-shadow:0 1px 2px #102733e8,0 2px 5px #102733ab!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-chiprow div{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0!important;backdrop-filter:none!important;padding:4px 14px 4px 0!important;
+ color:#f7fbfc!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-chiprow span{
+ color:#f3f8fa!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] :is(.ar-detail-note,.ar-detail-scene-note){
+ background:transparent!important;border:0!important;color:#f7fbfc!important;
+ box-shadow:none!important;backdrop-filter:none!important;padding-inline:0!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-action{
+ background:transparent!important;border-color:currentColor!important;color:#f7fbfc!important;
+ text-shadow:0 1px 2px #102733e8,0 2px 5px #102733ab!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-action:hover{
+ text-decoration:underline;text-underline-offset:4px;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-action:focus-visible{
+ outline:2px solid currentColor;outline-offset:4px;
+}
+/* VAULT 112's current image is an original white studio view, not a landscape.
+   Extend its white surface across the hero rather than layering a dark panel. */
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{
+ background:#fff!important;color:#122b36!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow div,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note,.ar-detail-action){
+ color:#122b36!important;text-shadow:none!important;
+}
