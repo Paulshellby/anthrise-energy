@@ -1,9 +1,9 @@
 /* Scope photography and layout to the AE-HARBOR 16 PRO product pages. */
 .ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]{
- --ar-model-scene:url("/images/detail-current/harbor-16-pro-evening.webp");
- --ar-model-focus:72% 48%;
- --ar-mobile-focus:70% 52%;
- --ar-full-scene-ratio:1440 / 1018;
+ --ar-model-scene:url("/images/product-applications/harbor16pro-residential-20261222.webp");
+ --ar-model-focus:76% center;
+ --ar-mobile-focus:81% center;
+ --ar-full-scene-ratio:2001 / 786;
 }
 .harbor-pro .ar-detail-application-copy{overflow-wrap:anywhere}
 .harbor-pro .ar-detail-page-nav a{min-height:38px;background:transparent;border-color:#b9c9ce}
@@ -16,4 +16,23 @@
 .harbor-pro-features p{margin-top:9px;color:#375768}
 @media(max-width:780px){
  .harbor-pro-features,.harbor-pro .harbor-pro-gallery{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Harbor Pro detail entrance: one full-bleed scene, with text readable over a continuous gradient. */
+.ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]::before{
+ background-size:cover;background-position:76% center;filter:none;
+}
+.ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]::after{
+ background:linear-gradient(90deg,#0e2633ee 0%,#0e2633cb 24%,#0e263388 40%,#0e263329 56%,transparent 69%);
+}
+.ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"] .ar-detail-application-copy{
+ max-width:min(40vw,620px);
+}
+@media(max-width:860px){
+ .ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]::before{
+  position:relative;inset:auto;aspect-ratio:1.52;
+  background-size:cover;background-position:81% center;
+ }
+ .ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"]::after{display:none}
+ .ar-detail.harbor-pro .ar-detail-application[data-product-scene="harbor-16-pro"] .ar-detail-application-copy{max-width:none}
 }
