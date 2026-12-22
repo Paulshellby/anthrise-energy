@@ -364,3 +364,39 @@ body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
   background-position:82% center!important;
  }
 }
+
+/* NEXUS: exact off-screen product photographs and a restful full-width room scene. */
+.ar-detail .ar-detail-application[data-product-scene="series_union"]{
+ --ar-model-scene:url("/images/product-applications/nexus-utility-off-20261222.webp")!important;
+ --ar-model-focus:76% center!important;--ar-full-scene-ratio:2001 / 786!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"]::before{
+ background-position:76% center!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_union"] .ar-detail-scene-photo{
+ object-position:76% center!important;
+}
+@media(max-width:860px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="series_union"] .ar-detail-scene-photo{
+  aspect-ratio:1.35!important;object-position:82% center!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="series_union"]::before{
+  aspect-ratio:1.35!important;background-position:82% center!important;
+ }
+}
+
+/* ANCHOR: frame the six-module rack with breathable margins and no cropped feet. */
+.ar-detail .ar-detail-application[data-product-scene="series_root"]{
+ --ar-model-scene:url("/images/product-applications/anchor-full-rack-20261222.webp")!important;
+ --ar-model-focus:73% center!important;--ar-full-scene-ratio:2001 / 786!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_root"]::before{
+ background-position:73% center!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="series_root"] .ar-detail-scene-photo{
+ object-position:73% center!important;
+}
+@media(max-width:860px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="series_root"] .ar-detail-scene-photo{aspect-ratio:1.35!important;object-position:78% center!important}
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="series_root"]::before{aspect-ratio:1.35!important;background-position:78% center!important}
+}
