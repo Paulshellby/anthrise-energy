@@ -412,3 +412,15 @@ body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess16"] .ar-detail-scene-photo{aspect-ratio:1.35!important;object-position:80% center!important}
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess16"]::before{aspect-ratio:1.35!important;background-position:80% center!important}
 }
+
+/* Harbor wall-mounted 5.12 kWh: full warm residential scene, complete enclosure. */
+.ar-detail .ar-detail-application[data-product-scene="ess10"]{
+ --ar-model-scene:url("/images/product-applications/harbor5-residential-warm-20261222.webp")!important;
+ --ar-model-focus:74% center!important;--ar-full-scene-ratio:1672 / 941!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="ess10"]::before{background-position:74% center!important}
+.ar-detail .ar-detail-application[data-product-scene="ess10"] .ar-detail-scene-photo{object-position:74% center!important}
+@media(max-width:860px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess10"] .ar-detail-scene-photo{aspect-ratio:1.35!important;object-position:80% center!important}
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess10"]::before{aspect-ratio:1.35!important;background-position:80% center!important}
+}
