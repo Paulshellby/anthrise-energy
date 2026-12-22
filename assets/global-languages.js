@@ -333,7 +333,7 @@
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261221-unified-product-menu'; document.head.append(link);
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20261222-portable-menu-matte'; document.head.append(link);
  for(const path of ['/assets/anthrise-model-names.js?v=20261213-ae',src+'.js?v=20261221-canonical-nav']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
