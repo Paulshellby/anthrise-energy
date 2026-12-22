@@ -237,11 +237,31 @@ body.ar-native-detail{margin:0}
 .ar-detail .ar-detail-application[data-product-scene] .ar-detail-action:focus-visible{
  outline:2px solid currentColor;outline-offset:4px;
 }
-/* VAULT 112's current image is an original white studio view, not a landscape.
-   Extend its white surface across the hero rather than layering a dark panel. */
+
+/* VAULT 112: a single continuous application photograph, including a mobile photo-first layout. */
 .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]{
- background:#fff!important;color:#122b36!important;
+ --ar-model-scene:url("/images/product-applications/vault112-industrial-yard-20261222.webp")!important;
+ --ar-model-focus:78% center!important;--ar-full-scene-ratio:2001 / 786!important;
+ background:#112b37;color:#f7fbfc;
 }
-.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow div,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note,.ar-detail-action){
- color:#122b36!important;text-shadow:none!important;
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::before{
+ inset:0!important;background-color:#c8cacb!important;background-size:cover!important;background-position:78% center!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] .ar-detail-scene-photo{
+ inset:0!important;width:100%!important;object-fit:cover!important;object-position:78% center!important;background:transparent!important;
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"]::before,
+ .ar-detail .ar-detail-application[data-product-scene="anthrise-50kw-112kwh"] .ar-detail-scene-photo{
+  inset:auto!important;aspect-ratio:2001 / 786!important;object-fit:contain!important;object-position:center!important;background-size:contain!important;background-position:center!important;
+ }
+}
+/* No scrim or text panel: select the type colour for the actual scene.
+   A tight glyph-only highlight keeps copy readable against variable daylight. */
+@media(min-width:861px){
+.ar-detail .ar-detail-application:is([data-product-scene="anthrise-125kw-261kwh"],[data-product-scene="anthrise-50kw-112kwh"],[data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="ess10"],[data-product-scene="ess16"],[data-product-scene="home32"],[data-product-scene="preassembled16"],[data-product-scene="series_union"],[data-product-scene="solvia-10"],[data-product-scene="solvia-12"],[data-product-scene="solvia-6"],[data-product-scene="solvia-8"],[data-product-scene="volt-b2000"]) :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow div,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note,.ar-detail-action){
+ color:#102b39!important;text-shadow:0 0 2px #ffffffef,0 1px 4px #ffffffc9!important;
+}
+.ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="preassembled16"],[data-product-scene="series_union"])::before{background-size:cover!important}
+.ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="preassembled16"],[data-product-scene="series_union"]) .ar-detail-scene-photo{object-fit:cover!important}
 }
