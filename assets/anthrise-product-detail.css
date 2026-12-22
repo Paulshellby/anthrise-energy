@@ -284,3 +284,83 @@ body.ar-native-detail{margin:0}
  border-color:#fff!important;box-shadow:0 0 0 1px #142c35a0,0 2px 8px #142c3533!important;
  font-weight:680!important;
 }
+
+/* READY-16: new panoramic application photography preserves the entire rack. */
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"]{
+ --ar-model-scene:url("/images/product-applications/ready16-full-rack-20261222.webp")!important;
+ --ar-model-focus:75% center!important;--ar-full-scene-ratio:2001 / 786!important;
+ min-height:clamp(540px,38.5vw,800px)!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before{
+ inset:0!important;background-repeat:no-repeat;background-size:cover!important;background-position:75% center!important;
+}
+.ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-scene-photo{
+ inset:0!important;width:100%!important;object-fit:cover!important;object-position:75% center!important;
+}
+@media(max-width:860px){
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"]{min-height:0!important}
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before,
+ .ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-scene-photo{
+  inset:auto!important;aspect-ratio:1.3!important;object-fit:cover!important;object-position:82% center!important;background-size:cover!important;background-position:82% center!important;
+ }
+}
+
+/* Product details share an uninterrupted viewport-size scene, with original fixed navigation. */
+body.ar-native-detail{--ar-header-height:80px}
+body.ar-native-detail #site-header{
+ position:fixed!important;inset:0 0 auto!important;z-index:20;
+ background:#fff;color:#122b36;box-shadow:none;transition:background .22s,color .22s,border-color .22s;
+}
+body.ar-native-detail #site-header:not([data-hero-scrolled]){
+ background:transparent!important;color:#fff!important;border-color:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+body.ar-native-detail #site-header:not([data-hero-scrolled]) :is(.anthrise-nav-brand,.brand-link) img{
+ content:url("/assets/experience/anthrise-header-wordmark.svg");
+ filter:drop-shadow(0 1px 2px #112633) drop-shadow(0 0 5px #11263399)!important;
+}
+body.ar-native-detail #site-header:not([data-hero-scrolled]) :is(.anthrise-nav-links > [data-primary-page], [data-ac-toggle],.as-toggle,.site-language-picker > summary,.header-inner > nav:not(.anthrise-primary-nav) a){
+ color:#fff!important;text-shadow:0 1px 2px #081b26,0 0 4px #081b26,0 2px 8px #081b2699;
+}
+body.ar-native-detail #site-header:not([data-hero-scrolled]) .site-language-picker > summary svg{
+ color:#fff;filter:drop-shadow(0 1px 2px #081b26);
+}
+body.ar-native-detail #site-header:not([data-hero-scrolled]) [aria-current="page"]::after{background:#54d8c4}
+body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
+@media(min-width:861px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]{
+  min-height:100vh!important;min-height:100svh!important;
+  padding-top:calc(var(--ar-header-height) + 34px)!important;
+  padding-bottom:clamp(32px,5vh,64px)!important;
+  background-color:#112b37;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::before{
+  inset:0!important;background-size:cover!important;background-repeat:no-repeat!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+  inset:0!important;height:100%!important;width:100%!important;object-fit:cover!important;
+ }
+}
+@media(max-width:860px){
+ body.ar-native-detail{--ar-header-height:112px}
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]{
+  min-height:100svh!important;align-content:start!important;
+  padding:0!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::before,
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+  min-height:clamp(305px,47svh,420px);
+  object-fit:cover!important;background-size:cover!important;
+  object-position:var(--ar-mobile-focus,var(--ar-model-focus,70% 50%))!important;
+  background-position:var(--ar-mobile-focus,var(--ar-model-focus,70% 50%))!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
+  max-width:100%;padding:22px max(5vw,16px) 32px!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="preassembled16"] :is(.ar-detail-scene-photo){
+  object-position:82% center!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before{
+  background-position:82% center!important;
+ }
+}
