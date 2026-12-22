@@ -256,12 +256,31 @@ body.ar-native-detail{margin:0}
   inset:auto!important;aspect-ratio:2001 / 786!important;object-fit:contain!important;object-position:center!important;background-size:contain!important;background-position:center!important;
  }
 }
-/* No scrim or text panel: select the type colour for the actual scene.
-   A tight glyph-only highlight keeps copy readable against variable daylight. */
+/* Desktop photos fill their existing hero surface. */
 @media(min-width:861px){
-.ar-detail .ar-detail-application:is([data-product-scene="anthrise-125kw-261kwh"],[data-product-scene="anthrise-50kw-112kwh"],[data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="ess10"],[data-product-scene="ess16"],[data-product-scene="home32"],[data-product-scene="preassembled16"],[data-product-scene="series_union"],[data-product-scene="solvia-10"],[data-product-scene="solvia-12"],[data-product-scene="solvia-6"],[data-product-scene="solvia-8"],[data-product-scene="volt-b2000"]) :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow div,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note,.ar-detail-action){
- color:#102b39!important;text-shadow:0 0 2px #ffffffef,0 1px 4px #ffffffc9!important;
-}
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="preassembled16"],[data-product-scene="series_union"])::before{background-size:cover!important}
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"],[data-product-scene="preassembled16"],[data-product-scene="series_union"]) .ar-detail-scene-photo{object-fit:cover!important}
+}
+
+/* ONE consistent hero typography system: ivory-white glyphs with tight deep navy
+   contour and a soft text-only shadow. No gradient scrim, panel or filled buttons. */
+.ar-detail .ar-detail-application[data-product-scene] :is(h1,p,.ar-detail-id,.ar-detail-back,.ar-model-alias,.ar-detail-chiprow div,.ar-detail-chiprow span,.ar-detail-chiprow strong,.ar-detail-note,.ar-detail-scene-note,.ar-detail-action){
+ color:#fff!important;
+ -webkit-text-stroke:.65px #112633!important;
+ paint-order:stroke fill;
+ text-shadow:0 1px 1px #081b26,0 -1px 1px #081b26,1px 0 1px #081b26,-1px 0 1px #081b26,0 2px 6px #081b26e6,0 0 13px #081b268f!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] h1{
+ -webkit-text-stroke:1.25px #112633!important;
+ text-shadow:0 1px 2px #081b26e6,0 3px 7px #081b26d9,0 0 14px #081b2688!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] :is(.ar-detail-back,.ar-detail-id,.ar-model-alias,.ar-detail-chiprow span,.ar-detail-note,.ar-detail-scene-note){
+ font-weight:680!important;
+ font-size:max(.79rem,13px)!important;
+}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy p{font-weight:560!important}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-chiprow strong{font-weight:750!important}
+.ar-detail .ar-detail-application[data-product-scene] .ar-detail-action{
+ border-color:#fff!important;box-shadow:0 0 0 1px #142c35a0,0 2px 8px #142c3533!important;
+ font-weight:680!important;
 }
