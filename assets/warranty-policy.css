@@ -8,3 +8,6 @@
 @media(max-width:760px){.warranty-layout{grid-template-columns:1fr;gap:20px}.warranty-index{position:static;background:#fff;border:1px solid #dbe4e7;border-radius:10px;padding:18px}.warranty-index ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.warranty-index li{margin:2px 0}.warranty-article{border-radius:10px}.warranty-meta{font-size:13px}.warranty-header .header-inner{gap:12px}.anthrise-warranty-footer{padding:12px 18px}}
 @media(max-width:370px){.warranty-index ol{grid-template-columns:1fr}}
 @media print{.warranty-header,.warranty-index,.warranty-languages,.anthrise-warranty-footer{display:none!important}.warranty-main{max-width:none;padding:0}.warranty-layout{display:block}.warranty-article{border:none;padding:0}.warranty-article section{break-inside:avoid}.warranty-page{background:#fff}.warranty-article p{font-size:11pt}}
+
+/* Policy access belongs in contact details and product documentation, not site footers. */
+footer.anthrise-warranty-footer:has(>a[data-warranty-link]){display:none!important}footer a[data-warranty-link]{display:none!important}
