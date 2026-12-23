@@ -131,7 +131,7 @@ function build(p){
  switchView(0);gallery.append(g);
  const specs=E('section','ar-detail-section');specs.id='ar-pd-specs';specs.append(E('h2','',specTitle));
  const rows=E('dl','ar-detail-specs');
- rows.append(...(capacity?capacity.rows.map(r=>({label:[r.label],value:r.text})):p.specs).map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));specs.append(rows);
+ rows.append(...(capacity?capacity.rows.map(r=>({label:[r.label],value:r.text})):p.specs).map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));if(p.id==='ess16'||p.id==='harbor-16-pro'){const row=E('div');row.append(E('dt','',T('Warranty','质保','Garantía','Гарантия')),E('dd','',p.id==='ess16'?T('5 years / 10 years (optional)','5年／10年可选','5 años / 10 años (opcional)','5 лет / 10 лет (на выбор)'):T('10 years','10年','10 años','10 лет')));rows.append(row);}specs.append(rows);
  if(nativeExplainer&&p.id===nativeDetail)specs.append(nativeExplainer);
  if(p.dev&&!capacity&&p.id!=='ar-bs5120')specs.append(E('p','',key('dev')));
  if(p.powerClarification)specs.append(E('p','',key('power')));
@@ -139,6 +139,8 @@ function build(p){
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
  const links=E('div','ar-detail-actions');links.append(aLink(quoteLabel,mail,'ar-detail-action primary'));
  links.append(aLink(key('datasheet'),url('contact.html?lang='+lang()+'&spec='+encodeURIComponent(p.model)+'#inquiry'),'ar-detail-action secondary'));
+ const warrantyPath='/warranty-policy'+(lang()==='en'?'':'-'+lang())+'.html';
+ links.append(aLink(T('View Warranty Policy','查看质保政策','Consultar política de garantía','Условия гарантии'),url(warrantyPath),'ar-detail-action secondary warranty-detail-link'));
  if(p.family==='commercial')links.append(aLink(T('Commercial peak-shaving sizing guide','工商业削峰容量选型指南（英文）','Guía de dimensionamiento para reducir picos de demanda (en inglés)','Руководство по подбору накопителя для снижения пиков (на английском)'),url('/insights/commercial-peak-shaving-battery-sizing/'),'ar-detail-action secondary'));
  note.append(links);support.append(note);wrap.append(gallery,specs,support);
  if(p.related.length){
