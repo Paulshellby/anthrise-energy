@@ -27,17 +27,16 @@
  es:{title:'Tus opciones de privacidad',body:'Utilizamos el almacenamiento del navegador para recordar tus preferencias de cookies y facilitar la navegación. Con tu permiso, podemos recordar tu idioma en próximas visitas. Actualmente no usamos cookies publicitarias ni analíticas.',accept:'Aceptar todo',reject:'Rechazar opcionales',manage:'Gestionar preferencias',settings:'Ajustes de cookies',detail:'Preferencias de cookies',intro:'Elige qué puede almacenar este sitio. Puedes cambiar tu elección en cualquier momento.',necessary:'Almacenamiento necesario',necessaryText:'La clave propia anthrise_cookie_choice recuerda tu decisión durante 180 días. El almacenamiento temporal de sesión facilita la navegación solicitada; no se utiliza para identificarte ni rastrearte.',always:'Siempre activo',preferred:'Preferencias de idioma',preferredText:'Con tu permiso, las claves propias anthrise_language y anthrise_lang recuerdan el idioma hasta que caduque o retires el consentimiento (hasta 180 días). Puedes cambiar de idioma aunque rechaces esta opción.',analytics:'Analítica y publicidad',analyticsText:'Actualmente no utilizamos cookies analíticas ni publicitarias. Este control no carga rastreadores de terceros.',notUsed:'No se usa',save:'Guardar preferencias',back:'Atrás',close:'Cerrar',contact:'Preguntas sobre el almacenamiento: sales@anthrise-tech.com.'},
  ru:{title:'Ваши настройки конфиденциальности',body:'Мы используем хранилище браузера для сохранения вашего выбора и навигации по сайту. С вашего разрешения мы можем запоминать язык для будущих посещений. Сейчас мы не используем рекламные или аналитические cookie.',accept:'Принять все',reject:'Отклонить необязательные',manage:'Настроить',settings:'Настройки cookie',detail:'Настройки cookie',intro:'Выберите, какие данные сайт может сохранять. Вы можете изменить выбор в любое время.',necessary:'Необходимое хранилище',necessaryText:'Собственный ключ anthrise_cookie_choice сохраняет выбор на 180 дней. Временное хранилище сеанса помогает при навигации по вашему запросу и не используется для идентификации или отслеживания.',always:'Всегда активно',preferred:'Языковые предпочтения',preferredText:'С вашего разрешения ключи anthrise_language и anthrise_lang сохраняют выбранный язык до истечения или отзыва согласия (до 180 дней). Язык можно менять и без согласия.',analytics:'Аналитика и реклама',analyticsText:'Сейчас аналитические и рекламные cookie не используются. Этот элемент не загружает сторонние средства отслеживания.',notUsed:'Не используется',save:'Сохранить настройки',back:'Назад',close:'Закрыть',contact:'Вопросы о хранилище браузера: sales@anthrise-tech.com.'}
  };
- let host,root,stage='banner',returnFocus=null;
+ let host,root,footerHost,footerButton,stage='banner',returnFocus=null;
  function lang(){const c=window.ANTHRISE_I18N?.language||document.documentElement.dataset.siteLocale||document.documentElement.lang||'en';return c.startsWith('zh')?'zh':c.startsWith('es')?'es':c.startsWith('ru')?'ru':'en'}
  function words(){return translations[lang()]}
  const css=`
  :host{all:initial;position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:2147482000;display:block;max-width:calc(100vw - 40px);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eef3f8;pointer-events:none}
- *{box-sizing:border-box} button,input{font:inherit} .panel,.launcher{pointer-events:auto} .panel{width:min(460px,calc(100vw - 40px));max-height:min(78vh,650px);overflow:auto;padding:21px;border:1px solid #425264;background:#14212e;color:#eff5fa;border-radius:18px;box-shadow:0 12px 44px rgba(3,13,25,.32);scrollbar-width:thin}
+ *{box-sizing:border-box} button,input{font:inherit} .panel{pointer-events:auto} .panel{width:min(460px,calc(100vw - 40px));max-height:min(78vh,650px);overflow:auto;padding:21px;border:1px solid #425264;background:#14212e;color:#eff5fa;border-radius:18px;box-shadow:0 12px 44px rgba(3,13,25,.32);scrollbar-width:thin}
  .eyebrow{font-size:10px;letter-spacing:.14em;color:#c8d9e7;font-weight:650;margin-bottom:5px} h2{font-size:19px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em} p{font-size:13px;color:#cbd7e1;margin:0 0 15px;line-height:1.6}
  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.actions button{flex:1 1 145px;min-height:44px;border:1px solid #8ea8bc;background:#24394b;color:#fff;border-radius:9px;padding:10px 12px;cursor:pointer;font-size:13px;font-weight:650;transition:background .16s ease}.actions button:hover{background:#365469}.actions .link{flex:1 1 100%;border-color:#596d7e;background:transparent}.actions .link:hover{background:#24394b}
- button:focus-visible,input:focus-visible{outline:2px solid #c4e8ff;outline-offset:3px} .launcher{min-height:42px;color:#f7fbff;background:#162534;border:1px solid #687c8c;box-shadow:0 4px 16px rgba(0,0,0,.17);border-radius:30px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;gap:7px;align-items:center}.launcher:hover{background:#2b4255}
- .row{border-top:1px solid #43576a;padding:12px 0}.rowHead{display:flex;gap:12px;justify-content:space-between;align-items:start;font-size:13px;font-weight:650}.badge{font-size:11px;color:#b4d3e4;font-weight:600;flex-shrink:0}.row p{font-size:12px;margin:6px 0 0}.row input{width:20px;height:20px;accent-color:#93d1ea;cursor:pointer;flex-shrink:0}.contact{font-size:11px;color:#adbfce;margin:7px 0 0;overflow-wrap:anywhere}
- @media(max-width:600px){:host{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.panel{width:calc(100vw - 24px);padding:17px;max-height:72dvh}.actions button{flex-basis:110px;font-size:12px}.actions .link{flex-basis:100%}.launcher{min-height:40px;padding:8px 11px}} @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ button:focus-visible,input:focus-visible{outline:2px solid #c4e8ff;outline-offset:3px} .row{border-top:1px solid #43576a;padding:12px 0}.rowHead{display:flex;gap:12px;justify-content:space-between;align-items:start;font-size:13px;font-weight:650}.badge{font-size:11px;color:#b4d3e4;font-weight:600;flex-shrink:0}.row p{font-size:12px;margin:6px 0 0}.row input{width:20px;height:20px;accent-color:#93d1ea;cursor:pointer;flex-shrink:0}.contact{font-size:11px;color:#adbfce;margin:7px 0 0;overflow-wrap:anywhere}
+ @media(max-width:600px){:host{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.panel{width:calc(100vw - 24px);padding:17px;max-height:72dvh}.actions button{flex-basis:110px;font-size:12px}.actions .link{flex-basis:100%}} @media(prefers-reduced-motion:reduce){*{transition:none!important}}
  `;
  function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
  function button(text,action,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',action);return b}
@@ -45,15 +44,16 @@
   choice={version:VERSION,preferences:Boolean(preferences),expires:now()+DAYS*86400000};
   try{localStorage.setItem(KEY,JSON.stringify(choice))}catch{}
   if(choice.preferences)storeLanguage(window.ANTHRISE_I18N?.language||document.documentElement.lang);else clearLanguage();
-  stage='closed';render();root.querySelector('.launcher')?.focus({preventScroll:true});
+  stage='closed';render();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;
   window.dispatchEvent(new CustomEvent('anthrise:cookie-choice',{detail:{preferences:choice.preferences}}));
  }
- function openSettings(){returnFocus=document.activeElement;stage='settings';render();root.querySelector('h2')?.focus({preventScroll:true})}
- function exitSettings(){stage=choice?'closed':'banner';render();if(stage==='closed')root.querySelector('.launcher')?.focus({preventScroll:true});else root.querySelector('h2')?.focus({preventScroll:true})}
+ function openSettings(){returnFocus=footerHost?.shadowRoot?.activeElement||document.activeElement;stage='settings';render();root.querySelector('h2')?.focus({preventScroll:true})}
+ function exitSettings(){stage=choice?'closed':'banner';render();if(stage==='closed'){if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});else footerButton?.focus({preventScroll:true});returnFocus=null;}else root.querySelector('h2')?.focus({preventScroll:true})}
  function row(title,desc,badge,check){const item=el('div',undefined,'row'),h=el('div',undefined,'rowHead');if(check){let label=el('label',title);label.htmlFor='anthrise-pref';h.append(label,check)}else h.append(el('span',title),el('span',badge,'badge'));item.append(h,el('p',desc));return item}
  function render(){
-  if(!root)return;const w=words();root.replaceChildren();const style=el('style',css);root.append(style);
-  if(stage==='closed'){const l=button('◉  '+w.settings,openSettings,'launcher');l.setAttribute('aria-label',w.settings);root.append(l);return}
+  if(!root)return;const w=words();if(footerButton){footerButton.textContent=w.settings;footerButton.setAttribute('aria-label',w.settings);}root.replaceChildren();
+  if(stage==='closed')return;
+  const style=el('style',css);root.append(style);
   const box=el('section',undefined,'panel');box.setAttribute('role','region');box.setAttribute('aria-labelledby','anthrise-cookie-title');box.lang=lang();
   const title=el('h2',stage==='settings'?w.detail:w.title);title.id='anthrise-cookie-title';title.tabIndex=-1;box.append(el('div','ANTHRISE  /  PRIVACY','eyebrow'),title);
   const actions=el('div',undefined,'actions');
@@ -66,9 +66,20 @@
   }
   box.append(actions);root.append(box);
  }
- function mount(){if(!document.body||host)return;host=el('div');host.id='anthrise-cookie-consent';host.setAttribute('data-no-translate','');host.setAttribute('translate','no');root=host.attachShadow({mode:'open'});document.body.append(host);stage=choice?'closed':'banner';render();
+ function mountFooter(){
+  if(footerHost?.isConnected)return;
+  const original=[...document.querySelectorAll('body footer')].filter(f=>!f.matches('.anthrise-warranty-footer')||!f.querySelector('a[data-warranty-link]')).at(-1);
+  let footer=original;
+  if(!footer){footer=el('footer');footer.className='anthrise-cookie-footer';footer.setAttribute('data-no-translate','');footer.style.cssText='position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 20px;background:#101d29;color:#d8e4ec;border-top:1px solid #304252;z-index:1';document.body.append(footer);}
+  footerHost=el('span');footerHost.id='anthrise-cookie-footer-control';footerHost.setAttribute('data-no-translate','');footerHost.setAttribute('translate','no');
+  const foot=footerHost.attachShadow({mode:'open'});
+  const style=el('style',':host{display:inline-flex;align-items:center;vertical-align:middle;color:inherit}button{appearance:none;background:transparent;border:0;color:inherit;cursor:pointer;font:500 13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:underline;text-underline-offset:3px;padding:9px 8px;min-height:44px}button:hover{text-decoration-thickness:2px}button:focus-visible{outline:2px solid currentColor;outline-offset:2px}');
+  footerButton=button(words().settings,openSettings);footerButton.setAttribute('aria-label',words().settings);foot.append(style,footerButton);
+  const destination=footer.querySelector('.ct-wrap')||footer;destination.append(footerHost);
+ }
+ function mount(){if(!document.body||host)return;host=el('div');host.id='anthrise-cookie-consent';host.setAttribute('data-no-translate','');host.setAttribute('translate','no');root=host.attachShadow({mode:'open'});document.body.append(host);mountFooter();stage=choice?'closed':'banner';render();
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage==='settings'){e.preventDefault();exitSettings()}});
-  window.addEventListener('anthrise:language-ready',render);
+  window.addEventListener('anthrise:language-ready',()=>{mountFooter();render()});
   window.addEventListener('storage',e=>{if(e.key===KEY){choice=load();if(!allowed())clearLanguage();stage=choice?'closed':'banner';render()}});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
