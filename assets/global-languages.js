@@ -68,9 +68,9 @@
  }
  function mountFooter(){
   if(footerHost?.isConnected)return;
-  const original=[...document.querySelectorAll('body footer')].filter(f=>!f.matches('.anthrise-warranty-footer')||!f.querySelector('a[data-warranty-link]')).at(-1);
+  const original=[...document.querySelectorAll('body footer')].filter(f=>(!f.matches('.anthrise-warranty-footer')||!f.querySelector('a[data-warranty-link]'))&&getComputedStyle(f).display!=='none'&&getComputedStyle(f).visibility!=='hidden').at(-1);
   let footer=original;
-  if(!footer){footer=el('footer');footer.className='anthrise-cookie-footer';footer.setAttribute('data-no-translate','');footer.style.cssText='position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 20px;background:#101d29;color:#d8e4ec;border-top:1px solid #304252;z-index:1';document.body.append(footer);}
+  if(!footer){footer=el('footer');footer.className='anthrise-cookie-footer';footer.setAttribute('data-no-translate','');footer.style.cssText='position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 20px;background:#101d29;color:#d8e4ec;border-top:1px solid #304252;z-index:1';footer.style.setProperty('display','flex','important');footer.style.setProperty('visibility','visible','important');document.body.append(footer);}
   footerHost=el('span');footerHost.id='anthrise-cookie-footer-control';footerHost.setAttribute('data-no-translate','');footerHost.setAttribute('translate','no');
   const foot=footerHost.attachShadow({mode:'open'});
   const style=el('style',':host{display:inline-flex;align-items:center;vertical-align:middle;color:inherit}button{appearance:none;background:transparent;border:0;color:inherit;cursor:pointer;font:500 13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:underline;text-underline-offset:3px;padding:9px 8px;min-height:44px}button:hover{text-decoration-thickness:2px}button:focus-visible{outline:2px solid currentColor;outline-offset:2px}');
