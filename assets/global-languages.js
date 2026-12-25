@@ -1,3 +1,79 @@
+/* ANTHRISE first-party storage choices. No analytics, ad SDK or external request. */
+(() => {
+ 'use strict';
+ if (window.ANTHRISE_COOKIE_CONSENT) return;
+ const KEY='anthrise_cookie_choice', VERSION=1, DAYS=180, LANG_KEYS=['anthrise_language','anthrise_lang'];
+ const now=()=>Date.now();
+ let choice=null;
+ function clearLanguage(){ try{ for(const k of LANG_KEYS)localStorage.removeItem(k); }catch{} }
+ function load(){
+  try{
+   const value=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(value&&value.version===VERSION&&typeof value.preferences==='boolean'&&Number.isFinite(value.expires)&&value.expires>now())return value;
+   localStorage.removeItem(KEY); clearLanguage();
+  }catch{}
+  return null;
+ }
+ choice=load();
+ if(!choice?.preferences)clearLanguage();
+ const allowed=()=>Boolean(choice?.preferences&&choice.expires>now());
+ function storeLanguage(code){if(!allowed()||!code)return;try{for(const k of LANG_KEYS)localStorage.setItem(k,code)}catch{}}
+ const api={allowsPreferences:allowed,rememberLanguage:storeLanguage,open:()=>openSettings(),getChoice:()=>choice&&{...choice}};
+ window.ANTHRISE_COOKIE_CONSENT=api;
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
+ const translations = {
+ en:{title:'Your privacy choices', body:'We use browser storage to remember your cookie choices and support site navigation. With your permission, we can remember your preferred language across visits. We do not currently use advertising or analytics cookies.',accept:'Accept all',reject:'Decline optional',manage:'Manage preferences',settings:'Cookie settings',detail:'Cookie preferences',intro:'Choose what this website may store. You can change your choice at any time.',necessary:'Necessary storage',necessaryText:'The first-party key anthrise_cookie_choice remembers your selection for 180 days. Short-lived session storage supports requested page navigation; it is not used to identify or track you.',always:'Always active',preferred:'Language preferences',preferredText:'With permission, the first-party keys anthrise_language and anthrise_lang remember your selected language until consent expires or is withdrawn (up to 180 days). Language switching still works if you decline.',analytics:'Analytics and advertising',analyticsText:'No analytics or advertising cookies are currently in use. No third-party tracking is loaded by this control.',notUsed:'Not used',save:'Save preferences',back:'Back',close:'Close',contact:'Questions about browser storage? Contact sales@anthrise-tech.com.'},
+ zh:{title:'您的隐私选择',body:'我们使用浏览器存储来记住 Cookie 选择和支持网站导航。经您允许，我们可以在下次访问时记住您的语言偏好。目前未使用广告或分析 Cookie。',accept:'全部接受',reject:'拒绝非必要项',manage:'管理偏好',settings:'Cookie 设置',detail:'Cookie 偏好设置',intro:'选择允许本网站保存的信息。您可随时更改选择。',necessary:'必要存储',necessaryText:'第一方存储项 anthrise_cookie_choice 记录您的选择 180 天。短时会话存储用于您发起的页面导航，不用于识别或追踪您。',always:'始终启用',preferred:'语言偏好',preferredText:'经您同意，第一方存储项 anthrise_language 和 anthrise_lang 会记住语言，直至同意到期或撤回（最长 180 天）。拒绝后仍可正常切换语言。',analytics:'分析和广告',analyticsText:'目前未使用分析或广告 Cookie，此设置不会加载第三方追踪。',notUsed:'未使用',save:'保存偏好',back:'返回',close:'关闭',contact:'如有浏览器存储相关问题，请联系 sales@anthrise-tech.com。'},
+ es:{title:'Tus opciones de privacidad',body:'Utilizamos el almacenamiento del navegador para recordar tus preferencias de cookies y facilitar la navegación. Con tu permiso, podemos recordar tu idioma en próximas visitas. Actualmente no usamos cookies publicitarias ni analíticas.',accept:'Aceptar todo',reject:'Rechazar opcionales',manage:'Gestionar preferencias',settings:'Ajustes de cookies',detail:'Preferencias de cookies',intro:'Elige qué puede almacenar este sitio. Puedes cambiar tu elección en cualquier momento.',necessary:'Almacenamiento necesario',necessaryText:'La clave propia anthrise_cookie_choice recuerda tu decisión durante 180 días. El almacenamiento temporal de sesión facilita la navegación solicitada; no se utiliza para identificarte ni rastrearte.',always:'Siempre activo',preferred:'Preferencias de idioma',preferredText:'Con tu permiso, las claves propias anthrise_language y anthrise_lang recuerdan el idioma hasta que caduque o retires el consentimiento (hasta 180 días). Puedes cambiar de idioma aunque rechaces esta opción.',analytics:'Analítica y publicidad',analyticsText:'Actualmente no utilizamos cookies analíticas ni publicitarias. Este control no carga rastreadores de terceros.',notUsed:'No se usa',save:'Guardar preferencias',back:'Atrás',close:'Cerrar',contact:'Preguntas sobre el almacenamiento: sales@anthrise-tech.com.'},
+ ru:{title:'Ваши настройки конфиденциальности',body:'Мы используем хранилище браузера для сохранения вашего выбора и навигации по сайту. С вашего разрешения мы можем запоминать язык для будущих посещений. Сейчас мы не используем рекламные или аналитические cookie.',accept:'Принять все',reject:'Отклонить необязательные',manage:'Настроить',settings:'Настройки cookie',detail:'Настройки cookie',intro:'Выберите, какие данные сайт может сохранять. Вы можете изменить выбор в любое время.',necessary:'Необходимое хранилище',necessaryText:'Собственный ключ anthrise_cookie_choice сохраняет выбор на 180 дней. Временное хранилище сеанса помогает при навигации по вашему запросу и не используется для идентификации или отслеживания.',always:'Всегда активно',preferred:'Языковые предпочтения',preferredText:'С вашего разрешения ключи anthrise_language и anthrise_lang сохраняют выбранный язык до истечения или отзыва согласия (до 180 дней). Язык можно менять и без согласия.',analytics:'Аналитика и реклама',analyticsText:'Сейчас аналитические и рекламные cookie не используются. Этот элемент не загружает сторонние средства отслеживания.',notUsed:'Не используется',save:'Сохранить настройки',back:'Назад',close:'Закрыть',contact:'Вопросы о хранилище браузера: sales@anthrise-tech.com.'}
+ };
+ let host,root,stage='banner',returnFocus=null;
+ function lang(){const c=window.ANTHRISE_I18N?.language||document.documentElement.dataset.siteLocale||document.documentElement.lang||'en';return c.startsWith('zh')?'zh':c.startsWith('es')?'es':c.startsWith('ru')?'ru':'en'}
+ function words(){return translations[lang()]}
+ const css=`
+ :host{all:initial;position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:2147482000;display:block;max-width:calc(100vw - 40px);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eef3f8;pointer-events:none}
+ *{box-sizing:border-box} button,input{font:inherit} .panel,.launcher{pointer-events:auto} .panel{width:min(460px,calc(100vw - 40px));max-height:min(78vh,650px);overflow:auto;padding:21px;border:1px solid #425264;background:#14212e;color:#eff5fa;border-radius:18px;box-shadow:0 12px 44px rgba(3,13,25,.32);scrollbar-width:thin}
+ .eyebrow{font-size:10px;letter-spacing:.14em;color:#c8d9e7;font-weight:650;margin-bottom:5px} h2{font-size:19px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em} p{font-size:13px;color:#cbd7e1;margin:0 0 15px;line-height:1.6}
+ .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.actions button{flex:1 1 145px;min-height:44px;border:1px solid #8ea8bc;background:#24394b;color:#fff;border-radius:9px;padding:10px 12px;cursor:pointer;font-size:13px;font-weight:650;transition:background .16s ease}.actions button:hover{background:#365469}.actions .link{flex:1 1 100%;border-color:#596d7e;background:transparent}.actions .link:hover{background:#24394b}
+ button:focus-visible,input:focus-visible{outline:2px solid #c4e8ff;outline-offset:3px} .launcher{min-height:42px;color:#f7fbff;background:#162534;border:1px solid #687c8c;box-shadow:0 4px 16px rgba(0,0,0,.17);border-radius:30px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;gap:7px;align-items:center}.launcher:hover{background:#2b4255}
+ .row{border-top:1px solid #43576a;padding:12px 0}.rowHead{display:flex;gap:12px;justify-content:space-between;align-items:start;font-size:13px;font-weight:650}.badge{font-size:11px;color:#b4d3e4;font-weight:600;flex-shrink:0}.row p{font-size:12px;margin:6px 0 0}.row input{width:20px;height:20px;accent-color:#93d1ea;cursor:pointer;flex-shrink:0}.contact{font-size:11px;color:#adbfce;margin:7px 0 0;overflow-wrap:anywhere}
+ @media(max-width:600px){:host{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.panel{width:calc(100vw - 24px);padding:17px;max-height:72dvh}.actions button{flex-basis:110px;font-size:12px}.actions .link{flex-basis:100%}.launcher{min-height:40px;padding:8px 11px}} @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ `;
+ function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+ function button(text,action,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',action);return b}
+ function choose(preferences){
+  choice={version:VERSION,preferences:Boolean(preferences),expires:now()+DAYS*86400000};
+  try{localStorage.setItem(KEY,JSON.stringify(choice))}catch{}
+  if(choice.preferences)storeLanguage(window.ANTHRISE_I18N?.language||document.documentElement.lang);else clearLanguage();
+  stage='closed';render();root.querySelector('.launcher')?.focus({preventScroll:true});
+  window.dispatchEvent(new CustomEvent('anthrise:cookie-choice',{detail:{preferences:choice.preferences}}));
+ }
+ function openSettings(){returnFocus=document.activeElement;stage='settings';render();root.querySelector('h2')?.focus({preventScroll:true})}
+ function exitSettings(){stage=choice?'closed':'banner';render();if(stage==='closed')root.querySelector('.launcher')?.focus({preventScroll:true});else root.querySelector('h2')?.focus({preventScroll:true})}
+ function row(title,desc,badge,check){const item=el('div',undefined,'row'),h=el('div',undefined,'rowHead');if(check){let label=el('label',title);label.htmlFor='anthrise-pref';h.append(label,check)}else h.append(el('span',title),el('span',badge,'badge'));item.append(h,el('p',desc));return item}
+ function render(){
+  if(!root)return;const w=words();root.replaceChildren();const style=el('style',css);root.append(style);
+  if(stage==='closed'){const l=button('◉  '+w.settings,openSettings,'launcher');l.setAttribute('aria-label',w.settings);root.append(l);return}
+  const box=el('section',undefined,'panel');box.setAttribute('role','region');box.setAttribute('aria-labelledby','anthrise-cookie-title');box.lang=lang();
+  const title=el('h2',stage==='settings'?w.detail:w.title);title.id='anthrise-cookie-title';title.tabIndex=-1;box.append(el('div','ANTHRISE  /  PRIVACY','eyebrow'),title);
+  const actions=el('div',undefined,'actions');
+  if(stage==='banner'){
+   box.append(el('p',w.body)); actions.append(button(w.accept,()=>choose(true)),button(w.reject,()=>choose(false)),button(w.manage,openSettings,'link'));
+  }else{
+   box.append(el('p',w.intro),row(w.necessary,w.necessaryText,w.always));
+   const pref=el('input');pref.type='checkbox';pref.id='anthrise-pref';pref.checked=allowed();box.append(row(w.preferred,w.preferredText,'',pref),row(w.analytics,w.analyticsText,w.notUsed),el('p',w.contact,'contact'));
+   actions.append(button(w.reject,()=>choose(false)),button(w.accept,()=>choose(true)),button(w.save,()=>choose(pref.checked)),button(choice?w.close:w.back,exitSettings,'link'));
+  }
+  box.append(actions);root.append(box);
+ }
+ function mount(){if(!document.body||host)return;host=el('div');host.id='anthrise-cookie-consent';host.setAttribute('data-no-translate','');host.setAttribute('translate','no');root=host.attachShadow({mode:'open'});document.body.append(host);stage=choice?'closed':'banner';render();
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage==='settings'){e.preventDefault();exitSettings()}});
+  window.addEventListener('anthrise:language-ready',render);
+  window.addEventListener('storage',e=>{if(e.key===KEY){choice=load();if(!allowed())clearLanguage();stage=choice?'closed':'banner';render()}});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+
 /* One site-wide locale, one globe control, static local translation packs. */
 (() => {
  'use strict';
@@ -18,7 +94,7 @@
  };
  const aliases=config.aliases,normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
  const normalizeLocale=code=>({ 'zh-CN':'zh','zh-Hans':'zh','zh-TW':'zh-Hant','pt':'pt-BR','tl':'fil','iw':'he' }[code]||code);
- let saved;try{saved=localStorage.getItem('anthrise_language')||localStorage.getItem('anthrise_lang')}catch{}
+ let saved;if(window.ANTHRISE_COOKIE_CONSENT?.allowsPreferences())try{saved=localStorage.getItem('anthrise_language')||localStorage.getItem('anthrise_lang')}catch{}
  const pageLanguage=location.pathname.match(/-(zh|es|ru|en)\.html$/)?.[1];
  const explicit=normalizeLocale(new URLSearchParams(location.search).get('lang'));
  const fallback=normalizeLocale(pageLanguage||(document.documentElement.hasAttribute('data-page-locale')?document.documentElement.lang:saved)||document.documentElement.lang);
@@ -111,7 +187,7 @@
    for(const selector of ['meta[name=description]','meta[property="og:description"]'])document.querySelector(selector)?.setAttribute('content',metadata.description);
   }
   language=code;
-  try{localStorage.setItem('anthrise_language',code);localStorage.setItem('anthrise_lang',code)}catch{}
+  window.ANTHRISE_COOKIE_CONSENT?.rememberLanguage(code);
   rtl=isRTL(code);
   pack=nextPack;
   const pickers=[...document.querySelectorAll('.site-language-picker')];
@@ -123,7 +199,7 @@
   if(restoreFocus)document.querySelector('.site-language-picker summary')?.focus({preventScroll:true});
  }
  const api={version,get language(){return language},home,languages:Object.keys(names),t:text,text,changeLanguage,ready:readyPromise,get isReady(){return ready},getCoverage};window.ANTHRISE_I18N=api;
- try{localStorage.setItem('anthrise_language',language);localStorage.setItem('anthrise_lang',language)}catch{}
+ window.ANTHRISE_COOKIE_CONSENT?.rememberLanguage(language);
  document.documentElement.dataset.siteLocale=language;document.documentElement.translate=false;
  const excluded='script,style,textarea,code,pre,template,.brand-subtext,.global-language-panel,.site-language-picker summary,[data-no-translate]';
  function translateNode(node){if(!node.parentElement||node.parentElement.closest(excluded))return;const actual=node.nodeValue,previous=textRecords.get(node),source=previous&&actual===previous.last?previous.source:actual;if(!normalize(source))return;const result=lookup(source);if(!result.needed)return;const value=(source.match(/^\s*/)?.[0]||'')+result.value+(source.match(/\s*$/)?.[0]||'');textRecords.set(node,{source,last:value});if(actual!==value)node.nodeValue=value}
