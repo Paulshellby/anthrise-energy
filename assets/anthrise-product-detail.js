@@ -55,7 +55,7 @@ const cardImage=id=>{if(relatedStudio[id])return url(relatedStudio[id]);const c=
 const ascendStudio=["images/detail-current/ascend-stack-off-20261218.webp","images/detail-current/ascend-control-off-20261218.webp","images/detail-current/ascend-module-off-20261218.webp"];
 const smart12314=['front','right','left'].map(a=>'images/detail-current/ae-12314-smart-tan-'+a+'-20261218.webp');
 const waySmartIds=new Set(['ar-12100','ar-12200','ar-24100','ar-24200']);
-const waySmartAsset=(id,index)=>'images/detail-current/'+id+'-smart-tan-'+(index+1)+'-20261218.webp';
+const waySmartAsset=(id,index)=>id==='ar-12200'?'images/detail-current/ae-12200-white-'+['front','right','left'][index]+'-20270101.webp':'images/detail-current/'+id+'-smart-tan-'+(index+1)+'-20261218.webp';
 const cover=(p,index)=>p.id==='series_union'?url(p.gallery[index]):waySmartIds.has(p.id)?url(waySmartAsset(p.id,index)):p.id==='ar-12314'&&smart12314[index]?url(smart12314[index]):p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
@@ -126,7 +126,7 @@ function build(p){
  const g=E('div','ar-detail-gallery'), showcase=E('figure'), display=image(cover(p,0),name),caption=E('figcaption'),
  views=E('div','ar-detail-angles');showcase.append(display,caption);g.append(showcase,views);
  const angles=[];
- const viewName=j=>{const raw=p.labels[j]||[];return (tx(labels[raw[0]]||raw)||T('View','视图','Vista','Вид')+' '+(j+1)).replace(/\s*[（(](?:photo|render|foto|renderizado|фото|визуализация|实拍|渲染)[）)]/gi,'')};
+ const viewName=j=>{if(p.id==='ar-12200'&&j===1)return T('Right three-quarter','右侧斜视','Vista de tres cuartos derecha','Вид справа под углом');if(p.id==='ar-12200'&&j===2)return T('Left three-quarter','左侧斜视','Vista de tres cuartos izquierda','Вид слева под углом');const raw=p.labels[j]||[];return (tx(labels[raw[0]]||raw)||T('View','视图','Vista','Вид')+' '+(j+1)).replace(/\s*[（(](?:photo|render|foto|renderizado|фото|визуализация|实拍|渲染)[）)]/gi,'')};
  function switchView(j){
   display.src=cover(p,j);display.alt=name+' · '+viewName(j);caption.textContent=viewName(j);
   angles.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===j)));
