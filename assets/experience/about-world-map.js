@@ -10,6 +10,7 @@
  es:{label:'Explorar mercados',placeholder:'Seleccionar país o región',initial:'Su próximo proyecto energético',initialBody:'Seleccione un mercado para consultar productos, requisitos técnicos y entrega.',contact:'Consultar un proyecto',engineering:'Ingeniería y calidad',china:'Ingeniería, selección de productos y coordinación de suministro desde China.',market:'Consulte selección de productos, requisitos del mercado y entrega con nuestro equipo comercial.',regions:['China','Asia','Oriente Medio','África','Europa','Norteamérica','Latinoamérica','Oceanía']},
  ru:{label:'Выберите рынок',placeholder:'Выберите страну или регион',initial:'Ваш следующий энергетический проект',initialBody:'Выберите рынок, чтобы обсудить продукцию, технические требования и поставку.',contact:'Обсудить проект',engineering:'Инженерия и качество',china:'Инженерные требования, подбор продукции и координация поставок из Китая.',market:'Обсудите подбор продукции, требования рынка и поставку с нашим отделом продаж.',regions:['Китай','Азия','Ближний Восток','Африка','Европа','Северная Америка','Латинская Америка','Океания']}
  };
+ const hotspotLabel=()=>words().engineering;
  const codes=['china','asia','middle','africa','europe','north','latin','oceania'],m49=['CN','142','145','002','150','021','419','009'];
  const language=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en';
  const base=()=>language().split('-')[0];
@@ -35,8 +36,38 @@
   zones.querySelectorAll('button').forEach(b=>{b.textContent=regionName(b.dataset.region);b.setAttribute('aria-pressed',String(kind==='region'?selection===b.dataset.region:kind==='country'?metadata[selection]?.region===b.dataset.region:false));});
   const svg=graphics.querySelector('svg');if(svg){svg.classList.toggle('has-selection',!!selection);for(const path of svg.querySelectorAll('path[data-country]')){const active=kind==='country'?path.dataset.country===selection:kind==='region'?path.dataset.region===selection:false;path.classList.toggle('is-selected',active);path.style.setProperty('--market-color',kind==='region'&&active?regionColors[selection]:(metadata[path.dataset.country]?.accent||regionColors[path.dataset.region]||'#b9b9b9'));}}
   if(select.options.length>1)select.value=kind==='country'?selection:'';
+  const marker=graphics.querySelector('.ar-engineering-hotspot');if(marker)marker.setAttribute('aria-label',hotspotLabel());
  }
  function pick(id,type){selection=id;kind=type;update();}
+ function openEngineering(){
+  pick('CN','country');
+  const section=root.querySelector('#about-engineering');
+  if(section)section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
+  else location.href=canonicalBuild();
+ }
+ function positionTooltip(e){
+  const box=hero.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+  tooltip.style.left=Math.max(8,Math.min(box.width-tooltip.offsetWidth-8,x+15))+'px';
+  tooltip.style.top=Math.max(8,Math.min(box.height-tooltip.offsetHeight-8,y+13))+'px';
+ }
+ function mountEngineeringHotspot(svg){
+  const ns='http://www.w3.org/2000/svg',marker=document.createElementNS(ns,'g');
+  // Accurate location on the same equirectangular projection as the country's vector outline.
+  const x=36+(114.0579+180)/360*1608,y=22+(85-22.5431)/175*768;
+  marker.setAttribute('class','ar-engineering-hotspot');marker.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+  marker.setAttribute('role','button');marker.setAttribute('tabindex','0');marker.setAttribute('aria-label',hotspotLabel());
+  for(const [cls,r] of [['ar-hotspot-hit',34],['ar-hotspot-pulse',20],['ar-hotspot-ring',12],['ar-hotspot-core',6]]){
+   const circle=document.createElementNS(ns,'circle');circle.setAttribute('class',cls);circle.setAttribute('r',String(r));marker.append(circle);
+  }
+  function show(e){clearHover();hovered=marker;tooltip.replaceChildren();const name=document.createElement('strong');name.textContent=hotspotLabel();tooltip.append(name);tooltip.style.setProperty('--market-color','#f2bc6a');tooltip.hidden=false;positionTooltip(e);}
+  marker.addEventListener('click',e=>{e.stopPropagation();clearHover();openEngineering();});
+  marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearHover();openEngineering();}});
+  marker.addEventListener('focus',()=>{const rect=marker.getBoundingClientRect();show({clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2});});
+  marker.addEventListener('blur',clearHover);
+  marker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(e);});
+  marker.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(hovered!==marker)show(e);else positionTooltip(e);}});
+  svg.append(marker);
+ }
  function fill(){
   const w=words();const first=document.createElement('option');first.value='';first.textContent=w.placeholder;select.replaceChildren(first);
   const entries=Object.keys(metadata).filter(x=>metadata[x].region!=='antarctica').sort((a,b)=>countryName(a).localeCompare(countryName(b),language()));
@@ -50,16 +81,15 @@
  function highlightRegion(region,on){clearHover();if(!on)return;for(const path of graphics.querySelectorAll('path[data-region="'+region+'"]')){path.classList.add('is-hovered');path.style.setProperty('--market-color',regionColors[region]);}}
  function hoverCountry(path,e){
   if(hovered!==path){clearHover();hovered=path;path.classList.add('is-hovered');tooltip.replaceChildren();const name=document.createElement('strong'),region=document.createElement('small');name.textContent=countryName(path.dataset.country);region.textContent=regionName(path.dataset.region);tooltip.append(name);if(region.textContent!==name.textContent)tooltip.append(region);tooltip.style.setProperty('--market-color',metadata[path.dataset.country]?.accent||regionColors[path.dataset.region]);tooltip.hidden=false;}
-  const box=hero.getBoundingClientRect();const x=e.clientX-box.left,y=e.clientY-box.top;
-  tooltip.style.left=Math.max(8,Math.min(box.width-tooltip.offsetWidth-8,x+15))+'px';tooltip.style.top=Math.max(8,Math.min(box.height-tooltip.offsetHeight-8,y+13))+'px';
+  positionTooltip(e);
  }
- graphics.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const path=e.target.closest('path[data-country]');if(path&&path.dataset.region!=='antarctica')hoverCountry(path,e);else if(hovered)clearHover()});
+ graphics.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.target.closest('.ar-engineering-hotspot'))return;const path=e.target.closest('path[data-country]');if(path&&path.dataset.region!=='antarctica')hoverCountry(path,e);else if(hovered)clearHover()});
  graphics.addEventListener('pointerleave',clearHover);
 
  root.addEventListener('click',e=>{const a=e.target.closest('[data-scroll-engineering="true"]');if(!a)return;const section=root.querySelector('#about-engineering');if(section){e.preventDefault();section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});}});
  async function mount(){if(root.hidden||loading||loaded)return;loading=true;try{
   const [map,data]=await Promise.all([fetch('/assets/experience/anthrise-world-map.svg?v=20270101-mapcolor'),fetch('/assets/experience/world-markets.json?v=20270101-mapcolor')]);if(!map.ok||!data.ok)throw Error('Map unavailable');
-  metadata=await data.json();const svg=new DOMParser().parseFromString(await map.text(),'image/svg+xml').documentElement;svg.setAttribute('aria-hidden','true');graphics.replaceChildren(document.importNode(svg,true));loaded=true;fill();
+  metadata=await data.json();const svg=new DOMParser().parseFromString(await map.text(),'image/svg+xml').documentElement;svg.removeAttribute('aria-hidden');svg.setAttribute('role','group');graphics.removeAttribute('aria-hidden');const interactive=document.importNode(svg,true);graphics.replaceChildren(interactive);mountEngineeringHotspot(interactive);loaded=true;fill();
  }catch{graphics.dataset.fallback='true';update();}finally{loading=false;}}
  new MutationObserver(mount).observe(root,{attributes:true,attributeFilter:['hidden']});
  addEventListener('anthrise:language-ready',()=>{if(loaded)fill();else update();});

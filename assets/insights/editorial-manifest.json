@@ -1,14 +1,14 @@
 {
   "articles": {
     "battery-parallel-expansion-power": {
-      "cover": "/images/product-applications/preassembled16-stacked-20261217.webp",
-      "width": 1492,
-      "height": 1054,
+      "cover": "/images/insights/battery-expansion-power-editorial-20270101.webp",
+      "width": 1672,
+      "height": 941,
       "alt": {
-        "en": "Modular low-voltage battery rack in an indoor equipment space",
-        "zh": "室内模块化低压电池机架",
-        "es": "Rack modular de baterías de baja tensión en un interior",
-        "ru": "Модульная стойка низковольтных батарей в помещении"
+        "en": "Two modular battery racks connected to one inverter in an equipment room",
+        "zh": "设备间内两组模块化电池机架与同一台逆变器",
+        "es": "Dos bastidores de baterías modulares conectados a un inversor en una sala técnica",
+        "ru": "Две модульные батарейные стойки, подключённые к одному инвертору в техническом помещении"
       },
       "published": "2026-12-31",
       "locales": {
@@ -223,5 +223,6 @@
         }
       }
     }
-  }
+  },
+  "cover_policy": "Prefer a newly created, article-specific editorial cover for each published article; reserve existing product photos for articles that genuinely need documented product imagery. Use wide cover compositions with an unobstructed text area and mobile-safe subject placement; never invent a real installation or performance evidence."
 }

@@ -111,3 +111,14 @@ html.ac-ready body:has(#about.ar-brand-about:not([hidden])) .anthrise-unified-he
 .ar-map-tooltip strong{display:block;font-size:15px;line-height:1.35;font-weight:650}
 .ar-map-tooltip small{display:block;color:#d3d3d3;font-size:11px;margin-top:4px}
 .ar-map-tooltip[hidden]{display:none!important}
+/* One purposeful hotspot: emphasis on engineering, never a city label or a permanent glow field. */
+.ar-engineering-hotspot{cursor:pointer;outline:none}
+.ar-engineering-hotspot .ar-hotspot-hit{fill:transparent;stroke:none;pointer-events:all}
+.ar-engineering-hotspot .ar-hotspot-pulse{fill:none;stroke:#f2bc6a;stroke-width:1.4;opacity:.42;vector-effect:non-scaling-stroke;pointer-events:none}
+.ar-engineering-hotspot .ar-hotspot-ring{fill:#202426;stroke:#f5c887;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.ar-engineering-hotspot .ar-hotspot-core{fill:#f9c975;stroke:#fff1d7;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.ar-engineering-hotspot:is(:hover,:focus-visible) .ar-hotspot-ring{stroke:#fff4dd;stroke-width:3}
+.ar-engineering-hotspot:is(:hover,:focus-visible) .ar-hotspot-core{fill:#fff0bf}
+@media(prefers-reduced-motion:no-preference){.ar-engineering-hotspot .ar-hotspot-pulse{transform-box:fill-box;transform-origin:center;animation:ar-hotspot-breathe 3.2s ease-out 2}}
+@keyframes ar-hotspot-breathe{0%{transform:scale(.65);opacity:.75}90%,100%{transform:scale(1.65);opacity:0}}
+@media(max-width:850px){.ar-engineering-hotspot .ar-hotspot-hit{r:68px}.ar-engineering-hotspot .ar-hotspot-pulse{r:34px}.ar-engineering-hotspot .ar-hotspot-ring{r:20px}.ar-engineering-hotspot .ar-hotspot-core{r:11px}}

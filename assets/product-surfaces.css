@@ -1,0 +1,24 @@
+/* One continuous product photography surface; no arbitrary clipping, color
+   filters, masks or gray letterbox. A photo is a photo, not a cut-out. */
+.ar-image-surface{position:relative!important;display:block!important;width:100%;min-width:0;overflow:hidden;background:#fff!important;isolation:isolate}
+.ar-image-surface .ar-image-matte{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ar-image-surface .ar-image-matte[hidden]{display:none!important}
+html body .ar-image-surface>img,html body .ar-image-surface .ac-studio-cutout>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;background:transparent!important;filter:none!important;box-shadow:none!important;clip-path:none!important;mask:none!important;mix-blend-mode:normal!important;transform:none!important;transition:none!important;border:0!important;border-radius:0!important;z-index:1!important}
+.ar-image-surface .ac-studio-cutout{display:contents!important;filter:none!important}
+.ar-product-features article>.ar-image-feature{aspect-ratio:1440/1018;padding:0!important;flex:none}
+.ar-product-features article>.ar-image-feature[data-surface-mode=photo]{aspect-ratio:var(--ar-source-ratio,1.5);height:auto}
+#ar-pd-gallery .ar-detail-gallery>figure{background:#fff!important;grid-template-rows:auto auto;border-radius:10px!important;overflow:hidden!important}
+#ar-pd-gallery .ar-detail-gallery>figure>.ar-image-gallery{height:var(--ar-studio-h);align-self:center}
+#ar-pd-gallery .ar-detail-gallery>figure>.ar-image-gallery[data-surface-mode=photo]{height:auto;aspect-ratio:var(--ar-source-ratio,1.5);max-width:min(100%,var(--ar-source-max,100%));max-height:var(--ar-studio-h)}
+#ar-pd-gallery .ar-detail-angles button>.ar-image-thumb{width:76px;height:53px;flex:0 0 76px;border-radius:2px;background:#fff}
+.ar-detail .ar-detail-related .ar-image-related{height:var(--ar-related-h,160px)}
+#ac-catalogue .ac-card-image.ar-image-catalogue{aspect-ratio:1.46;background:#fff!important}
+.ac-showcase-photo.ar-image-menu{height:clamp(86px,9vw,130px);background:#fff!important}
+.ac-showcase .ac-showcase-card{background:#fff!important}
+#ac-preview-detail .ar-image-preview{height:240px;border-radius:8px}
+#ac-preview-detail.ac-pilot-detail .ar-image-preview{height:100%;min-height:300px}
+.ar-image-related[data-surface-mode=photo],.ar-image-catalogue[data-surface-mode=photo],.ar-image-menu[data-surface-mode=photo],.ar-image-thumb[data-surface-mode=photo]{background:#fff!important}
+/* Safe initial paint and no cut-off before JS has initialized. */
+.ar-product-features img.ar-feature-detail{padding:0!important;background:#fff!important;object-fit:contain!important}
+#ar-pd-gallery .ar-detail-gallery>figure>img,#ar-pd-gallery .ar-detail-angles button>img{mask:none!important;clip-path:none!important;mix-blend-mode:normal!important;background:#fff!important}
+@media(max-width:780px){.ar-product-features article>.ar-image-feature{aspect-ratio:16/10}.ar-product-features article>.ar-image-feature[data-surface-mode=photo]{aspect-ratio:var(--ar-source-ratio,1.5)}#ar-pd-gallery .ar-detail-angles button>.ar-image-thumb{width:100%;max-width:76px;height:51px;flex:0 0 auto}.ac-showcase-photo.ar-image-menu{height:89px}}

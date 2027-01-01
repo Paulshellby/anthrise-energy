@@ -1882,7 +1882,7 @@
         });
         if (footerCompany) {
           footerCompany.textContent =
-            lang === 'zh' ? '深圳市昂旭启元科技有限公司 · Shenzhen' : 'Anthrise Technology · Shenzhen';
+            lang === 'zh' ? '昂旭启元' : 'Anthrise Technology';
         }
         syncSceneCopyUI();
         syncMotionState();

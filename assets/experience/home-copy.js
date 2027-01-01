@@ -27,7 +27,7 @@ window.ANTHRISE_HOME_COPY={
     ],
     "meta": [
       "Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE",
-      "Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE in Shenzhen."
+      "Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE."
     ]
   },
   "zh": {
@@ -69,7 +69,7 @@ window.ANTHRISE_HOME_COPY={
       "Battery Sizing & Runtime": "电池选型与续航",
       "Product and project resources": "产品与项目资料",
       "Social channels": "社交平台",
-      "Share your site goals, load profile or product questions with our Shenzhen sales team.": "欢迎向深圳销售团队说明项目目标、负荷情况或产品问题。",
+      "Share your site goals, load profile or product questions with our sales team.": "欢迎向销售团队说明项目目标、负荷情况或产品问题。",
       "Prepare inquiry email ↗": "撰写询盘邮件 ↗",
       "Home energy": "家庭能源",
       "Commercial storage": "工商业储能",
@@ -131,7 +131,7 @@ window.ANTHRISE_HOME_COPY={
     ],
     "meta": [
       "Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE",
-      "Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE en Shenzhen."
+      "Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE."
     ],
     "extra": {
       "Energy storage at scale.": "Almacenamiento de energía a escala.",
@@ -142,7 +142,7 @@ window.ANTHRISE_HOME_COPY={
       "Battery Sizing & Runtime": "Capacidad y autonomía de la batería",
       "Product and project resources": "Recursos para productos y proyectos",
       "Social channels": "Redes sociales",
-      "Share your site goals, load profile or product questions with our Shenzhen sales team.": "Comparte los objetivos de tu proyecto, el perfil de consumo o tus consultas con nuestro equipo comercial en Shenzhen.",
+      "Share your site goals, load profile or product questions with our sales team.": "Comparte los objetivos de tu proyecto, el perfil de consumo o tus consultas con nuestro equipo comercial.",
       "Prepare inquiry email ↗": "Redactar una consulta ↗",
       "Home energy": "Energía para el hogar",
       "Commercial storage": "Almacenamiento comercial",
@@ -215,7 +215,7 @@ window.ANTHRISE_HOME_COPY={
       "Battery Sizing & Runtime": "Подбор батареи и время работы",
       "Product and project resources": "Материалы о продукции и проектах",
       "Social channels": "Социальные сети",
-      "Share your site goals, load profile or product questions with our Shenzhen sales team.": "Расскажите нашей команде продаж в Шэньчжэне о целях проекта, нагрузке или вопросах по продукции.",
+      "Share your site goals, load profile or product questions with our sales team.": "Расскажите нашей команде продаж в о целях проекта, нагрузке или вопросах по продукции.",
       "Prepare inquiry email ↗": "Подготовить запрос ↗",
       "Home energy": "Домашняя энергетика",
       "Commercial storage": "Коммерческие накопители",

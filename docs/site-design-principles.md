@@ -12,3 +12,5 @@ Design for customers and journeys, not effects. Use the official logo, clean whi
 - Contact: quick pathways, clear forms, accessible persistent WhatsApp access; cookie choices appear once and remain manageable from settings.
 
 Shared quality gates: desktop and mobile, keyboard focus and reduced motion, native language routes, no overlapping floating controls, truthful product imagery/claims, stable URLs, and no unnecessary scripts. Reference established brands' visual decisions, not their assets or layout wholesale.
+
+- Brand identity: avoid city-name marketing labels; keep geographic details only where needed for accurate registered and contact information. Engineering map hotspots describe functions, not city branding.
