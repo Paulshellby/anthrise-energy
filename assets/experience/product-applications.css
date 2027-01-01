@@ -367,3 +367,65 @@
  .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::after{display:none}
  .ar-detail:has([data-product-scene="trailforce-golf-51100"]) .ar-detail-gallery figure img{padding:10px}
 }
+
+
+/* Full-bleed native product detail layout. Keep product photographs intact in
+   the gallery; only the application scene functions as a viewport background. */
+body.ar-native-detail{margin:0;background:#e8eff1;overflow-x:clip}
+body.ar-native-detail>footer{display:none!important}
+body.ar-native-detail .ar-detail{width:100%;max-width:none;margin:0;background:#e8eff1;overflow-x:clip}
+body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]{
+ width:100%;max-width:none;min-height:100vh!important;min-height:100svh!important;
+ margin:0;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;
+}
+body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::before{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ grid-area:auto!important;align-self:auto!important;justify-self:auto!important;
+ aspect-ratio:auto!important;background-size:cover!important;background-repeat:no-repeat!important;
+ z-index:-3!important;
+}
+body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ grid-area:auto!important;align-self:auto!important;justify-self:auto!important;
+ max-width:none!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover!important;
+ z-index:-3!important;
+}
+body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
+ position:relative;z-index:1;min-width:0;
+}
+/* The golf cart installation is a full-width scene (not a padded gray card). */
+body.ar-native-detail .ar-detail .ar-golf-installation>img{
+ width:100vw;max-width:none;max-height:none;height:auto;object-fit:contain;
+ margin:18px calc((100% - 100vw)/2) 0;
+ border-radius:0;background:transparent;
+}
+@media(max-width:860px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]{
+  display:grid!important;grid-template:1fr / minmax(0,1fr)!important;
+  align-items:end!important;align-content:end!important;gap:0!important;
+  padding:clamp(300px,calc(100px + 65vw),510px) 0 0!important;
+ }
+ /* The original wide photo is never enlarged until the enclosure is cropped.
+    Its colour-matched, softened extension remains full-bleed behind the copy. */
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::before{
+  display:block!important;min-height:0!important;
+  background-image:linear-gradient(180deg,#10283155,#102831b0 43%,#081d2bea 100%),var(--ar-model-scene,var(--ar-scene))!important;
+  background-size:cover,cover!important;background-position:center,var(--ar-mobile-focus,var(--ar-model-focus,75% 50%))!important;
+  filter:blur(14px)!important;transform:scale(1.05);
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-scene-photo{
+  display:none!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::after{
+  display:block!important;position:absolute!important;inset:clamp(70px,20vw,112px) 0 auto!important;
+  width:100%!important;height:clamp(200px,66vw,420px)!important;
+  grid-area:auto!important;align-self:auto!important;justify-self:auto!important;
+  z-index:-2!important;opacity:1!important;
+  background:var(--ar-model-scene,var(--ar-scene)) center center/contain no-repeat!important;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 87%,transparent 100%);
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
+  display:block!important;grid-row:1!important;grid-column:1!important;max-width:none!important;
+  padding:18px max(5vw,16px) 34px!important;
+ }
+}

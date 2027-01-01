@@ -67,6 +67,21 @@
   box.append(actions);root.append(box);
  }
  function mountFooter(){
+  if(document.body.classList.contains('ar-native-detail')){
+   // Native product pages have no footer strip. Privacy remains accessible
+   // from the existing region/language utility menu on every product page.
+   const panel=document.querySelector('#site-header .global-language-panel');
+   if(!panel)return;
+   if(footerHost?.isConnected&&footerHost.parentElement===panel)return;
+   if(!footerHost){
+    footerHost=el('span');footerHost.id='anthrise-cookie-footer-control';footerHost.setAttribute('data-no-translate','');footerHost.setAttribute('translate','no');
+    const foot=footerHost.attachShadow({mode:'open'});
+    const style=el('style',':host{display:flex;align-items:center;color:#29484f}button{appearance:none;background:transparent;border:0;color:inherit;cursor:pointer;font:600 13px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:7px 0;min-height:36px}button:focus-visible{outline:2px solid currentColor;outline-offset:2px}');
+    footerButton=button(words().settings,()=>{openSettings();const picker=footerHost?.closest('details');if(picker){picker.open=false;returnFocus=picker.querySelector('summary')}});footerButton.setAttribute('aria-label',words().settings);foot.append(style,footerButton);
+   }
+   panel.insertBefore(footerHost,panel.querySelector('.global-language-grid'));
+   return;
+  }
   if(footerHost?.isConnected)return;
   const original=[...document.querySelectorAll('body footer')].filter(f=>(!f.matches('.anthrise-warranty-footer')||!f.querySelector('a[data-warranty-link]'))&&getComputedStyle(f).display!=='none'&&getComputedStyle(f).visibility!=='hidden').at(-1);
   let footer=original;
@@ -77,7 +92,7 @@
   footerButton=button(words().settings,openSettings);footerButton.setAttribute('aria-label',words().settings);foot.append(style,footerButton);
   const destination=footer.querySelector('.ct-wrap')||footer;destination.append(footerHost);
  }
- function mount(){if(!document.body||host)return;host=el('div');host.id='anthrise-cookie-consent';host.setAttribute('data-no-translate','');host.setAttribute('translate','no');root=host.attachShadow({mode:'open'});document.body.append(host);mountFooter();stage=choice?'closed':'banner';render();
+ function mount(){if(!document.body||host)return;host=el('div');host.id='anthrise-cookie-consent';host.setAttribute('data-no-translate','');host.setAttribute('translate','no');root=host.attachShadow({mode:'open'});document.body.append(host);mountFooter();requestAnimationFrame(()=>{mountFooter();render()});stage=choice?'closed':'banner';render();
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage==='settings'){e.preventDefault();exitSettings()}});
   window.addEventListener('anthrise:language-ready',()=>{mountFooter();render()});
   window.addEventListener('storage',e=>{if(e.key===KEY){choice=load();if(!allowed())clearLanguage();stage=choice?'closed':'banner';render()}});
