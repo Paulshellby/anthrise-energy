@@ -424,3 +424,19 @@ body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess10"] .ar-detail-scene-photo{aspect-ratio:1.35!important;object-position:80% center!important}
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="ess10"]::before{aspect-ratio:1.35!important;background-position:80% center!important}
 }
+
+/* Consistent feature storytelling across the catalogue; Harbor Pro reference. */
+.ar-product-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:17px}
+.ar-product-features article{min-width:0;background:#fff;border:1px solid #d9d9d9;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ar-product-features img{display:block;width:100%;height:auto;aspect-ratio:1440/1018;object-fit:cover;background:#f5f5f5}
+.ar-product-features img.ar-feature-detail{object-fit:contain;padding:12px;box-sizing:border-box;background:#f5f5f5}
+.ar-product-features article>div{padding:clamp(14px,2vw,22px)}
+.ar-product-features article h3{font:700 clamp(17px,1.5vw,22px)/1.25 system-ui,sans-serif;margin:0;color:#232323}
+.ar-product-features article p{margin:9px 0 0;color:#515151;font-size:clamp(14px,1.15vw,16px);line-height:1.5}
+.ar-product-features p.ar-feature-fact{font-weight:650;font-size:.88rem;color:#333}
+.ar-spec-more{margin:16px 0 4px;border:1px solid #d9d9d9;border-radius:10px;background:#fff;padding:0 14px}
+.ar-spec-more summary{min-height:44px;display:list-item;padding:12px 0;cursor:pointer;color:#303030;font-weight:650}
+.ar-spec-more summary:focus-visible{outline:2px solid #333;outline-offset:2px}
+.ar-spec-more .ar-detail-specs{margin-top:0}
+.ar-spec-more .explain-figure{margin:8px 0 15px}
+@media(max-width:780px){.ar-product-features{grid-template-columns:minmax(0,1fr);gap:11px}.ar-product-features img{aspect-ratio:16/10}}

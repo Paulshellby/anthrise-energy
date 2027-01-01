@@ -69,9 +69,13 @@ for(const p of Object.values(db)){for(const code of p.modelAliases||[]){if(/^[a-
 const readId=()=>{const token=location.hash.match(/^#product\/([a-z0-9_-]+)$/i)?.[1]?.toLowerCase();return nativeDetail||(db[token]?token:aliasRoutes.get(token));};
 let page=nativeDetail?document.getElementById('ar-product-detail'):null,cur='',ret=null,active=false;
 const nativeExplainer=page?.querySelector?.('#visual-explainer');
+// Keep the editorial product-specific cards and concise tables from the
+// canonical localized page when rebuilding the interactive gallery.
+const nativeFeatureSnapshot=page?.querySelector?.('#ar-pd-features')?.cloneNode(true);
+const nativeSpecSnapshot=page?.querySelector?.('#ar-pd-specs')?.cloneNode(true);
 function navJump(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true});}
 function build(p){
- const capacity=p.capacity,specTitle=capacity?tx(capacity.heading):key('specs'),quoteLabel=capacity?tx(capacity.quote):key('inquiry');
+ const capacity=p.capacity,specTitle=nativeSpecSnapshot?.querySelector('h2')?.textContent||(capacity?tx(capacity.heading):key('specs')),quoteLabel=capacity?tx(capacity.quote):key('inquiry');
  const name=tx(p.name),c=family[p.family]||family.residential,
  mail='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE · '+p.model)+'&body='+encodeURIComponent(T('Market/country:\nUse case:\nQuantity:\n','目的国：\n使用场景：\n数量：\n','Mercado/país:\nAplicación:\nCantidad:\n','Рынок/страна:\nПрименение:\nКоличество:\n')+p.model);
  const hero=E('section','ar-detail-hero ar-detail-application'),info=E('div','ar-detail-application-copy');
@@ -130,12 +134,15 @@ function build(p){
  }
  p.gallery.forEach((_,j)=>{const x=b('',()=>switchView(j));const img=image(cover(p,j));img.loading='lazy';x.append(img,E('span','',viewName(j)));angles.push(x);views.append(x);});
  switchView(0);gallery.append(g);
- const specs=E('section','ar-detail-section');specs.id='ar-pd-specs';specs.append(E('h2','',specTitle));
+ const specs=nativeSpecSnapshot?.cloneNode(true)||E('section','ar-detail-section');specs.id='ar-pd-specs';
+ const features=nativeFeatureSnapshot?.cloneNode(true)||null;
+ if(!nativeSpecSnapshot){specs.append(E('h2','',specTitle));
  const rows=E('dl','ar-detail-specs');
  rows.append(...(capacity?capacity.rows.map(r=>({label:[r.label],value:r.text})):p.specs).map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));if(p.id==='ess16'||p.id==='harbor-16-pro'){const row=E('div');row.append(E('dt','',T('Warranty','质保','Garantía','Гарантия')),E('dd','',p.id==='ess16'?T('5 years / 10 years (optional)','5年／10年可选','5 años / 10 años (opcional)','5 лет / 10 лет (на выбор)'):T('10 years','10年','10 años','10 лет')));rows.append(row);}specs.append(rows);
  if(nativeExplainer&&p.id===nativeDetail)specs.append(nativeExplainer);
  if(p.dev&&!capacity&&p.id!=='ar-bs5120')specs.append(E('p','',key('dev')));
  if(p.powerClarification)specs.append(E('p','',key('power')));
+ }
  const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
  const links=E('div','ar-detail-actions');links.append(aLink(quoteLabel,mail,'ar-detail-action primary'));
@@ -144,7 +151,7 @@ function build(p){
  const warrantyPath='/warranty-policy'+(lang()==='en'?'':'-'+lang())+'.html';
  links.append(aLink(T('View Warranty Policy','查看质保政策','Consultar política de garantía','Условия гарантии'),url(warrantyPath),'ar-detail-action secondary warranty-detail-link'));
  if(p.family==='commercial')links.append(aLink(T('Commercial peak-shaving sizing guide','工商业削峰容量选型指南（英文）','Guía de dimensionamiento para reducir picos de demanda (en inglés)','Руководство по подбору накопителя для снижения пиков (на английском)'),url('/insights/commercial-peak-shaving-battery-sizing/'),'ar-detail-action secondary'));
- note.append(links);support.append(note);wrap.append(gallery,specs);
+ note.append(links);support.append(note);wrap.append(gallery);if(features)wrap.append(features);wrap.append(specs);
  let installation=null;
  if(p.installation){installation=E('section','ar-detail-section ar-golf-installation');installation.id='ar-pd-installation';installation.append(E('h2','',T('Under-seat installation','座椅下方安装','Instalación bajo el asiento','Монтаж под сиденьем')),E('p','',T('Application illustration: the battery sits in a recessed tray beneath the front seat, not in the footwell. Confirm vehicle-specific compartment clearance, terminal access, fastening and electrical match before fitting.','应用示意：电池置于前排座椅下凹入式托盘，不占脚踏空间。安装前需核对具体车型的电池仓尺寸、端子空间、固定方式及电气匹配。','Ilustración de aplicación: la batería se sitúa en una bandeja bajo el asiento delantero, no en el reposapiés. Compruebe espacio, terminales, fijación y compatibilidad eléctrica antes del montaje.','Пример применения: батарея находится в нише под передним сиденьем, не в пространстве для ног. Перед установкой проверьте габариты, доступ к клеммам, крепление и электрическую совместимость.')));const img=image(url(p.installation.image),T('Illustration of golf cart under-seat battery compartment','球车座椅下电池仓安装示意','Ilustración del compartimento bajo el asiento','Иллюстрация батарейного отсека под сиденьем'));img.loading='lazy';installation.append(img);wrap.append(installation);}
  wrap.append(support);
@@ -154,7 +161,7 @@ function build(p){
   rr.append(grid);wrap.append(rr);
  }
  topActions.append(b(T('View product photos','看产品原图','Ver fotos del producto','Фото изделия'),()=>navJump(gallery),'ar-detail-action secondary'),b(specTitle,()=>navJump(specs),'ar-detail-action secondary'));
- for(const [tag,node] of [['gallery',gallery],['specs',specs],...(installation?[['installation',installation]]:[]),['documentation',support]])nav.append(b(tag==='specs'?specTitle:tag==='installation'?T('Installation','安装','Instalación','Монтаж'):key(tag),()=>navJump(node)));
+ for(const [tag,node] of [['gallery',gallery],...(features?[['features',features]]:[]),['specs',specs],...(installation?[['installation',installation]]:[]),['documentation',support]])nav.append(b(tag==='specs'?specTitle:tag==='features'?T('Applications & features','应用与卖点','Aplicaciones y funciones','Применение и особенности'):tag==='installation'?T('Installation','安装','Instalación','Монтаж'):key(tag),()=>navJump(node)));
  page.replaceChildren(hero,nav,wrap);return h;
 }
 function route({scroll=false,focus=false}={}){
