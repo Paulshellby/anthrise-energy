@@ -36,6 +36,7 @@ const labels={
  'Interior detail':['Interior detail','柜内局部','Detalle interior','Внутренний вид'],
 };
 const family={
+ mobility:[['TRAILFORCE · Mobility Batteries','TRAILFORCE · 动力电池','TRAILFORCE · Baterías de movilidad','TRAILFORCE · Тяговые аккумуляторы'],['Share the cart make and model, battery tray dimensions, controller current, charger voltage and quantity to confirm fit.','提供车款、原电池仓尺寸、控制器电流、充电器电压及采购数量，确认适配。','Indique modelo del vehículo, dimensiones del compartimento, corriente del controlador, tensión del cargador y cantidad.','Укажите модель машины, размеры отсека, ток контроллера, напряжение зарядного устройства и количество.']],
  residential:[['Residential & system storage','家用与系统储能','Almacenamiento residencial','Домашние накопители'],['Share inverter model, DC voltage, backup loads and expected operating conditions.','提供逆变器型号、直流电压、备电负载和运行条件。','Indica inversor, tensión CC, cargas y condiciones de uso.','Укажите инвертор, напряжение DC, нагрузки и условия эксплуатации.']],
  commercial:[['Commercial & industrial','工商业储能','Comercial e industrial','Коммерческие системы'],['Share interval demand, grid connection, installation conditions and storage use case.','提供分时负荷、并网条件、安装环境和储能用途。','Comparte demanda por intervalos, conexión, condiciones de instalación y aplicación.','Укажите график нагрузки, подключение, условия установки и задачу.']],
  balcony:[['Balcony energy','阳台储能','Energía de balcón','Балконные системы'],['Confirm the main unit and number of expansion modules, local output limits and installation requirements.','确认主机与扩容数量、当地输出限制和安装要求。','Confirma unidad principal, módulos, límites locales y montaje.','Уточните основное устройство, модули, ограничения мощности и установку.']],
@@ -57,7 +58,7 @@ const waySmartAsset=(id,index)=>'images/detail-current/'+id+'-smart-tan-'+(index
 const cover=(p,index)=>p.id==='series_union'?url(p.gallery[index]):waySmartIds.has(p.id)?url(waySmartAsset(p.id,index)):p.id==='ar-12314'&&smart12314[index]?url(smart12314[index]):p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
 const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
-const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+'#products'):'#products';
+const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+(nativeDetail==='trailforce-golf-51100'?'?family=mobility&sub=golf-cart':'')+'#products'):'#products';
 const publishedVoltScenes={
  'volt-500':'/images/product-applications/volt-500-camp-lantern-20261217.webp',
  'volt-1000':'/images/product-applications/volt-1000-field-work-20261217.webp',
@@ -74,21 +75,21 @@ function build(p){
  const name=tx(p.name),c=family[p.family]||family.residential,
  mail='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent('ANTHRISE · '+p.model)+'&body='+encodeURIComponent(T('Market/country:\nUse case:\nQuantity:\n','目的国：\n使用场景：\n数量：\n','Mercado/país:\nAplicación:\nCantidad:\n','Рынок/страна:\nПрименение:\nКоличество:\n')+p.model);
  const hero=E('section','ar-detail-hero ar-detail-application'),info=E('div','ar-detail-application-copy');
- const scenario=({commercial:'industrial',balcony:'balcony',inverter:'inverter',deepcycle:'rv',portable:'portable'})[p.family]||
+ const scenario=({commercial:'industrial',balcony:'balcony',inverter:'inverter',deepcycle:'rv',portable:'portable',mobility:'golf-cart'})[p.family]||
   (p.id==='series_root'||p.id==='preassembled16'?'rack':p.id==='home32'?'utility':'home');
  hero.dataset.scenario=scenario;
- if(['anthrise-125kw-261kwh','anthrise-50kw-112kwh','ar-12100','ar-12200','ar-12314','ar-24100','ar-24200','ar-bs5120','ess10','ess16','home32','preassembled16','series_ascend','series_root','series_union','solvia-10','solvia-12','solvia-6','solvia-8','volt-1000','volt-2500','volt-500','volt-b2000'].includes(p.id))hero.dataset.productScene=p.id;
+ if(['trailforce-golf-51100','anthrise-125kw-261kwh','anthrise-50kw-112kwh','ar-12100','ar-12200','ar-12314','ar-24100','ar-24200','ar-bs5120','ess10','ess16','home32','preassembled16','series_ascend','series_root','series_union','solvia-10','solvia-12','solvia-6','solvia-8','volt-1000','volt-2500','volt-500','volt-b2000'].includes(p.id))hero.dataset.productScene=p.id;
 
  // The application photo is a real hero image, not a transparent product over a background.
  if(nativeDetail&&hero.dataset.productScene){
   const scene=E('img','ar-detail-scene-photo');
   scene.alt=T('Application scene: ','应用场景：','Escena de aplicación: ','Сценарий применения: ')+name;
   scene.decoding='async';
-  scene.hidden=!waySmartIds.has(p.id)&&!['ar-bs5120','anthrise-125kw-261kwh','anthrise-50kw-112kwh','preassembled16','series_root','series_ascend','series_union','ar-12314','ess16','ess10'].includes(p.id); // New CSS displays this only when the decoded image is ready.
+  scene.hidden=!waySmartIds.has(p.id)&&!['trailforce-golf-51100','ar-bs5120','anthrise-125kw-261kwh','anthrise-50kw-112kwh','preassembled16','series_root','series_ascend','series_union','ar-12314','ess16','ess10'].includes(p.id); // New CSS displays this only when the decoded image is ready.
   scene.fetchPriority='high';
   const showScene=()=>{if(scene.naturalWidth&&!scene.hidden)hero.classList.add('ar-detail-scene-ready');};
   scene.addEventListener('load',showScene,{once:true});
-  scene.src=p.id==='ess10'?'/images/product-applications/harbor5-residential-warm-20261222.webp':p.id==='ess16'?'/images/product-applications/harbor16-standard-utility-20261222.webp':p.id==='series_union'?'/images/product-applications/nexus-utility-off-20261222.webp':p.id==='ar-bs5120'?'/images/product-applications/meridian-stardust-balcony.webp':p.id==='anthrise-125kw-261kwh'?'/images/product-applications/vault261-industrial-yard-20261222.webp':p.id==='anthrise-50kw-112kwh'?'/images/product-applications/vault112-industrial-yard-20261222.webp':p.id==='preassembled16'?'/images/product-applications/ready16-full-rack-20261222.webp':p.id==='series_root'?'/images/product-applications/anchor-full-rack-20261222.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
+  scene.src=p.id==='trailforce-golf-51100'?'/images/golf-cart/07-AE-TR-51100-GC-golf-course-illustration.webp':p.id==='ess10'?'/images/product-applications/harbor5-residential-warm-20261222.webp':p.id==='ess16'?'/images/product-applications/harbor16-standard-utility-20261222.webp':p.id==='series_union'?'/images/product-applications/nexus-utility-off-20261222.webp':p.id==='ar-bs5120'?'/images/product-applications/meridian-stardust-balcony.webp':p.id==='anthrise-125kw-261kwh'?'/images/product-applications/vault261-industrial-yard-20261222.webp':p.id==='anthrise-50kw-112kwh'?'/images/product-applications/vault112-industrial-yard-20261222.webp':p.id==='preassembled16'?'/images/product-applications/ready16-full-rack-20261222.webp':p.id==='series_root'?'/images/product-applications/anchor-full-rack-20261222.webp':p.id==='series_ascend'?'/images/product-applications/ascend-stack-off-20261218.webp':p.id==='ar-12314'?'/images/product-applications/ae-12314-smart-tan-scene-20261218.webp':waySmartIds.has(p.id)?'/images/product-applications/'+p.id+'-smart-tan-scene-20261218.webp':(publishedVoltScenes[p.id]||'/images/product-applications/'+p.id+'.webp');
   hero.append(scene);
   if(scene.complete)showScene();
  }
@@ -117,7 +118,7 @@ function build(p){
  topActions.append(aLink(quoteLabel,mail,'ar-detail-action primary'));info.append(topActions);hero.append(info);
  const nav=E('nav','ar-detail-page-nav');nav.ariaLabel=T('Product sections','详情页目录','Secciones','Разделы');
  const wrap=E('div','ar-detail-wrap');
- const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')),E('p','',key('galleryNote')));
+ const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')),E('p','',p.family==='mobility'?T('Two actual product photographs and three additional reference-based renders.','两张产品实拍及三张基于原件的补充渲染视图。','Dos fotografías reales y tres vistas renderizadas a partir del producto.','Две фотографии изделия и три дополнительные визуализации.'):key('galleryNote')));
  const g=E('div','ar-detail-gallery'), showcase=E('figure'), display=image(cover(p,0),name),caption=E('figcaption'),
  views=E('div','ar-detail-angles');showcase.append(display,caption);g.append(showcase,views);
  const angles=[];
@@ -139,17 +140,21 @@ function build(p){
  const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
  const links=E('div','ar-detail-actions');links.append(aLink(quoteLabel,mail,'ar-detail-action primary'));
  links.append(aLink(key('datasheet'),url('contact.html?lang='+lang()+'&spec='+encodeURIComponent(p.model)+'#inquiry'),'ar-detail-action secondary'));
+ if(p.downloads){const language=lang()==='es'?'es':'en';links.append(aLink(language==='es'?'Descargar catálogo PDF':T('Download catalogue (EN)','下载英文产品目录','Descargar catálogo (EN)','Скачать каталог (EN)'),url(p.downloads[language]),'ar-detail-action secondary'));}
  const warrantyPath='/warranty-policy'+(lang()==='en'?'':'-'+lang())+'.html';
  links.append(aLink(T('View Warranty Policy','查看质保政策','Consultar política de garantía','Условия гарантии'),url(warrantyPath),'ar-detail-action secondary warranty-detail-link'));
  if(p.family==='commercial')links.append(aLink(T('Commercial peak-shaving sizing guide','工商业削峰容量选型指南（英文）','Guía de dimensionamiento para reducir picos de demanda (en inglés)','Руководство по подбору накопителя для снижения пиков (на английском)'),url('/insights/commercial-peak-shaving-battery-sizing/'),'ar-detail-action secondary'));
- note.append(links);support.append(note);wrap.append(gallery,specs,support);
+ note.append(links);support.append(note);wrap.append(gallery,specs);
+ let installation=null;
+ if(p.installation){installation=E('section','ar-detail-section ar-golf-installation');installation.id='ar-pd-installation';installation.append(E('h2','',T('Under-seat installation','座椅下方安装','Instalación bajo el asiento','Монтаж под сиденьем')),E('p','',T('Application illustration: the battery sits in a recessed tray beneath the front seat, not in the footwell. Confirm vehicle-specific compartment clearance, terminal access, fastening and electrical match before fitting.','应用示意：电池置于前排座椅下凹入式托盘，不占脚踏空间。安装前需核对具体车型的电池仓尺寸、端子空间、固定方式及电气匹配。','Ilustración de aplicación: la batería se sitúa en una bandeja bajo el asiento delantero, no en el reposapiés. Compruebe espacio, terminales, fijación y compatibilidad eléctrica antes del montaje.','Пример применения: батарея находится в нише под передним сиденьем, не в пространстве для ног. Перед установкой проверьте габариты, доступ к клеммам, крепление и электрическую совместимость.')));const img=image(url(p.installation.image),T('Illustration of golf cart under-seat battery compartment','球车座椅下电池仓安装示意','Ilustración del compartimento bajo el asiento','Иллюстрация батарейного отсека под сиденьем'));img.loading='lazy';installation.append(img);wrap.append(installation);}
+ wrap.append(support);
  if(p.related.length){
   const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
   for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',(r.displayModel?r.displayModel+' · ':'')+tx(r.name)));grid.append(a);}
   rr.append(grid);wrap.append(rr);
  }
  topActions.append(b(T('View product photos','看产品原图','Ver fotos del producto','Фото изделия'),()=>navJump(gallery),'ar-detail-action secondary'),b(specTitle,()=>navJump(specs),'ar-detail-action secondary'));
- for(const [tag,node] of [['gallery',gallery],['specs',specs],['documentation',support]])nav.append(b(tag==='specs'?specTitle:key(tag),()=>navJump(node)));
+ for(const [tag,node] of [['gallery',gallery],['specs',specs],...(installation?[['installation',installation]]:[]),['documentation',support]])nav.append(b(tag==='specs'?specTitle:tag==='installation'?T('Installation','安装','Instalación','Монтаж'):key(tag),()=>navJump(node)));
  page.replaceChildren(hero,nav,wrap);return h;
 }
 function route({scroll=false,focus=false}={}){
@@ -189,6 +194,7 @@ document.addEventListener('click',e=>{
  const item=e.target.closest('a.ac-card[data-model],a[href^="#product/"]');
  if(nativeDetail||!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const id=item.dataset.model||item.hash.slice(9);
+ if(id==='trailforce-golf-51100'&&!preview&&item.getAttribute('href')?.startsWith('/products/'))return;
  if(!db[id])return;e.preventDefault();enter(id,item.closest('.ac-card'));
 },true);
 addEventListener('hashchange',()=>route({scroll:!!readId()}));

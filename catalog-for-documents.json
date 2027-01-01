@@ -3879,5 +3879,628 @@
         ]
       }
     ]
+  },
+  {
+    "id": "trailforce-golf-51100",
+    "category": "mobility",
+    "family": "trailforce",
+    "type": "battery",
+    "en": "51.2 V 100 Ah LiFePO₄ Golf Cart Battery",
+    "zh": "51.2 V 100 Ah 高尔夫球车磷酸铁锂电池",
+    "es": "Batería LiFePO₄ de 51,2 V y 100 Ah para carros de golf",
+    "ru": "Аккумулятор LiFePO₄ 51,2 В 100 А·ч для гольф-каров",
+    "descriptionEn": "TRAILFORCE 5.12 kWh traction battery for compatible 48 V-class golf carts. 100 A rated and 200 A maximum discharge, IP67 stainless steel enclosure, Bluetooth and display.",
+    "descriptionZh": "TRAILFORCE 5.12 kWh 动力电池，适用于匹配的48V级高尔夫球车。额定放电100 A、最大放电200 A，IP67不锈钢箱体，支持蓝牙及显示。",
+    "descriptionEs": "Batería de tracción TRAILFORCE de 5,12 kWh para carros de golf compatibles de clase 48 V. Descarga nominal de 100 A, máxima de 200 A, carcasa de acero inoxidable IP67, Bluetooth e indicador.",
+    "descriptionRu": "Тяговый аккумулятор TRAILFORCE 5,12 кВт·ч для совместимых гольф-каров класса 48 В. Номинальный ток разряда 100 А, максимальный 200 А, корпус из нержавеющей стали IP67, Bluetooth и дисплей.",
+    "modelCode": "AE-TR-51100-GC",
+    "image": "images/golf-cart/01-AE-TR-51100-GC-front-oblique-photo.webp",
+    "gallery": [
+      "images/golf-cart/01-AE-TR-51100-GC-front-oblique-photo.webp",
+      "images/golf-cart/02-AE-TR-51100-GC-rear-oblique-photo.webp",
+      "images/golf-cart/03-AE-TR-51100-GC-terminal-face-render.webp",
+      "images/golf-cart/04-AE-TR-51100-GC-long-side-render.webp",
+      "images/golf-cart/05-AE-TR-51100-GC-overhead-render.webp"
+    ],
+    "galleryLabels": [
+      [
+        "Connection-side three-quarter (photo)",
+        "接口侧斜视（实拍）",
+        "Vista de conexiones (foto)",
+        "Со стороны разъёмов (фото)"
+      ],
+      [
+        "Rear three-quarter (photo)",
+        "背面斜视（实拍）",
+        "Vista posterior (foto)",
+        "Сзади под углом (фото)"
+      ],
+      [
+        "Terminal face (render)",
+        "接口正面（渲染）",
+        "Frontal de conexiones (render)",
+        "Разъёмы спереди (визуализация)"
+      ],
+      [
+        "Long side (render)",
+        "长侧面（渲染）",
+        "Lateral largo (render)",
+        "Длинная сторона (визуализация)"
+      ],
+      [
+        "Overhead (render)",
+        "俯视图（渲染）",
+        "Vista superior (render)",
+        "Вид сверху (визуализация)"
+      ]
+    ],
+    "displaySpecs": [
+      {
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "5.12 kWh"
+        ]
+      },
+      {
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Capacity",
+          "容量",
+          "Capacidad",
+          "Ёмкость"
+        ],
+        "value": [
+          "100 Ah"
+        ]
+      },
+      {
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química",
+          "Химический состав"
+        ],
+        "value": [
+          "LiFePO₄"
+        ]
+      },
+      {
+        "label": [
+          "Rated discharge current",
+          "额定放电电流",
+          "Corriente nominal de descarga",
+          "Номинальный ток разряда"
+        ],
+        "value": [
+          "100 A"
+        ]
+      },
+      {
+        "label": [
+          "Maximum discharge current",
+          "最大放电电流",
+          "Corriente máxima de descarga",
+          "Максимальный ток разряда"
+        ],
+        "value": [
+          "200 A"
+        ]
+      },
+      {
+        "label": [
+          "Standard / maximum charge current",
+          "标准／最大充电电流",
+          "Corriente de carga estándar / máxima",
+          "Стандартный / максимальный ток заряда"
+        ],
+        "value": [
+          "50 A / 100 A"
+        ]
+      },
+      {
+        "label": [
+          "Charge voltage",
+          "充电电压",
+          "Tensión de carga",
+          "Напряжение заряда"
+        ],
+        "value": [
+          "58.4 ± 0.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Charge mode",
+          "充电方式",
+          "Modo de carga",
+          "Режим заряда"
+        ],
+        "value": [
+          "CC/CV: 0.5C / 58.4 V / 0.02C"
+        ]
+      },
+      {
+        "label": [
+          "Discharge cut-off voltage",
+          "放电截止电压",
+          "Tensión de corte de descarga",
+          "Напряжение отсечки разряда"
+        ],
+        "value": [
+          "35.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Internal resistance (AC)",
+          "交流内阻",
+          "Resistencia interna (CA)",
+          "Внутреннее сопротивление (AC)"
+        ],
+        "value": [
+          "≤ 25 mΩ"
+        ]
+      },
+      {
+        "label": [
+          "Cycle life (0.5C / 80% DoD)",
+          "循环寿命（0.5C／80% DoD）",
+          "Vida útil (0,5C / 80% DoD)",
+          "Ресурс (0,5C / 80% DoD)"
+        ],
+        "value": [
+          "> 3500 cycles",
+          "> 3500 次",
+          "> 3500 ciclos",
+          "> 3500 циклов"
+        ]
+      },
+      {
+        "label": [
+          "Monthly self-discharge",
+          "月自放电率",
+          "Autodescarga mensual",
+          "Саморазряд в месяц"
+        ],
+        "value": [
+          "< 3%"
+        ]
+      },
+      {
+        "label": [
+          "Charge / discharge efficiency",
+          "充／放电效率",
+          "Eficiencia de carga / descarga",
+          "Эффективность заряда / разряда"
+        ],
+        "value": [
+          "100% (0.5C) / 96–99% (1C)"
+        ]
+      },
+      {
+        "label": [
+          "Charging temperature",
+          "充电温度",
+          "Temperatura de carga",
+          "Температура заряда"
+        ],
+        "value": [
+          "0–55 °C"
+        ]
+      },
+      {
+        "label": [
+          "Discharging temperature",
+          "放电温度",
+          "Temperatura de descarga",
+          "Температура разряда"
+        ],
+        "value": [
+          "−20–55 °C"
+        ]
+      },
+      {
+        "label": [
+          "Storage temperature",
+          "存储温度",
+          "Temperatura de almacenamiento",
+          "Температура хранения"
+        ],
+        "value": [
+          "−20–45 °C"
+        ]
+      },
+      {
+        "label": [
+          "Relative humidity",
+          "相对湿度",
+          "Humedad relativa",
+          "Относительная влажность"
+        ],
+        "value": [
+          "60 ± 25%"
+        ]
+      },
+      {
+        "label": [
+          "Enclosure protection",
+          "防护等级",
+          "Protección de la carcasa",
+          "Степень защиты"
+        ],
+        "value": [
+          "IP67"
+        ]
+      },
+      {
+        "label": [
+          "Enclosure material",
+          "箱体材质",
+          "Material de la carcasa",
+          "Материал корпуса"
+        ],
+        "value": [
+          "Stainless steel",
+          "不锈钢",
+          "Acero inoxidable",
+          "Нержавеющая сталь"
+        ]
+      },
+      {
+        "label": [
+          "Nominal dimensions (L × W × H)",
+          "标称尺寸（长 × 宽 × 高）",
+          "Dimensiones nominales (L × A × H)",
+          "Номинальные габариты (Д × Ш × В)"
+        ],
+        "value": [
+          "434 × 334 × 230 mm"
+        ]
+      },
+      {
+        "label": [
+          "Nominal weight",
+          "标称重量",
+          "Peso nominal",
+          "Номинальная масса"
+        ],
+        "value": [
+          "43 kg"
+        ]
+      },
+      {
+        "label": [
+          "Terminals",
+          "端子",
+          "Terminales",
+          "Клеммы"
+        ],
+        "value": [
+          "M8"
+        ]
+      },
+      {
+        "label": [
+          "Monitoring",
+          "监测",
+          "Monitorización",
+          "Мониторинг"
+        ],
+        "value": [
+          "Bluetooth + display",
+          "蓝牙＋显示",
+          "Bluetooth + pantalla",
+          "Bluetooth + дисплей"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "5.12 kWh"
+        ]
+      },
+      {
+        "label": [
+          "Nominal voltage",
+          "标称电压",
+          "Tensión nominal",
+          "Номинальное напряжение"
+        ],
+        "value": [
+          "51.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Capacity",
+          "容量",
+          "Capacidad",
+          "Ёмкость"
+        ],
+        "value": [
+          "100 Ah"
+        ]
+      },
+      {
+        "label": [
+          "Battery chemistry",
+          "电池类型",
+          "Química",
+          "Химический состав"
+        ],
+        "value": [
+          "LiFePO₄"
+        ]
+      },
+      {
+        "label": [
+          "Rated discharge current",
+          "额定放电电流",
+          "Corriente nominal de descarga",
+          "Номинальный ток разряда"
+        ],
+        "value": [
+          "100 A"
+        ]
+      },
+      {
+        "label": [
+          "Maximum discharge current",
+          "最大放电电流",
+          "Corriente máxima de descarga",
+          "Максимальный ток разряда"
+        ],
+        "value": [
+          "200 A"
+        ]
+      },
+      {
+        "label": [
+          "Standard / maximum charge current",
+          "标准／最大充电电流",
+          "Corriente de carga estándar / máxima",
+          "Стандартный / максимальный ток заряда"
+        ],
+        "value": [
+          "50 A / 100 A"
+        ]
+      },
+      {
+        "label": [
+          "Charge voltage",
+          "充电电压",
+          "Tensión de carga",
+          "Напряжение заряда"
+        ],
+        "value": [
+          "58.4 ± 0.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Charge mode",
+          "充电方式",
+          "Modo de carga",
+          "Режим заряда"
+        ],
+        "value": [
+          "CC/CV: 0.5C / 58.4 V / 0.02C"
+        ]
+      },
+      {
+        "label": [
+          "Discharge cut-off voltage",
+          "放电截止电压",
+          "Tensión de corte de descarga",
+          "Напряжение отсечки разряда"
+        ],
+        "value": [
+          "35.2 V"
+        ]
+      },
+      {
+        "label": [
+          "Internal resistance (AC)",
+          "交流内阻",
+          "Resistencia interna (CA)",
+          "Внутреннее сопротивление (AC)"
+        ],
+        "value": [
+          "≤ 25 mΩ"
+        ]
+      },
+      {
+        "label": [
+          "Cycle life (0.5C / 80% DoD)",
+          "循环寿命（0.5C／80% DoD）",
+          "Vida útil (0,5C / 80% DoD)",
+          "Ресурс (0,5C / 80% DoD)"
+        ],
+        "value": [
+          "> 3500 cycles",
+          "> 3500 次",
+          "> 3500 ciclos",
+          "> 3500 циклов"
+        ]
+      },
+      {
+        "label": [
+          "Monthly self-discharge",
+          "月自放电率",
+          "Autodescarga mensual",
+          "Саморазряд в месяц"
+        ],
+        "value": [
+          "< 3%"
+        ]
+      },
+      {
+        "label": [
+          "Charge / discharge efficiency",
+          "充／放电效率",
+          "Eficiencia de carga / descarga",
+          "Эффективность заряда / разряда"
+        ],
+        "value": [
+          "100% (0.5C) / 96–99% (1C)"
+        ]
+      },
+      {
+        "label": [
+          "Charging temperature",
+          "充电温度",
+          "Temperatura de carga",
+          "Температура заряда"
+        ],
+        "value": [
+          "0–55 °C"
+        ]
+      },
+      {
+        "label": [
+          "Discharging temperature",
+          "放电温度",
+          "Temperatura de descarga",
+          "Температура разряда"
+        ],
+        "value": [
+          "−20–55 °C"
+        ]
+      },
+      {
+        "label": [
+          "Storage temperature",
+          "存储温度",
+          "Temperatura de almacenamiento",
+          "Температура хранения"
+        ],
+        "value": [
+          "−20–45 °C"
+        ]
+      },
+      {
+        "label": [
+          "Relative humidity",
+          "相对湿度",
+          "Humedad relativa",
+          "Относительная влажность"
+        ],
+        "value": [
+          "60 ± 25%"
+        ]
+      },
+      {
+        "label": [
+          "Enclosure protection",
+          "防护等级",
+          "Protección de la carcasa",
+          "Степень защиты"
+        ],
+        "value": [
+          "IP67"
+        ]
+      },
+      {
+        "label": [
+          "Enclosure material",
+          "箱体材质",
+          "Material de la carcasa",
+          "Материал корпуса"
+        ],
+        "value": [
+          "Stainless steel",
+          "不锈钢",
+          "Acero inoxidable",
+          "Нержавеющая сталь"
+        ]
+      },
+      {
+        "label": [
+          "Nominal dimensions (L × W × H)",
+          "标称尺寸（长 × 宽 × 高）",
+          "Dimensiones nominales (L × A × H)",
+          "Номинальные габариты (Д × Ш × В)"
+        ],
+        "value": [
+          "434 × 334 × 230 mm"
+        ]
+      },
+      {
+        "label": [
+          "Nominal weight",
+          "标称重量",
+          "Peso nominal",
+          "Номинальная масса"
+        ],
+        "value": [
+          "43 kg"
+        ]
+      },
+      {
+        "label": [
+          "Terminals",
+          "端子",
+          "Terminales",
+          "Клеммы"
+        ],
+        "value": [
+          "M8"
+        ]
+      },
+      {
+        "label": [
+          "Monitoring",
+          "监测",
+          "Monitorización",
+          "Мониторинг"
+        ],
+        "value": [
+          "Bluetooth + display",
+          "蓝牙＋显示",
+          "Bluetooth + pantalla",
+          "Bluetooth + дисплей"
+        ]
+      }
+    ],
+    "tags": [
+      "TRAILFORCE",
+      "Golf cart",
+      "LiFePO₄",
+      "5.12 kWh"
+    ],
+    "relatedIds": [],
+    "modelCodes": [],
+    "featuresEn": [
+      "51.2 V / 100 Ah",
+      "5.12 kWh",
+      "IP67"
+    ],
+    "featuresZh": [
+      "51.2 V / 100 Ah",
+      "5.12 kWh",
+      "IP67"
+    ]
   }
 ]

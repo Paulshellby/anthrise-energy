@@ -6,7 +6,7 @@
  const catalogueSource=$('#data');
  const nativeShell=!!(catalogueSource&&$('#products .hero')&&$('#solution-scenes'));
  const canonicalDetail=!!$('[data-canonical-product]');
- const ids=['storage','inverters','batteries','portable'];
+ const ids=['storage','inverters','batteries','portable','mobility'];
  const letters=['en','zh','es','ru'];
  const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
  const tx=(a)=>a[letters.indexOf(language())]||a[0];
@@ -15,19 +15,21 @@
   copy('Energy Storage','储能系统','Almacenamiento de energía','Системы накопления'),
   copy('Hybrid Inverters','混合逆变器','Inversores híbridos','Гибридные инверторы'),
   copy('12V / 24V Batteries','12V / 24V 电池','Baterías de 12 V / 24 V','Аккумуляторы 12 / 24 В'),
-  copy('Portable Power','便携电源','Energía portátil','Портативное питание')
+  copy('Portable Power','便携电源','Energía portátil','Портативное питание'),
+  copy('Mobility Batteries','动力电池','Baterías de movilidad','Тяговые аккумуляторы')
  ];
  const menuTitle=[
   title[0],
   copy('Hybrid Systems','混合系统','Sistemas híbridos','Гибридные системы'),
   copy('Solar Photovoltaic Batteries','光伏电池','Baterías solares fotovoltaicas','Аккумуляторы для солнечных систем'),
-  title[3]
+  title[3],title[4]
  ];
  const drawings=[
  '<rect x="7" y="3.5" width="17" height="26" rx="2.5"/><rect x="12" y="8.5" width="7" height="3.5" rx=".6"/><path d="M12 26.5H20m4-13h3v6h-3M11 29.5v2m9-2v2"/>',
  '<rect x="6" y="5" width="20" height="20" rx="3"/><path d="M11 25v4m10-4v4M9 14h4l2-4 3 8 2-4h3m-13 6h12"/>',
  '<rect x="3" y="10" width="26" height="16" rx="2.5"/><path d="M7 10V6h4v4m10 0V6h4v4M9 18h6m-3-3v6m6-3h5"/>',
- '<rect x="4" y="10" width="24" height="16" rx="3"/><path d="M10 10V7q0-2 2-2h8q2 0 2 2v3M8 26v2m16-2v2"/><rect x="8" y="15" width="6" height="5" rx="1"/><path d="M20 16v4m4-4v4"/>'
+ '<rect x="4" y="10" width="24" height="16" rx="3"/><path d="M10 10V7q0-2 2-2h8q2 0 2 2v3M8 26v2m16-2v2"/><rect x="8" y="15" width="6" height="5" rx="1"/><path d="M20 16v4m4-4v4"/>',
+ '<rect x="4" y="11" width="24" height="14" rx="2"/><path d="M9 11V7h4v4m7 0V7h4v4M9 18h7m-3.5-3.5v7m7-3.5h4"/>'
  ];
  const icon=(i)=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+drawings[i]+'</svg>';
  const homePath=()=>window.ANTHRISE_I18N?.home(language())||({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[language()]);
@@ -35,9 +37,10 @@
  const publicURL='https://anthrise-tech.com';
  const asset=(src)=>manualPreview&&!src.startsWith('data:')?publicURL+src:src;
  const prettyModel=(p)=>p.names?.[language()]||p.name;
- const family=(id)=>id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
- const sub=(id)=>id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
+ const family=(id)=>id.startsWith('trailforce-')?'mobility':id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
+ const sub=(id)=>id.startsWith('trailforce-golf-')?'golf-cart':id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
  const filters={
+  mobility:{'golf-cart':copy('TRAILFORCE · Golf Cart','TRAILFORCE · 高尔夫球车','TRAILFORCE · Carros de golf','TRAILFORCE · Гольф-кары')},
   storage:{residential:copy('Residential','家用储能','Residencial','Для дома'),commercial:copy('Commercial & industrial','工商业储能','Comercial e industrial','Коммерческие и промышленные'),balcony:copy('Balcony','阳台储能','Balcón','Для балкона')},
   batteries:{'12v':copy('12 V class','12V 系列','Serie de 12 V','Серия 12 В'),'24v':copy('24 V class','24V 系列','Serie de 24 V','Серия 24 В')}
  };
@@ -52,7 +55,7 @@
  const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html';
  const usecaseNav=$('#ac-catalogue > .ac-usecases');
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
- const facts={'harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
+ const facts={'trailforce-golf-51100':'5.12 kWh · 51.2 V · 100 Ah · IP67','harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
  const plainClick=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
@@ -237,9 +240,10 @@
    ['storage','commercial',filters.storage.commercial],
    ['portable','',title[3]],
    ['batteries','',title[2]],
-   ['inverters','',title[1]]
+   ['inverters','',title[1]],
+   ['mobility','golf-cart',copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')]
   ];
-  const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','anthrise-50kw-112kwh','volt-1000','ar-12100','solvia-8'];
+  const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','trailforce-golf-51100','volt-1000','ar-12100','solvia-8'];
   const first=priority.map(id=>menuItems.find(item=>item.id===id)).filter(Boolean);
   const layout=document.createElement('div');layout.className='ac-showcase-layout';
   const groups=document.createElement('div');groups.className='ac-showcase-groups';groups.setAttribute('role','group');groups.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
@@ -258,8 +262,8 @@
    const [f,subtype,label]=entries[index];
    groups.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
    heading.textContent=tx(label);
-   more.href=href();
-   more.dataset.acFamily='';more.dataset.acSub='';
+   more.href=f==='mobility'?href(f,subtype):href();
+   more.dataset.acFamily=f==='mobility'?f:'';more.dataset.acSub=f==='mobility'?subtype:'';
    const models=f?menuItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
    const cards=models.map(x=>{
     if(cache.has(x.id))return cache.get(x.id);
@@ -282,7 +286,8 @@
    '<path d="M3.2 19h15.7M5 19V4.6h5.2V19m1-10.5H17V19M7.3 8h.8m-.8 3.4h.8m-.8 3.4h.8m5.3-3.4h1.1m-1.1 3.4h1.1"/>',
    '<rect x="3.5" y="8" width="15" height="10" rx="2"/><path d="M7.6 8V5.6c0-.7.4-1.1 1.1-1.1h4.6c.7 0 1.1.4 1.1 1.1V8m-7.7 4h3.8v2.6H6.7zm6.5.5h2.6m-1.3-1.3v2.6"/>',
    '<rect x="2.8" y="6.9" width="15.5" height="8.9" rx="2"/><path d="M18.3 9.3h1.9v4.1h-1.9M6.3 11.3h3.8m-1.9-1.9v3.8m4.1-1.9h2.8"/>',
-   '<rect x="3.5" y="4.1" width="15" height="13" rx="2"/><path d="M6.6 17.2V20m8.8-2.8V20m-9-9.1h2.3l1.2-2 2.2 4.5 1.2-2.5h2.2"/>'
+   '<rect x="3.5" y="4.1" width="15" height="13" rx="2"/><path d="M6.6 17.2V20m8.8-2.8V20m-9-9.1h2.3l1.2-2 2.2 4.5 1.2-2.5h2.2"/>',
+   '<path d="M3 14h16l-2-5H6l-3 5zM4 9V4h12v5M3 14v3m16-3v3M6 17h10"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'
   ];
   entries.forEach(([, , label],i)=>{
    const b=document.createElement('button');b.type='button';
@@ -302,7 +307,8 @@
   if(key===lastPage&&!force)return;lastPage=key;
   const root=$('#ac-catalogue')||document.createElement('section');
   if(!root.id){root.id='ac-catalogue';root.dataset.noTranslate='';root.setAttribute('aria-labelledby','ac-heading');$('.shelf',$('#products')).after(root);}
-  const cards=allItems;
+  const mobility=p.f==='mobility';
+  const cards=mobility?allItems.filter(x=>family(x.id)==='mobility'&&(!p.s||sub(x.id)===p.s)):allItems;
   const aside=document.createElement('aside');aside.className='ac-catalog-search';
   const label=document.createElement('label');label.htmlFor='ac-full-search';
   label.textContent=tx(copy('Find a product','搜索产品','Buscar un producto','Найти продукт'));
@@ -312,9 +318,11 @@
   const hint=document.createElement('p');hint.className='ac-search-hint';
   hint.textContent=tx(copy('Try: HARBOR, 12 V, or home backup.','例如：HARBOR、12V、家庭备电。','Ej.: HARBOR, 12 V o respaldo doméstico.','Например: HARBOR, 12 В или резерв для дома.'));
   aside.append(label,search,hint);
+  if(mobility){const clear=document.createElement('a');clear.className='ac-mobility-all';clear.href=href();clear.dataset.acFamily='';clear.textContent=tx(copy('← All products','← 全部产品','← Todos los productos','← Вся продукция'));aside.append(clear);}
   const main=document.createElement('div');main.className='ac-catalog-results';
   const heading=document.createElement('h2');heading.id='ac-heading';heading.tabIndex=-1;
-  heading.textContent=tx(copy('All products','全部产品','Todos los productos','Вся продукция'));
+  const groupTitle=mobility?filters.mobility['golf-cart']:copy('All products','全部产品','Todos los productos','Вся продукция');
+  heading.textContent=tx(groupTitle);
   const summary=document.createElement('p');summary.className='ac-search-count';summary.setAttribute('role','status');
   const bar=document.createElement('div');bar.className='ac-search-top';bar.append(heading,summary);
   root.replaceChildren(aside,main);main.append(bar);
@@ -335,6 +343,7 @@
   empty.hidden=true;main.append(empty);
   const compact=(s)=>String(s??'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,'');
   const uses={
+   mobility:'golf cart golfcar traction fleet mobility golf buggy 高尔夫球车 动力电池 球车电池 观光车 carro de golf coche de golf tracción movilidad гольф кар тяговый аккумулятор',
    residential:'家庭 家用 住宅 家庭备电 家用备电 停电备用 停电备电 光伏自用 家储 home backup home battery residential solar self consumption respaldo doméstico respaldo residencial batería hogar резерв для дома домашний резерв',
    commercial:'工商业 工商储 工商业储能 削峰填谷 削峰 需量管理 工厂园区 商业备电 commercial industrial c&i peak shaving demand management empresa industrial gestión de picos коммерческое промышленное сглаживание пиков',
    balcony:'阳台 阳台储能 微逆 光伏阳台 公寓 balcony solar plug in apartment solar balcón apartamento solar балкон квартира',
@@ -343,6 +352,7 @@
    inverters:'逆变器 混合逆变器 光储混合 光伏并离网 逆变 inverter hybrid solar híbrido inversor fotovoltaico гибридный инвертор солнечный'
   };
   const extra={
+   'trailforce-golf-51100':'TRAILFORCE 48V 51.2V 100Ah 5.12kWh 100A 200A IP67 LiFePO4',
    series_root:'机架 机柜 rack mount server gabinete rack стойка',
    series_ascend:'高压 堆叠 stack modular high voltage alta tensión apilable высоковольтный модульный',
    series_union:'一体机 逆储一体 5+5 all in one aio todo en uno всё в одном',
@@ -368,14 +378,14 @@
     const match=!active||(exact?modelKeys[i].includes(query):keys.some(k=>k.includes(query))||(terms.length>1&&terms.every(term=>keys.some(k=>k.includes(term)))));
     node.hidden=!match;if(match)visible++;
    });
-   heading.textContent=active?tx(copy('Search results','搜索结果','Resultados','Результаты поиска')):tx(copy('All products','全部产品','Todos los productos','Вся продукция'));
+   heading.textContent=active?tx(copy('Search results','搜索结果','Resultados','Результаты поиска')):tx(groupTitle);
    summary.textContent=visible+' '+tx(copy('products','款产品','productos','позиций'));
    empty.hidden=visible!==0;
   }
   search.addEventListener('input',applySearch);applySearch();if(force)animate(grid);
  }
  const homeLine=copy('Battery storage from home to industry.','从家庭到工商业的储能系统。','Almacenamiento en baterías, del hogar a la industria.','Аккумуляторные системы для дома и бизнеса.');
- const productLine=copy('Battery storage, hybrid inverters and portable power.','储能电池、混合逆变器与便携电源。','Baterías, inversores híbridos y energía portátil.','Аккумуляторы, гибридные инверторы и портативное питание.');
+ const productLine=copy('Battery storage, hybrid inverters, mobility and portable power.','储能电池、混合逆变器、动力电池与便携电源。','Baterías, inversores híbridos, movilidad y energía portátil.','Аккумуляторы, гибридные инверторы, тяговые батареи и портативное питание.');
  const productDesc=copy('Find the right system by application, voltage and model.','按应用、供电电压和型号选型。','Encuentre el equipo por aplicación, tensión y modelo.','Выберите оборудование по назначению, напряжению и модели.');
  const browserTitle=copy('Energy Storage, Hybrid Inverters & Portable Power | ANTHRISE','储能系统、混合逆变器与便携电源 | 昂旭 ANTHRISE','Almacenamiento, inversores híbridos y energía portátil | ANTHRISE','Накопители, гибридные инверторы и портативное питание | ANTHRISE');
  const meta=copy('Explore ANTHRISE residential and commercial energy storage, hybrid inverters, 12 V and 24 V LiFePO₄ batteries, and portable power stations.','浏览昂旭的家用与工商业储能、混合逆变器、12 V 和 24 V 磷酸铁锂电池及便携电源。','Explore el almacenamiento residencial y comercial de ANTHRISE, los inversores híbridos, las baterías LiFePO₄ de 12 V y 24 V y la energía portátil.','Системы ANTHRISE для дома и бизнеса: накопители, гибридные инверторы, LiFePO₄ 12 и 24 В и портативные электростанции.');

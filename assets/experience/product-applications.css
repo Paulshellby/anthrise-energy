@@ -336,3 +336,34 @@
             linear-gradient(180deg,transparent,#000 1.2%,#000 87%,transparent)!important;
  mask-composite:intersect!important;
 }
+
+/* TRAILFORCE golf-cart: genuine product gallery, illustrative course/installation scenes. */
+.ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]{
+ --ar-model-scene:url("/images/golf-cart/07-AE-TR-51100-GC-golf-course-illustration.webp");
+ --ar-model-focus:78% center;--ar-full-scene-ratio:3 / 2;background:#10271d;
+}
+.ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::before{
+ background-size:cover;background-position:78% center;
+}
+.ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::after{
+ background:linear-gradient(90deg,#10271df8 0%,#10271de7 25%,#10271d9c 46%,#10271d20 62%,transparent 76%);
+}
+.ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"] .ar-detail-scene-photo{
+ object-position:78% center;object-fit:cover;
+}
+.ar-detail:has([data-product-scene="trailforce-golf-51100"]) .ar-detail-gallery figure img{
+ object-fit:contain;padding:18px;box-sizing:border-box;filter:none;mix-blend-mode:normal;background:#fff;
+}
+.ar-detail .ar-golf-installation>img{
+ display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:14px;background:#edf3f1;margin-top:18px;
+}
+@media(max-width:860px){
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"] .ar-detail-scene-photo{
+ aspect-ratio:1.52!important;object-position:78% center!important;
+ }
+ body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::before{
+ aspect-ratio:1.52!important;background-position:78% center!important;
+ }
+ .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::after{display:none}
+ .ar-detail:has([data-product-scene="trailforce-golf-51100"]) .ar-detail-gallery figure img{padding:10px}
+}
