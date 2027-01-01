@@ -25,3 +25,5 @@ Shared quality gates: desktop and mobile, keyboard focus and reduced motion, nat
 
 - Product feature photography uses full intrinsic width and natural aspect ratio, including before any script loads; do not letterbox it inside a fixed ratio or rely on canvas extension. Product specifications remain concise; no Additional technical details accordion on any product detail page. Preserve product document request links.
 - Quick Help supports all 30 language-picker locales via four native languages plus lazy-loaded local translation packs. Maintain all 26 extension packs for changed UI text, and preserve language parameters on relevant links. Product models, numerical specifications and technical sources remain intact; identify English-only guide content where no official translation exists.
+
+- A product detail hero must not be reused as a separate feature/application image on the same page. Use another verified view or a distinct relevant application scene; preserve exact product identity in generated scenes. Gallery thumbnail-to-main-image reuse is intentional navigation, not a repeated editorial scene.
