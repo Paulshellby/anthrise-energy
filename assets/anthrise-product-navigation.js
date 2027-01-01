@@ -38,9 +38,9 @@
  const asset=(src)=>manualPreview&&!src.startsWith('data:')?publicURL+src:src;
  const prettyModel=(p)=>p.names?.[language()]||p.name;
  const family=(id)=>id.startsWith('trailforce-')?'mobility':id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
- const sub=(id)=>id.startsWith('trailforce-golf-')?'golf-cart':id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
+ const sub=(id)=>id.startsWith('trailforce-golf-')?'golf-cart':id==='trailforce-traction'?'tricycle':id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
  const filters={
-  mobility:{'golf-cart':copy('TRAILFORCE · Golf Cart','TRAILFORCE · 高尔夫球车','TRAILFORCE · Carros de golf','TRAILFORCE · Гольф-кары')},
+  mobility:{'golf-cart':copy('TRAILFORCE · Golf Cart','TRAILFORCE · 高尔夫球车','TRAILFORCE · Carros de golf','TRAILFORCE · Гольф-кары'),'tricycle':copy('TRAILFORCE · Tricycle','TRAILFORCE · 三轮车','TRAILFORCE · Triciclos','TRAILFORCE · Трициклы')},
   storage:{residential:copy('Residential','家用储能','Residencial','Для дома'),commercial:copy('Commercial & industrial','工商业储能','Comercial e industrial','Коммерческие и промышленные'),balcony:copy('Balcony','阳台储能','Balcón','Для балкона')},
   batteries:{'12v':copy('12 V class','12V 系列','Serie de 12 V','Серия 12 В'),'24v':copy('24 V class','24V 系列','Serie de 24 V','Серия 24 В')}
  };
@@ -55,7 +55,7 @@
  const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html';
  const usecaseNav=$('#ac-catalogue > .ac-usecases');
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
- const facts={'trailforce-golf-51100':'5.12 kWh · 51.2 V · 100 Ah · IP67','harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
+ const facts={'trailforce-traction':'64 V / 72 V · 4.608–9.60 kWh','trailforce-golf-51100':'5.12 kWh · 51.2 V · 100 Ah · IP67','harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
  const scrollKey=({f='',s=''}={})=>'anthrise-catalogue-scroll:'+language()+':'+f+':'+s;
  const fact=p=>facts[p.id]||(p.id.startsWith('solvia-')?p.id.slice(7)+' kW':p.id.startsWith('anthrise-')?(p.id.match(/(\d+)kw-(\d+)kwh/)?.slice(1).map((a,i)=>a+(i?' kWh':' kW')).join(' · ')||''):'');
  const plainClick=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
@@ -241,7 +241,7 @@
    ['portable','',title[3]],
    ['batteries','',title[2]],
    ['inverters','',title[1]],
-   ['mobility','golf-cart',copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')]
+   ['mobility','',copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')]
   ];
   const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','trailforce-golf-51100','volt-1000','ar-12100','solvia-8'];
   const first=priority.map(id=>menuItems.find(item=>item.id===id)).filter(Boolean);
@@ -321,7 +321,7 @@
   if(mobility){const clear=document.createElement('a');clear.className='ac-mobility-all';clear.href=href();clear.dataset.acFamily='';clear.textContent=tx(copy('← All products','← 全部产品','← Todos los productos','← Вся продукция'));aside.append(clear);}
   const main=document.createElement('div');main.className='ac-catalog-results';
   const heading=document.createElement('h2');heading.id='ac-heading';heading.tabIndex=-1;
-  const groupTitle=mobility?filters.mobility['golf-cart']:copy('All products','全部产品','Todos los productos','Вся продукция');
+  const groupTitle=mobility?(filters.mobility[p.s]||copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')):copy('All products','全部产品','Todos los productos','Вся продукция');
   heading.textContent=tx(groupTitle);
   const summary=document.createElement('p');summary.className='ac-search-count';summary.setAttribute('role','status');
   const bar=document.createElement('div');bar.className='ac-search-top';bar.append(heading,summary);
@@ -352,6 +352,7 @@
    inverters:'逆变器 混合逆变器 光储混合 光伏并离网 逆变 inverter hybrid solar híbrido inversor fotovoltaico гибридный инвертор солнечный'
   };
   const extra={
+   'trailforce-traction':'TRAILFORCE 64V 72V 76.8V 60Ah 122Ah 150Ah 4.608kWh 9.3696kWh 9.60kWh LiFePO4 tricycle cargo three-wheeler 三轮车 载货 动力电池 triciclo трицикл',
    'trailforce-golf-51100':'TRAILFORCE 48V 51.2V 100Ah 5.12kWh 100A 200A IP67 LiFePO4',
    series_root:'机架 机柜 rack mount server gabinete rack стойка',
    series_ascend:'高压 堆叠 stack modular high voltage alta tensión apilable высоковольтный модульный',

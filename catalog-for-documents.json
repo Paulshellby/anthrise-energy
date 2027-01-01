@@ -4502,5 +4502,176 @@
       "5.12 kWh",
       "IP67"
     ]
+  },
+  {
+    "id": "trailforce-traction",
+    "category": "mobility",
+    "family": "trailforce",
+    "type": "battery",
+    "en": "64 V & 72 V-class LiFePO₄ traction batteries",
+    "zh": "64V / 72V级磷酸铁锂动力电池",
+    "es": "Baterías de tracción LiFePO₄ de 64 V y clase 72 V",
+    "ru": "Тяговые аккумуляторы LiFePO₄ 64 В и класса 72 В",
+    "descriptionEn": "Traction battery configurations for compatible electric tricycles and light utility vehicles. Select the voltage platform and capacity for your application.",
+    "descriptionZh": "适用于匹配的电动三轮车及轻型商用车辆，按车型需求选择电压平台及电池容量。",
+    "descriptionEs": "Configuraciones de baterías de tracción para triciclos eléctricos y vehículos utilitarios ligeros compatibles. Seleccione la tensión y capacidad según la aplicación.",
+    "descriptionRu": "Тяговые конфигурации для совместимых электрических трициклов и лёгких утилитарных машин. Выберите напряжение и ёмкость для своей задачи.",
+    "modelCode": "TRAILFORCE · AE-TR",
+    "image": "images/traction-family/01-front-oblique.webp",
+    "gallery": [
+      "images/traction-family/01-front-oblique.webp",
+      "images/traction-family/02-terminal-front.webp",
+      "images/traction-family/03-long-side.webp",
+      "images/traction-family/04-overhead.webp"
+    ],
+    "galleryLabels": [
+      [
+        "Front oblique",
+        "接口侧斜视",
+        "Vista oblicua frontal",
+        "Вид спереди под углом"
+      ],
+      [
+        "Terminal face",
+        "接口正面",
+        "Frontal de conexiones",
+        "Панель разъёмов"
+      ],
+      [
+        "Long side",
+        "长侧面",
+        "Vista lateral",
+        "Боковой вид"
+      ],
+      [
+        "Top view",
+        "俯视图",
+        "Vista superior",
+        "Вид сверху"
+      ]
+    ],
+    "displaySpecs": [
+      {
+        "label": [
+          "Vehicle voltage class",
+          "车辆电压平台",
+          "Clase de tensión del vehículo",
+          "Класс напряжения"
+        ],
+        "value": [
+          "64 V / 72 V"
+        ]
+      },
+      {
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "60 / 122 / 150 Ah"
+        ]
+      },
+      {
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "4.608–9.60 kWh"
+        ]
+      }
+    ],
+    "modelCodes": [
+      "AE-TR-64150",
+      "AE-TR-768060",
+      "AE-TR-768122"
+    ],
+    "variants": [
+      {
+        "sku": "AE-TR-64150",
+        "platform": "64 V",
+        "voltage": "64 V",
+        "capacity": "150 Ah",
+        "energy": "9.60 kWh",
+        "chem": "LiFePO₄",
+        "series": "20S1P",
+        "charge": "73 V",
+        "cont": "150 A",
+        "peak": "250 A"
+      },
+      {
+        "sku": "AE-TR-768060",
+        "platform": "72 V",
+        "voltage": "76.8 V",
+        "capacity": "60 Ah",
+        "energy": "4.608 kWh",
+        "chem": "LiFePO₄",
+        "series": "24S",
+        "charge": "87.6 V",
+        "cont": "80 A",
+        "peak": "120 A"
+      },
+      {
+        "sku": "AE-TR-768122",
+        "platform": "72 V",
+        "voltage": "76.8 V",
+        "capacity": "122 Ah",
+        "energy": "9.3696 kWh",
+        "chem": "LiFePO₄",
+        "series": "24S",
+        "charge": "87.6 V",
+        "cont": "—",
+        "peak": "—"
+      }
+    ],
+    "relatedIds": [
+      "trailforce-golf-51100"
+    ],
+    "tags": [
+      "TRAILFORCE",
+      "Tricycle",
+      "64V",
+      "72V",
+      "LiFePO4"
+    ],
+    "specs": [
+      {
+        "label": [
+          "Vehicle voltage class",
+          "车辆电压平台",
+          "Clase de tensión del vehículo",
+          "Класс напряжения"
+        ],
+        "value": [
+          "64 V / 72 V"
+        ]
+      },
+      {
+        "label": [
+          "Nominal capacity",
+          "标称容量",
+          "Capacidad nominal",
+          "Номинальная ёмкость"
+        ],
+        "value": [
+          "60 / 122 / 150 Ah"
+        ]
+      },
+      {
+        "label": [
+          "Nominal energy",
+          "标称能量",
+          "Energía nominal",
+          "Номинальная энергия"
+        ],
+        "value": [
+          "4.608–9.60 kWh"
+        ]
+      }
+    ]
   }
 ]
