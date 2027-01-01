@@ -484,3 +484,14 @@
  const mount=()=>{if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;const script=document.createElement('script');script.src=src;document.head.append(script);};
  if(window.ANTHRISE_SOLUTIONS)mount();else{const copy=document.createElement('script');copy.src='/assets/experience/solutions-copy.js?v=20270101-global';copy.onload=mount;copy.onerror=mount;document.head.append(copy);}
 })();
+
+
+/* Persistent WhatsApp contact on every public page, including translated routes. */
+(() => {
+ if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
+ if(document.querySelector('script[src^="/assets/site-contact.js"],.whatsapp-quick'))return;
+ const script=document.createElement('script');
+ script.src='/assets/site-contact.js?v=20270101-global-wa';
+ script.setAttribute('data-quick-only','');
+ document.head.append(script);
+})();
