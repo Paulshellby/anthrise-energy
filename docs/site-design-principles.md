@@ -14,3 +14,5 @@ Design for customers and journeys, not effects. Use the official logo, clean whi
 Shared quality gates: desktop and mobile, keyboard focus and reduced motion, native language routes, no overlapping floating controls, truthful product imagery/claims, stable URLs, and no unnecessary scripts. Reference established brands' visual decisions, not their assets or layout wholesale.
 
 - Brand identity: avoid city-name marketing labels; keep geographic details only where needed for accurate registered and contact information. Engineering map hotspots describe functions, not city branding.
+
+- Public website portfolio: exclude industrial cooling fan business (standalone catalogue only). Solar lighting belongs exclusively to Solutions as an application/project pathway; do not create lighting product families, product listings, detail pages, or product-advisor SKU choices.
