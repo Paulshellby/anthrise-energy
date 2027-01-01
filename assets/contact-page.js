@@ -41,6 +41,11 @@ if(specRequest&&!lightMessage.value){
  const words=specWords[lightLang]||specWords.en;
  lightMessage.value=[words[0]+specRequest,'',...words.slice(1)].join('\n');
 }
+const market=(qs.get('market')||'').trim().slice(0,90);
+if(market&&!lightMessage.value){
+ const mapMarketLabel={en:'Destination market: ',zh:'目标市场：',es:'Mercado de destino: ',ru:'Рынок назначения: '}[lightLang]||'Destination market: ';
+ lightMessage.value=mapMarketLabel+market+'\n\n';
+}
 const defaults=fields.map(k=>document.querySelector('[data-copy="'+k+'"]').textContent);
 function localize(){
  const wanted=window.ANTHRISE_I18N?.language||qs.get('lang')||document.documentElement.lang;

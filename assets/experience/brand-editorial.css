@@ -65,3 +65,41 @@ body:has(#about.ar-brand-about:not([hidden])) #site-header{background:#1f2224!im
 .ar-build-hero h1{font-size:clamp(37px,3.9vw,58px);max-width:15ch;text-wrap:balance}
 html.ac-ready body:has(#about.ar-brand-about:not([hidden])) > header,
 html.ac-ready body:has(#about.ar-brand-about:not([hidden])) .anthrise-unified-header{background:#1f2224!important;background-image:none!important;color:#fff!important}
+
+/* Flat global map. A market choice is a useful entry into product and project consultation. */
+.ar-brand-about .ar-map-hero{position:relative;min-height:100svh;background:#202426;color:#fff;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;padding:clamp(115px,11vh,155px) var(--editorial-gutter) 35px;gap:15px}
+.ar-map-graphics{position:absolute;inset:clamp(108px,12vh,145px) 0 80px;z-index:-1;display:grid;place-items:center;overflow:hidden}
+.ar-map-graphics>img,.ar-map-graphics>svg{width:100%;height:100%;display:block;object-fit:contain;overflow:visible}
+.ar-map-graphics>svg{max-width:1780px}
+.ar-map-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,#292e32,#1b1e20 86%)}
+.ar-map-hero .ar-map-heading{position:relative;z-index:2;max-width:52ch;pointer-events:none}
+.ar-map-heading .ar-editorial-label{color:#d6d6d6;margin-bottom:13px!important}
+.ar-map-heading h1{font-size:clamp(35px,4.1vw,64px);max-width:15ch;text-wrap:balance;color:#fff;line-height:1.07;text-shadow:0 2px 16px #17191b}
+.ar-map-heading .ar-brand-intro{color:#e4e4e4;font-size:clamp(16px,1.5vw,21px);margin-top:14px;text-shadow:0 2px 12px #17191b}
+.ar-map-graphics svg path[data-country]{cursor:pointer;fill:#454a4d;stroke:#727a7d;stroke-width:.55;transition:fill .18s ease,stroke .18s ease}
+.ar-map-graphics svg path[data-region=antarctica]{cursor:default;fill:#292d2f;stroke:#343b3e;pointer-events:none}
+.ar-map-graphics svg path[data-country]:not([data-region=antarctica]):hover{fill:#aeb0ad;stroke:#ecebe7;stroke-width:1}
+.ar-map-graphics svg path.is-selected{fill:#c79b5f;stroke:#f5d9af;stroke-width:1}
+.ar-map-bottom{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);align-items:end;gap:clamp(18px,3vw,45px);z-index:2;pointer-events:none}
+.ar-map-controls,.ar-market-panel{pointer-events:auto}
+.ar-map-controls{background:#202426f2;border-top:1px solid #777;padding-top:12px}
+.ar-market-label{display:block;font-size:12px;font-weight:600;color:#dadada;margin-bottom:8px;letter-spacing:.03em}
+.ar-market-zones{display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:13px}
+.ar-market-zones button{border:0;border-bottom:2px solid transparent;background:transparent;color:#eee;font:550 14px/1.2 system-ui;padding:8px 3px;min-height:38px;white-space:nowrap;cursor:pointer}
+.ar-market-zones button[aria-pressed=true]{color:#f1d3a7;border-color:#d4ad79}
+.ar-market-zones button:hover,.ar-market-zones button:focus-visible{color:#fff;border-color:#ddd}
+.ar-market-select{appearance:auto;max-width:min(100%,400px);width:100%;min-height:43px;background:#292d30;color:#fff;font:inherit;font-size:14px;border:1px solid #777;border-radius:3px;padding:6px 9px;color-scheme:dark}
+.ar-market-panel{background:#202426f5;border-top:1px solid #888;padding:16px 0 5px 0}
+.ar-market-panel h2{font-size:clamp(23px,2vw,31px);color:#fff;letter-spacing:-.025em}
+.ar-market-panel p{margin-top:8px;font-size:14px;line-height:1.48;color:#d8d8d8}
+.ar-market-panel .ar-market-primary,.ar-market-panel .ar-market-secondary{display:inline-flex;text-decoration:none!important;color:#fff!important;border-bottom:1px solid #ccc;min-height:40px;align-items:center;font-size:14px;font-weight:650;margin:10px 14px 0 0}
+.ar-market-panel .ar-market-secondary[hidden]{display:none!important}
+.ar-engineering-teaser{display:grid;grid-template-columns:.9fr 1.1fr;background:#f4f4f2;align-items:stretch;scroll-margin-top:110px}
+.ar-engineering-teaser figure{position:relative;min-height:420px;overflow:hidden}
+.ar-engineering-teaser figure img{position:absolute;inset:0;object-fit:cover}
+.ar-engineering-copy{padding:clamp(36px,6vw,83px) var(--editorial-gutter)}
+.ar-engineering-copy h2{font-size:clamp(29px,3.3vw,52px);max-width:15ch}
+.ar-engineering-copy p{color:#4e4e4e;margin-top:18px;font-size:17px}
+.ar-engineering-copy ol{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding-left:20px;margin:24px 0 4px;color:#333;font-size:15px;font-weight:600}
+@media(max-width:850px){.ar-brand-about .ar-map-hero{min-height:0;padding:118px 24px 26px;grid-template-rows:auto auto auto;gap:15px}.ar-map-graphics{position:relative;inset:auto;grid-row:2;z-index:0;aspect-ratio:2.05;align-self:center;width:calc(100% + 48px);margin-inline:-24px}.ar-map-heading h1{font-size:38px;max-width:16ch}.ar-map-bottom{grid-template-columns:1fr;gap:17px}.ar-market-zones{gap:2px 12px}.ar-market-zones button{font-size:13px;min-height:40px}.ar-market-panel{padding-top:17px}.ar-engineering-teaser{grid-template-columns:1fr}.ar-engineering-teaser figure{min-height:0;aspect-ratio:16/10}.ar-engineering-copy{padding:35px 24px 45px}.ar-engineering-copy ol{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){.ar-map-graphics path{transition:none!important}}
