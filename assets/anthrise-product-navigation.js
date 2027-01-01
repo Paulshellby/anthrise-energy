@@ -8,8 +8,9 @@
  const canonicalDetail=!!$('[data-canonical-product]');
  const ids=['storage','inverters','batteries','portable','mobility'];
  const letters=['en','zh','es','ru'];
+ const locale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.dataset.siteLocale||'en';
  const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
- const tx=(a)=>a[letters.indexOf(language())]||a[0];
+ const tx=(a)=>window.ANTHRISE_CUSTOMER_COPY?.[locale()]?.[a[0]]||(letters.includes(locale())?(a[letters.indexOf(language())]||a[0]):(window.ANTHRISE_I18N?.t(a[0])||a[0]));
  const copy=(en,zh,es,ru)=>[en,zh,es,ru];
  const title=[
   copy('Energy Storage','储能系统','Almacenamiento de energía','Системы накопления'),
@@ -32,11 +33,24 @@
  '<rect x="4" y="11" width="24" height="14" rx="2"/><path d="M9 11V7h4v4m7 0V7h4v4M9 18h7m-3.5-3.5v7m7-3.5h4"/>'
  ];
  const icon=(i)=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+drawings[i]+'</svg>';
- const homePath=()=>window.ANTHRISE_I18N?.home(language())||({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[language()]);
+ const homePath=()=>window.ANTHRISE_I18N?.home(locale())||({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[language()]);
  const manualPreview=document.documentElement.hasAttribute('data-anthrise-html-preview');
  const publicURL='https://anthrise-tech.com';
  const asset=(src)=>manualPreview&&!src.startsWith('data:')?publicURL+src:src;
- const prettyModel=(p)=>p.names?.[language()]||p.name;
+ const prettyModel=(p)=>{
+  const name=p.names?.[language()]||p.name;
+  if(letters.includes(locale()))return name;
+  const localized=window.ANTHRISE_I18N?.t(name);
+  if(localized&&localized!==name)return localized;
+  const group=family(p.id),kind=sub(p.id);
+  if(group==='mobility'){
+   const names=window.ANTHRISE_SOLUTIONS?.copy[locale()]?.productNames?.[4];
+   if(names)return names[kind==='golf-cart'?1:0];
+  }
+  const model=modelTable[p.id]?.model||p.code||p.id;
+  const label=tx(filters[group]?.[kind]||title[ids.indexOf(group)]);
+  return model+' · '+label;
+ };
  const family=(id)=>id.startsWith('trailforce-')?'mobility':id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
  const sub=(id)=>id.startsWith('trailforce-golf-')?'golf-cart':id==='trailforce-traction'?'tricycle':id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
  const filters={
@@ -49,10 +63,10 @@
   if(manualPreview) return '#products';
   const params=nativeShell?new URLSearchParams(location.search):new URLSearchParams();
   params.delete('scene');params.delete('estimate');params.delete('focus');params.delete('back');
-  params.set('lang',language()); if(f)params.set('family',f);else params.delete('family');if(s)params.set('sub',s);else params.delete('sub');
-  return (nativeShell?'':homePath())+'?'+params.toString()+'#products';
+  params.set('lang',locale()); if(f)params.set('family',f);else params.delete('family');if(s)params.set('sub',s);else params.delete('sub');
+  return (nativeShell?'':homePath().split('?')[0])+'?'+params.toString()+'#products';
  };
- const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html';
+ const modelHref=(_page,p)=>manualPreview?'#product/'+encodeURIComponent(p.id):'/products/'+encodeURIComponent(p.id)+'-'+language()+'.html'+(locale()===language()?'':'?lang='+encodeURIComponent(locale()));
  const usecaseNav=$('#ac-catalogue > .ac-usecases');
  const allItems=nativeShell?JSON.parse(catalogueSource.textContent).items:[];
  const facts={'trailforce-traction':'64 V / 72 V · 4.608–9.60 kWh','trailforce-golf-51100':'5.12 kWh · 51.2 V · 100 Ah · IP67','harbor-16-pro':'16.08 kWh · 51.2 V · 314 Ah',ess16:'16.08 kWh · 51.2 V · 150 A / 200 A',ess10:'5.12 kWh · 51.2 V · 100 Ah',preassembled16:'16.08 kWh · 51.2 V · 314 Ah',home32:'32.15 kWh',series_root:'5.12 kWh','ar-12100':'12.8 V · 100 Ah · 1,280 Wh','ar-12200':'12.8 V · 200 Ah · 2,560 Wh','ar-12314':'12.8 V · 314 Ah · 4,019.2 Wh','ar-24100':'25.6 V · 100 Ah · 2,560 Wh','ar-24200':'25.6 V · 200 Ah · 5,120 Wh'};
@@ -145,8 +159,8 @@
    });
    window.addEventListener('hashchange',()=>close());
   }
-  const panel=$('.ac-mega',host); if(panel.dataset.locale===language()){updateNav();return;}
-  panel.dataset.locale=language();
+  const panel=$('.ac-mega',host); if(panel.dataset.locale===locale()){updateNav();return;}
+  panel.dataset.locale=locale();
   putText($('button span',host),tx(copy('Products','产品','Productos','Продукция')));
   panel.replaceChildren();
   if(showcase){
@@ -235,15 +249,15 @@
   const menuItems=nativeShell?allItems:detailMenuItems;
   const entries=[
    ['', '', copy('All products','全部产品','Todos los productos','Все продукты')],
-   ['storage','balcony',filters.storage.balcony],
    ['storage','residential',filters.storage.residential],
+   ['storage','balcony',filters.storage.balcony],
    ['storage','commercial',filters.storage.commercial],
-   ['portable','',title[3]],
-   ['batteries','',title[2]],
    ['inverters','',title[1]],
+   ['batteries','',title[2]],
+   ['portable','',title[3]],
    ['mobility','',copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')]
   ];
-  const priority=['ar-bs5120','harbor-16-pro','anthrise-125kw-261kwh','ess10','trailforce-golf-51100','volt-1000','ar-12100','solvia-8'];
+  const priority=['harbor-16-pro','ess10','ar-bs5120','anthrise-125kw-261kwh','solvia-8','ar-12100','volt-1000','trailforce-golf-51100'];
   const first=priority.map(id=>menuItems.find(item=>item.id===id)).filter(Boolean);
   const layout=document.createElement('div');layout.className='ac-showcase-layout';
   const groups=document.createElement('div');groups.className='ac-showcase-groups';groups.setAttribute('role','group');groups.setAttribute('aria-label',tx(copy('Product categories','产品分类','Categorías','Категории')));
@@ -262,8 +276,8 @@
    const [f,subtype,label]=entries[index];
    groups.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
    heading.textContent=tx(label);
-   more.href=f==='mobility'?href(f,subtype):href();
-   more.dataset.acFamily=f==='mobility'?f:'';more.dataset.acSub=f==='mobility'?subtype:'';
+   more.href=href(f,subtype);
+   more.dataset.acFamily=f;more.dataset.acSub=subtype;
    const models=f?menuItems.filter(x=>family(x.id)===f&&(!subtype||sub(x.id)===subtype)).slice(0,8):first;
    const cards=models.map(x=>{
     if(cache.has(x.id))return cache.get(x.id);
@@ -292,7 +306,7 @@
   entries.forEach(([, , label],i)=>{
    const b=document.createElement('button');b.type='button';
    const icon=document.createElement('span');icon.className='ac-showcase-glyph';icon.setAttribute('aria-hidden','true');
-   icon.innerHTML='<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+glyphs[i]+'</svg>';
+   icon.innerHTML='<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+glyphs[[0,2,1,3,6,5,4,7][i]]+'</svg>';
    const name=document.createElement('span');name.className='ac-showcase-label';name.textContent=tx(label);
    b.append(icon,name);
    groups.append(b);b.addEventListener('click',()=>activate(i));
@@ -303,12 +317,12 @@
  function renderCatalogue(force=false){
   if(!nativeShell)return;
   const p=selected();
-  const key=language()+'|'+p.f+'|'+p.s;
+  const key=locale()+'|'+p.f+'|'+p.s;
   if(key===lastPage&&!force)return;lastPage=key;
   const root=$('#ac-catalogue')||document.createElement('section');
   if(!root.id){root.id='ac-catalogue';root.dataset.noTranslate='';root.setAttribute('aria-labelledby','ac-heading');$('.shelf',$('#products')).after(root);}
   const mobility=p.f==='mobility';
-  const cards=mobility?allItems.filter(x=>family(x.id)==='mobility'&&(!p.s||sub(x.id)===p.s)):allItems;
+  const cards=p.f?allItems.filter(x=>family(x.id)===p.f&&(!p.s||sub(x.id)===p.s)):allItems;
   const aside=document.createElement('aside');aside.className='ac-catalog-search';
   const label=document.createElement('label');label.htmlFor='ac-full-search';
   label.textContent=tx(copy('Find a product','搜索产品','Buscar un producto','Найти продукт'));
@@ -316,12 +330,12 @@
   search.placeholder=tx(copy('Keyword, model or use','输入关键词、型号或用途','Palabra, modelo o uso','Слово, модель или назначение'));
   search.autocomplete='off';search.setAttribute('aria-controls','ac-search-results');
   const hint=document.createElement('p');hint.className='ac-search-hint';
-  hint.textContent=tx(copy('Try: HARBOR, 12 V, or home backup.','例如：HARBOR、12V、家庭备电。','Ej.: HARBOR, 12 V o respaldo doméstico.','Например: HARBOR, 12 В или резерв для дома.'));
+  hint.textContent=letters.includes(locale())?tx(copy('Try: HARBOR, 12 V, or home backup.','例如：HARBOR、12V、家庭备电。','Ej.: HARBOR, 12 V o respaldo doméstico.','Например: HARBOR, 12 В или резерв для дома.')):'HARBOR · 12 V · '+tx(filters.storage.residential);
   aside.append(label,search,hint);
-  if(mobility){const clear=document.createElement('a');clear.className='ac-mobility-all';clear.href=href();clear.dataset.acFamily='';clear.textContent=tx(copy('← All products','← 全部产品','← Todos los productos','← Вся продукция'));aside.append(clear);}
+  if(p.f){const clear=document.createElement('a');clear.className='ac-mobility-all';clear.href=href();clear.dataset.acFamily='';clear.textContent='← '+tx(copy('All products','全部产品','Todos los productos','Вся продукция'));aside.append(clear);}
   const main=document.createElement('div');main.className='ac-catalog-results';
   const heading=document.createElement('h2');heading.id='ac-heading';heading.tabIndex=-1;
-  const groupTitle=mobility?(filters.mobility[p.s]||copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ')):copy('All products','全部产品','Todos los productos','Вся продукция');
+  const groupTitle=p.f?(filters[p.f]?.[p.s]||(mobility?copy('TRAILFORCE · Mobility','TRAILFORCE · 动力电池','TRAILFORCE · Movilidad','TRAILFORCE · Тяговые АКБ'):title[ids.indexOf(p.f)])):copy('All products','全部产品','Todos los productos','Вся продукция');
   heading.textContent=tx(groupTitle);
   const summary=document.createElement('p');summary.className='ac-search-count';summary.setAttribute('role','status');
   const bar=document.createElement('div');bar.className='ac-search-top';bar.append(heading,summary);
@@ -339,7 +353,7 @@
   });
   grid.id='ac-search-results';main.append(grid);
   const empty=document.createElement('p');empty.className='ac-search-empty';
-  empty.textContent=tx(copy('No products match. Try a shorter keyword or a model number.','没找到匹配产品。试试更短的关键词，或者直接搜型号。','No hay coincidencias. Prueba una palabra más corta o el modelo.','Совпадений нет. Попробуйте более короткий запрос или модель.'));
+  empty.textContent=letters.includes(locale())?tx(copy('No products match. Try a shorter keyword or a model number.','没找到匹配产品。试试更短的关键词，或者直接搜型号。','No hay coincidencias. Prueba una palabra más corta o el modelo.','Совпадений нет. Попробуйте более короткий запрос или модель.')):tx(copy('Search results','搜索结果','Resultados','Результаты поиска'))+': 0';
   empty.hidden=true;main.append(empty);
   const compact=(s)=>String(s??'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,'');
   const uses={
@@ -365,7 +379,7 @@
   };
   const searchKeys=cards.map(x=>{
    const f=family(x.id),s=f==='storage'?sub(x.id):f;
-   return [x.id,x.code,x.name,...Object.values(x.names||{}),fact(x),modelTable[x.id]?.model,...(modelTable[x.id]?.aliases||[]),uses[s],extra[x.id]].map(compact).filter(Boolean);
+   return [x.id,x.code,x.name,prettyModel(x),...Object.values(x.names||{}),fact(x),modelTable[x.id]?.model,...(modelTable[x.id]?.aliases||[]),uses[s],tx(filters[f]?.[s]||title[ids.indexOf(f)]),extra[x.id]].map(compact).filter(Boolean);
   });
   const modelKeys=cards.map(x=>[x.id,x.code,modelTable[x.id]?.model,...(modelTable[x.id]?.aliases||[])]
    .map(compact).flatMap(k=>[k,k.replace(/^ae/,'')]).filter(Boolean));
@@ -380,7 +394,7 @@
     node.hidden=!match;if(match)visible++;
    });
    heading.textContent=active?tx(copy('Search results','搜索结果','Resultados','Результаты поиска')):tx(groupTitle);
-   summary.textContent=visible+' '+tx(copy('products','款产品','productos','позиций'));
+   summary.textContent=visible+' '+(letters.includes(locale())?tx(copy('products','款产品','productos','позиций')):tx(copy('Products','产品','Productos','Продукция')));
    empty.hidden=visible!==0;
   }
   search.addEventListener('input',applySearch);applySearch();if(force)animate(grid);
@@ -483,7 +497,7 @@
  plans[3].push([copy('Architectural entrances','高端入口照明','Entradas arquitectónicas','Архитектурное освещение входов'),copy('Match optics, finish and occupancy control to the entrance.','按入口设计选配光型、外观与感应控制。','Adapte óptica, acabado y control al acceso.','Подберите оптику, отделку и датчики под входную зону.')]);
  function lightingInquiry(code, label){
   const a=document.createElement('a'),url=new URL('/contact.html',location.origin);
-  url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');
+  url.searchParams.set('lang',locale());url.searchParams.set('topic','lighting');
   url.searchParams.set('lighting',code);a.href=url.pathname+url.search;
   a.textContent=(lightingFamilies[code]?tx(lightingFamilies[code]):label)+' · AE-L-'+code+' ↗';
   return a;
@@ -516,7 +530,7 @@
   const layout=$('.solutionLayout');if(!layout)return;
   const active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
   if(active<0)return;
-  const key=language()+':'+active;
+  const key=locale()+':'+active;
   const box=$('#ac-scene-points',layout)||document.createElement('div');
   if(!box.id){box.id='ac-scene-points';box.dataset.noTranslate='';layout.append(box);}
   if(box.dataset.key===key)return;
@@ -588,7 +602,7 @@
    const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),links=document.createElement('div');
    h.textContent=tx(name);p.textContent=tx(copyText);
    const related=model&&modelLink(model);if(related)links.append(related);
-   if(active===3){lightingLinks(links,lightingPlanFamilies[j]);const a=document.createElement('a'),url=new URL('/contact.html',location.origin);url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');url.searchParams.set('lighting','P'+(j+1));a.href=url.pathname+url.search;a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else if(active===4){const a=document.createElement('a');a.href='/contact.html?lang='+language()+'&topic=mobility#inquiry';a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
+   if(active===3){lightingLinks(links,lightingPlanFamilies[j]);const a=document.createElement('a'),url=new URL('/contact.html',location.origin);url.searchParams.set('lang',locale());url.searchParams.set('topic','lighting');url.searchParams.set('lighting','P'+(j+1));a.href=url.pathname+url.search;a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else if(active===4){const a=document.createElement('a');a.href='/contact.html?lang='+language()+'&topic=mobility#inquiry';a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
   }
   main.className='ac-plan-content';body.className='ac-plan-grid';main.append(title,intro,body);d.replaceChildren(close,main);d.showModal();
  }
