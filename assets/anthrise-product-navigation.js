@@ -528,6 +528,7 @@
   return a;
  }
  function renderPoints(){
+  if($('#solution-scenes.ar-solution-editorial'))return;
   const layout=$('.solutionLayout');if(!layout)return;
   const active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
   if(active<0)return;
@@ -653,6 +654,7 @@
   const resource=$('.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
  }
  function stableScenes(){
+  if($('#solution-scenes.ar-solution-editorial'))return;
   const root=$('#solution-scenes'),stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
   if(!root||!stage||layers.length<4||typeof window.showSolution!=='function')return;
   const place=['residential','commercial','offgrid','lighting','mobility']; const last=layers.length-1;

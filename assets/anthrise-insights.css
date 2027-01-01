@@ -451,3 +451,14 @@ body[data-ar-page=insights]{background:#f2f2f2}
   transition-duration:.22s;transition-timing-function:cubic-bezier(.17,.78,.36,1);
  }
 }
+
+/* Mature, task-specific entry: sizing calculator rather than a decorative mascot. */
+#ar-advisor-launch.ai-launch,#ar-advisor-launch.ai-launch:is(:hover,:focus-visible){
+ --advisor-orb-size:44px;width:44px!important;height:44px!important;min-width:44px;min-height:44px;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:#fff!important;color:#252525!important;border:1px solid #d7d7d7!important;box-shadow:0 5px 18px #00000018!important;padding:0!important;display:grid;place-items:center;transition:background .16s,border-color .16s
+}
+#ar-advisor-launch.ai-launch:hover{background:#f2f2f2!important;border-color:#999!important}
+#ar-advisor-launch.ai-launch:focus-visible{outline:2px solid #444;outline-offset:3px}
+#ar-advisor-launch .ar-support-face{width:24px;height:24px;display:grid;place-items:center;order:0;transform:none!important}
+#ar-advisor-launch .ar-support-face .ar-support-avatar{display:block!important;width:22px;height:22px;color:#252525;stroke:currentColor;fill:none;position:static;filter:none}
+#ar-advisor-launch .ar-support-face::before,#ar-advisor-launch .ar-support-face::after,#ar-advisor-launch .ar-orb-gaze{display:none!important;animation:none!important;content:none!important}
+@media(max-width:700px){#ar-advisor-launch.ai-launch{bottom:max(12px,env(safe-area-inset-bottom))}}

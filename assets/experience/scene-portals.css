@@ -159,3 +159,50 @@
  .sceneProductLinks a {min-height:28px;padding:5px;font-size:10px}
  .solutionStage .sceneNext {--portal-half-width:50px}
 }
+
+/* Application selection is explicit. Scenes and information never compete for contrast. */
+#solution-scenes.ar-solution-editorial{position:relative!important;min-height:100svh!important;height:auto!important;overflow:visible!important;background:#fff!important;color:#262626!important}
+#solution-scenes.ar-solution-editorial .solutionStage{position:relative!important;top:auto!important;overflow:visible!important;min-height:0;background:#fff!important;isolation:isolate}
+#solution-scenes.ar-solution-editorial .solutionStage::before{display:none!important}
+#solution-scenes.ar-solution-editorial .solutionLayout{max-width:1680px;margin:0 auto;padding:clamp(105px,10vw,142px) clamp(24px,5vw,86px) 70px!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;grid-template-rows:auto auto!important;align-items:center;gap:clamp(24px,4vw,66px)!important;color:#262626}
+body:has(#solution-scenes.ar-solution-editorial:not([hidden])) #site-header{background:#1f2224!important;color:#fff!important}
+#solution-scenes.ar-solution-editorial .sceneNav{grid-column:1/-1;grid-row:1;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%;max-width:none;border-block:1px solid #dadada;gap:0;position:static}
+#solution-scenes.ar-solution-editorial .sceneNav button{grid-column:auto!important;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;background:white!important;color:#555!important;border:0;border-radius:0;min-height:66px;padding:13px 8px;position:relative;font-size:clamp(12px,1vw,15px);font-weight:600;text-align:center;line-height:1.25}
+#solution-scenes.ar-solution-editorial .sceneNav button[aria-pressed=true]{color:#1f2224!important;background:#f6f6f6!important}
+#solution-scenes.ar-solution-editorial .sceneNav button[aria-pressed=true]::after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:#242424}
+#solution-scenes.ar-solution-editorial .sceneNav button:hover{background:#f5f5f5!important}
+#solution-scenes.ar-solution-editorial .sceneNav button svg{width:23px;height:23px;flex-shrink:0;color:currentColor!important}
+#solution-scenes.ar-solution-editorial .solutionBacks{position:relative!important;inset:auto!important;grid-row:2;grid-column:1;z-index:0;overflow:hidden;aspect-ratio:5/4;min-height:0;background:#eee}
+#solution-scenes.ar-solution-editorial .solutionBacks::after{content:none!important}
+#solution-scenes.ar-solution-editorial .solutionBacks .photo{position:absolute!important;inset:0!important;opacity:0!important;visibility:hidden!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;transform:none!important;filter:none!important;transition:none!important;border-radius:0!important}
+#solution-scenes.ar-solution-editorial .solutionBacks .photo[data-layer=base]{opacity:1!important;visibility:visible!important;z-index:1}
+#solution-scenes.ar-solution-editorial .solutionBacks .photo::after{display:none!important}
+#solution-scenes.ar-solution-editorial .sceneText{position:relative!important;grid-row:2!important;grid-column:2!important;align-self:center;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;opacity:1!important;transform:none!important;color:#262626!important;text-shadow:none!important;pointer-events:auto!important}
+#solution-scenes.ar-solution-editorial .sceneText::before,#solution-scenes.ar-solution-editorial .sceneText h1::after{display:none!important;content:none!important}
+#solution-scenes.ar-solution-editorial .sceneText h1{font-size:clamp(32px,3.3vw,53px)!important;line-height:1.12!important;color:#252525!important;font-weight:650;text-wrap:balance;opacity:1!important;filter:none!important;clip-path:none!important;transform:none!important}
+#solution-scenes.ar-solution-editorial .sceneText p{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:#535353!important;margin:19px 0;opacity:1!important;transform:none!important}
+#solution-scenes.ar-solution-editorial .sceneText dl{display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:14px;line-height:1.5;gap:9px 14px;color:#4c4c4c!important;margin:23px 0;opacity:1!important;transform:none!important}
+#solution-scenes.ar-solution-editorial .sceneText dt{font-weight:650;color:#262626!important}
+#solution-scenes.ar-solution-editorial .sceneRecommended{border-top:1px solid #ddd;padding-top:18px;margin:24px 0 21px}
+#solution-scenes.ar-solution-editorial .sceneRecommended>span{color:#666!important;font-size:11px}
+#solution-scenes.ar-solution-editorial .sceneProductLinks a{color:#282828!important;background:#f5f5f5!important;border-color:#d1d1d1!important;padding:9px 12px;min-height:40px;line-height:1.25;font-size:13px}
+#solution-scenes.ar-solution-editorial .sceneProductLinks a:hover{background:#e7e7e7!important}
+#solution-scenes.ar-solution-editorial .sceneActions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+#solution-scenes.ar-solution-editorial .sceneActions .sceneInquiry{background:#262626!important;color:#fff!important;border:1px solid #262626;padding:11px 15px;min-height:44px;border-radius:4px}
+#solution-scenes.ar-solution-editorial .sceneActions .sceneProducts,#solution-scenes.ar-solution-editorial #ar-advisor-entry .ai-cta{background:#fff!important;color:#292929!important;border:1px solid #aaa;min-height:44px;border-radius:4px}
+#solution-scenes.ar-solution-editorial .sceneNext,#solution-scenes.ar-solution-editorial #ac-scene-points,#solution-scenes.ar-solution-editorial #ac-plan-open{display:none!important}
+@media(min-width:781px){#solution-scenes.ar-solution-editorial .solutionBacks{min-height:480px}}
+@media(max-width:780px){
+ #solution-scenes.ar-solution-editorial .solutionLayout{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;padding:122px 20px 68px!important;gap:23px!important}
+ #solution-scenes.ar-solution-editorial .sceneNav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #solution-scenes.ar-solution-editorial .sceneNav button{justify-content:flex-start;text-align:start;min-height:48px;font-size:12px;padding:7px 8px}
+ #solution-scenes.ar-solution-editorial .sceneNav button:last-child{grid-column:1/-1!important}
+ #solution-scenes.ar-solution-editorial .solutionBacks{grid-column:1;grid-row:2;aspect-ratio:16/10;min-height:0}
+ #solution-scenes.ar-solution-editorial .sceneText{grid-column:1!important;grid-row:3!important}
+ #solution-scenes.ar-solution-editorial .sceneText h1{font-size:34px!important}
+ #solution-scenes.ar-solution-editorial .sceneText p{font-size:15px;margin:13px 0}
+ #solution-scenes.ar-solution-editorial .sceneText dl{font-size:13px;gap:6px 10px;margin:16px 0}
+}
+html.ac-ready body:has(#solution-scenes.ar-solution-editorial:not([hidden])) > header,
+html.ac-ready body:has(#solution-scenes.ar-solution-editorial:not([hidden])) .anthrise-unified-header{background:#1f2224!important;background-image:none!important;color:#fff!important}
+#solution-scenes.ar-solution-editorial .ar-scene-caption{position:absolute;z-index:4;right:0;bottom:0;color:#fff;background:#262626db;font-size:11px;font-weight:500;padding:6px 10px;pointer-events:none}

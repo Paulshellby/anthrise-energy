@@ -76,7 +76,7 @@ const welcomeItems=()=>[
 ];
 function face(){
  const x=el('span','ar-support-face');x.setAttribute('aria-hidden','true');
- x.innerHTML=svg+'<span class="ar-orb-gaze"><svg class="ar-orb-expression" viewBox="0 0 40 14" width="40" height="14" fill="none" aria-hidden="true" focusable="false"><g><path d="M3.8 6.3Q8.6 6 14.8 8.3M24.2 7.4Q29.7 5.6 36.1 5.7"/><path class="ar-orb-eye-glint" d="M7.4 7.2l.1 1.1m19.7-1.1l.1 1.1"/></g></svg></span>';
+ x.innerHTML='<svg class="ar-support-avatar" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  return x;
 }
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -283,10 +283,10 @@ function addLinks(){
 function mount(){
  if(!document.body)return;addLinks();
  let b=document.getElementById('ar-advisor-launch');if(!b){b=button('','ai-launch',()=>open('welcome'));b.id='ar-advisor-launch';document.body.append(b)}
- b.setAttribute('aria-label',supportText());b.removeAttribute('title');b.dataset.noTranslate='';
+ b.setAttribute('aria-label',supportText());b.title=supportText();b.dataset.noTranslate='';
  b.setAttribute('aria-haspopup','dialog');syncDisclosure();
  if(!b.querySelector('.ar-support-face'))b.replaceChildren(face());
- hoverLauncher(b);
+ /* The sizing guide opens only on user activation. */
  const s=document.getElementById('solution-scenes');
  if(s&&!s.querySelector('#ar-advisor-entry')){
   const box=el('div','ai-row');box.id='ar-advisor-entry';
@@ -305,42 +305,3 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-open-advisor]')
 })();
 
 
-/* A fine pointer can nudge the orb before hovering; it never changes button behavior. */
-(() => {
- const eligible=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
- let frame=0,point=null,active=null;
- function reset(){
-  if(active){
-   for(const k of ['x','y','rot','sx','sy','skew','shape'])active.style.removeProperty('--orb-'+k);
-   active.removeAttribute('data-orb-near');active=null;
-  }
- }
- function paint(){
-  frame=0;
-  const launch=document.getElementById('ar-advisor-launch');
-  const orb=launch?.querySelector('.ar-support-face');
-  if(!eligible.matches||!point||!orb||document.getElementById('ar-advisor')?.matches(':not([hidden])')){reset();return}
-  if(active&&active!==orb)reset();
-  const r=launch.getBoundingClientRect();
-  const dx=point.x-(r.left+r.width/2),dy=point.y-(r.top+r.height/2);
-  const distance=Math.hypot(dx,dy),radius=105;
-  if(distance>=radius){reset();return}
-  active=orb;
-  const weight=(1-distance/radius)**.91,ux=dx/Math.max(distance,1),uy=dy/Math.max(distance,1);
-  const angle=Math.atan2(dy,dx),strength=Math.min(1,weight*1.42);
-  const horizontal=[0,.5,1,1.5],vertical=[.5,1,1.5,2];
-  const profile=angles=>angles.map((f,i)=>Math.round(50+strength*(27*Math.sin(angle+f*Math.PI)+15*Math.cos(angle*2+f*Math.PI+.8)+(i%2?6:-6)))+'%').join(' ');
-  const values={x:9*ux*strength+'px',y:8*uy*strength+'px',rot:(10*ux-5*uy)*strength+'deg',skew:(14*ux+6*uy)*strength+'deg',sx:1+(.19+.14*Math.abs(ux))*strength,sy:1+(.19*Math.abs(uy)-.18)*strength,shape:profile(horizontal)+' / '+profile(vertical)};
-  for(const [k,v] of Object.entries(values))orb.style.setProperty('--orb-'+k,v);
-  orb.setAttribute('data-orb-near','');
- }
- addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse')return;
-  if(!eligible.matches){reset();return}
-  point={x:e.clientX,y:e.clientY};if(!frame)frame=requestAnimationFrame(paint);
- },{passive:true});
- for(const [host,event] of [[document.documentElement,'pointerleave'],[window,'blur']]){
-  host.addEventListener(event,()=>{point=null;reset()},{passive:true});
- }
- eligible.addEventListener('change',()=>{point=null;reset()});
-})();

@@ -1,0 +1,14 @@
+# ANTHRISE editorial and interaction standard
+
+Design for customers and journeys, not effects. Use the official logo, clean white and charcoal surfaces, and natural photographic color. Different page types have different visual rhythms; avoid applying one template to every page.
+
+- Home: a concise introduction and clear product/solution entrances; motion only for useful browsing.
+- Products: discovery, comparison, filters, and model selection. A single atmospheric introductory scene may move gently. Catalogue filters and results must remain immediate and legible.
+- Product detail: product photography, practical differentiators, and a short model-specific specification table; supporting detail is expandable. No ornamental transitions that delay access.
+- Solutions: use application imagery, clear scenarios, and relevant product links. Interactivity is appropriate when it changes the information shown.
+- About: business identity, product scope, and partnership approach; editorial, factual, no animated globe or unsupported claims.
+- Engineering & quality: component/assembly/verification/shipment stages, image context, anchored navigation; distinguish actual documented facts from illustrative or generic process material.
+- Insights: reading and navigation first. No autonomous decoration. Sizing advisor is a click-activated practical tool, not a mascot.
+- Contact: quick pathways, clear forms, accessible persistent WhatsApp access; cookie choices appear once and remain manageable from settings.
+
+Shared quality gates: desktop and mobile, keyboard focus and reduced motion, native language routes, no overlapping floating controls, truthful product imagery/claims, stable URLs, and no unnecessary scripts. Reference established brands' visual decisions, not their assets or layout wholesale.

@@ -427,21 +427,21 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-campus'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-campus']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-editorial'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-editorial']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const shell=document.documentElement.hasAttribute('data-interactive-shell');
- if(!document.querySelector('link[href^="/assets/anthrise-insights.css?v=20270101-neutral"]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-neutral';document.head.append(link);
+ if(!document.querySelector('link[href^="/assets/anthrise-insights.css?v=20270101-editorial"]')){
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-editorial';document.head.append(link);
  }
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='assistant'?'20270101-customer-nav':'20261213-ae');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='assistant'?'20270101-editorial':'20261213-ae');document.head.append(script);
  }
 })();
 
@@ -464,7 +464,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
   const css=document.createElement('link');css.rel='stylesheet';css.href=base+'.css?v=20261214-scrollcopy';document.head.append(css);
  }
  if(!document.querySelector('script[src^="'+base+'.js"]')){
-  const js=document.createElement('script');js.src=base+'.js?v=20261214-scrollcopy';document.head.append(js);
+  const js=document.createElement('script');js.src=base+'.js?v=20270101-editorial';document.head.append(js);
  }
 })();
 

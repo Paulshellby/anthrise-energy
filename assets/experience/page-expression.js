@@ -17,7 +17,7 @@
  }
  function solution(){
   const shell=document.querySelector('#solution-scenes,.solution-experience');
-  if(!shell)return;
+  if(!shell||shell.classList.contains('ar-solution-editorial'))return;
   const caption=shell.querySelector('.sceneText,.solution-copy')||shell;
   const title=shell.querySelector('.sceneText h1,#solution-title');
   if(!title)return;
@@ -201,7 +201,7 @@
   const initial=(selector,child,profile)=>document.querySelectorAll(selector).forEach(node=>observeBatch(node,n=>n.querySelectorAll(child),profile));
   initial('#products .shelf-heading,#products .ac-hero','h1,h2,p','lens');
   aboutIntro();
-  initial('#solution-scenes .sceneText','h1,p,dl','pulse');
+  initial('#solution-scenes:not(.ar-solution-editorial) .sceneText','h1,p,dl','pulse');
   initial('.ct-hero-copy,.ct-details,.ct-card','[data-copy],h1,h2,p','copper');
   const d=document.getElementById('ar-product-detail');
   if(!d)return;
