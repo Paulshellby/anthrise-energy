@@ -5,7 +5,6 @@
   if(window.ANTHRISE_PRODUCT_SURFACES)return;
   window.ANTHRISE_PRODUCT_SURFACES=true;
   const selector=[
-    '.ar-product-features img.ar-feature-detail',
     '#ar-pd-gallery .ar-detail-gallery > figure img:not(.ar-feature-detail)',
     '#ar-pd-gallery .ar-detail-angles button img',
     '.ar-detail-related .ar-related-photo img',

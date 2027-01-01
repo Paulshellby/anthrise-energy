@@ -22,3 +22,24 @@ html body .ar-image-surface>img,html body .ar-image-surface .ac-studio-cutout>im
 .ar-product-features img.ar-feature-detail{padding:0!important;background:#fff!important;object-fit:contain!important}
 #ar-pd-gallery .ar-detail-gallery>figure>img,#ar-pd-gallery .ar-detail-angles button>img{mask:none!important;clip-path:none!important;mix-blend-mode:normal!important;background:#fff!important}
 @media(max-width:780px){.ar-product-features article>.ar-image-feature{aspect-ratio:16/10}.ar-product-features article>.ar-image-feature[data-surface-mode=photo]{aspect-ratio:var(--ar-source-ratio,1.5)}#ar-pd-gallery .ar-detail-angles button>.ar-image-thumb{width:100%;max-width:76px;height:51px;flex:0 0 auto}.ac-showcase-photo.ar-image-menu{height:89px}}
+
+/* Feature photography must be intrinsically full-width, even with no JS,
+   a delayed image decode, or a cached older canvas implementation. */
+html body .ar-product-features article>img.ar-feature-detail,
+html body .ar-product-features article>.ar-image-feature>img.ar-feature-detail{
+  position:static!important;display:block!important;width:100%!important;height:auto!important;
+  max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
+  object-position:center!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  background:transparent!important;filter:none!important;mask:none!important;clip-path:none!important;
+  border:0!important;box-shadow:none!important;transform:none!important;border-radius:0!important;
+}
+html body .ar-product-features article>.ar-image-feature{
+  width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;
+  padding:0!important;margin:0!important;background:transparent!important;overflow:hidden!important;flex:none!important;
+}
+html body .ar-product-features article>.ar-image-feature .ar-image-matte{display:none!important}
+/* Reserve the actual intrinsic ratio before lazy loading, preventing collapse. */
+html body .ar-product-features article>img.ar-feature-detail,
+html body .ar-product-features article>.ar-image-feature>img.ar-feature-detail{
+ aspect-ratio:var(--ar-feature-ratio,auto)!important;
+}

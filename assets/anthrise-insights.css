@@ -643,3 +643,16 @@ html body.ai-page.ai-hub-editorial > :is(#site-header,.ai-insights-header):not([
 #ar-advisor:not([data-mode=welcome]) .qh-heading{position:sticky;top:0;z-index:4}
 :is(#ar-advisor,#ar-advisor-peek) .qh-heading>.ai-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);float:none;margin:0;background:transparent;border:0;color:#e6edf2;font-size:21px;width:42px;height:42px;min-width:42px;min-height:42px}
 :is(#ar-advisor,#ar-advisor-peek) .qh-heading>.ai-close:hover{background:#364b58}
+/* Bidirectional Quick Help: keep the interface in the reading direction,
+   including a mirrored header close button and right-aligned field content. */
+:is(#ar-advisor,#ar-advisor-peek)[dir=rtl] .qh-heading{padding:14px 15px 14px 54px}
+:is(#ar-advisor,#ar-advisor-peek)[dir=rtl] .qh-heading>.ai-close{right:auto;left:8px}
+#ar-advisor[dir=rtl] .qh-back,#ar-advisor[dir=rtl] .qh-app-card{text-align:right}
+#ar-advisor[dir=rtl] .qh-feedback{border-left:0;border-right:3px solid #55758a}
+/* Long translated labels and narrow mobile modules must wrap instead of
+   forcing a horizontal scrollbar. Preserve all native form controls. */
+#ar-advisor .qh-module-pane,#ar-advisor .qh-module-pane :is(.ai-form,.ai-fields,.ai-loads,.ai-load,.ai-advanced,.ai-field,.ai-drawer,.ai-row,.ai-result,.qh-related-row){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#ar-advisor .qh-module-pane .ai-field :is(input,select,textarea){min-width:0;max-width:100%}
+#ar-advisor .qh-module-pane :is(.ai-secondary,.ai-cta,.ai-remove,.qh-nav-button){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#ar-advisor .qh-module-pane .ai-row>*{min-width:0}
+@media(max-width:360px){#ar-advisor .qh-module-pane .ai-fields,#ar-advisor .qh-module-pane .ai-advanced{grid-template-columns:1fr}#ar-advisor .qh-module-pane .ai-load{grid-template-columns:repeat(3,minmax(0,1fr)) 38px}#ar-advisor .qh-module-pane .ai-load-name{grid-column:1/-1}#ar-advisor .qh-module-pane .ai-load .ai-field{font-size:11px;overflow-wrap:anywhere}}

@@ -22,3 +22,6 @@ Shared quality gates: desktop and mobile, keyboard focus and reduced motion, nat
 - Approved Quick Help layout: B energy compass (applications, products, compatibility, guides, project; capacity, comparison and search shortcuts), one contextual sales handoff after project preparation, and no additional WhatsApp or social shortcuts. Product and guide information must derive from canonical site pages.
 
 - Quick Help product and guide data are regenerated from real published pages using `python scripts/refresh-quick-help-catalog.py` after product or Insights updates.
+
+- Product feature photography uses full intrinsic width and natural aspect ratio, including before any script loads; do not letterbox it inside a fixed ratio or rely on canvas extension. Product specifications remain concise; no Additional technical details accordion on any product detail page. Preserve product document request links.
+- Quick Help supports all 30 language-picker locales via four native languages plus lazy-loaded local translation packs. Maintain all 26 extension packs for changed UI text, and preserve language parameters on relevant links. Product models, numerical specifications and technical sources remain intact; identify English-only guide content where no official translation exists.
