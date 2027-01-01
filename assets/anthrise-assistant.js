@@ -76,7 +76,7 @@ const welcomeItems=()=>[
 ];
 function face(){
  const x=el('span','ar-support-face');x.setAttribute('aria-hidden','true');
- x.innerHTML='<svg class="ar-support-avatar" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+ x.innerHTML='<svg class="ar-support-avatar ar-gauge" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6 14a6 6 0 0 1 12 0M12 4v2M5 10l2 1M19 10l-2 1"/><path class="ar-gauge-needle" d="m12 12 5-4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
  return x;
 }
 const all=(s,r=document)=>[...r.querySelectorAll(s)];

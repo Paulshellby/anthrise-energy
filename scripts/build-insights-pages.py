@@ -58,6 +58,11 @@ def write(lang, art=None):
     alternates+='<link rel="alternate" hreflang="x-default" href="https://anthrise-tech.com'+path('en',slug)+'">'
     text='<!DOCTYPE html>\n<html lang="'+doclang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+esc((h if art else name)+' | ANTHRISE')+'</title><meta name="description" content="'+esc(d)+'"><link rel="canonical" href="https://anthrise-tech.com'+url+'">'+alternates+'<link rel="stylesheet" href="/assets/locale.css"><link rel="stylesheet" href="/assets/site-navigation.css"><link rel="stylesheet" href="/assets/anthrise-product-navigation.css?v=20261212-ar2"><link rel="stylesheet" href="/assets/anthrise-insights.css?v=20261214-support">'+(CSS if art and slug in FIG else '')+'<script defer src="/assets/anthrise-product-navigation.js?v=20261212-ar2"></script><script defer src="/assets/anthrise-energy-estimate.js"></script><script defer src="/assets/anthrise-assistant.js?v=20261214-support"></script><link rel="stylesheet" href="/assets/experience/page-expression.css?v=20261214-typography">\n<script defer src="/assets/experience/page-expression.js?v=20261214-typography"></script>\n</head><body class="ai-page">'+navigation(lang,slug,navbase,name,home,solutions)+'<main><header class="ai-hero"><span class="ai-overline">'+esc('ANTHRISE · '+(art['tag'] if art else name))+'</span><h1>'+esc(h)+'</h1><p>'+esc(d)+'</p></header><div class="ai-insight-wrap">'+listing+related+'</div></main></body></html>\n'
     dst=root/url.lstrip('/')/'index.html';dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(text,'utf-8')
+# Prevent the legacy three-article builder from overwriting current hubs and articles.
+if (root/'assets/insights/editorial-manifest.json').exists():
+    import sys
+    subprocess.check_call([sys.executable, str(root/'scripts/refresh-insights-hub.py')])
+    raise SystemExit(0)
 for loc, entries in locale_data.items():
     write(loc)
     for article in entries:write(loc,article)

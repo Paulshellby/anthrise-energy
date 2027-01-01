@@ -112,3 +112,7 @@
 @media(min-width:781px){
  .ac-walk-controls{left:max(6%,68px)!important}
 }
+/* Retain the mature menu layout while giving miniature illustrations room to be recognized. */
+.ac-mega.ac-showcase .ac-showcase-glyph{width:26px!important;height:26px!important;flex:0 0 26px!important}
+.ac-mega.ac-showcase .ac-showcase-groups button{gap:9px}
+@media(max-width:780px){.ac-mega.ac-showcase .ac-showcase-glyph{width:22px!important;height:22px!important;flex-basis:22px!important}.ac-mega.ac-showcase .ac-showcase-groups button{gap:6px}}

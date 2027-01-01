@@ -595,3 +595,9 @@ html[lang^="ru"] .ac-ready .ac-walk .sceneText h1,
 #ac-catalogue .ac-card .ac-card-image,#ac-catalogue .ac-card:not([data-model="ess16"]) .ac-card-image{background:#fff!important}
 #ac-catalogue .ac-card-image img,.ac-showcase-photo>img{background:transparent}
 .ac-showcase .ac-showcase-card{border:1px solid #e5e5e5}
+/* Pictorial menu symbols: recognizable materials and restrained color, never a uniform gray glyph. */
+.ac-mega.ac-showcase .ac-showcase-glyph{width:25px;height:25px;flex:0 0 25px;opacity:1!important;filter:none!important}
+.ac-mega.ac-showcase .ac-showcase-groups button{gap:9px}
+.ac-mega.ac-showcase .ac-showcase-groups button:hover .ac-showcase-glyph{transform:translateY(-1px) scale(1.05)}
+@media(max-width:780px){.ac-mega.ac-showcase .ac-showcase-glyph{width:22px;height:22px;flex-basis:22px}.ac-mega.ac-showcase .ac-showcase-groups button{gap:7px}}
+@media(prefers-reduced-motion:reduce){.ac-mega.ac-showcase .ac-showcase-glyph{transition:none!important;transform:none!important}}

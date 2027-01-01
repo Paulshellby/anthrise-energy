@@ -1,0 +1,227 @@
+{
+  "articles": {
+    "battery-parallel-expansion-power": {
+      "cover": "/images/product-applications/preassembled16-stacked-20261217.webp",
+      "width": 1492,
+      "height": 1054,
+      "alt": {
+        "en": "Modular low-voltage battery rack in an indoor equipment space",
+        "zh": "室内模块化低压电池机架",
+        "es": "Rack modular de baterías de baja tensión en un interior",
+        "ru": "Модульная стойка низковольтных батарей в помещении"
+      },
+      "published": "2026-12-31",
+      "locales": {
+        "en": {
+          "lang": "en",
+          "slug": "battery-parallel-expansion-power",
+          "title": "Battery expansion: why more kWh does not always mean more kW",
+          "excerpt": "Learn how parallel 48 V batteries change runtime, and how inverter, BMS and DC current limits determine usable continuous power.",
+          "tag": "Battery expansion",
+          "date": "2026-12-31",
+          "url": "/insights/battery-parallel-expansion-power/"
+        },
+        "zh": {
+          "lang": "zh",
+          "slug": "battery-parallel-expansion-power",
+          "title": "储能电池扩容：为什么电量增加不一定意味着功率增加",
+          "excerpt": "用计算示例理解48V级电池并联后的续航、BMS限流、逆变器输入和实际持续输出功率。",
+          "tag": "储能扩容",
+          "date": "2026-12-31",
+          "url": "/insights/zh/battery-parallel-expansion-power/"
+        },
+        "es": {
+          "lang": "es",
+          "slug": "battery-parallel-expansion-power",
+          "title": "Ampliar baterías: por qué más kWh no siempre significa más kW",
+          "excerpt": "Aprende cómo la conexión en paralelo de baterías de 48 V afecta a la autonomía y cómo la corriente, el BMS y el inversor limitan la potencia continua.",
+          "tag": "Ampliación de baterías",
+          "date": "2026-12-31",
+          "url": "/insights/es/battery-parallel-expansion-power/"
+        },
+        "ru": {
+          "lang": "ru",
+          "slug": "battery-parallel-expansion-power",
+          "title": "Расширение батареи: почему больше кВт·ч не всегда означает больше кВт",
+          "excerpt": "Пример расчёта параллельного подключения батарей 48 В: ёмкость, ограничение тока BMS и инвертора, непрерывная мощность.",
+          "tag": "Расширение накопителя",
+          "date": "2026-12-31",
+          "url": "/insights/ru/battery-parallel-expansion-power/"
+        }
+      }
+    },
+    "commercial-peak-shaving-battery-sizing": {
+      "cover": "/images/product-applications/vault261-industrial-yard-20261222.webp",
+      "width": 2003,
+      "height": 785,
+      "alt": {
+        "en": "Commercial energy storage cabinet near an industrial facility",
+        "zh": "工业园区工商业储能柜",
+        "es": "Armario de almacenamiento comercial junto a una instalación industrial",
+        "ru": "Промышленный шкаф системы накопления энергии"
+      },
+      "published": "2026-12-17",
+      "locales": {
+        "en": {
+          "lang": "en",
+          "slug": "commercial-peak-shaving-battery-sizing",
+          "title": "How to size a battery for commercial peak shaving",
+          "excerpt": "Use interval meter data to estimate the battery power and usable energy needed to lower billed demand. Includes a worked commercial peak-shaving example.",
+          "tag": "Commercial storage",
+          "date": "2026-12-17",
+          "url": "/insights/commercial-peak-shaving-battery-sizing/"
+        }
+      }
+    },
+    "backup-battery-sizing": {
+      "cover": "/images/product-applications/harbor16pro-residential-20261222.webp",
+      "width": 2001,
+      "height": 786,
+      "alt": {
+        "en": "Residential storage in a utility area",
+        "zh": "住宅备电储能设备",
+        "es": "Almacenamiento residencial en una zona técnica",
+        "ru": "Бытовой накопитель в техническом помещении"
+      },
+      "published": null,
+      "locales": {
+        "en": {
+          "lang": "en",
+          "slug": "backup-battery-sizing",
+          "title": "Size for the outage you actually need to get through",
+          "excerpt": "Decide what must stay on, check energy and power separately, and price both a lean option and room to grow.",
+          "tag": "Backup planning",
+          "date": null,
+          "url": "/insights/backup-battery-sizing/"
+        },
+        "zh": {
+          "lang": "zh",
+          "slug": "backup-battery-sizing",
+          "title": "按你真正要扛过去的那次停电选电池",
+          "excerpt": "先定哪些设备必须运行，再分开看电量和功率，最后对比基础备电和延长续航两个方案。",
+          "tag": "备电规划",
+          "date": null,
+          "url": "/insights/zh/backup-battery-sizing/"
+        },
+        "es": {
+          "lang": "es",
+          "slug": "backup-battery-sizing",
+          "title": "Elija la batería para el corte que necesita cubrir",
+          "excerpt": "Defina qué debe seguir funcionando, separe energía y potencia, y pida dos ofertas comparables.",
+          "tag": "Respaldo",
+          "date": null,
+          "url": "/insights/es/backup-battery-sizing/"
+        },
+        "ru": {
+          "lang": "ru",
+          "slug": "backup-battery-sizing",
+          "title": "Как выбрать батарею под реальный сценарий отключения",
+          "excerpt": "Определите обязательные нагрузки, отдельно оцените энергию и мощность и запросите два сопоставимых предложения.",
+          "tag": "Резервное питание",
+          "date": null,
+          "url": "/insights/ru/backup-battery-sizing/"
+        }
+      }
+    },
+    "solar-output-by-site-and-season": {
+      "cover": "/images/applications/home-v1.webp",
+      "width": 960,
+      "height": 720,
+      "alt": {
+        "en": "Solar panels on a residential roof",
+        "zh": "住宅屋顶太阳能板",
+        "es": "Paneles solares en un tejado residencial",
+        "ru": "Солнечные панели на крыше дома"
+      },
+      "published": null,
+      "locales": {
+        "en": {
+          "lang": "en",
+          "slug": "solar-output-by-site-and-season",
+          "title": "Compare two roofs on the month that matters",
+          "excerpt": "An annual total helps with the bill. A monthly profile and an outage scenario tell you whether the design fits the job.",
+          "tag": "Solar planning",
+          "date": null,
+          "url": "/insights/solar-output-by-site-and-season/"
+        },
+        "zh": {
+          "lang": "zh",
+          "slug": "solar-output-by-site-and-season",
+          "title": "比较两个屋顶，重点看最影响你的月份",
+          "excerpt": "年发电量能帮助判断电费，月度分布加上停电情景才能看出配置是否合用。",
+          "tag": "光伏规划",
+          "date": null,
+          "url": "/insights/zh/solar-output-by-site-and-season/"
+        },
+        "es": {
+          "lang": "es",
+          "slug": "solar-output-by-site-and-season",
+          "title": "Compare los tejados en el mes que más le importa",
+          "excerpt": "La cifra anual orienta sobre el ahorro; el perfil mensual y un escenario de corte ayudan a elegir la configuración.",
+          "tag": "Diseño FV",
+          "date": null,
+          "url": "/insights/es/solar-output-by-site-and-season/"
+        },
+        "ru": {
+          "lang": "ru",
+          "slug": "solar-output-by-site-and-season",
+          "title": "Сравнивайте крыши по месяцу, который важен для проекта",
+          "excerpt": "Годовой итог полезен для расчёта экономии. Для выбора оборудования также нужны месячные данные и сценарий отключения.",
+          "tag": "Солнечная генерация",
+          "date": null,
+          "url": "/insights/ru/solar-output-by-site-and-season/"
+        }
+      }
+    },
+    "48v-battery-inverter-compatibility": {
+      "cover": "/images/product-applications/solvia-6.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": {
+        "en": "Wall-mounted hybrid inverter in a utility room",
+        "zh": "设备间壁挂式混合逆变器",
+        "es": "Inversor híbrido de pared en una zona técnica",
+        "ru": "Настенный гибридный инвертор в техническом помещении"
+      },
+      "published": null,
+      "locales": {
+        "en": {
+          "lang": "en",
+          "slug": "48v-battery-inverter-compatibility",
+          "title": "A 48 V label is only the first compatibility check",
+          "excerpt": "Approve the exact battery and inverter pairing on paper before treating it as an orderable system.",
+          "tag": "System compatibility",
+          "date": null,
+          "url": "/insights/48v-battery-inverter-compatibility/"
+        },
+        "zh": {
+          "lang": "zh",
+          "slug": "48v-battery-inverter-compatibility",
+          "title": "48 V 只是一道门槛，不能当作配套承诺",
+          "excerpt": "下单前，把电池和逆变器的准确型号对应起来，逐项书面确认。",
+          "tag": "系统兼容",
+          "date": null,
+          "url": "/insights/zh/48v-battery-inverter-compatibility/"
+        },
+        "es": {
+          "lang": "es",
+          "slug": "48v-battery-inverter-compatibility",
+          "title": "48 V es solo el primer filtro de compatibilidad",
+          "excerpt": "Confirme por escrito la combinación exacta antes de ofrecerla como sistema listo para pedir.",
+          "tag": "Compatibilidad",
+          "date": null,
+          "url": "/insights/es/48v-battery-inverter-compatibility/"
+        },
+        "ru": {
+          "lang": "ru",
+          "slug": "48v-battery-inverter-compatibility",
+          "title": "48 В — только первый шаг проверки совместимости",
+          "excerpt": "Подтвердите письменно точное сочетание батареи и инвертора до оформления заказа.",
+          "tag": "Совместимость",
+          "date": null,
+          "url": "/insights/ru/48v-battery-inverter-compatibility/"
+        }
+      }
+    }
+  }
+}

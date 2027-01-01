@@ -103,3 +103,11 @@ html.ac-ready body:has(#about.ar-brand-about:not([hidden])) .anthrise-unified-he
 .ar-engineering-copy ol{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding-left:20px;margin:24px 0 4px;color:#333;font-size:15px;font-weight:600}
 @media(max-width:850px){.ar-brand-about .ar-map-hero{min-height:0;padding:118px 24px 26px;grid-template-rows:auto auto auto;gap:15px}.ar-map-graphics{position:relative;inset:auto;grid-row:2;z-index:0;aspect-ratio:2.05;align-self:center;width:calc(100% + 48px);margin-inline:-24px}.ar-map-heading h1{font-size:38px;max-width:16ch}.ar-map-bottom{grid-template-columns:1fr;gap:17px}.ar-market-zones{gap:2px 12px}.ar-market-zones button{font-size:13px;min-height:40px}.ar-market-panel{padding-top:17px}.ar-engineering-teaser{grid-template-columns:1fr}.ar-engineering-teaser figure{min-height:0;aspect-ratio:16/10}.ar-engineering-copy{padding:35px 24px 45px}.ar-engineering-copy ol{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:reduce){.ar-map-graphics path{transition:none!important}}
+/* Hover identifies the actual country; region buttons highlight an entire market without permanent visual clutter. */
+.ar-map-graphics svg path[data-country]:not([data-region=antarctica]).is-hovered,
+.ar-map-graphics svg path[data-country].is-selected,
+.ar-map-graphics svg path[data-country]:not([data-region=antarctica]):hover{fill:var(--market-color,#b6b6b6);stroke:#e8e8e3;stroke-width:1}
+.ar-map-tooltip{position:absolute;z-index:5;pointer-events:none;background:#23272af2;border:1px solid #8c8d8e;border-left:4px solid var(--market-color,#c6a36a);color:#fff;max-width:min(235px,80vw);padding:10px 13px;box-shadow:0 5px 20px #0005;font-family:system-ui;border-radius:4px}
+.ar-map-tooltip strong{display:block;font-size:15px;line-height:1.35;font-weight:650}
+.ar-map-tooltip small{display:block;color:#d3d3d3;font-size:11px;margin-top:4px}
+.ar-map-tooltip[hidden]{display:none!important}

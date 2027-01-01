@@ -293,20 +293,21 @@
    });
    grid.replaceChildren(...cards);
   }
+  // Miniature object illustrations, with different color families for quick category recognition.
   const glyphs=[
-   '<rect x="3" y="3" width="6.5" height="6.5" rx="1.4"/><rect x="12.5" y="3" width="6.5" height="6.5" rx="1.4"/><rect x="3" y="12.5" width="6.5" height="6.5" rx="1.4"/><rect x="12.5" y="12.5" width="6.5" height="6.5" rx="1.4"/>',
-   '<path d="M3 18.5h16M4.5 18.5V9.8m4 8.7v-5.8m5 5.8v-5.8m4 5.8V9.8M3 10.3h16M7.5 10.3l2-5.7h6.6l2 5.7m-9-2.8h8"/>',
-   '<path d="M2.8 10.6 11 4l8.2 6.6M5 9.5v8.8h12V9.5m-7 8.8v-4.7h3v4.7"/>',
-   '<path d="M3.2 19h15.7M5 19V4.6h5.2V19m1-10.5H17V19M7.3 8h.8m-.8 3.4h.8m-.8 3.4h.8m5.3-3.4h1.1m-1.1 3.4h1.1"/>',
-   '<rect x="3.5" y="8" width="15" height="10" rx="2"/><path d="M7.6 8V5.6c0-.7.4-1.1 1.1-1.1h4.6c.7 0 1.1.4 1.1 1.1V8m-7.7 4h3.8v2.6H6.7zm6.5.5h2.6m-1.3-1.3v2.6"/>',
-   '<rect x="2.8" y="6.9" width="15.5" height="8.9" rx="2"/><path d="M18.3 9.3h1.9v4.1h-1.9M6.3 11.3h3.8m-1.9-1.9v3.8m4.1-1.9h2.8"/>',
-   '<rect x="3.5" y="4.1" width="15" height="13" rx="2"/><path d="M6.6 17.2V20m8.8-2.8V20m-9-9.1h2.3l1.2-2 2.2 4.5 1.2-2.5h2.2"/>',
-   '<path d="M3 14h16l-2-5H6l-3 5zM4 9V4h12v5M3 14v3m16-3v3M6 17h10"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'
+   '<rect x="3" y="3" width="10" height="10" rx="2.5" fill="#6e95b7"/><rect x="15" y="3" width="10" height="10" rx="2.5" fill="#d9a266"/><rect x="3" y="15" width="10" height="10" rx="2.5" fill="#94b6ad"/><rect x="15" y="15" width="10" height="10" rx="2.5" fill="#8694a8"/><path d="M5 6h5M17 6h5M5 18h5M17 18h5" stroke="#fff" stroke-opacity=".56" stroke-width="1.2" stroke-linecap="round"/>',
+   '<path d="M5 13 14 5l9 8v12H5z" fill="#e8c8a2" stroke="#b98759" stroke-width=".6"/><path d="M2 13 14 2l12 11-2.6 2.5L14 7 4.6 15.5z" fill="#597b9b"/><rect x="11" y="16" width="6" height="9" rx="1" fill="#92b8d4"/><rect x="6.5" y="15" width="4" height="4" rx=".7" fill="#fcf5d8"/><rect x="17.8" y="15" width="4" height="4" rx=".7" fill="#fcf5d8"/><path d="M5 25h18" stroke="#a8b5a4" stroke-width="1.5" stroke-linecap="round"/>',
+   '<path d="M3 5h22v4H3zM4 10h2v14H4zm18 0h2v14h-2zM3 23h22v2H3z" fill="#9da8b2"/><path d="M8 10h15l-1.5 10H6.5z" fill="#437caa" stroke="#2d4c6a" stroke-width=".8"/><path d="M10.5 10 9 20m5.7-10-1.4 10m5.4-10-1.4 10M7.6 13.3h15M7.2 16.6H22" stroke="#c1daef" stroke-width=".75"/><path d="M4 22h20" stroke="#e1b077" stroke-width="1.8"/>',
+   '<rect x="3" y="6" width="11" height="20" rx="1.3" fill="#c1c9d1" stroke="#7a828a" stroke-width=".8"/><rect x="15" y="2" width="10" height="24" rx="1.4" fill="#e6e9e8" stroke="#8c999f" stroke-width=".8"/><path d="M5 9h7v5H5zm12 3h6v7h-6z" fill="#8399aa"/><path d="M6 22h5m6 1h6M18 5h4m-4 2h4m-4 2h4" stroke="#788793" stroke-width=".8" stroke-linecap="round"/><circle cx="11.5" cy="16.5" r="1" fill="#d7a85c"/><rect x="17" y="12" width="6" height="3" fill="#304a61"/>',
+   '<path d="M8 3h12a2.7 2.7 0 0 1 2.7 2.7v16.6A2.7 2.7 0 0 1 20 25H8a2.7 2.7 0 0 1-2.7-2.7V5.7A2.7 2.7 0 0 1 8 3z" fill="#e8ecef" stroke="#8797a3" stroke-width=".8"/><rect x="8" y="8" width="12" height="7" rx="1.4" fill="#355775"/><path d="m10 12 2-1 2 2 2-3 2 1" stroke="#7dd0d7" stroke-width=".8" fill="none"/><path d="M9 25v2m5-2v2m5-2v2" stroke="#6a747c" stroke-width="1.5"/><circle cx="14" cy="19" r="1" fill="#dca361"/>',
+   '<rect x="4" y="7" width="20" height="17" rx="2.3" fill="#556778" stroke="#364c60" stroke-width=".8"/><rect x="5.5" y="9" width="17" height="5" rx="1" fill="#647b90"/><rect x="7" y="4" width="4" height="4" rx="1" fill="#df7869"/><rect x="17" y="4" width="4" height="4" rx="1" fill="#2e3a43"/><path d="m15 10-5 7h4l-1 5 5-7h-4z" fill="#eac17b"/><path d="M6 22h16" stroke="#aab6be" stroke-opacity=".5" stroke-width=".6"/>',
+   '<rect x="8" y="3" width="12" height="6" rx="2" fill="#657984"/><rect x="11" y="5" width="6" height="3" rx="1" fill="#e6e8e8"/><rect x="3.5" y="8" width="21" height="17" rx="3" fill="#b4c6d2" stroke="#718a9c" stroke-width=".8"/><rect x="7" y="12" width="8" height="5" rx="1.3" fill="#355575"/><path d="M8.5 14.5h4" stroke="#a5ddbd" stroke-width="1.1"/><circle cx="19" cy="14.5" r="2" fill="#45627c"/><circle cx="19" cy="20" r="2" fill="#45627c"/><rect x="8" y="20" width="6" height="1.5" rx=".6" fill="#e6bc75"/>',
+   '<path d="M5 8h11l5 8h4v5H3v-7z" fill="#d5a45c" stroke="#99733a" stroke-width=".8"/><path d="M6 8V4h11v4M7 4h1m8 0h1" stroke="#758393" stroke-width="1.6" stroke-linecap="round"/><path d="M9 10h5l3 5H9z" fill="#94bed6" stroke="#618399" stroke-width=".7"/><rect x="17" y="16" width="6" height="2.5" rx=".8" fill="#f5d59b"/><circle cx="7.5" cy="22" r="3" fill="#47515b"/><circle cx="20.5" cy="22" r="3" fill="#47515b"/><circle cx="7.5" cy="22" r="1.2" fill="#c7d0d4"/><circle cx="20.5" cy="22" r="1.2" fill="#c7d0d4"/>'
   ];
   entries.forEach(([, , label],i)=>{
    const b=document.createElement('button');b.type='button';
    const icon=document.createElement('span');icon.className='ac-showcase-glyph';icon.setAttribute('aria-hidden','true');
-   icon.innerHTML='<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+glyphs[[0,2,1,3,6,5,4,7][i]]+'</svg>';
+   icon.innerHTML='<svg viewBox="0 0 28 28" fill="none" focusable="false">'+glyphs[i]+'</svg>';
    const name=document.createElement('span');name.className='ac-showcase-label';name.textContent=tx(label);
    b.append(icon,name);
    groups.append(b);b.addEventListener('click',()=>activate(i));

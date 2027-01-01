@@ -15,7 +15,9 @@
  const base=()=>language().split('-')[0];
  const words=()=>packs[base()]||packs.en;
  const canonicalBuild=()=>'/manufacturing'+(['zh','es','ru'].includes(base())?'-'+base():'')+'.html?lang='+encodeURIComponent(language());
- let metadata={},selection='',kind='',loaded=false,loading=false;
+ let metadata={},selection='',kind='',loaded=false,loading=false,hovered=null;
+ const regionColors={china:'#d96c63',asia:'#80b5d1',middle:'#d5a566',africa:'#91b67d',europe:'#9da6d9',north:'#8eb0d9',latin:'#81b7a4',oceania:'#cf9ba9'};
+ const tooltip=document.createElement('div');tooltip.className='ar-map-tooltip';tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');hero.append(tooltip);
  const names=()=>{try{return new Intl.DisplayNames([language()],{type:'region',fallback:'none'})}catch{return new Intl.DisplayNames(['en'],{type:'region',fallback:'none'})}};
  const countryName=id=>{const x=metadata[id];if(!x)return id;try{if(/^[A-Z]{2}$/.test(x.code))return names().of(x.code)||x.name}catch{}return x.name};
  const regionName=id=>{const i=codes.indexOf(id);if(i<0)return id;if(packs[base()])return words().regions[i];try{return names().of(m49[i])||words().regions[i]}catch{return words().regions[i]}};
@@ -31,7 +33,7 @@
   primary.dataset.scrollEngineering=isChina?'true':'false';
   secondary.hidden=!isChina;secondary.href=marketLink(name);secondary.textContent=w.contact+' →';
   zones.querySelectorAll('button').forEach(b=>{b.textContent=regionName(b.dataset.region);b.setAttribute('aria-pressed',String(kind==='region'?selection===b.dataset.region:kind==='country'?metadata[selection]?.region===b.dataset.region:false));});
-  const svg=graphics.querySelector('svg');if(svg){svg.classList.toggle('has-selection',!!selection);for(const path of svg.querySelectorAll('path[data-country]')){const active=kind==='country'?path.dataset.country===selection:kind==='region'?path.dataset.region===selection:false;path.classList.toggle('is-selected',active);}}
+  const svg=graphics.querySelector('svg');if(svg){svg.classList.toggle('has-selection',!!selection);for(const path of svg.querySelectorAll('path[data-country]')){const active=kind==='country'?path.dataset.country===selection:kind==='region'?path.dataset.region===selection:false;path.classList.toggle('is-selected',active);path.style.setProperty('--market-color',kind==='region'&&active?regionColors[selection]:(metadata[path.dataset.country]?.accent||regionColors[path.dataset.region]||'#b9b9b9'));}}
   if(select.options.length>1)select.value=kind==='country'?selection:'';
  }
  function pick(id,type){selection=id;kind=type;update();}
@@ -41,13 +43,22 @@
   for(const id of entries){const o=document.createElement('option');o.value=id;o.textContent=countryName(id);select.append(o);}
   select.disabled=false;update();
  }
- for(const id of codes){const b=document.createElement('button');b.type='button';b.dataset.region=id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(id,'region'));zones.append(b);}
+ for(const id of codes){const b=document.createElement('button');b.type='button';b.dataset.region=id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(id,'region'));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')highlightRegion(id,true)});b.addEventListener('pointerleave',clearHover);zones.append(b);}
  select.disabled=true;select.addEventListener('change',()=>{if(select.value)pick(select.value,'country');else pick('','')});
  graphics.addEventListener('click',e=>{const path=e.target.closest('path[data-country]');if(path&&path.dataset.region!=='antarctica')pick(path.dataset.country,'country')});
- graphics.addEventListener('pointerover',e=>{const path=e.target.closest('path[data-country]');if(path&&path.dataset.region!=='antarctica'&&!path.querySelector('title')){const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=countryName(path.dataset.country);path.append(t);}});
+ function clearHover(){hovered=null;tooltip.hidden=true;graphics.querySelectorAll('.is-hovered').forEach(x=>x.classList.remove('is-hovered'));update();}
+ function highlightRegion(region,on){clearHover();if(!on)return;for(const path of graphics.querySelectorAll('path[data-region="'+region+'"]')){path.classList.add('is-hovered');path.style.setProperty('--market-color',regionColors[region]);}}
+ function hoverCountry(path,e){
+  if(hovered!==path){clearHover();hovered=path;path.classList.add('is-hovered');tooltip.replaceChildren();const name=document.createElement('strong'),region=document.createElement('small');name.textContent=countryName(path.dataset.country);region.textContent=regionName(path.dataset.region);tooltip.append(name);if(region.textContent!==name.textContent)tooltip.append(region);tooltip.style.setProperty('--market-color',metadata[path.dataset.country]?.accent||regionColors[path.dataset.region]);tooltip.hidden=false;}
+  const box=hero.getBoundingClientRect();const x=e.clientX-box.left,y=e.clientY-box.top;
+  tooltip.style.left=Math.max(8,Math.min(box.width-tooltip.offsetWidth-8,x+15))+'px';tooltip.style.top=Math.max(8,Math.min(box.height-tooltip.offsetHeight-8,y+13))+'px';
+ }
+ graphics.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const path=e.target.closest('path[data-country]');if(path&&path.dataset.region!=='antarctica')hoverCountry(path,e);else if(hovered)clearHover()});
+ graphics.addEventListener('pointerleave',clearHover);
+
  root.addEventListener('click',e=>{const a=e.target.closest('[data-scroll-engineering="true"]');if(!a)return;const section=root.querySelector('#about-engineering');if(section){e.preventDefault();section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});}});
  async function mount(){if(root.hidden||loading||loaded)return;loading=true;try{
-  const [map,data]=await Promise.all([fetch('/assets/experience/anthrise-world-map.svg?v=20270101-map'),fetch('/assets/experience/world-markets.json?v=20270101-map')]);if(!map.ok||!data.ok)throw Error('Map unavailable');
+  const [map,data]=await Promise.all([fetch('/assets/experience/anthrise-world-map.svg?v=20270101-mapcolor'),fetch('/assets/experience/world-markets.json?v=20270101-mapcolor')]);if(!map.ok||!data.ok)throw Error('Map unavailable');
   metadata=await data.json();const svg=new DOMParser().parseFromString(await map.text(),'image/svg+xml').documentElement;svg.setAttribute('aria-hidden','true');graphics.replaceChildren(document.importNode(svg,true));loaded=true;fill();
  }catch{graphics.dataset.fallback='true';update();}finally{loading=false;}}
  new MutationObserver(mount).observe(root,{attributes:true,attributeFilter:['hidden']});
