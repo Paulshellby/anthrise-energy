@@ -464,3 +464,16 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
     bottom:calc(var(--home-free)*.27);
   }
 }
+
+/* Keep the hero's continuous rotation visually clean. Keyboard users can
+   still focus the accessibility control and opt out of motion. */
+#home .homeCarousel .homeCarouselPause:not(:focus-visible){
+ position:absolute!important;width:1px!important;height:1px!important;
+ padding:0!important;margin:-1px!important;overflow:hidden!important;
+ clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;
+ white-space:nowrap!important;border:0!important;opacity:0!important;
+ pointer-events:none!important;
+}
+#home .homeCarousel .homeCarouselPause:focus-visible{
+ position:absolute;left:calc(100% + 10px);opacity:1;outline:2px solid #a8ffeb;
+}

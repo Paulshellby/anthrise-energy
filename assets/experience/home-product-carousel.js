@@ -12,15 +12,15 @@
     carousel.dataset.ready = "true";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const ms = 6000;
-    let active = 0, touch = null, paused = reduced.matches, hovering = false;
-    let overrideHover = false, spent = 0, last = null, frame = 0;
+    let active = 0, touch = null, paused = reduced.matches, keyboardFocus = false;
+    let spent = 0, last = null, frame = 0;
     let keyboard = false, mouse = null;
     function isHome() {
       const hash = location.hash.slice(1);
       return !home.hidden && (!hash || hash === "home" || hash === "storage-range");
     }
     function running() {
-      return !paused && !document.hidden && isHome() && (!hovering || overrideHover) && !touch && !mouse;
+      return !paused && !document.hidden && isHome() && !keyboardFocus && !touch && !mouse;
     }
     function paintControl() {
       const label = paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel;
@@ -61,20 +61,19 @@
       else { if (frame) cancelAnimationFrame(frame); frame = 0; last = null; }
     }
     toggle.addEventListener("click",()=>{
-      paused = !paused; overrideHover = !paused;
+      paused = !paused;
       paintControl();sync();
     });
     document.addEventListener("keydown",()=>{keyboard=true},true);
-    document.addEventListener("pointerdown",()=>{keyboard=false},true);
+    document.addEventListener("pointerdown",()=>{keyboard=false;keyboardFocus=false;sync()},true);
     carousel.addEventListener("focusin",()=>{
-      if (keyboard) {paused=true;paintControl();sync();}
+      if (keyboard) {keyboardFocus=true;sync();}
     });
-    carousel.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovering=true;sync();}});
-    carousel.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hovering=false;overrideHover=false;sync();}});
+    carousel.addEventListener("focusout",()=>requestAnimationFrame(()=>{if(!carousel.contains(document.activeElement)){keyboardFocus=false;sync();}}));
     carousel.addEventListener("keydown",e=>{
       const dest={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:slides.length-1}[e.key];
       if(dest===undefined||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-      e.preventDefault(); paused=true;paintControl();move(dest,true);sync();
+      e.preventDefault(); move(dest,true);sync();
     });
     // Mouse swipes are deliberately separate from the existing touch handlers.
     const mouseInteractive='a,button,input,select,textarea,label,summary,[role="button"],[role="link"],[tabindex],[contenteditable]';
@@ -137,7 +136,7 @@
     document.addEventListener("anthrise-home-product-slide",e=>{move(Number(e.detail)||0,true);sync();});
     document.addEventListener("visibilitychange",sync);
     addEventListener("hashchange",()=>requestAnimationFrame(sync));
-    reduced.addEventListener("change",e=>{if(e.matches){paused=true;paintControl();sync();}});
+    reduced.addEventListener("change",e=>{paused=e.matches;paintControl();sync();});
     const header=document.querySelector("body > header");
     if(header){
       const measure=()=>home.style.setProperty("--home-header",Math.ceil(header.getBoundingClientRect().height)+"px");
