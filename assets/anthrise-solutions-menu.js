@@ -7,7 +7,7 @@
   ['commercial','/assets/experience/solution-warehouse-preview.webp','Commercial & Industrial Energy','工商业能源','Energía comercial e industrial','Коммерческая и промышленная энергия'],
   ['offgrid','/assets/experience/home-art/case2-59b21278.webp','Off-grid & Mobile Power','离网与移动电源','Energía autónoma y móvil','Автономное и мобильное питание'],
   ['outdoor','/assets/experience/solution-courtyard-preview.webp','Solar Lighting','太阳能照明','Iluminación solar','Солнечное освещение'],
-  ['mobility','/images/traction-family/05-application-hero.webp','Electric Mobility','电动出行','Movilidad eléctrica','Электромобильность']
+  ['mobility','/assets/experience/solution-mobility-scene.webp','Electric Mobility','电动出行','Movilidad eléctrica','Электромобильность']
  ];
  const locales=['en','zh','es','ru'], labels=['Solutions','解决方案','Soluciones','Решения'];
  const locale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en';

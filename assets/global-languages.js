@@ -479,7 +479,7 @@
 /* Header Solutions scenes are a separate disclosure beside the Products browser. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
- const src='/assets/anthrise-solutions-menu.js?v=20270101-global';
+ const src='/assets/anthrise-solutions-menu.js?v=20270101-mobility-scene';
  if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;
  const mount=()=>{if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;const script=document.createElement('script');script.src=src;document.head.append(script);};
  if(window.ANTHRISE_SOLUTIONS)mount();else{const copy=document.createElement('script');copy.src='/assets/experience/solutions-copy.js?v=20270101-global';copy.onload=mount;copy.onerror=mount;document.head.append(copy);}
