@@ -427,8 +427,8 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-neutral'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-neutral']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-campus'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-campus']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */

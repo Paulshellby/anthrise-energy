@@ -532,3 +532,60 @@ html[lang^="ru"] .ac-ready .ac-walk .sceneText h1,
 }
 
 .ac-ready .sceneText dl[hidden]{display:none!important}
+
+/* Catalogue entrance: an original architectural energy landscape, with
+   restrained slow camera motion and natural distant morning mist. */
+.ac-ready #products .productPanoramas{
+ height:clamp(510px,73vh,740px);overflow:hidden;
+ mask-image:linear-gradient(180deg,#000 0%,#000 80%,#000d 87%,#0005 95%,#0000 100%);
+}
+.ac-ready #products .productPanorama--solar{
+ background:#333 url("/assets/experience/catalogue-energy-campus-morning.webp") 62% 47% / cover no-repeat!important;
+ transform:scale(1.015);transform-origin:67% 43%;
+}
+.ac-ready #products:not([hidden]) .productPanorama--solar{
+ animation:catalogueSlowCamera 28s ease-in-out infinite alternate;
+}
+.ac-ready #products .productPanorama--solar::before,
+.ac-ready #products .productPanorama--solar::after{
+ content:"";position:absolute;pointer-events:none;z-index:1;
+}
+.ac-ready #products .productPanorama--solar::before{
+ left:39%;right:1%;top:14%;height:42%;
+ background:radial-gradient(ellipse 50% 13% at 35% 38%,#f8fafc50,transparent 75%),
+ radial-gradient(ellipse 43% 14% at 68% 56%,#f4f6f844,transparent 76%);
+ filter:blur(15px);opacity:.27;transform:translateX(-5%);
+}
+.ac-ready #products:not([hidden]) .productPanorama--solar::before{
+ animation:catalogueMorningMist 22s ease-in-out infinite alternate;
+}
+.ac-ready #products .productPanorama--solar::after{
+ inset:0;background:radial-gradient(ellipse 35% 44% at 100% 3%,#fff7e72d,transparent 68%);opacity:.65;
+}
+.ac-ready #products:not([hidden]) .productPanorama--solar::after{
+ animation:catalogueMorningLight 26s ease-in-out infinite alternate;
+}
+.ac-ready #products .productPanoramas::after{
+ z-index:2;background:linear-gradient(180deg,#11192342,transparent 20%),linear-gradient(90deg,#10151bc2 0%,#10151b60 33%,transparent 68%);
+}
+.ac-ready #products .hero{
+ min-height:clamp(430px,62vh,650px);padding:clamp(130px,18vh,210px) max(6vw,20px) clamp(70px,10vh,110px);display:flex;align-items:center;
+}
+.ac-ready #products .hero h1{
+ font-size:clamp(44px,5.1vw,78px);max-width:12ch;line-height:1.04;letter-spacing:-.037em;
+}
+.ac-ready #products .hero p{max-width:min(39vw,505px);line-height:1.5;font-size:clamp(15px,1.2vw,19px)}
+@keyframes catalogueSlowCamera{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.055) translate3d(-.5%,.25%,0)}}
+@keyframes catalogueMorningMist{from{opacity:.18;transform:translateX(-7%)}to{opacity:.39;transform:translateX(9%)}}
+@keyframes catalogueMorningLight{from{opacity:.4}to{opacity:.8}}
+@media(max-width:780px){
+ .ac-ready #products .productPanoramas{height:520px}
+ .ac-ready #products .productPanorama--solar{background-position:65% 52%!important}
+ .ac-ready #products .productPanoramas::after{background:linear-gradient(90deg,#111820a8,#11182038 80%),linear-gradient(180deg,#111820b0,transparent 38%)}
+ .ac-ready #products .hero{min-height:430px;padding:143px 7vw 72px}
+ .ac-ready #products .hero h1{font-size:clamp(36px,9vw,56px);max-width:16ch}
+ .ac-ready #products .hero p{max-width:85vw;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ac-ready #products .productPanorama--solar,.ac-ready #products .productPanorama--solar::before,.ac-ready #products .productPanorama--solar::after{animation:none!important;transform:none!important}
+}

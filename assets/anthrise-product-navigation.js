@@ -400,6 +400,7 @@
   search.addEventListener('input',applySearch);applySearch();if(force)animate(grid);
  }
  const homeLine=copy('Battery storage from home to industry.','从家庭到工商业的储能系统。','Almacenamiento en baterías, del hogar a la industria.','Аккумуляторные системы для дома и бизнеса.');
+ const productHeadline={"en":"Energy for every application.","zh":"为不同应用而设计的能源产品。","zh-Hant":"為不同應用而設計的能源產品。","es":"Energía para cada aplicación.","pt-BR":"Energia para cada aplicação.","fr":"De l’énergie pour chaque usage.","de":"Energie für jede Anwendung.","it":"Energia per ogni applicazione.","nl":"Energie voor elke toepassing.","ru":"Энергия для каждой задачи.","pl":"Energia do każdego zastosowania.","tr":"Her uygulama için enerji.","ar":"طاقة لكل استخدام.","fa":"انرژی برای هر کاربرد.","he":"אנרגיה לכל יישום.","hi":"हर उपयोग के लिए ऊर्जा।","bn":"প্রতিটি ব্যবহারের জন্য শক্তি।","ur":"ہر استعمال کے لیے توانائی۔","id":"Energi untuk setiap kebutuhan.","ms":"Tenaga untuk setiap aplikasi.","vi":"Năng lượng cho mọi ứng dụng.","th":"พลังงานเพื่อทุกการใช้งาน","ja":"あらゆる用途に、エネルギーを。","ko":"모든 용도를 위한 에너지.","sw":"Nishati kwa kila matumizi.","ha":"Makamashi don kowane amfani.","zu":"Amandla azo zonke izidingo.","af":"Energie vir elke toepassing.","mi":"He pūngao mō ia whakamahinga.","fil":"Enerhiya para sa bawat gamit."};
  const productLine=copy('Battery storage, hybrid inverters, mobility and portable power.','储能电池、混合逆变器、动力电池与便携电源。','Baterías, inversores híbridos, movilidad y energía portátil.','Аккумуляторы, гибридные инверторы, тяговые батареи и портативное питание.');
  const productDesc=copy('Find the right system by application, voltage and model.','按应用、供电电压和型号选型。','Encuentre el equipo por aplicación, tensión y modelo.','Выберите оборудование по назначению, напряжению и модели.');
  const browserTitle=copy('Energy Storage, Hybrid Inverters & Portable Power | ANTHRISE','储能系统、混合逆变器与便携电源 | 昂旭 ANTHRISE','Almacenamiento, inversores híbridos y energía portátil | ANTHRISE','Накопители, гибридные инверторы и портативное питание | ANTHRISE');
@@ -612,7 +613,7 @@
   if(document.title!==t)document.title=t;
   for(const key of ['meta[name=description]','meta[property="og:description"]']){const m=$(key);if(m&&m.content!==d)m.content=d;}
   if($('meta[property="og:title"]'))$('meta[property="og:title"]').content=t;
-  putText($('#products .hero h1'),tx(productLine));putText($('#products .hero p'),tx(productDesc));putText($('#home h1'),tx(homeLine));
+  putText($('#products .hero h1'),productHeadline[locale()]||productHeadline.en);putText($('#products .hero p'),tx(productLine)+' '+tx(productDesc));putText($('#home h1'),tx(homeLine));
   const cta=$('#home .homeScene a[data-ac-family]');if(cta){cta.dataset.acFamily='';putText(cta,tx(copy('Explore Products','查看产品','Ver productos','Смотреть продукцию'))+' ↗');putLink(cta,href());}
   const landing=[
    ['.homeProductStatus--ci',copy('Commercial & industrial storage','工商业储能','Almacenamiento comercial e industrial','Коммерческие накопители')],
