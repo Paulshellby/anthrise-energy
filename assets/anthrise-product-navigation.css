@@ -589,3 +589,9 @@ html[lang^="ru"] .ac-ready .ac-walk .sceneText h1,
 @media(prefers-reduced-motion:reduce){
  .ac-ready #products .productPanorama--solar,.ac-ready #products .productPanorama--solar::before,.ac-ready #products .productPanorama--solar::after{animation:none!important;transform:none!important}
 }
+
+/* Card surfaces are visually continuous. No contrasting letterbox behind the product. */
+#ac-catalogue .ac-card, .ac-showcase .ac-showcase-card{background:#fff!important}
+#ac-catalogue .ac-card .ac-card-image,#ac-catalogue .ac-card:not([data-model="ess16"]) .ac-card-image{background:#fff!important}
+#ac-catalogue .ac-card-image img,.ac-showcase-photo>img{background:transparent}
+.ac-showcase .ac-showcase-card{border:1px solid #e5e5e5}

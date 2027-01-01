@@ -427,8 +427,8 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-editorial'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-editorial']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-related'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-related']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
@@ -448,10 +448,10 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 /* Per-model previews extend the catalogue shell; published canonical detail pages are untouched. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
- if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css?v=20270101-neutral"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20270101-neutral';document.head.append(link);}
+ if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css?v=20270101-related"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20270101-related';document.head.append(link);}
  for(const id of ['detail-dossiers','product-detail']){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+('20270101-traction');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+('20270101-related');document.head.append(script);
  }
 })();
 

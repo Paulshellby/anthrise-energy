@@ -50,7 +50,8 @@ const b=(text,cb,cls)=>{const el=E('button',cls,text);el.type='button';el.onclic
 const key=k=>tx(label[k]);
 const asset=p=>p?.startsWith('data:')?p:p?'/'+p.replace(/^\//,''):'';
 const url=(p)=>preview&&p&&!p.startsWith('data:')?site+asset(p):asset(p);
-const cardImage=id=>{const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
+const relatedStudio={"anthrise-125kw-261kwh": "/images/catalogue-studio/vault-261.webp", "series_ascend": "/images/catalogue-studio/ascend.webp", "ess10": "/images/catalogue-studio/harbor-05100-w.webp", "series_union": "/images/catalogue-studio/nexus-5.webp", "ar-12100": "/images/catalogue-studio/waypoint-12100.webp", "ar-12200": "/images/catalogue-studio/waypoint-12200.webp", "ar-12314": "/images/catalogue-studio/waypoint-12314.webp", "ar-24100": "/images/catalogue-studio/waypoint-24100.webp", "ar-24200": "/images/catalogue-studio/waypoint-24200.webp"};
+const cardImage=id=>{if(relatedStudio[id])return url(relatedStudio[id]);const c=indexed.get(id);return c?.previewImg||url(c?.img||db[id]?.gallery[0])};
 const ascendStudio=["images/detail-current/ascend-stack-off-20261218.webp","images/detail-current/ascend-control-off-20261218.webp","images/detail-current/ascend-module-off-20261218.webp"];
 const smart12314=['front','right','left'].map(a=>'images/detail-current/ae-12314-smart-tan-'+a+'-20261218.webp');
 const waySmartIds=new Set(['ar-12100','ar-12200','ar-24100','ar-24200']);
@@ -117,16 +118,15 @@ function build(p){
  const hits=capacity?[{label:capacity.rangeLabel,value:[capacity.range]}]:[...ordered,...p.specs.filter(s=>!ordered.includes(s))].slice(0,3);
  for(const s of hits){const x=E('div');x.append(E('span','',tx(s.label)),E('strong','',tx(s.value)));chip.append(x)}
  info.append(chip);
- if(p.dev&&!capacity&&p.id!=='ar-bs5120')info.append(E('small','ar-detail-note',key('dev')));
  const topActions=E('div','ar-detail-actions');
  topActions.append(aLink(quoteLabel,mail,'ar-detail-action primary'));info.append(topActions);hero.append(info);
  const nav=E('nav','ar-detail-page-nav');nav.ariaLabel=T('Product sections','详情页目录','Secciones','Разделы');
  const wrap=E('div','ar-detail-wrap');
- const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')),E('p','',p.family==='mobility'?T('Two actual product photographs and three additional reference-based renders.','两张产品实拍及三张基于原件的补充渲染视图。','Dos fotografías reales y tres vistas renderizadas a partir del producto.','Две фотографии изделия и три дополнительные визуализации.'):key('galleryNote')));
+ const gallery=E('section','ar-detail-section');gallery.id='ar-pd-gallery';gallery.append(E('h2','',key('gallery')));
  const g=E('div','ar-detail-gallery'), showcase=E('figure'), display=image(cover(p,0),name),caption=E('figcaption'),
  views=E('div','ar-detail-angles');showcase.append(display,caption);g.append(showcase,views);
  const angles=[];
- const viewName=j=>{const raw=p.labels[j]||[];return tx(labels[raw[0]]||raw)||T('View','视图','Vista','Вид')+' '+(j+1)};
+ const viewName=j=>{const raw=p.labels[j]||[];return (tx(labels[raw[0]]||raw)||T('View','视图','Vista','Вид')+' '+(j+1)).replace(/\s*[（(](?:photo|render|foto|renderizado|фото|визуализация|实拍|渲染)[）)]/gi,'')};
  function switchView(j){
   display.src=cover(p,j);display.alt=name+' · '+viewName(j);caption.textContent=viewName(j);
   angles.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===j)));
@@ -140,11 +140,10 @@ function build(p){
  const rows=E('dl','ar-detail-specs');
  rows.append(...(capacity?capacity.rows.map(r=>({label:[r.label],value:r.text})):p.specs).map(r=>{const x=E('div');x.append(E('dt','',tx(r.label)),E('dd','',tx(r.value)));return x;}));if(p.id==='ess16'||p.id==='harbor-16-pro'){const row=E('div');row.append(E('dt','',T('Warranty','质保','Garantía','Гарантия')),E('dd','',p.id==='ess16'?T('5 years / 10 years (optional)','5年／10年可选','5 años / 10 años (opcional)','5 лет / 10 лет (на выбор)'):T('10 years','10年','10 años','10 лет')));rows.append(row);}specs.append(rows);
  if(nativeExplainer&&p.id===nativeDetail)specs.append(nativeExplainer);
- if(p.dev&&!capacity&&p.id!=='ar-bs5120')specs.append(E('p','',key('dev')));
  if(p.powerClarification)specs.append(E('p','',key('power')));
  }
  const support=E('section','ar-detail-section');support.id='ar-pd-docs';support.append(E('h2','',key('documentation')));
- const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])),E('p','',key('production')));
+ const note=E('div','ar-detail-support');note.append(E('h3','',tx(c[0])),E('p','',tx(c[1])));
  const links=E('div','ar-detail-actions');links.append(aLink(quoteLabel,mail,'ar-detail-action primary'));
  links.append(aLink(key('datasheet'),url('contact.html?lang='+lang()+'&spec='+encodeURIComponent(p.model)+'#inquiry'),'ar-detail-action secondary'));
  if(p.downloads){const language=lang()==='es'?'es':'en';links.append(aLink(language==='es'?'Descargar catálogo PDF':T('Download catalogue (EN)','下载英文产品目录','Descargar catálogo (EN)','Скачать каталог (EN)'),url(p.downloads[language]),'ar-detail-action secondary'));}
@@ -157,7 +156,7 @@ function build(p){
  wrap.append(support);
  if(p.related.length){
   const rr=E('section','ar-detail-section');rr.append(E('h2','',key('related')));const grid=E('div','ar-detail-related');
-  for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));const im=image(cardImage(id));im.loading='lazy';a.append(im,E('span','',(r.displayModel?r.displayModel+' · ':'')+tx(r.name)));grid.append(a);}
+  for(const id of p.related){const r=db[id];if(!r)continue;const a=aLink('',modelURL(id));a.dataset.relatedModel=id;const im=image(cardImage(id));im.loading='lazy';const photo=E('div','ar-related-photo');photo.append(im);a.append(photo,E('span','',(r.displayModel?r.displayModel+' · ':'')+tx(r.name)));grid.append(a);}
   rr.append(grid);wrap.append(rr);
  }
  topActions.append(b(T('View product photos','看产品原图','Ver fotos del producto','Фото изделия'),()=>navJump(gallery),'ar-detail-action secondary'),b(specTitle,()=>navJump(specs),'ar-detail-action secondary'));

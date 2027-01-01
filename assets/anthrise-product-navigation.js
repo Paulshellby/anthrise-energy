@@ -578,7 +578,7 @@
   let label=$('#ac-scene-label');
   if(!label){label=document.createElement('span');label.id='ac-scene-label';label.dataset.noTranslate='';$('.solutionLayout').append(label);}
   label.hidden=active===2;
-  putText(label,tx(sceneWords.display));
+  label.hidden=true;
  }
  function openPlans(active){
   const code=window.ANTHRISE_I18N?.language||language(), local=window.ANTHRISE_SOLUTIONS?.copy[code];

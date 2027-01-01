@@ -205,4 +205,3 @@ body:has(#solution-scenes.ar-solution-editorial:not([hidden])) #site-header{back
 }
 html.ac-ready body:has(#solution-scenes.ar-solution-editorial:not([hidden])) > header,
 html.ac-ready body:has(#solution-scenes.ar-solution-editorial:not([hidden])) .anthrise-unified-header{background:#1f2224!important;background-image:none!important;color:#fff!important}
-#solution-scenes.ar-solution-editorial .ar-scene-caption{position:absolute;z-index:4;right:0;bottom:0;color:#fff;background:#262626db;font-size:11px;font-weight:500;padding:6px 10px;pointer-events:none}
