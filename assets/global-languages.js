@@ -438,13 +438,13 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const shell=document.documentElement.hasAttribute('data-interactive-shell');
- if(!document.querySelector('link[href^="/assets/anthrise-insights.css?v=20270101-gauge"]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-gauge';document.head.append(link);
+ if(!document.querySelector('link[href^="/assets/anthrise-insights.css"]')){
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-fullbleed';document.head.append(link);
  }
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(id==='assistant'?'20270101-gauge':'20261213-ae');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(['assistant','insights-ui'].includes(id)?'20270101-quickhelp':'20261213-ae');document.head.append(script);
  }
 })();
 

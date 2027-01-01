@@ -16,3 +16,5 @@ Shared quality gates: desktop and mobile, keyboard focus and reduced motion, nat
 - Brand identity: avoid city-name marketing labels; keep geographic details only where needed for accurate registered and contact information. Engineering map hotspots describe functions, not city branding.
 
 - Public website portfolio: exclude industrial cooling fan business (standalone catalogue only). Solar lighting belongs exclusively to Solutions as an application/project pathway; do not create lighting product families, product listings, detail pages, or product-advisor SKU choices.
+
+- The click-activated site helper is named **Quick Help** in every language; localize its functional labels, not the English feature name. Do not name it Energy Advisor or change its interaction without approval.

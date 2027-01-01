@@ -6,7 +6,7 @@ if(window.ANTHRISE_openAdvisor)return;
 const locale=()=>{const v=(window.ANTHRISE_I18N?.language||document.documentElement.lang||'en').split('-')[0];return ['en','zh','es','ru'].includes(v)?v:'en'};
 const by=(en,zh,es,ru)=>({en,zh,es,ru}[locale()]);
 const lit={
- title:['Energy advisor','能源选型助手','Asesor energético','Помощник по подбору'],
+ title:['Quick Help','Quick Help','Quick Help','Quick Help'],
  sub:['Plan a first estimate, find answers or prepare an enquiry.','先做初步选型、查问题，或整理询盘。','Estima, consulta dudas o prepara una solicitud.','Оценка системы, ответы и подготовка запроса.'],
  calc:['Sizing tool','选型计算','Calculadora','Расчёт'], faq:['Questions','常见问题','Preguntas','Вопросы'], sales:['Contact sales','联系销售','Contactar con ventas','Связаться с продажами'],
  close:['Close','关闭','Cerrar','Закрыть'], country:['Country / city','国家／城市','País / ciudad','Страна / город'],

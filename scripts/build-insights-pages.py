@@ -7,10 +7,10 @@ esc=lambda x:html.escape(x,quote=True)
 src=root/'assets/anthrise-insights-content.js'
 locale_data=json.loads(subprocess.check_output(['node','-e','global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.ANTHRISE_INSIGHTS))',str(src)],text=True))
 local={
-'en':['Insights','Make better energy decisions.','Sizing, solar resources and compatibility explained for real projects.','Read guide','All guides','Open energy advisor','Home','Solutions','Contact','en'],
-'zh':['行业洞察','先把储能选型想清楚。','从容量、日照到兼容性，用具体项目讲清楚怎么选。','阅读指南','全部指南','打开能源选型助手','首页','解决方案','联系我们','zh-Hans'],
-'es':['Guías','Toma mejores decisiones energéticas.','Dimensionamiento, recurso solar y compatibilidad para proyectos reales.','Leer guía','Todas las guías','Abrir asesor energético','Inicio','Soluciones','Contacto','es'],
-'ru':['Материалы','Выбирайте энергосистемы осознанно.','Расчёт ёмкости, солнечный ресурс и совместимость для реальных проектов.','Читать','Все материалы','Открыть помощник','Главная','Решения','Контакты','ru'],
+'en':['Insights','Make better energy decisions.','Sizing, solar resources and compatibility explained for real projects.','Read guide','All guides','Open Quick Help','Home','Solutions','Contact','en'],
+'zh':['行业洞察','先把储能选型想清楚。','从容量、日照到兼容性，用具体项目讲清楚怎么选。','阅读指南','全部指南','打开 Quick Help','首页','解决方案','联系我们','zh-Hans'],
+'es':['Guías','Toma mejores decisiones energéticas.','Dimensionamiento, recurso solar y compatibilidad para proyectos reales.','Leer guía','Todas las guías','Abrir Quick Help','Inicio','Soluciones','Contacto','es'],
+'ru':['Материалы','Выбирайте энергосистемы осознанно.','Расчёт ёмкости, солнечный ресурс и совместимость для реальных проектов.','Читать','Все материалы','Открыть Quick Help','Главная','Решения','Контакты','ru'],
 }
 def path(lang,slug=''):
     return '/insights/'+ (lang+'/' if lang!='en' else '') + (slug+'/' if slug else '')

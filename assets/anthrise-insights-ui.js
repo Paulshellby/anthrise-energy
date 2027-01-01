@@ -20,13 +20,13 @@ function view(slug){
  if(art){
   const c=el('article','ai-article');const link=el('a','','‹ '+back());link.href='#insights';c.append(link);
   for(const part of art.sections)c.append(el('h2','',part.heading),el('p','',part.body));
-  c.append(action(by('Open energy advisor','打开能源选型助手','Abrir asesor energético','Открыть помощник'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(c);
+  c.append(action(by('Open Quick Help','打开 Quick Help','Abrir Quick Help','Открыть Quick Help'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(c);
  }else{
   const tag=el('div','ai-readings');tag.append(el('h2','',by('Latest guides','最新指南','Últimas guías','Новые материалы')),el('span','',by('Energy research and practical selection','能源技术与实用选型','Investigación y selección de equipos','Технологии и подбор оборудования')));body.append(tag);const grid=el('section','ai-entries ai-news-grid');for(const [index,i] of data.entries()){
    const a=el('a','ai-entry');a.href='#insights/'+i.slug;a.style.setProperty('--ai-order',String(index));
    a.append(el('small','',i.tag),el('h2','',i.title),el('p','',i.excerpt),el('span','',read()+' ↗'));grid.append(a);
   }
-  body.append(grid);const p=el('p');p.append(action(by('Open energy advisor','打开能源选型助手','Abrir asesor energético','Открыть помощник'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(p);
+  body.append(grid);const p=el('p');p.append(action(by('Open Quick Help','打开 Quick Help','Abrir Quick Help','Открыть Quick Help'),()=>window.ANTHRISE_openAdvisor?.('calc')));body.append(p);
  }
  return main;
 }
