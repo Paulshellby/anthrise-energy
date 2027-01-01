@@ -26,8 +26,8 @@ window.ANTHRISE_HOME_COPY={
       "Close"
     ],
     "meta": [
-      "Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE",
-      "Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE."
+      "Battery Energy Storage, Hybrid Inverters & Portable Power | ANTHRISE",
+      "Explore residential and commercial battery storage, hybrid inverters, portable power and lithium mobility batteries from ANTHRISE."
     ]
   },
   "zh": {
@@ -57,8 +57,8 @@ window.ANTHRISE_HOME_COPY={
       "关闭"
     ],
     "meta": [
-      "储能电池、混合逆变器与太阳能照明 | 昂旭启元 ANTHRISE",
-      "昂旭启元提供家用和工商储能电池、混合逆变器、便携储能及户外太阳能照明。按家庭备电、光伏自用和商业项目需求查看产品。"
+      "储能电池、混合逆变器与便携电源 | 昂旭启元 ANTHRISE",
+      "昂旭启元提供家用与工商储能电池、混合逆变器、便携电源及锂电动力电池。按应用需求查看产品与解决方案。"
     ],
     "extra": {
       "Energy storage at scale.": "面向规模化应用的储能。",
@@ -130,8 +130,8 @@ window.ANTHRISE_HOME_COPY={
       "Cerrar"
     ],
     "meta": [
-      "Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE",
-      "Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE."
+      "Baterías de almacenamiento, inversores híbridos y energía portátil | ANTHRISE",
+      "Explora baterías residenciales y comerciales, inversores híbridos, energía portátil y baterías de movilidad de ANTHRISE."
     ],
     "extra": {
       "Energy storage at scale.": "Almacenamiento de energía a escala.",
@@ -203,8 +203,8 @@ window.ANTHRISE_HOME_COPY={
       "Закрыть"
     ],
     "meta": [
-      "Системы накопления энергии, гибридные инверторы и солнечное освещение | ANTHRISE",
-      "Подберите бытовые и коммерческие накопители энергии, гибридные солнечные инверторы, портативные станции и уличное солнечное освещение ANTHRISE."
+      "Системы накопления энергии, гибридные инверторы и портативные станции | ANTHRISE",
+      "Подберите бытовые и коммерческие накопители энергии, гибридные инверторы, портативные станции и тяговые аккумуляторы ANTHRISE."
     ],
     "extra": {
       "Energy storage at scale.": "Системы хранения энергии для масштабных задач.",

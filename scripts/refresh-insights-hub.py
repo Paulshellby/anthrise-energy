@@ -99,7 +99,7 @@ def update_article(lang,slug,a):
  alt=''.join(f'<link rel="alternate" hreflang="{local[k][-1]}" href="{origin+v["url"]}">' for k,v in articles[slug].items())
  if 'en' in articles[slug]:alt+=f'<link rel="alternate" hreflang="x-default" href="{origin+articles[slug]["en"]["url"]}">'
  s=s.replace('</head>',alt+'</head>',1)
- s=re.sub(r'anthrise-insights\.css\?v=[^"]+','anthrise-insights.css?v=20270101-fullbleed',s)
+ s=re.sub(r'anthrise-insights\.css\?v=[^"]+','anthrise-insights.css?v=20270101-compass',s)
  p.write_text(s)
 changed_hubs=set()
 def hub(lang):
@@ -128,7 +128,7 @@ def hub(lang):
  for k,v in [('og:type','website'),('og:title',name+' | ANTHRISE'),('og:description',desc),('og:url',origin+path(lang)),('og:image',origin+r['cover']),('og:image:alt',r.get('alt',{}).get(lang,''))]:s=add_meta(s,k,v)
  for k,v in [('twitter:card','summary_large_image'),('twitter:title',name+' | ANTHRISE'),('twitter:description',desc),('twitter:image',origin+r['cover'])]:s=add_meta(s,k,v,'name')
  s=schema(s,[{'@type':'CollectionPage','name':name,'description':desc,'url':origin+path(lang),'inLanguage':local[lang][-1],'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':origin+articles[slug][lang]['url'],'name':articles[slug][lang]['title']} for i,slug in enumerate([first]+other)]}}])
- s=re.sub(r'anthrise-insights\.css\?v=[^"]+','anthrise-insights.css?v=20270101-fullbleed',s)
+ s=re.sub(r'anthrise-insights\.css\?v=[^"]+','anthrise-insights.css?v=20270101-compass',s)
  p.write_text(s)
  if s!=before:changed_hubs.add(lang)
 for slug,translations in articles.items():

@@ -30,7 +30,7 @@ if(initial==='lighting'&&!lightMessage.value&&(modelCodes.includes(lightCode)||p
  lightMessage.value=[lightWords[0]+picked,'',...lightWords.slice(1)].join('\n');
 }
 const spec=qs.get('spec')||'';
-const specRequest=/^[A-Z0-9][A-Z0-9-]{1,59}(?: \/ [A-Z0-9][A-Z0-9-]{1,59})?$/i.test(spec)&&spec;
+const specRequest=spec==='AE-HARBOR 16 PRO'?spec:/^[A-Z0-9][A-Z0-9-]{1,59}(?: \/ [A-Z0-9][A-Z0-9-]{1,59})?$/i.test(spec)&&spec;
 const specWords={
  en:['Please send the product datasheet for ','Country / destination: ','Intended application: '],
  zh:['请提供此型号的产品规格书：','国家／目的地：','应用场景：'],

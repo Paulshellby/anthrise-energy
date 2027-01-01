@@ -18,3 +18,7 @@ Shared quality gates: desktop and mobile, keyboard focus and reduced motion, nat
 - Public website portfolio: exclude industrial cooling fan business (standalone catalogue only). Solar lighting belongs exclusively to Solutions as an application/project pathway; do not create lighting product families, product listings, detail pages, or product-advisor SKU choices.
 
 - The click-activated site helper is named **Quick Help** in every language; localize its functional labels, not the English feature name. Do not name it Energy Advisor or change its interaction without approval.
+
+- Approved Quick Help layout: B energy compass (applications, products, compatibility, guides, project; capacity, comparison and search shortcuts), one contextual sales handoff after project preparation, and no additional WhatsApp or social shortcuts. Product and guide information must derive from canonical site pages.
+
+- Quick Help product and guide data are regenerated from real published pages using `python scripts/refresh-quick-help-catalog.py` after product or Insights updates.

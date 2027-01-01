@@ -128,7 +128,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
   return url.pathname+url.search+url.hash;
  }
  const nativeHome=/^\/(?:index\.html|home-(?:zh|es|ru)\.html)?$/;
- const homeMetadata={"en":{"title":"Battery Energy Storage, Hybrid Inverters & Solar Lighting | ANTHRISE","description":"Compare residential and commercial battery energy storage, hybrid solar inverters, portable power and outdoor solar lighting from ANTHRISE.","locale":"en_US"},"zh":{"title":"储能电池、混合逆变器与太阳能照明 | 昂旭启元 ANTHRISE","description":"昂旭启元提供家用和工商储能电池、混合逆变器、便携储能及户外太阳能照明。按家庭备电、光伏自用和商业项目需求查看产品。","locale":"zh_CN"},"es":{"title":"Baterías de almacenamiento, inversores híbridos e iluminación solar | ANTHRISE","description":"Compara baterías para hogares y empresas, inversores solares híbridos, energía portátil e iluminación solar exterior de ANTHRISE.","locale":"es_ES"},"ru":{"title":"Системы накопления энергии, гибридные инверторы и солнечное освещение | ANTHRISE","description":"Подберите бытовые и коммерческие накопители энергии, гибридные солнечные инверторы, портативные станции и уличное солнечное освещение ANTHRISE.","locale":"ru_RU"}};
+ const homeMetadata={"en":{"title":"Battery Energy Storage, Hybrid Inverters & Portable Power | ANTHRISE","description":"Explore residential and commercial battery storage, hybrid inverters, portable power and lithium mobility batteries from ANTHRISE.","locale":"en_US"},"zh":{"title":"储能电池、混合逆变器与便携电源 | 昂旭启元 ANTHRISE","description":"昂旭启元提供家用与工商储能电池、混合逆变器、便携电源及锂电动力电池。按应用需求查看产品与解决方案。","locale":"zh_CN"},"es":{"title":"Baterías de almacenamiento, inversores híbridos y energía portátil | ANTHRISE","description":"Explora baterías residenciales y comerciales, inversores híbridos, energía portátil y baterías de movilidad de ANTHRISE.","locale":"es_ES"},"ru":{"title":"Системы накопления энергии, гибридные инверторы и портативные станции | ANTHRISE","description":"Подберите бытовые и коммерческие накопители энергии, гибридные инверторы, портативные станции и тяговые аккумуляторы ANTHRISE.","locale":"ru_RU"}};
  const retiredSections={"/energy.html":"solar","/energy-zh.html":"solar","/lighting.html":"lighting","/lighting-zh.html":"lighting","/products.html":"products","/about.html":"about","/solutions.html":"solutions"};
  let rtl=isRTL(language);
  const pattern=config.protectedPattern.replace(/AE-\[/g,'(?:A1|AE|AR)-[').replace(/\\(["'])/g,'$1').replace(/\\b/g,'(?![\\p{L}\\p{N}_])').replace('|(?:AE-','|@[A-Za-z0-9_]+|(?:AE-');
@@ -439,12 +439,12 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const shell=document.documentElement.hasAttribute('data-interactive-shell');
  if(!document.querySelector('link[href^="/assets/anthrise-insights.css"]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-fullbleed';document.head.append(link);
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-compass';document.head.append(link);
  }
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
-  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(['assistant','insights-ui'].includes(id)?'20270101-quickhelp':'20261213-ae');document.head.append(script);
+  const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+(['assistant','insights-ui'].includes(id)?'20270101-compass':'20261213-ae');document.head.append(script);
  }
 })();
 
