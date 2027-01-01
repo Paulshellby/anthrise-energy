@@ -447,6 +447,10 @@
    [copy('Integrated solar lighting','一体式太阳能照明','Iluminación solar integrada','Моноблочное солнечное освещение'),copy('A compact choice for sunny courtyards, entrances and short private paths.','适合日照充足、希望少布线的小庭院、入口和短步道。','Opción compacta para patios soleados, accesos y senderos cortos.','Компактный вариант для солнечных дворов, входов и коротких дорожек.')],
    [copy('Split solar area lighting','分体式太阳能区域照明','Iluminación solar con panel separado','Раздельное солнечное освещение'),copy('Place the panel and lamp independently for yards, access routes and site perimeters.','灯头与光伏板分开安装，适合场院、通道及场地外围。','Instale panel y luminaria por separado en patios, accesos y perímetros.','Разместите панель и светильник отдельно на территории, въезде и периметре.')],
    [copy('Entrance and standby lighting','出入口与备用照明','Acceso e iluminación de respaldo','Входы и резервное освещение'),copy('Consider wired fixtures or battery-backed options. Define required runtime and check local rules for regulated emergency use.','可选布线或电池备用方式；先定亮灯时长，应急疏散用途另按当地规则选型。','Considere sistema cableado o batería; confirme autonomía y normativa de emergencia.','Рассмотрите проводной вариант или резервную батарею; уточните автономность и требования норм.')]
+  ],
+  [
+   [copy('Electric tricycles','电动三轮车','Triciclos eléctricos','Электротрициклы'),copy('Select 64 V or 72 V class and capacity according to the vehicle, controller current and battery compartment.','按车辆电压、控制器电流与安装空间选择64V或72V级电池及容量。','Seleccione clase 64 V o 72 V según vehículo, controlador y alojamiento.','Выберите класс 64 или 72 В, учитывая машину, контроллер и отсек.'),'trailforce-traction'],
+   [copy('Golf carts','高尔夫球车','Carros de golf','Гольф-кары'),copy('Evaluate 51.2 V 100 Ah LiFePO₄ for compatible golf carts; confirm charger and controller requirements.','按球车充电器与控制器需求评估51.2V100Ah磷酸铁锂电池。','Evalúe 51,2 V 100 Ah LiFePO₄ y confirme cargador y controlador.','Оцените LiFePO₄ 51,2 В 100 А·ч и требования зарядного устройства и контроллера.'),'trailforce-golf-51100']
   ]
  ];
  // Lighting remains a consultation category; these are family selectors, not product pages.
@@ -518,7 +522,7 @@
   if(box.dataset.key===key)return;
   box.dataset.key=key;currentPoint=-1;box.replaceChildren();
   const details=document.createElement('div');details.className='ac-hot-detail';details.id='ac-hot-detail';details.setAttribute('role','region');details.hidden=true;
-  const pts=scenesPoints[active];
+  const local=window.ANTHRISE_SOLUTIONS?.copy[window.ANTHRISE_I18N?.language];const pts=local&&!local.values?[]:(scenesPoints[active]||[]);
   const controls=pts.map((p,i)=>{
    const b=document.createElement('button');b.className='ac-hot'+(p.at?' ac-hot-'+p.at:' ac-hot-anchored');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ac-hot-detail');
    if(p.x){b.dataset.x=p.x;b.dataset.y=p.y;b.dataset.align=p.align;}
@@ -553,7 +557,7 @@
   const actions=$('.sceneActions');if(!actions)return;
   let button=$('#ac-plan-open');
   if(!button){button=document.createElement('button');button.id='ac-plan-open';button.type='button';button.setAttribute('aria-haspopup','dialog');actions.prepend(button);}
-  button.textContent=tx(sceneWords.recommended)+' ↗';
+  button.textContent=window.ANTHRISE_SOLUTIONS?.copy[window.ANTHRISE_I18N?.language]?.recommended||tx(sceneWords.recommended);
   button.onclick=()=>openPlans(active);
   let label=$('#ac-scene-label');
   if(!label){label=document.createElement('span');label.id='ac-scene-label';label.dataset.noTranslate='';$('.solutionLayout').append(label);}
@@ -561,6 +565,19 @@
   putText(label,tx(sceneWords.display));
  }
  function openPlans(active){
+  const code=window.ANTHRISE_I18N?.language||language(), local=window.ANTHRISE_SOLUTIONS?.copy[code];
+  if(local&&!local.values){
+   const d=$('#ac-plan-dialog')||document.createElement('dialog');
+   if(!d.id){d.id='ac-plan-dialog';d.dataset.noTranslate='';d.setAttribute('aria-labelledby','ac-plan-title');document.body.append(d);}
+   const main=document.createElement('div');main.className='ac-plan-content';
+   const title=document.createElement('h2');title.id='ac-plan-title';title.textContent=local.names[active];
+   const intro=document.createElement('p');intro.textContent=local.descriptions[active];
+   const grid=document.createElement('div');grid.className='ac-plan-grid';
+   const links=[...$$('.sceneProductLinks a')];
+   links.forEach((link,i)=>{const article=document.createElement('article'),h=document.createElement('h3'),a=document.createElement('a');h.textContent=local.productNames[active][i];a.href=link.href;a.textContent=local.recommended;article.append(h,a);grid.append(article)});
+   const cta=document.createElement('a');cta.href=$('.sceneInquiry').href;cta.textContent=local.inquiry;cta.style.cssText='display:inline-block;margin-top:15px;color:#d1f2e8';
+   const close=document.createElement('button');close.type='button';close.className='ac-plan-close';close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>d.close();main.append(title,intro,grid,cta);d.replaceChildren(close,main);d.showModal();return;
+  }
   const d=$('#ac-plan-dialog')||document.createElement('dialog');
   if(!d.id){d.id='ac-plan-dialog';d.dataset.noTranslate='';d.setAttribute('aria-labelledby','ac-plan-title');document.body.append(d);}
   const main=document.createElement('div'),body=document.createElement('div'),title=document.createElement('h2'),intro=document.createElement('p'),close=document.createElement('button');
@@ -571,7 +588,7 @@
    const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),links=document.createElement('div');
    h.textContent=tx(name);p.textContent=tx(copyText);
    const related=model&&modelLink(model);if(related)links.append(related);
-   if(active===3){lightingLinks(links,lightingPlanFamilies[j]);const a=document.createElement('a'),url=new URL('/contact.html',location.origin);url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');url.searchParams.set('lighting','P'+(j+1));a.href=url.pathname+url.search;a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
+   if(active===3){lightingLinks(links,lightingPlanFamilies[j]);const a=document.createElement('a'),url=new URL('/contact.html',location.origin);url.searchParams.set('lang',language());url.searchParams.set('topic','lighting');url.searchParams.set('lighting','P'+(j+1));a.href=url.pathname+url.search;a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else if(active===4){const a=document.createElement('a');a.href='/contact.html?lang='+language()+'&topic=mobility#inquiry';a.textContent=tx(sceneWords.use)+' ↗';links.append(a);}else links.append(inquiryLink(tx(name),section));article.append(h,p,links);body.append(article);
   }
   main.className='ac-plan-content';body.className='ac-plan-grid';main.append(title,intro,body);d.replaceChildren(close,main);d.showModal();
  }
@@ -591,6 +608,7 @@
    ['#contact-heading',copy('Plan your project','为你的项目选型','Planifica tu proyecto','Спланируйте ваш проект')]
   ];
   for(const [selector,words] of landing)putText($(selector,$('#home')),tx(words));
+  if(!window.ANTHRISE_SOLUTIONS){
   const text=$('.sceneText p'), active=$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true');if(active>=0)putText(text,tx(useCases[active]));
   const light=tx(copy('Lighting solutions','照明解决方案','Soluciones de iluminación','Световые решения'));
   putText($('.sceneNav button:last-child span'),light);
@@ -614,14 +632,15 @@
   putText($('#contact select[name=topic] option:nth-child(4)'),light);
   const related=$('.sceneProducts');
   if(related){related.dataset.acFamily='storage';related.dataset.acSub=active===0?'residential':active===1?'commercial':'';putLink(related,href('storage',related.dataset.acSub));}
+  }
   putText($('#contact form button'),tx(copy('Open email draft','打开邮件草稿','Abrir borrador de correo','Открыть черновик письма'))+' ↗');
   putText($('#contact .contactIntro p'),tx(copy('Tell our Shenzhen sales team what you need to power, or ask about a specific model.','告诉我们需要供电的设备，或咨询你关注的型号。','Cuéntenos qué necesita alimentar o consulte un modelo con nuestro equipo comercial en Shenzhen.','Расскажите нашей команде в Шэньчжэне о нагрузках или уточните конкретную модель.')));
   const resource=$('.siteResources a[data-ac-family]');if(resource){resource.dataset.acFamily='';putLink(resource,href());putText(resource,tx(copy('Product catalogue','产品目录','Catálogo de productos','Каталог продукции')));}
  }
  function stableScenes(){
   const root=$('#solution-scenes'),stage=$('.solutionStage'),layers=$$('.solutionBacks .photo');
-  if(!root||!stage||layers.length!==4||typeof window.showSolution!=='function')return;
-  const place=['residential','commercial','offgrid','lighting'];
+  if(!root||!stage||layers.length<4||typeof window.showSolution!=='function')return;
+  const place=['residential','commercial','offgrid','lighting','mobility']; const last=layers.length-1;
   const names=()=>$$('.sceneNav button span',stage).map(x=>x.textContent);
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const range=document.createElement('div');range.className='ac-walk-runway';range.setAttribute('aria-hidden','true');
@@ -636,15 +655,17 @@
   const ease=v=>{const t=clamp(v,0,1);return t*t*(3-2*t)};
   function label(){
    if(active<0)return;
-   putText(meter,'0'+(active+1)+' / 04');
+   putText(meter,String(active+1).padStart(2,'0')+' / '+String(layers.length).padStart(2,'0'));
    const set=names();
-   const prefix=tx(copy('Walk into','走进','Entrar en','Перейти к'));
-   putText(next,active===3?tx(copy('Back to first scene','返回第一个场景','Volver a la primera escena','В начало маршрута'))+' ↖':prefix+' '+(set[active+1]||'')+' ↓');
-   putText(prev,tx(copy('Previous','上一站','Anterior','Назад'))+' ↑');prev.hidden=active===0;
+   const w=window.ANTHRISE_SOLUTIONS?.copy[window.ANTHRISE_I18N?.language];const prefix=w?.next||tx(copy('Walk into','走进','Entrar en','Перейти к'));
+   putText(next,active===last?(w&&!w.values?prefix+' · '+set[0]:tx(copy('Back to first scene','返回第一个场景','Volver a la primera escena','В начало маршрута'))):prefix+' '+(set[active+1]||''));
+   putText(prev,tx(copy('Previous','上一站','Anterior','Назад')));prev.hidden=active===0;
   }
   function setActive(i){
    if(i===active){label();return;}
-   active=i;stage.dataset.acScene=place[i];window.showSolution(i);refresh();label();
+   active=i;stage.dataset.acScene=place[i];window.showSolution(i);
+   if(!root.hidden&&location.hash==='#solutions'&&window.ANTHRISE_SOLUTIONS){const u=new URL(location.href);u.searchParams.set('scene',window.ANTHRISE_SOLUTIONS.keys[i]);if(u.href!==location.href)history.replaceState(history.state,'',u.href);}
+   refresh();label();
   }
   function metrics(){
    if(root.hidden)return;
@@ -652,16 +673,16 @@
    step=Math.max(w<=780?490:380,innerHeight*(w<=780?.75:.71));
    const difference=Math.max(0,stage.offsetHeight-innerHeight);
    overflow=w<=780?difference:0;
-   root.style.setProperty('--walk-tail',Math.ceil(3*step)+'px');
+   root.style.setProperty('--walk-tail',Math.ceil(last*step)+'px');
    stage.style.setProperty('--walk-top',-overflow+'px');
   }
   function render(){
    frame=0;if(root.hidden)return;
    const travel=-root.getBoundingClientRect().top;
-   const p=clamp((travel-overflow)/step,0,3);
-   const from=Math.floor(p),to=Math.min(3,from+1);
+   const p=clamp((travel-overflow)/step,0,last);
+   const from=Math.floor(p),to=Math.min(last,from+1);
    const mix=ease((p-from-.20)/.62);
-   const scene=Math.min(3,Math.floor(p+.49));
+   const scene=Math.min(last,Math.floor(p+.49));
    setActive(scene);
    const moving=target>=0?false:mix>.45&&mix<.54&&from!==to;
    if(moving&&!stage.contains(document.activeElement))stage.classList.add('ac-walk-crossing');else stage.classList.remove('ac-walk-crossing');
@@ -682,13 +703,13 @@
   const ask=()=>{if(!frame&&!root.hidden)frame=requestAnimationFrame(render)};
   const choose=(value,immediate=false)=>{
    if(root.hidden)return;
-   metrics();const j=clamp(Number(value)||0,0,3);target=j;
+   metrics();const j=clamp(Number(value)||0,0,last);target=j;
    const top=root.getBoundingClientRect().top+scrollY;
    const y=immediate&&j===0?0:top+j*step+(j>0?overflow:0);
    if(immediate||reduced.matches)setActive(j);window.scrollTo({top:y,behavior:immediate||reduced.matches?'instant':'smooth'});ask();
   };
   // Native tab handlers call seekSolution. Both scrolling and buttons drive the same persistent stage.
-  next.addEventListener('click',()=>choose((active+1)%4));
+  next.addEventListener('click',()=>choose((active+1)%layers.length));
   prev.addEventListener('click',()=>choose(Math.max(0,active-1)));
   for(const type of ['wheel','touchstart','keydown'])addEventListener(type,e=>{
    if(type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))return;
@@ -699,8 +720,8 @@
   addEventListener('resize',reset);addEventListener('anthrise:language-ready',()=>requestAnimationFrame(()=>{label();reset()}));
   new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['hidden']});
   if(window.ResizeObserver)new ResizeObserver(reset).observe(stage);
-  setActive(Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true')));
-  reset();
+  const initial=Math.max(0,$$('.sceneNav button').findIndex(b=>b.getAttribute('aria-pressed')==='true'));setActive(initial);
+  if(!root.hidden)choose(initial,true);reset();
  }
  let queued=false;
  function installHeaderWordmark(){

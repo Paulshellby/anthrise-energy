@@ -3,15 +3,16 @@
  'use strict';
  const base='/assets/experience/';
  const items=[
-  ['home','solution-home-installed.webp','Home Energy','家庭能源','Energía para el hogar','Энергия для дома'],
-  ['commercial','solution-warehouse-preview.webp','Commercial Storage','工商业储能','Almacenamiento comercial','Коммерческие системы хранения'],
-  ['offgrid','home-art/case2-59b21278.webp','Off-grid Power','离网供电','Energía aislada','Автономное питание'],
-  ['outdoor','solution-courtyard-preview.webp','Lighting Solutions','照明解决方案','Soluciones de iluminación','Световые решения']
+  ['home','/assets/experience/solution-home-installed.webp','Residential Energy','家庭能源','Energía residencial','Энергия для дома'],
+  ['commercial','/assets/experience/solution-warehouse-preview.webp','Commercial & Industrial Energy','工商业能源','Energía comercial e industrial','Коммерческая и промышленная энергия'],
+  ['offgrid','/assets/experience/home-art/case2-59b21278.webp','Off-grid & Mobile Power','离网与移动电源','Energía autónoma y móvil','Автономное и мобильное питание'],
+  ['outdoor','/assets/experience/solution-courtyard-preview.webp','Solar Lighting','太阳能照明','Iluminación solar','Солнечное освещение'],
+  ['mobility','/images/traction-family/05-application-hero.webp','Electric Mobility','电动出行','Movilidad eléctrica','Электромобильность']
  ];
  const locales=['en','zh','es','ru'], labels=['Solutions','解决方案','Soluciones','Решения'];
- const locale=()=> (window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];
+ const locale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en';
  const fine=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)').matches;
- const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/anthrise-solutions-menu.css?v=20261221-scenes';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/anthrise-solutions-menu.css?v=20270101-five';document.head.append(css);
  const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e;};
  function install(){
   const nav=document.querySelector('.anthrise-nav-links');
@@ -48,19 +49,20 @@
    window.addEventListener('resize',()=>{if(!panel.hidden)align();},{passive:true});
    window.addEventListener('hashchange',()=>{close();install();});
   }
-  const i=Math.max(0,locales.indexOf(locale())), lang=locales[i];
+  const chosen=locale(), i=Math.max(0,locales.indexOf(chosen)), lang=locales[i];
+  const words=window.ANTHRISE_SOLUTIONS?.copy[chosen];
   const button=host.querySelector('.as-toggle'), panel=host.querySelector('.as-mega');
   const current=location.hash==='#solutions'||location.pathname==='/solutions.html';
   button.toggleAttribute('data-current',current);
   if(current)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
-  if(panel.dataset.locale===lang)return;
-  panel.dataset.locale=lang;button.querySelector('span').textContent=labels[i];
-  panel.querySelector('.as-grid').replaceChildren(...items.map(([key,photo,...name])=>{
+  if(panel.dataset.locale===chosen)return;
+  panel.dataset.locale=chosen;button.querySelector('span').textContent=locales.includes(chosen)?labels[i]:(window.ANTHRISE_I18N?.t('Solutions')||'Solutions');
+  panel.querySelector('.as-grid').replaceChildren(...items.map(([key,photo,...name],n)=>{
    const card=make('a','as-card'), image=make('img'), label=make('strong');
    const path=lang==='en'?'/':'/home-'+lang+'.html';
-   card.href=path+'?lang='+lang+'&scene='+key+'#solutions';
-   image.src=base+photo;image.alt='';image.width=640;image.height=360;
-   image.loading='lazy';image.decoding='async';label.textContent=name[i];
+   card.href=path+'?lang='+encodeURIComponent(chosen)+'&scene='+key+'#solutions';
+   image.src=photo;image.alt='';image.width=640;image.height=360;
+   image.loading='lazy';image.decoding='async';label.textContent=words?.names[n]||name[i];
    card.append(image,label);return card;
   }));
  }

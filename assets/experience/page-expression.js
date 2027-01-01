@@ -23,7 +23,7 @@
   if(!title)return;
   const desc=shell.querySelector('.sceneText p,#solution-description');
   const details=shell.querySelector('.sceneText dl,#solution-facts');
-  const choose=()=>shell.dataset.scene||['home','commercial','offgrid','outdoor'][[...shell.querySelectorAll('.sceneNav button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')]||'home';
+  const choose=()=>shell.dataset.scene||['home','commercial','offgrid','outdoor','mobility'][[...shell.querySelectorAll('.sceneNav button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')]||'home';
   const signatures={
    home:{from:{opacity:.56,clipPath:'inset(0 0 16% 0)',transform:'translateY(7px)'},ms:410},
    commercial:{from:{opacity:.55,transform:'translateX(-12px)'},ms:365},

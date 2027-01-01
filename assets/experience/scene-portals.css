@@ -115,3 +115,47 @@
  .solutionStage .sceneText { margin-top: 0; }
  .solutionStage { --portal-y: 50%; }
 }
+
+/* Five applications: concise bottom overlay, fully clickable product links. */
+.solutionStage .solutionMobility {background-position:70% center;}
+.solutionStage .sceneNav {grid-template-columns:repeat(2,minmax(0,clamp(128px,12vw,185px)))}
+.solutionStage .sceneNav button {min-height:62px}
+.solutionStage .sceneNav button:last-child {grid-column:1/-1}
+.solutionStage .sceneText {max-width:min(790px,92vw)}
+.solutionStage .sceneText h1 {font-size:clamp(34px,4.8vw,72px);line-height:1.04;letter-spacing:-.04em;max-width:790px}
+.solutionStage .sceneText p {font-size:clamp(15px,1.25vw,19px);max-width:700px;margin:10px 0}
+.solutionStage .sceneText dl {font-size:clamp(12px,1.12vw,15px);gap:5px 12px;margin:10px 0}
+.sceneRecommended {margin:12px 0 10px;display:flex;flex-direction:column;gap:6px}
+.sceneRecommended>span {font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#d8f8ed}
+.sceneProductLinks {display:flex;flex-wrap:wrap;gap:6px}
+.sceneProductLinks a {display:inline-flex;align-items:center;background:#102a31e0;border:1px solid #bcdfd4a0;border-radius:6px;color:#fff;padding:8px 10px;min-height:37px;text-decoration:none;font-size:13px;font-weight:650;line-height:1.1;text-shadow:none}
+.sceneProductLinks a:hover,.sceneProductLinks a:focus-visible {background:#d9f6ee;color:#103a38;outline:2px solid #47cbb2;outline-offset:2px}
+.sceneActions .sceneInquiry {display:inline-flex;align-items:center;background:#d9f6ee;color:#133832;text-shadow:none;border-radius:6px;padding:10px 14px;font-weight:700;text-decoration:none;min-height:40px}
+.sceneActions .sceneInquiry:hover {background:white}
+.solutionStage::before {background:linear-gradient(0deg,#071018ed 0%,#0710189c 36%,#07101818 74%,transparent 100%)}
+@media(max-width:750px) {
+ .solutionStage .solutionLayout {padding:78px 4vw 18px;gap:8px;grid-template-rows:auto minmax(20px,1fr) auto}
+ .solutionStage .sceneNav {grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:450px;gap:5px}
+ .solutionStage .sceneNav button {min-height:44px;padding:5px 7px;gap:4px;font-size:10px;flex-direction:row;align-items:center;justify-content:flex-start}
+ .solutionStage .sceneNav button:last-child {grid-column:auto}
+ .solutionStage .sceneNav button svg {width:17px;height:17px;flex-shrink:0}
+ .solutionStage .sceneText h1 {font-size:clamp(28px,7vw,42px)}
+ .solutionStage .sceneText p {font-size:14px;margin:6px 0;line-height:1.35}
+ .solutionStage .sceneText dl {grid-template-columns:max-content minmax(0,1fr);font-size:11px;margin:6px 0;gap:4px 9px;line-height:1.25}
+ .sceneRecommended {margin:7px 0;gap:4px}
+ .sceneRecommended>span {font-size:10px}
+ .sceneProductLinks {gap:4px}
+ .sceneProductLinks a {font-size:11px;padding:7px;min-height:32px}
+ .sceneActions .sceneInquiry {min-height:36px;padding:8px 11px;font-size:12px}
+ .solutionStage {--portal-y:38%;--portal-half-width:clamp(54px,15vw,75px)}
+ .solutionStage:has(.solutionHome[data-layer="base"]) {--portal-x:27%}
+ .solutionStage .sceneNext {font-size:10px;padding:6px}
+}
+@media(max-height:680px) and (max-width:750px) {
+ .solutionStage .solutionLayout {padding-top:62px;padding-bottom:8px}
+ .solutionStage .sceneText dl {font-size:10px}
+ .solutionStage .sceneText h1 {font-size:26px}
+ .solutionStage .sceneText p {font-size:12px;margin:4px 0}
+ .sceneProductLinks a {min-height:28px;padding:5px;font-size:10px}
+ .solutionStage .sceneNext {--portal-half-width:50px}
+}

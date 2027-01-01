@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://anthrise-tech.com/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://anthrise-tech.com/home-zh.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://anthrise-tech.com/home-es.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://anthrise-tech.com/home-ru.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://anthrise-tech.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://anthrise-tech.com/home-zh.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://anthrise-tech.com/home-es.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://anthrise-tech.com/home-ru.html</loc><lastmod>2027-01-01</lastmod></url>
   
   
   
@@ -129,7 +129,7 @@
   <url><loc>https://anthrise-tech.com/insights/zh/48v-battery-inverter-compatibility/</loc></url>
   <url><loc>https://anthrise-tech.com/insights/zh/backup-battery-sizing/</loc></url>
   <url><loc>https://anthrise-tech.com/insights/zh/solar-output-by-site-and-season/</loc></url>
-  <url><loc>https://anthrise-tech.com/contact.html</loc></url>
+  <url><loc>https://anthrise-tech.com/contact.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://anthrise-tech.com/warranty-policy.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anthrise-tech.com/warranty-policy-zh.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://anthrise-tech.com/warranty-policy-es.html</loc><lastmod>2026-12-23</lastmod></url>

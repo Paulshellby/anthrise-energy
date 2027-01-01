@@ -435,8 +435,8 @@
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-traction'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-traction']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-five'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-five']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
@@ -479,7 +479,8 @@
 /* Header Solutions scenes are a separate disclosure beside the Products browser. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
- const src='/assets/anthrise-solutions-menu.js?v=20261221-scenes';
+ const src='/assets/anthrise-solutions-menu.js?v=20270101-global';
  if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;
- const script=document.createElement('script');script.src=src;document.head.append(script);
+ const mount=()=>{if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;const script=document.createElement('script');script.src=src;document.head.append(script);};
+ if(window.ANTHRISE_SOLUTIONS)mount();else{const copy=document.createElement('script');copy.src='/assets/experience/solutions-copy.js?v=20270101-global';copy.onload=mount;copy.onerror=mount;document.head.append(copy);}
 })();

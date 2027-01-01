@@ -488,3 +488,47 @@
 #ac-catalogue .ac-mobility-all{display:block;color:#166d64;font-weight:650;margin-top:15px;font-size:.84rem;text-decoration:none}
 #ac-catalogue .ac-mobility-all:focus-visible{outline:2px solid #176c63;outline-offset:3px}
 .ar-mobility-footer-link{color:inherit;display:inline-block;margin:6px 14px 6px 0;text-decoration:underline;text-underline-offset:3px;font-size:.86rem}
+
+/* Five-scene direct product navigation; maintain the established walk. */
+.ac-ready .ac-explicit-scenes .sceneRecommended{pointer-events:auto}
+.ac-ready .ac-explicit-scenes[data-ac-scene=mobility] #ar-advisor-entry{display:none}
+.ac-ready .ac-explicit-scenes[data-ac-scene=mobility] .solutionBacks{top:0;bottom:0;aspect-ratio:auto}
+.ac-ready .ac-explicit-scenes[data-ac-scene=mobility] .solutionBacks .photo{background-position:70% center}
+.ac-ready .ac-walk .solutionLayout{padding-bottom:clamp(75px,10vh,100px)}
+.ac-ready .ac-walk .sceneText h1{font-size:clamp(34px,4.65vw,68px);line-height:1.05}
+@media(max-width:780px){
+ .ac-ready .ac-walk .solutionLayout{padding:76px 4vw 62px;gap:5px;grid-template-rows:auto minmax(120px,1fr) auto auto}
+ .ac-ready .ac-walk .sceneText h1{font-size:clamp(26px,7vw,38px)}
+ .ac-ready .ac-walk .sceneText p{font-size:13px;line-height:1.3;margin:5px 0}
+ .ac-ready .ac-walk .sceneText dl{display:grid;font-size:11px;gap:4px 7px;line-height:1.25}
+ .ac-ready .ac-walk .solutionStage:not([data-ac-scene=lighting]) .solutionBacks{top:var(--ac-mobile-photo-top,180px)}
+ .ac-ready .ac-walk .solutionStage[data-ac-scene=mobility] .solutionBacks{top:0;bottom:0;aspect-ratio:auto}
+ .ac-ready .ac-walk #ac-scene-label{margin-top:0}
+ .ac-ready .ac-walk #ac-scene-points{gap:3px}
+ .ac-ready .ac-walk .ac-hot{font-size:10px}
+ .ac-ready .ac-walk .sceneActions :is(a,button){min-height:36px;font-size:11px}
+}
+/* Final responsive chapter layout: reserve room under the two-row mobile header. */
+html[lang^="ru"] .ac-ready .ac-walk .sceneText h1,
+:root[lang^="ru"].ac-ready .ac-walk .sceneText h1{font-size:clamp(32px,3.85vw,56px)}
+.ac-ready .ac-walk .sceneText h1{text-wrap:pretty}
+@media(max-width:780px){
+ .ac-ready .ac-walk .solutionLayout{padding-top:124px;grid-template-rows:auto minmax(58px,1fr) auto auto}
+ .ac-ready .ac-walk .sceneText h1,
+ :root[lang^="ru"].ac-ready .ac-walk .sceneText h1{font-size:clamp(25px,6.5vw,34px)}
+ .ac-ready .ac-walk .sceneText p{font-size:12px;margin:4px 0}
+ .ac-ready .ac-walk .sceneText dl{line-height:1.18;gap:3px 6px;font-size:10.5px}
+ .ac-ready .ac-walk .sceneRecommended{margin:5px 0}
+ .ac-ready .ac-walk .sceneRecommended>span{font-size:10px}
+ .ac-ready .ac-walk .sceneProductLinks a{min-height:32px}
+ .ac-ready .ac-walk .sceneActions{gap:5px}
+ .ac-walk-controls{right:72px}
+ .ac-walk-controls button{padding:6px 9px;min-height:38px;font-size:10px}
+ .ac-walk-meter{font-size:10px;padding:6px 8px}
+}
+@media(max-height:700px) and (max-width:780px){
+ .ac-ready .ac-walk .solutionLayout{padding-top:120px;grid-template-rows:auto minmax(34px,1fr) auto auto}
+ .ac-ready .ac-walk .sceneText dl{display:none}
+}
+
+.ac-ready .sceneText dl[hidden]{display:none!important}
