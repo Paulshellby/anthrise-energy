@@ -1,6 +1,6 @@
 .about-story h1{font-size:clamp(42px,5vw,78px);line-height:1.04}
 .about-story h1 span{display:block}
-.about-story h1 span+span{margin-top:.24em;font-size:.59em;line-height:1.12;color:#a1e6d9}
+.about-story h1 span+span{margin-top:.24em;font-size:.59em;line-height:1.12;color:#d9d9d9}
 .about-story .about-lead{margin-top:1.3em;max-width:62ch}
 .about-story h2{font-size:clamp(18px,2vw,27px);margin-top:1.1em;margin-bottom:.4em}
 .about-story .aboutFacts strong span{font-size:inherit;color:inherit;margin:0}
@@ -10,7 +10,7 @@
 
 .earth-marker{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;border:0;border-radius:50%;padding:0;background:transparent;pointer-events:auto;cursor:pointer}
 .earth-marker[hidden]{display:none}
-.earth-marker::before{content:"";width:8px;height:8px;border:1px solid #c1fff5;border-radius:50%;background:#7bdacc;box-shadow:0 0 10px #65ebd388}
+.earth-marker::before{content:"";width:8px;height:8px;border:1px solid #f3f3f3;border-radius:50%;background:#c9c9c9;box-shadow:0 0 10px #d5d5d588}
 .earth-marker[aria-pressed=true]::before{width:10px;height:10px;border-color:#fff1d4;background:#ffd495;box-shadow:0 0 12px #ffbf74bb}
 .earth-marker[aria-pressed=true]{z-index:2}
 @media(max-width:750px){
@@ -26,18 +26,18 @@
 #products .hero h1{font-size:clamp(36px,5vw,86px);line-height:1.05;max-width:14ch;letter-spacing:-.045em;text-transform:none}
 #products .hero p{max-width:min(54ch,59vw);line-height:1.5;font-size:clamp(14px,1.15vw,19px)}
 #products .shelf{min-height:45svh}
-#products .product-range{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #becfce;margin-top:20px;color:white;text-shadow:0 1px 4px #081320}
+#products .product-range{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #cbcbcb;margin-top:20px;color:white;text-shadow:0 1px 4px #081320}
 .about-story .about-principle{margin-top:1.15em}
 .about-story .about-lead{margin-top:0}
 .about-story .aboutFacts{margin-top:18px;gap:12px}
-.about-story .aboutFacts li{border:1px solid #9dd9d440;border-radius:10px;background:#112b3a80;padding:10px;min-width:120px}
-.about-story .aboutFacts .about-fact-icon{display:block;width:22px;height:22px;margin-bottom:6px;color:#91f2db;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.about-story .aboutFacts li{border:1px solid #cecece40;border-radius:10px;background:#28282880;padding:10px;min-width:120px}
+.about-story .aboutFacts .about-fact-icon{display:block;width:22px;height:22px;margin-bottom:6px;color:#e0e0e0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #about .earth canvas{pointer-events:auto;touch-action:pan-y;cursor:grab}
 #about .earth.is-dragging canvas{cursor:grabbing}
-.earth-marker::before{width:9px;height:9px;box-shadow:0 0 0 4px #8ff7e235,0 0 14px #65ebd388}
+.earth-marker::before{width:9px;height:9px;box-shadow:0 0 0 4px #e4e4e435,0 0 14px #d5d5d588}
 .earth-marker[aria-pressed=true]::before{box-shadow:0 0 0 5px #ffd49555,0 0 0 9px #ffd49522,0 0 17px #ffbf74bb}
-.earth-marker:is([aria-pressed=true],:focus-visible,:hover)::after{content:attr(data-label);position:absolute;top:37px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#0d2432;color:#e8fffb;font:600 12px/1.3 system-ui;border:1px solid #6fdbd597;border-radius:5px;white-space:nowrap;pointer-events:none}
-.globe-motion{position:absolute;right:14%;bottom:4%;display:flex;gap:7px;align-items:center;padding:5px 10px;min-height:44px;pointer-events:auto;cursor:pointer;background:#112832d9;border:1px solid #6fdbd580;border-radius:5px;color:#e4fcf9;font:inherit;font-size:12px}
+.earth-marker:is([aria-pressed=true],:focus-visible,:hover)::after{content:attr(data-label);position:absolute;top:37px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#0d2432;color:#ffffff;font:600 12px/1.3 system-ui;border:1px solid #cacaca97;border-radius:5px;white-space:nowrap;pointer-events:none}
+.globe-motion{position:absolute;right:14%;bottom:4%;display:flex;gap:7px;align-items:center;padding:5px 10px;min-height:44px;pointer-events:auto;cursor:pointer;background:#252525d9;border:1px solid #cacaca80;border-radius:5px;color:#f7f7f7;font:inherit;font-size:12px}
 @media(max-width:750px){
  #products .hero h1{font-size:clamp(34px,8.2vw,52px);max-width:68vw}
  #products .hero p{max-width:62vw}
@@ -45,11 +45,11 @@
  .globe-motion{bottom:-32px;right:7%}
 }
 
-#about .globe-location{position:absolute;bottom:4%;left:14%;display:block;max-width:min(220px,45%);min-height:44px;padding:5px 8px;border-radius:5px;border:1px solid #6fdbd580;background:#112832;color:#e4fcf9;font:inherit;font-size:12px;pointer-events:auto}
+#about .globe-location{position:absolute;bottom:4%;left:14%;display:block;max-width:min(220px,45%);min-height:44px;padding:5px 8px;border-radius:5px;border:1px solid #cacaca80;background:#252525;color:#f7f7f7;font:inherit;font-size:12px;pointer-events:auto}
 #about .globe-location[hidden]{display:none}
 .globe-location:focus-visible,.earth-marker:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .earth-marker[data-kind=country]{width:18px;height:18px}
-.earth-marker[data-kind=country]::before{width:7px;height:7px;background:#b8f7e8}
+.earth-marker[data-kind=country]::before{width:7px;height:7px;background:#eaeaea}
 .earth-marker[data-kind=country][aria-pressed=true]::before{background:#ffd495}
 .earth-marker:is([aria-pressed=true],:focus-visible,:hover){z-index:3}
 @media(max-width:750px){#about .globe-location{bottom:-32px;left:7%;max-width:53%}.globe-motion{max-width:37%}}
@@ -58,9 +58,9 @@
 #about .aboutHero{position:relative;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,4vw,68px);align-items:center;min-height:max(850px,100svh);padding:116px clamp(25px,6vw,108px) 64px;isolation:isolate;background:radial-gradient(ellipse at 77% 39%,#233c52 0%,#162c3c 30%,#101e2b 58%,#0b1722 100%)}
 #about .aboutHero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 24% at 77% 79%,rgba(86,128,153,.16),transparent 82%),linear-gradient(0deg,rgba(8,19,28,.35),transparent 32%)}
 #about .aboutCopy{grid-column:1;grid-row:1;max-width:620px;min-width:0;align-self:center;padding:0}
-#about .aboutCopy .eyebrow{font-size:.83rem;letter-spacing:.15em;color:#b6ddd8}
+#about .aboutCopy .eyebrow{font-size:.83rem;letter-spacing:.15em;color:#d5d5d5}
 #about .about-story h1{font-size:clamp(32px,4vw,64px);letter-spacing:-.038em;margin-bottom:18px;max-width:13.4em}
-#about .about-story h1 span+span{color:#9de2d6}
+#about .about-story h1 span+span{color:#d5d5d5}
 #about .about-story .about-lead{font-size:clamp(.9rem,1.13vw,1rem);line-height:1.62}
 #about .about-story .aboutFacts li{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
 #about .earth{position:relative;top:auto;right:auto;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:min(100%,710px);aspect-ratio:1;margin:0 0 58px;isolation:isolate}
@@ -68,7 +68,7 @@
 #about .globe-location,#about .globe-motion{top:auto;bottom:-5px;border-radius:7px}
 #about .globe-location{left:7%;width:min(53%,245px);max-width:none}
 #about .globe-motion{right:7%;max-width:40%}
-#about .globe-map-key{position:absolute;bottom:-39px;left:7%;right:7%;color:#b4c7d1;font:500 .75rem/1.42 system-ui,sans-serif;margin:0;text-align:start}
+#about .globe-map-key{position:absolute;bottom:-39px;left:7%;right:7%;color:#c4c4c4;font:500 .75rem/1.42 system-ui,sans-serif;margin:0;text-align:start}
 @media(max-width:1000px) and (min-width:781px){#about .aboutHero{gap:26px;padding-inline:32px}#about .about-story .aboutFacts{flex-wrap:wrap}#about .about-story .aboutFacts li{flex-basis:42%}}
 @media(max-width:780px){
  #about .aboutHero{grid-template-columns:minmax(0,1fr);gap:20px;padding:124px 19px 44px;min-height:100svh;background:radial-gradient(ellipse at 50% 26%,#263f54,#132637 46%,#0c1926 78%)}
@@ -114,14 +114,14 @@
 #about .aboutHero::after{content:"";position:absolute;inset:auto 0 0;height:27%;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#080e16 12%,#111a25b0 60%,transparent),repeating-linear-gradient(168deg,#283c5217 0 1px,transparent 1px 34px);opacity:.82;clip-path:polygon(0 9%,13% 12%,24% 5%,31% 13%,45% 8%,56% 15%,66% 10%,74% 7%,86% 0,93% 7%,100% 4%,100% 100%,0 100%)}
 #about .globe-location,#about [data-globe-motion]{display:none!important}
 #about .aboutHero>.earth{margin-bottom:76px}
-#about .globe-map-key{bottom:-48px;left:7%;right:7%;line-height:1.5;color:#c1d2db;text-align:center}
-#about .globe-country-readout{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);max-width:87%;padding:5px 12px;margin:0;border:1px solid #b5e8eb53;background:#112536;color:#f5f8ff;line-height:1.27;font-weight:650;border-radius:999px;white-space:nowrap;pointer-events:none}
+#about .globe-map-key{bottom:-48px;left:7%;right:7%;line-height:1.5;color:#cfcfcf;text-align:center}
+#about .globe-country-readout{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);max-width:87%;padding:5px 12px;margin:0;border:1px solid #dfdfdf53;background:#112536;color:#f5f8ff;line-height:1.27;font-weight:650;border-radius:999px;white-space:nowrap;pointer-events:none}
 #about .globe-country-readout[hidden]{display:none}
 #about .earth-marker{touch-action:pan-y}
 #about .earth-marker[data-kind=country]{width:29px;height:29px}
 #about .earth-marker[data-location=CN]{width:38px;height:38px;z-index:2}
 #about .earth-marker[data-location=CN]::before{background:#ffca8f;border-color:#fff0d2;box-shadow:0 0 0 4px #ffb37535,0 0 13px #ffaf8c74}
-#about .earth-marker:focus-visible,#about .earth canvas:focus-visible{outline:2px solid #daf9ff;outline-offset:2px}
+#about .earth-marker:focus-visible,#about .earth canvas:focus-visible{outline:2px solid #f3f3f3;outline-offset:2px}
 @media(max-width:780px){#about .aboutHero::before{background-position:20% 0}#about .aboutHero>.earth{margin-bottom:71px}#about .globe-map-key{bottom:-48px}}
 /* Real landscape depth behind the interactive globe, separate from its geographic texture. */
 #about .aboutHero{
@@ -141,35 +141,35 @@
 #about .aboutHero>.earth{margin-bottom:100px}
 #about .globe-country-readout{
  bottom:-37px;width:max-content;max-width:98%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;
- padding:6px 9px 6px 12px;pointer-events:auto;background:#102530f5;border-radius:12px;
+ padding:6px 9px 6px 12px;pointer-events:auto;background:#232323f5;border-radius:12px;
  font:650 .85rem/1.3 system-ui;white-space:normal;z-index:5;
 }
 #about .globe-country-readout [hidden]{display:none}
-#about .globe-build-link,#about .globe-contact-link{display:inline-flex;min-height:34px;align-items:center;padding:5px 10px;border-radius:6px;color:#f1fbff;text-decoration:none}
-#about .globe-build-link{background:#b6eee4;color:#092c32}
-#about .globe-contact-link{border:1px solid #a3d2d576}
+#about .globe-build-link,#about .globe-contact-link{display:inline-flex;min-height:34px;align-items:center;padding:5px 10px;border-radius:6px;color:#f9f9f9;text-decoration:none}
+#about .globe-build-link{background:#e3e3e3;color:#282828}
+#about .globe-contact-link{border:1px solid #c9c9c976}
 #about .globe-country-readout a:hover{text-decoration:underline}
 #about .globe-map-key{bottom:-68px}
-#about .earth-marker[data-show-label=true]:not([hidden]):is([data-kind=country],[data-kind=region])::after{display:block;content:attr(data-label);position:absolute;left:50%;top:32px;transform:translateX(-50%);background:#102530;color:#ffebc9;border-radius:4px;padding:3px 7px;line-height:1.2;white-space:nowrap;font-weight:700;font-size:12px;pointer-events:none}
+#about .earth-marker[data-show-label=true]:not([hidden]):is([data-kind=country],[data-kind=region])::after{display:block;content:attr(data-label);position:absolute;left:50%;top:32px;transform:translateX(-50%);background:#232323;color:#ffebc9;border-radius:4px;padding:3px 7px;line-height:1.2;white-space:nowrap;font-weight:700;font-size:12px;pointer-events:none}
 @media(max-width:780px){#about .aboutHero>.earth{margin-bottom:112px}#about .globe-country-readout{bottom:-52px}#about .globe-map-key{bottom:-82px}}
 
 #about .earth-marker[data-show-label=true][aria-pressed=true]:not(:hover):not(:focus-visible)::after{display:block;color:#ffebc9}
-#about .earth-marker[data-show-label=true]:not([aria-pressed=true])::after{color:#e4fbf8;background:#102530e8;font-size:11px;top:27px}
+#about .earth-marker[data-show-label=true]:not([aria-pressed=true])::after{color:#f6f6f6;background:#232323e8;font-size:11px;top:27px}
 
 
 /* The scene, lighting, and layout are scoped to About only. The geographic renderer still owns the pin projection. */
 body #about .aboutHero{
  --ar-orbital-plate:url("/assets/experience/about-orbital-plate.webp");
- background:#071820;min-height:max(964px,102svh);
+ background:#161616;min-height:max(964px,102svh);
 }
 body #about .aboutHero::before{
  display:block;position:absolute;inset:0;z-index:-2;
- background:linear-gradient(90deg,#06151ee8 0%,#071820b9 30%,#081c25a3 42%,#091a2505 61%),
-  linear-gradient(0deg,#07151de5 1%,#07151d00 19%),var(--ar-orbital-plate) 50% 50%/cover no-repeat;
+ background:linear-gradient(90deg,#06151ee8 0%,#161616b9 30%,#1a1a1aa3 42%,#091a2505 61%),
+  linear-gradient(0deg,#131313e5 1%,#13131300 19%),var(--ar-orbital-plate) 50% 50%/cover no-repeat;
 }
 body #about .aboutHero::after{
  display:block;content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
- clip-path:none;background:radial-gradient(ellipse 33% 27% at 81% 57%,#68f4dc17 0%,#6ff9e808 45%,transparent 76%);
+ clip-path:none;background:radial-gradient(ellipse 33% 27% at 81% 57%,#dedede17 0%,#e3e3e308 45%,transparent 76%);
  animation:anthrise-orbital-light 9s ease-in-out infinite alternate;
 }
 @keyframes anthrise-orbital-light{from{opacity:.3}to{opacity:1}}
@@ -178,7 +178,7 @@ body #about .aboutHero>.earth{
  align-self:start;width:min(100%,635px);margin-top:-9px;margin-bottom:calc(var(--orbital-drop) + 76px);
 }
 body #about .earth canvas{mask-image:linear-gradient(#000 0%,#000 80%,#000c 88%,transparent 96%)}
-body #about .globe-country-readout{bottom:calc(-1 * var(--orbital-drop));box-shadow:0 6px 24px #0006;background:#091e27ec}
+body #about .globe-country-readout{bottom:calc(-1 * var(--orbital-drop));box-shadow:0 6px 24px #0006;background:#1c1c1cec}
 body #about .globe-map-key{bottom:calc(-1 * var(--orbital-drop) - 27px)}
 body #about .aboutHero>.aboutCopy{align-self:center}
 body #about .earth-marker[data-location="CN"]::before{box-shadow:0 0 0 4px #ffb37537,0 0 14px #ffc573a8}
@@ -187,12 +187,12 @@ body #about .earth-marker[data-location="CN"]::before{box-shadow:0 0 0 4px #ffb3
  body #about .globe-map-key{left:50%;right:auto;top:calc(93.2% + clamp(18px,2.65vw,55px) + 57px);bottom:auto;width:min(275px,82%);transform:translateX(-50%)}
 }
 @media(max-width:780px){
- body #about .aboutHero{background:#081922;min-height:unset;padding-top:111px}
+ body #about .aboutHero{background:#171717;min-height:unset;padding-top:111px}
  body #about .aboutHero::before{
   height:740px;inset:0 0 auto;background:
-   linear-gradient(0deg,#081922 15%,#08192200 34%),var(--ar-orbital-plate) 88% 17px / auto 630px no-repeat;
+   linear-gradient(0deg,#171717 15%,#17171700 34%),var(--ar-orbital-plate) 88% 17px / auto 630px no-repeat;
  }
- body #about .aboutHero::after{height:633px;background:radial-gradient(ellipse 60% 33% at 57% 48%,#6afdde16,transparent 80%)}
+ body #about .aboutHero::after{height:633px;background:radial-gradient(ellipse 60% 33% at 57% 48%,#e5e5e516,transparent 80%)}
  body #about .aboutHero>.earth{--orbital-drop:clamp(150px,calc(535px - 92vw),267px);width:min(100%,475px)!important;margin:0 auto calc(var(--orbital-drop) + 55px)}
  body #about .globe-country-readout{max-width:100%}
  body #about .aboutHero>.aboutCopy{position:relative;align-self:auto}
@@ -220,12 +220,12 @@ body #about .earth-marker[data-location="CN"]::before{box-shadow:0 0 0 4px #ffb3
  body #about .aboutHero::before{
   height:calc(var(--orbital-mobile-plate-top) + var(--orbital-mobile-plate));
   background:
-   linear-gradient(0deg,#081922 0%,#08192200 12%,#08192200 78%,#081922 100%),
+   linear-gradient(0deg,#171717 0%,#17171700 12%,#17171700 78%,#171717 100%),
    var(--ar-orbital-plate) 88% var(--orbital-mobile-plate-top) / auto var(--orbital-mobile-plate) no-repeat;
  }
  body #about .aboutHero::after{
   height:calc(var(--orbital-mobile-top) + var(--orbital-mobile-globe));
-  background:radial-gradient(ellipse 53% 42% at 51% 56%,#6afdde16,transparent 95%);
+  background:radial-gradient(ellipse 53% 42% at 51% 56%,#e5e5e516,transparent 95%);
  }
  body #about .aboutHero>.earth{
   width:var(--orbital-mobile-globe)!important;

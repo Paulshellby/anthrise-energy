@@ -12,7 +12,7 @@
  const locales=['en','zh','es','ru'], labels=['Solutions','解决方案','Soluciones','Решения'];
  const locale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en';
  const fine=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)').matches;
- const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/anthrise-solutions-menu.css?v=20270101-five';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/anthrise-solutions-menu.css?v=20270101-neutral';document.head.append(css);
  const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e;};
  function install(){
   const nav=document.querySelector('.anthrise-nav-links');

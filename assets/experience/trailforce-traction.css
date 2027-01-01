@@ -1,25 +1,25 @@
 
 .tr-traction .ar-detail-application[data-product-scene="trailforce-traction"]{--ar-model-scene:url("/images/traction-family/05-application-hero.webp");--ar-model-focus:78% center;--ar-mobile-focus:76% center;--ar-full-scene-ratio:2 / 1}
 .tr-traction .ar-detail-application-copy{max-width:min(43vw,620px)}
-.tr-traction .ar-detail-page-nav a{background:transparent;border-color:#b9c9ce;color:#173941!important;min-height:38px;white-space:nowrap}
+.tr-traction .ar-detail-page-nav a{background:transparent;border-color:#c6c6c6;color:#343434!important;min-height:38px;white-space:nowrap}
 .tr-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;min-width:0}
-.tr-choice{appearance:none;display:grid;text-align:left;gap:8px;padding:18px 16px;background:#f6fafb;color:#173948;border:1px solid #bfd2d7;border-radius:12px;cursor:pointer;min-width:0;font:600 1rem/1.35 system-ui,sans-serif}
-.tr-choice span{font-size:clamp(1.2rem,2.5vw,2rem);font-weight:750;color:#173947}
-.tr-choice strong{font-size:.9rem;overflow-wrap:anywhere}.tr-choice small{font-weight:500;color:#42616d}
-.tr-choice[aria-pressed="true"]{background:#d8efeb;border:2px solid #248477;padding:17px 15px;box-shadow:0 2px 8px #17394810}
-.tr-selected{padding:22px;background:#d5e6e9;border:1px solid #b5cdd1;border-radius:14px}
+.tr-choice{appearance:none;display:grid;text-align:left;gap:8px;padding:18px 16px;background:#f9f9f9;color:#353535;border:1px solid #cfcfcf;border-radius:12px;cursor:pointer;min-width:0;font:600 1rem/1.35 system-ui,sans-serif}
+.tr-choice span{font-size:clamp(1.2rem,2.5vw,2rem);font-weight:750;color:#353535}
+.tr-choice strong{font-size:.9rem;overflow-wrap:anywhere}.tr-choice small{font-weight:500;color:#5c5c5c}
+.tr-choice[aria-pressed="true"]{background:#eaeaea;border:2px solid #767676;padding:17px 15px;box-shadow:0 2px 8px #35353510}
+.tr-selected{padding:22px;background:#e3e3e3;border:1px solid #c9c9c9;border-radius:14px}
 .tr-selected h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .tr-selected .ar-detail-specs{margin:14px 0 15px}
-.tr-current-note{margin-top:10px!important;font-size:.85rem;color:#375768}
-.tr-comparison-scroll{margin-top:18px;overflow-x:auto;width:100%;border:1px solid #bfced2;border-radius:12px}
-.tr-comparison{border-collapse:collapse;width:100%;min-width:660px;background:#f8fbfc;font:550 .93rem/1.5 system-ui,sans-serif}
-.tr-comparison th,.tr-comparison td{padding:12px 14px;border-bottom:1px solid #dae7e9;text-align:left}
-.tr-comparison thead th{background:#173c4c;color:white;white-space:nowrap;font-size:.82rem}
-.tr-comparison tbody th{color:#355662;width:31%;font-weight:600}
-.tr-comparison [data-selected]{background:#cceae5;color:#103e3b;font-weight:700}.tr-comparison tr:last-child>*{border-bottom:0}
+.tr-current-note{margin-top:10px!important;font-size:.85rem;color:#535353}
+.tr-comparison-scroll{margin-top:18px;overflow-x:auto;width:100%;border:1px solid #cbcbcb;border-radius:12px}
+.tr-comparison{border-collapse:collapse;width:100%;min-width:660px;background:#ffffff;font:550 .93rem/1.5 system-ui,sans-serif}
+.tr-comparison th,.tr-comparison td{padding:12px 14px;border-bottom:1px solid #e4e4e4;text-align:left}
+.tr-comparison thead th{background:#383838;color:white;white-space:nowrap;font-size:.82rem}
+.tr-comparison tbody th{color:#515151;width:31%;font-weight:600}
+.tr-comparison [data-selected]{background:#e4e4e4;color:#373737;font-weight:700}.tr-comparison tr:last-child>*{border-bottom:0}
 .tr-application-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
-.tr-application-grid figure{margin:0;background:#f8fbfc;border:1px solid #c9dade;border-radius:12px;overflow:hidden}
-.tr-application-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f8fbfc}
+.tr-application-grid figure{margin:0;background:#ffffff;border:1px solid #d7d7d7;border-radius:12px;overflow:hidden}
+.tr-application-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#ffffff}
 .tr-application-grid figcaption{padding:12px 14px;font-size:.88rem}
 .tr-traction #ar-pd-gallery .ar-detail-gallery>figure>img{mask-image:none!important;mix-blend-mode:multiply!important}
 @media(max-width:780px){.tr-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tr-choice{padding:12px 7px;gap:5px;font-size:.85rem}.tr-choice[aria-pressed="true"]{padding:11px 6px}.tr-choice strong{font-size:.62rem}.tr-choice span{font-size:.9rem}.tr-choice small{font-size:.68rem}.tr-selected{padding:12px}.tr-comparison{font-size:.82rem}.tr-application-grid{grid-template-columns:1fr}}

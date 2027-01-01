@@ -176,7 +176,7 @@
   updateNav();
  }
  function animate(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&el.animate)el.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});}
- const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#dae2dd","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
+ const catalogueMatte={"anthrise-125kw-261kwh":["#f8f7fc","#f8f7fc"],"ar-bs5120":["#fefefe","#fefefe"],"series_ascend":["#ced1de","#ced1de"],"solvia-6":["#fefefe","#fefefe"],"ess10":["#d7d8dc","#d7d9dd"],"series_root":["#fefefe","#f3f3f3"],"series_union":["#d5dcec","#d0d7e9"],"volt-500":["#fefefe","#fefefe"],"anthrise-50kw-112kwh":["#fefefe","#fefefe"],"ess16":["#d9d7e1","#d5d4dc"],"ar-12100":["#e0e0e0","#cacfde"],"ar-12200":["#e5e7ee","#dbdee6"],"ar-12314":["#e3dfdd","#c7b29f"],"ar-24200":["#c1c7c2","#c5c8d3"],"volt-1000":["#fefefe","#fefefe"],"volt-2500":["#ffffff","#ffffff"],"volt-b2000":["#fefefe","#fefefe"],"ar-24100":["#c1c2c2","#dde0e5"],"solvia-8":["#fefefe","#fefefe"],"solvia-10":["#fefefe","#fefefe"],"solvia-12":["#fefefe","#fefefe"]};
  const studioCards={
   'harbor-16-pro':'/images/detail-current/harbor-16-pro-front.webp',
   'anthrise-125kw-261kwh':'/images/catalogue-studio/vault-261.webp',
@@ -589,7 +589,7 @@
    const grid=document.createElement('div');grid.className='ac-plan-grid';
    const links=[...$$('.sceneProductLinks a')];
    links.forEach((link,i)=>{const article=document.createElement('article'),h=document.createElement('h3'),a=document.createElement('a');h.textContent=local.productNames[active][i];a.href=link.href;a.textContent=local.recommended;article.append(h,a);grid.append(article)});
-   const cta=document.createElement('a');cta.href=$('.sceneInquiry').href;cta.textContent=local.inquiry;cta.style.cssText='display:inline-block;margin-top:15px;color:#d1f2e8';
+   const cta=document.createElement('a');cta.href=$('.sceneInquiry').href;cta.textContent=local.inquiry;cta.style.cssText='display:inline-block;margin-top:15px;color:#ebebeb';
    const close=document.createElement('button');close.type='button';close.className='ac-plan-close';close.textContent='×';close.setAttribute('aria-label',tx(sceneWords.close));close.onclick=()=>d.close();main.append(title,intro,grid,cta);d.replaceChildren(close,main);d.showModal();return;
   }
   const d=$('#ac-plan-dialog')||document.createElement('dialog');

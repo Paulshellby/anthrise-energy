@@ -337,14 +337,14 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
   const style=document.createElement('style');style.id='ar-countryball-style';
   style.textContent=`
 .site-language-picker .global-language-grid a.countryball{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-direction:column;min-width:44px;min-height:47px;padding:4px;border:1px solid transparent;border-radius:10px;gap:3px;box-sizing:border-box;line-height:1.2}
-.site-language-picker .global-language-grid a.countryball[aria-current=page]{border-color:#369c89;background:#e1f1eb}
-.site-language-picker .global-language-grid a.countryball:focus-visible{outline:2px solid #156c5e;outline-offset:1px;z-index:4}
+.site-language-picker .global-language-grid a.countryball[aria-current=page]{border-color:#8c8c8c;background:#ededed}
+.site-language-picker .global-language-grid a.countryball:focus-visible{outline:2px solid #606060;outline-offset:1px;z-index:4}
 .site-language-picker .global-language-grid .countryball-art{width:34px;height:34px;flex:none;overflow:visible}
-.site-language-picker .global-language-grid .countryball-name{position:absolute;z-index:5;inset:auto auto calc(100% - 1px) 50%;max-width:134px;width:max-content;transform:translateX(-50%);white-space:normal;padding:5px 7px;border-radius:6px;color:#f2fffa;background:#173c3a;font-size:11px;text-align:center;opacity:0;pointer-events:none}
+.site-language-picker .global-language-grid .countryball-name{position:absolute;z-index:5;inset:auto auto calc(100% - 1px) 50%;max-width:134px;width:max-content;transform:translateX(-50%);white-space:normal;padding:5px 7px;border-radius:6px;color:#ffffff;background:#363636;font-size:11px;text-align:center;opacity:0;pointer-events:none}
 .site-language-picker .global-language-grid a.countryball:is(:hover,:focus-visible){z-index:3}
 .site-language-picker .global-language-grid a.countryball:is(:hover,:focus-visible) .countryball-name{opacity:1}
 .site-language-picker .global-language-grid a.countryball[hidden]{display:none!important}
-@media(hover:none),(pointer:coarse){.site-language-picker .global-language-grid a.countryball{min-width:58px;max-width:82px;min-height:62px;justify-content:flex-start}.site-language-picker .global-language-grid .countryball-name{position:static;transform:none;color:#234d45;background:none;opacity:1;width:auto;padding:0;font-size:10px;word-break:normal;overflow-wrap:anywhere}}
+@media(hover:none),(pointer:coarse){.site-language-picker .global-language-grid a.countryball{min-width:58px;max-width:82px;min-height:62px;justify-content:flex-start}.site-language-picker .global-language-grid .countryball-name{position:static;transform:none;color:#464646;background:none;opacity:1;width:auto;padding:0;font-size:10px;word-break:normal;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.site-language-picker .global-language-grid .countryball-art{transition:transform .18s ease}.site-language-picker .global-language-grid a.countryball:hover .countryball-art{transform:translateY(-2px) rotate(-6deg)}}
 `;
   document.head.append(style);
@@ -427,16 +427,16 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const src='/assets/anthrise-product-navigation';
- const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-customer-nav'; document.head.append(link);
- for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-customer-nav']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
+ const link=document.createElement('link'); link.rel='stylesheet'; link.href=src+'.css?v=20270101-neutral'; document.head.append(link);
+ for(const path of ['/assets/anthrise-model-names.js?v=20270101-traction',src+'.js?v=20270101-neutral']){const js=document.createElement('script');js.async=false;js.src=path;document.head.append(js);}
 })();
 
 /* The site advisor and Insights are local assets. The standalone exporter inlines them. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
  const shell=document.documentElement.hasAttribute('data-interactive-shell');
- if(!document.querySelector('link[href^="/assets/anthrise-insights.css"]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20261221-orb-gel';document.head.append(link);
+ if(!document.querySelector('link[href^="/assets/anthrise-insights.css?v=20270101-neutral"]')){
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-insights.css?v=20270101-neutral';document.head.append(link);
  }
  const entries=shell?['energy-estimate','insights-content','insights-ui','assistant']:['energy-estimate','assistant'];
  for(const id of entries){
@@ -448,7 +448,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 /* Per-model previews extend the catalogue shell; published canonical detail pages are untouched. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview')||(!document.documentElement.hasAttribute('data-interactive-shell')&&!window.ANTHRISE_PAGE?.id))return;
- if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20261213-direct';document.head.append(link);}
+ if(!document.querySelector('link[href^="/assets/anthrise-product-detail.css?v=20270101-neutral"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/anthrise-product-detail.css?v=20270101-neutral';document.head.append(link);}
  for(const id of ['detail-dossiers','product-detail']){
   if(document.querySelector('script[src^="/assets/anthrise-'+id+'.js"]'))continue;
   const script=document.createElement('script');script.async=false;script.src='/assets/anthrise-'+id+'.js?v='+('20270101-traction');document.head.append(script);
@@ -471,7 +471,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 /* Header Solutions scenes are a separate disclosure beside the Products browser. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
- const src='/assets/anthrise-solutions-menu.js?v=20270101-mobility-scene';
+ const src='/assets/anthrise-solutions-menu.js?v=20270101-neutral';
  if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;
  const mount=()=>{if(document.querySelector('script[src^="/assets/anthrise-solutions-menu.js"]'))return;const script=document.createElement('script');script.src=src;document.head.append(script);};
  if(window.ANTHRISE_SOLUTIONS)mount();else{const copy=document.createElement('script');copy.src='/assets/experience/solutions-copy.js?v=20270101-global';copy.onload=mount;copy.onerror=mount;document.head.append(copy);}
@@ -481,9 +481,9 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 /* Persistent WhatsApp contact on every public page, including translated routes. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
- if(document.querySelector('script[src^="/assets/site-contact.js"],.whatsapp-quick'))return;
+ if(document.querySelector('script[src^="/assets/site-contact.js?v=20270101-neutral"],.whatsapp-quick'))return;
  const script=document.createElement('script');
- script.src='/assets/site-contact.js?v=20270101-global-wa';
+ script.src='/assets/site-contact.js?v=20270101-neutral';
  script.setAttribute('data-quick-only','');
  document.head.append(script);
 })();
@@ -492,6 +492,6 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
 /* Mobile customer navigation, loaded once on every canonical public page. */
 (() => {
  if(document.documentElement.hasAttribute('data-anthrise-html-preview'))return;
- const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/customer-navigation.css?v=20270101-sidebar';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/customer-navigation.css?v=20270101-neutral';document.head.append(css);
  const js=document.createElement('script');js.src='/assets/customer-navigation.js?v=20270101-mobile';document.head.append(js);
 })();

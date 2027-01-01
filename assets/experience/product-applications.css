@@ -1,6 +1,6 @@
 /* The installed scene is a single original exposure-style render, not a product PNG overlay. */
 .ar-detail .ar-detail-application[data-product-scene]{
- background-color:#112b37;
+ background-color:#282828;
 }
 .ar-detail .ar-detail-application[data-product-scene]::before{
  background-image:var(--ar-model-scene,var(--ar-scene));
@@ -8,15 +8,15 @@
  filter:none;
 }
 .ar-detail .ar-detail-application[data-product-scene]::after{
- background:linear-gradient(90deg,#081e2af5 0%,#09242fe6 25%,#0b263382 44%,#102e391e 60%,transparent 73%),
- linear-gradient(180deg,#0a1e2a38,transparent 26%,transparent 79%,#0a202944);
+ background:linear-gradient(90deg,#1c1c1cf5 0%,#212121e6 25%,#23232382 44%,#2a2a2a1e 60%,transparent 73%),
+ linear-gradient(180deg,#0a1e2a38,transparent 26%,transparent 79%,#1d1d1d44);
 }
 .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{max-width:min(44vw,620px)}
 @media (max-width:860px){
  .ar-detail .ar-detail-application[data-product-scene]{
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
   align-content:start;align-items:start;gap:0;padding:0;min-height:0;
-  background:linear-gradient(150deg,#142e3a,#0e2633);
+  background:linear-gradient(150deg,#2b2b2b,#232323);
  }
  .ar-detail .ar-detail-application[data-product-scene]::before{
   position:relative;inset:auto;grid-row:1;grid-column:1;
@@ -25,7 +25,7 @@
  }
  .ar-detail .ar-detail-application[data-product-scene]::after{
   position:relative;inset:auto;grid-row:1;grid-column:1;align-self:end;height:34%;z-index:0;
-  background:linear-gradient(0deg,#142e3a 1%,#142e3a00 100%);
+  background:linear-gradient(0deg,#2b2b2b 1%,#2b2b2b00 100%);
  }
  .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{
   grid-row:2;grid-column:1;max-width:none;padding:1.05rem max(5vw,16px) clamp(28px,6vw,42px);
@@ -36,13 +36,13 @@
 .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]{
  --ar-model-scene:url("/images/product-applications/vault261-industrial-yard-20261222.webp");
  --ar-model-focus:82% center;--ar-full-scene-ratio:2003 / 785;
- background:#0e2633
+ background:#232323
 }
 .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]::before{
- inset:0;background-color:#0e2633;background-size:cover;background-position:82% center
+ inset:0;background-color:#232323;background-size:cover;background-position:82% center
 }
 .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"]::after{
- background:linear-gradient(90deg,#0e2633f8 0%,#0e2633e9 25%,#0e2633a8 41%,#0e26333a 51%,transparent 63%);
+ background:linear-gradient(90deg,#232323f8 0%,#232323e9 25%,#232323a8 41%,#2323233a 51%,transparent 63%);
 }
 .ar-detail .ar-detail-application[data-product-scene="anthrise-125kw-261kwh"] .ar-detail-application-copy{max-width:min(36vw,550px)}
 @media(max-width:860px){
@@ -125,16 +125,16 @@
 .ar-detail .ar-detail-application[data-product-scene="preassembled16"] {
  --ar-model-scene:url("/images/product-applications/preassembled16-stacked-20261217.webp");
  min-height:clamp(540px,51vw,720px);
- background:#102631;
+ background:#232323;
 }
 .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::before {
- background-color:#102631;
+ background-color:#232323;
  background-size:auto 100%;
  background-position:right center;
  background-repeat:no-repeat;
 }
 .ar-detail .ar-detail-application[data-product-scene="preassembled16"]::after {
- background:linear-gradient(90deg,#102631 0%,#102631fa 25%,#102631c9 42%,#10263134 59%,transparent 70%);
+ background:linear-gradient(90deg,#232323 0%,#232323fa 25%,#232323c9 42%,#23232334 59%,transparent 70%);
 }
 .ar-detail .ar-detail-application[data-product-scene="preassembled16"] .ar-detail-application-copy {
  max-width:min(42vw,560px);
@@ -161,20 +161,20 @@
 
 /* ANCHOR: the complete white rack is the scene; the single-module views remain in the gallery. */
 .ar-detail .ar-detail-application[data-product-scene="series_root"] {
- background:#12252f;
+ background:#232323;
  min-height:clamp(500px,45vw,660px);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_root"]::before {
  background-size:auto 100%;background-position:right center;background-repeat:no-repeat;
 }
 .ar-detail .ar-detail-application[data-product-scene="series_root"]::after {
- background:linear-gradient(90deg,#12252f 0%,#12252ffa 26%,#12252fc9 43%,#12252f30  60%,transparent 73%);
+ background:linear-gradient(90deg,#232323 0%,#232323fa 26%,#232323c9 43%,#23232330  60%,transparent 73%);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_root"] .ar-detail-scene-photo {
  object-fit:contain;object-position:right center;
 }
 .ar-detail:has([data-product-scene="series_root"]) .ar-detail-gallery figure {
- background:#f4f7f8;
+ background:#f6f6f6;
 }
 .ar-detail:has([data-product-scene="series_root"]) .ar-detail-gallery figure img {
  box-sizing:border-box;
@@ -203,19 +203,19 @@
 
 /* ASCEND detail: grounded hero, fully powered-down product photography. */
 .ar-detail .ar-detail-application[data-product-scene="series_ascend"] {
- background:#1b2931;min-height:clamp(510px,43vw,650px);
+ background:#272727;min-height:clamp(510px,43vw,650px);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_ascend"]::before {
  background-size:auto 100%;background-position:right center;background-repeat:no-repeat;
 }
 .ar-detail .ar-detail-application[data-product-scene="series_ascend"]::after {
- background:linear-gradient(90deg,#1b2931 0%,#1b2931fb 26%,#1b2931cf 41%,#1b29312b 61%,transparent 76%);
+ background:linear-gradient(90deg,#272727 0%,#272727fb 26%,#272727cf 41%,#2727272b 61%,transparent 76%);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_ascend"] .ar-detail-scene-photo {
  object-fit:contain;object-position:right center;
 }
 .ar-detail:has([data-product-scene="series_ascend"]) .ar-detail-gallery figure {
- background:#f3f6f7;
+ background:#f5f5f5;
 }
 .ar-detail:has([data-product-scene="series_ascend"]) .ar-detail-gallery figure img {
  box-sizing:border-box;padding:12px;
@@ -243,13 +243,13 @@
 
 /* WAYPOINT SMART: warm neutral photos and application scenes, with grounded shadows. */
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"]) {
- background:#1b2930;
+ background:#272727;
 }
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"])::before {
  background-size:auto 100%;background-position:right center;background-repeat:no-repeat;
 }
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"])::after {
- background:linear-gradient(90deg,#1b2930 0%,#1b2930fb 25%,#1b2930c9 42%,#1b293025 60%,transparent 72%);
+ background:linear-gradient(90deg,#272727 0%,#272727fb 25%,#272727c9 42%,#27272725 60%,transparent 72%);
 }
 .ar-detail .ar-detail-application:is([data-product-scene="ar-12100"],[data-product-scene="ar-12200"],[data-product-scene="ar-12314"],[data-product-scene="ar-24100"],[data-product-scene="ar-24200"]) .ar-detail-scene-photo {
  object-fit:contain;object-position:right center;
@@ -280,20 +280,20 @@
  object-fit:cover;object-position:78% 55%;mix-blend-mode:normal;
 }
 .ar-detail .ar-detail-application[data-product-scene="series_union"] {
- background:#202c2b;
+ background:#2a2a2a;
  min-height:clamp(480px,44vw,650px);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_union"]::before {
  background-size:auto 100%;background-repeat:no-repeat;background-position:right center;
 }
 .ar-detail .ar-detail-application[data-product-scene="series_union"]::after {
- background:linear-gradient(90deg,#202c2b 0%,#202c2bf2 26%,#202c2bc6 42%,#202c2b26 59%,transparent 73%);
+ background:linear-gradient(90deg,#2a2a2a 0%,#2a2a2af2 26%,#2a2a2ac6 42%,#2a2a2a26 59%,transparent 73%);
 }
 .ar-detail .ar-detail-application[data-product-scene="series_union"] .ar-detail-scene-photo {
  object-fit:contain;object-position:right center;
 }
 .ar-detail:has([data-product-scene="series_union"]) .ar-detail-gallery figure {
- background:#edf3f4;
+ background:#f2f2f2;
 }
 .ar-detail:has([data-product-scene="series_union"]) .ar-detail-gallery figure img {
  display:block;box-sizing:border-box;width:100%;height:auto;max-height:540px;
@@ -325,7 +325,7 @@
  content:"";position:absolute;inset-block:0;
  inset-inline:calc((100% - 100vw) / 2);
  z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,#e8eff1 0%,var(--ar-vault-studio) 15%,var(--ar-vault-studio) 86%,#e8eff1 100%);
+ background:linear-gradient(180deg,#eeeeee 0%,var(--ar-vault-studio) 15%,var(--ar-vault-studio) 86%,#eeeeee 100%);
 }
 .ar-detail:has([data-product-scene="anthrise-125kw-261kwh"]) #ar-pd-gallery .ar-detail-gallery > figure{
  background:transparent!important;
@@ -340,13 +340,13 @@
 /* TRAILFORCE golf-cart: genuine product gallery, illustrative course/installation scenes. */
 .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]{
  --ar-model-scene:url("/images/golf-cart/07-AE-TR-51100-GC-golf-course-illustration.webp");
- --ar-model-focus:78% center;--ar-full-scene-ratio:3 / 2;background:#10271d;
+ --ar-model-focus:78% center;--ar-full-scene-ratio:3 / 2;background:#232323;
 }
 .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::before{
  background-size:cover;background-position:78% center;
 }
 .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"]::after{
- background:linear-gradient(90deg,#10271df8 0%,#10271de7 25%,#10271d9c 46%,#10271d20 62%,transparent 76%);
+ background:linear-gradient(90deg,#232323f8 0%,#232323e7 25%,#2323239c 46%,#23232320 62%,transparent 76%);
 }
 .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"] .ar-detail-scene-photo{
  object-position:78% center;object-fit:cover;
@@ -355,7 +355,7 @@
  object-fit:contain;padding:18px;box-sizing:border-box;filter:none;mix-blend-mode:normal;background:#fff;
 }
 .ar-detail .ar-golf-installation>img{
- display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:14px;background:#edf3f1;margin-top:18px;
+ display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:14px;background:#f2f2f2;margin-top:18px;
 }
 @media(max-width:860px){
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene="trailforce-golf-51100"] .ar-detail-scene-photo{
@@ -371,9 +371,9 @@
 
 /* Full-bleed native product detail layout. Keep product photographs intact in
    the gallery; only the application scene functions as a viewport background. */
-body.ar-native-detail{margin:0;background:#e8eff1;overflow-x:clip}
+body.ar-native-detail{margin:0;background:#eeeeee;overflow-x:clip}
 body.ar-native-detail>footer{display:none!important}
-body.ar-native-detail .ar-detail{width:100%;max-width:none;margin:0;background:#e8eff1;overflow-x:clip}
+body.ar-native-detail .ar-detail{width:100%;max-width:none;margin:0;background:#eeeeee;overflow-x:clip}
 body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]{
  width:100%;max-width:none;min-height:100vh!important;min-height:100svh!important;
  margin:0;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;
@@ -409,7 +409,7 @@ body.ar-native-detail .ar-detail .ar-golf-installation>img{
     Its colour-matched, softened extension remains full-bleed behind the copy. */
  body.ar-native-detail .ar-detail .ar-detail-application[data-product-scene]::before{
   display:block!important;min-height:0!important;
-  background-image:linear-gradient(180deg,#10283155,#102831b0 43%,#081d2bea 100%),var(--ar-model-scene,var(--ar-scene))!important;
+  background-image:linear-gradient(180deg,#25252555,#252525b0 43%,#081d2bea 100%),var(--ar-model-scene,var(--ar-scene))!important;
   background-size:cover,cover!important;background-position:center,var(--ar-mobile-focus,var(--ar-model-focus,75% 50%))!important;
   filter:blur(14px)!important;transform:scale(1.05);
  }

@@ -1,7 +1,7 @@
 body[data-page="tools"] {
-  background-color: #e5eee5;
+  background-color: #ebebeb;
   background-image:
-    linear-gradient(90deg, #f0f7ef85, #f0f7ef16 66%, transparent),
+    linear-gradient(90deg, #f5f5f585, #f5f5f516 66%, transparent),
     url("/assets/experience/meadow-clean.webp");
   background-repeat: no-repeat;
   background-position: center top;
@@ -16,14 +16,14 @@ body[data-page="tools"] {
 .selection-intro { max-width: 680px; margin-bottom: clamp(60px, 12vh, 150px); }
 .selection-intro .eyebrow { margin-bottom: 11px; }
 .selection-intro h1 { font-size: clamp(35px, 5.8vw, 78px); line-height: 1.03; text-wrap: balance; }
-.selection-intro .lead { color: #23483e; max-width: 53ch; margin: 0; line-height: 1.5; }
+.selection-intro .lead { color: #414141; max-width: 53ch; margin: 0; line-height: 1.5; }
 .selection-dashboard .tool-layout { grid-template-columns: 1.22fr 1fr; gap: clamp(14px, 2vw, 32px); }
 .selection-dashboard .tool-panel {
   padding: clamp(17px, 2.3vw, 29px);
   background: #faf8efef;
   border: 1px solid #fff9;
   border-radius: 18px;
-  box-shadow: 0 12px 45px #1b3b2e20;
+  box-shadow: 0 12px 45px #35353520;
   backdrop-filter: blur(10px);
 }
 .selection-dashboard .tool-panel h2 { font-size: clamp(18px, 2vw, 23px); margin-bottom: 14px; }
@@ -59,7 +59,7 @@ body[data-page="tools"] {
   content: "";
   position: absolute;
   inset: -8px -8px 0;
-  border: 8px solid #088d76;
+  border: 8px solid #7d7d7d;
   border-bottom: 0;
   border-radius: inherit;
   clip-path: inset(0 calc(100% - var(--target-coverage, 100%)) 0 0);

@@ -2,7 +2,7 @@
  'use strict';
  const locale=()=>document.documentElement.lang.startsWith('zh')?'zh':document.documentElement.lang.split('-')[0]||'en';
  const route=page=>'/'+page+'?lang='+encodeURIComponent(locale());
- const style=document.createElement('style');style.textContent='.orbit-space:before{display:none!important}.orbit-card,.orbit-patch{backface-visibility:visible!important}.orbit-patch{background-color:transparent!important}.direct-planning-nav{display:inline-flex;align-items:center;font:inherit;color:inherit;text-decoration:none;font-weight:600}.direct-planning-nav:focus-visible{outline:2px solid #008777;outline-offset:5px}#scenes[hidden],#planner[hidden],#calculator[hidden]{display:none!important}';document.head.append(style);
+ const style=document.createElement('style');style.textContent='.orbit-space:before{display:none!important}.orbit-card,.orbit-patch{backface-visibility:visible!important}.orbit-patch{background-color:transparent!important}.direct-planning-nav{display:inline-flex;align-items:center;font:inherit;color:inherit;text-decoration:none;font-weight:600}.direct-planning-nav:focus-visible{outline:2px solid #787878;outline-offset:5px}#scenes[hidden],#planner[hidden],#calculator[hidden]{display:none!important}';document.head.append(style);
  function navigation(){
   document.querySelectorAll('#menu-about a').forEach((a,i)=>{if(i>0)a.remove()});
   document.querySelectorAll('header a,.mobile-drawer a').forEach(a=>{if(/^(深圳团队|品质与测试|Shenzhen team|Quality.*test(?:ing|s)?)$/i.test(a.textContent.trim()))a.remove()});

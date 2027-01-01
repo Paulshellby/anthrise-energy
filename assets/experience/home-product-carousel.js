@@ -4,7 +4,8 @@
     const home = document.getElementById("home");
     const carousel = home?.querySelector(".homeCarousel");
     if (!carousel || carousel.dataset.ready) return;
-    const slides = Array.from(carousel.querySelectorAll(".homeTrack > .homeScene"));
+    const track = carousel.querySelector(".homeTrack");
+    const slides = Array.from(track?.querySelectorAll(":scope > .homeScene") || []);
     const meters = Array.from(carousel.querySelectorAll(".homeCarouselMeter"));
     const toggle = carousel.querySelector(".homeCarouselPause");
     const status = carousel.querySelector(".homeCarouselStatus");
@@ -15,6 +16,26 @@
     let active = 0, touch = null, paused = reduced.matches, keyboardFocus = false;
     let spent = 0, last = null, frame = 0;
     let keyboard = false, mouse = null;
+    let wrapping = false, wrapTimer = 0;
+    function setPhysicalIndex(index) {carousel.style.setProperty("--home-track-index", String(index));}
+    function withoutTransition(update) {
+      track.classList.add("is-loop-reset");
+      update();
+      // Commit the identical visual position before reenabling transitions.
+      track.getBoundingClientRect();
+      track.classList.remove("is-loop-reset");
+    }
+    function finishWrap() {
+      if (!wrapping) return;
+      wrapping = false; clearTimeout(wrapTimer);
+      withoutTransition(()=>{
+        slides.forEach(slide=>slide.style.removeProperty("order"));
+        setPhysicalIndex(active);
+      });
+    }
+    track.addEventListener("transitionend",event=>{
+      if(event.target===track&&event.propertyName==="transform") finishWrap();
+    });
     function isHome() {
       const hash = location.hash.slice(1);
       return !home.hidden && (!hash || hash === "home" || hash === "storage-range");
@@ -34,10 +55,25 @@
       });
     }
     function move(position, manual) {
+      // Use the original scene nodes, not duplicate slides or duplicate ids.
+      // At either boundary, temporarily move just the destination to the
+      // adjacent physical slot; the current scene remains pixel-aligned.
+      finishWrap();
       const dest = ((position % slides.length) + slides.length) % slides.length;
+      const forwardWrap = active===slides.length-1 && position===slides.length && !reduced.matches;
+      const backwardWrap = active===0 && position===-1 && !reduced.matches;
+      if(forwardWrap||backwardWrap) {
+        wrapping=true;
+        withoutTransition(()=>{
+          slides[dest].style.order=forwardWrap?"1":"-1";
+          setPhysicalIndex(forwardWrap?slides.length-2:1);
+        });
+      }
       const moveFocus = dest !== active && slides[active].contains(document.activeElement);
       active = dest; spent = 0; last = null;
       carousel.style.setProperty("--home-index", String(active));
+      setPhysicalIndex(forwardWrap?slides.length-1:backwardWrap?0:active);
+      if(wrapping) wrapTimer=setTimeout(finishWrap,1500);
       slides.forEach((slide, i) => {
         slide.inert = i !== active;
         slide.setAttribute("aria-hidden", String(i !== active));
@@ -136,7 +172,7 @@
     document.addEventListener("anthrise-home-product-slide",e=>{move(Number(e.detail)||0,true);sync();});
     document.addEventListener("visibilitychange",sync);
     addEventListener("hashchange",()=>requestAnimationFrame(sync));
-    reduced.addEventListener("change",e=>{paused=e.matches;paintControl();sync();});
+    reduced.addEventListener("change",e=>{if(e.matches)finishWrap();paused=e.matches;paintControl();sync();});
     const header=document.querySelector("body > header");
     if(header){
       const measure=()=>home.style.setProperty("--home-header",Math.ceil(header.getBoundingClientRect().height)+"px");

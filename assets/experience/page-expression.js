@@ -53,7 +53,7 @@
     if(!current||current===last||block.hidden)return;
     last=current;
     motion(node,[{opacity:.55,transform:'translateX(-4px)'},{opacity:1,transform:'none'}],265);
-    motion(node.closest('.globe-country-readout'),[{boxShadow:'0 0 0 3px #a8ffe55c'},{boxShadow:'0 0 0 0 #a8ffe500'}],400);
+    motion(node.closest('.globe-country-readout'),[{boxShadow:'0 0 0 3px #eeeeee5c'},{boxShadow:'0 0 0 0 #eeeeee00'}],400);
    });
    observer.observe(node,{childList:true,characterData:true,subtree:true});
   };

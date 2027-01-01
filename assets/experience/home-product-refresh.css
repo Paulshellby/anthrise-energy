@@ -42,11 +42,11 @@
 /* Three independent scenes; no sticky vertical or wheel-driven carousel. */
 #home .homeSequence.homeCarousel {min-height:0; background:#0e1721}
 #home .homeCarousel .homeStage {position:relative; top:auto; min-height:0; height:100svh; overflow:hidden; isolation:isolate; touch-action:pan-y pinch-zoom}
-#home .homeCarousel .homeTrack {display:flex; height:100%; transform:translateX(calc(var(--home-index,0) * -100%)); transition:transform 640ms cubic-bezier(.23,.71,.23,1)}
+#home .homeCarousel .homeTrack {display:flex; direction:ltr; height:100%; transform:translateX(calc(var(--home-track-index,var(--home-index,0)) * -100%)); transition:transform 640ms cubic-bezier(.23,.71,.23,1)}
 #home .homeCarousel .homeScene {position:relative; inset:auto; height:100%; min-height:0; flex:0 0 100%; overflow:hidden; isolation:isolate}
 #home .homeCarousel .homeScene .photo {position:absolute; inset:0; width:100%; height:100%; background-position:center; background-repeat:no-repeat; background-size:cover; mask-image:none}
-#home .homeCarousel .homeScene--balcony .photo {background-color:#4e5d61; background-image:url("./home-meridian-stardust-wide.webp")}
-#home .homeCarousel .homeScene--stack .photo {background-color:#2e383b; background-image:url("./home-stack-plate-a1.webp")}
+#home .homeCarousel .homeScene--balcony .photo {background-color:#5a5a5a; background-image:url("./home-meridian-stardust-wide.webp")}
+#home .homeCarousel .homeScene--stack .photo {background-color:#363636; background-image:url("./home-stack-plate-a1.webp")}
 #home .homeCarousel .homeScene--balcony .photo::after,
 #home .homeCarousel .homeScene--stack .photo::after {
   content:""; position:absolute; inset:0;
@@ -82,16 +82,16 @@
 #home .homeCarousel .homeCarouselControl,
 #home .homeCarousel .homeCarouselDot {
   display:grid; place-items:center; min-width:44px; min-height:44px; border-radius:50%;
-  color:#fff; background:#07131bd9; border:1px solid #e0eee982; cursor:pointer;
+  color:#fff; background:#07131bd9; border:1px solid #ebebeb82; cursor:pointer;
 }
 #home .homeCarousel .homeCarouselControl:hover,
-#home .homeCarousel .homeCarouselDot:hover {background:#244854}
+#home .homeCarousel .homeCarouselDot:hover {background:#434343}
 #home .homeCarousel .homeCarouselControl {position:absolute; z-index:3; top:50%; transform:translateY(-50%); font-size:26px}
 #home .homeCarousel .homeCarouselPrev {left:clamp(9px,3vw,44px)}
 #home .homeCarousel .homeCarouselNext {right:clamp(9px,3vw,44px)}
 #home .homeCarousel .homeCarouselDots {position:absolute; z-index:3; left:50%; bottom:max(12px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:8px}
 #home .homeCarousel .homeCarouselDot {font-size:14px; font-variant-numeric:tabular-nums}
-#home .homeCarousel .homeCarouselDot[aria-pressed=true] {color:#132426; background:#b1f1e4; border-color:#b1f1e4}
+#home .homeCarousel .homeCarouselDot[aria-pressed=true] {color:#212121; background:#e4e4e4; border-color:#e4e4e4}
 #home .homeCarousel .homeCarouselStatus {position:absolute; width:1px;height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 @media(max-width:780px) {
   #home .homeCarousel .homeProduct {--product-y:max(79px,16%)}
@@ -124,7 +124,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeCaption {padding:0 clamp(16px,9vw,124px) calc(58px + env(safe-area-inset-bottom,0px))}
 #home .homeCarousel .homeCaption :is(h1,h2){font-size:clamp(24px,min(4.4vw,7vh),60px)}
 #home .homeCarousel .homeSlideFact {
-  margin:.7em auto 0; color:#e1f3f3; font-size:clamp(.77rem,1.55vw,1rem);
+  margin:.7em auto 0; color:#efefef; font-size:clamp(.77rem,1.55vw,1rem);
   line-height:1.35; max-width:44ch; text-wrap:balance;
   letter-spacing:.022em; text-shadow:0 1px 7px #081520,0 1px 13px #081520;
 }
@@ -134,15 +134,15 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeCarouselControl {
   --spot:clamp(44px,4.1vw,60px);
   width:var(--spot); height:var(--spot); top:calc(var(--home-header) + var(--home-free)*.45);
-  color:#f1fdfb; padding:0; z-index:5;
-  background:radial-gradient(circle at 32% 23%,#50797a86,#102329e0 69%);
-  border:1px solid #e5fffa8f;
+  color:#ffffff; padding:0; z-index:5;
+  background:radial-gradient(circle at 32% 23%,#72727286,#202020e0 69%);
+  border:1px solid #f9f9f98f;
   backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  box-shadow:0 7px 28px #03101656,inset 0 0 0 3px #e4fffa15;
+  box-shadow:0 7px 28px #0e0e0e56,inset 0 0 0 3px #f9f9f915;
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
 #home .homeCarousel .homeCarouselControl:is(:hover,:focus-visible){
-  background:#183e45eb;border-color:#abf2e9;box-shadow:0 0 0 4px #8ef5df27,0 7px 24px #03101660;
+  background:#393939eb;border-color:#e5e5e5;box-shadow:0 0 0 4px #e2e2e227,0 7px 24px #0e0e0e60;
 }
 #home .homeCarousel .homeCarouselControl svg,#home .homeCarousel .homeCarouselPause svg {
   width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;
@@ -156,16 +156,16 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeCarouselRail {display:flex;align-items:center;gap:6px}
 #home .homeCarousel .homeCarouselMeter {
   display:block;width:clamp(37px,7vw,76px);height:3px;overflow:hidden;
-  background:#e5fffb50;position:relative;
+  background:#f9f9f950;position:relative;
 }
 #home .homeCarousel .homeCarouselMeter i {
-  display:block;position:absolute;inset:0;background:#a8ffeb;
+  display:block;position:absolute;inset:0;background:#eeeeee;
   transform:scaleX(var(--fill,0));transform-origin:left center;
 }
-#home .homeCarousel .homeCarouselMeter.is-active {background:#d9fff598}
+#home .homeCarousel .homeCarouselMeter.is-active {background:#f7f7f798}
 #home .homeCarousel .homeCarouselPause {
-  display:grid;place-items:center;padding:0;width:38px;height:38px;color:#f2fffb;
-  opacity:.9;border-radius:50%;background:#07182080;border:1px solid #d5fdf55c;
+  display:grid;place-items:center;padding:0;width:38px;height:38px;color:#ffffff;
+  opacity:.9;border-radius:50%;background:#16161680;border:1px solid #f5f5f55c;
 }
 #home .homeCarousel .homeCarouselPause .playGlyph,
 #home .homeCarousel .homeCarouselPause.is-paused .pauseGlyph {display:none}
@@ -191,8 +191,8 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 /* Build the same engineering visual language into three different applications:
    a restrained instrument grid at the edges, and a lighting movement unique to each scene. */
 #home .homeCarousel .homeScene {
-  --home-grid-ink: #b7e9eb3a;
-  --home-grid-wash: #54cdd4;
+  --home-grid-ink: #e0e0e03a;
+  --home-grid-wash: #bcbcbc;
   --home-grid-space: clamp(34px,4.2vw,66px);
   --home-grid-reach: 29%;
   --home-grid-top: 12%;
@@ -203,8 +203,8 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   --home-grid-top: 23%;
 }
 #home .homeCarousel .homeScene--stack {
-  --home-grid-ink: #a2ebea43;
-  --home-grid-wash: #71e3d8;
+  --home-grid-ink: #dedede43;
+  --home-grid-wash: #d0d0d0;
   --home-grid-top: 19%;
 }
 #home .homeCarousel .homeScene::before {
@@ -247,11 +247,11 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   background-position:center;
 }
 #home .homeCarousel :is(.homeScene--balcony,.homeScene--stack) .photo::after{
-  background:linear-gradient(0deg,#061019e0 0%,#13222a36 29%,transparent 48%),linear-gradient(180deg,#06101945,transparent 42%);
+  background:linear-gradient(0deg,#061019e0 0%,#20202036 29%,transparent 48%),linear-gradient(180deg,#06101945,transparent 42%);
 }
-#home .homeCarousel .homeScene--stack .homeDevice::before{background:#0a1b20d0}
+#home .homeCarousel .homeScene--stack .homeDevice::before{background:#191919d0}
 #home .homeCarousel .homeScene--stack .homeDevice img {
-  filter:drop-shadow(0 3px 5px #06161aa1);
+  filter:drop-shadow(0 3px 5px #141414a1);
 }
 @media(prefers-reduced-motion:no-preference) {
   #home .homeCarousel .homeScene--balcony.moving .photo {animation:homeBalconyDrift 6s cubic-bezier(.24,.56,.38,1) both}
@@ -285,10 +285,10 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
  max-width:min(calc(100% - 28px),340px);
  min-height:44px;
  padding:6px 10px;
- border:1px solid #d4f1ee69;
+ border:1px solid #ebebeb69;
  border-radius:8px;
- background:#0c222cdb;
- color:#f0fafa;
+ background:#1f1f1fdb;
+ color:#f8f8f8;
  font:600 clamp(11px,1.05vw,15px)/1.18 system-ui,sans-serif;
  text-align:start;
  text-decoration:none;
@@ -300,7 +300,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
  height:22px;
  flex:0 0 22px;
  fill:none;
- stroke:var(--accent,#83fff2);
+ stroke:var(--accent,#ebebeb);
  stroke-width:1.6;
  stroke-linecap:round;
  stroke-linejoin:round;
@@ -308,13 +308,13 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 #home .homeCarousel .homeProduct strong{
  display:block;
  margin-top:3px;
- color:var(--accent,#83fff2);
+ color:var(--accent,#ebebeb);
  font-size:.9em;
  letter-spacing:.045em;
 }
 #home .homeCarousel .homeProduct:is(:hover,:focus-visible){
- background:#173942f5;
- outline:2px solid var(--accent,#83fff2);
+ background:#353535f5;
+ outline:2px solid var(--accent,#ebebeb);
  outline-offset:2px;
 }
 
@@ -404,8 +404,8 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
 }
 #home .homeCarousel .homeScene--harbor .photo::after {
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(0deg,#07141bd4 0%,#07141b6e 16%,transparent 41%),
-             linear-gradient(180deg,#0b161c64 0%,transparent 19%);
+  background:linear-gradient(0deg,#121212d4 0%,#1212126e 16%,transparent 41%),
+             linear-gradient(180deg,#15151564 0%,transparent 19%);
 }
 #home .homeCarousel .homeScene--harbor .homeCaption {
   width:min(51%,790px);text-align:start;
@@ -416,7 +416,7 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
   #home .homeCarousel .homeScene--harbor .photo {background-image:url('./home-harbor-16-pro-portrait.webp');background-position:52% center}
   #home .homeCarousel .homeScene--harbor .photo::after {
     background:linear-gradient(0deg,#0a141bd1 0%,#0a141b6b 12%,transparent 33%),
-               linear-gradient(180deg,#0b161c66 0%,transparent 23%);
+               linear-gradient(180deg,#15151566 0%,transparent 23%);
   }
   #home .homeCarousel .homeScene--harbor .homeCaption {
     width:100%;text-align:center;padding-inline:clamp(16px,6vw,44px);
@@ -475,5 +475,10 @@ html:has(body > main#home:not([hidden])), body:has(> main#home:not([hidden])) {
  pointer-events:none!important;
 }
 #home .homeCarousel .homeCarouselPause:focus-visible{
- position:absolute;left:calc(100% + 10px);opacity:1;outline:2px solid #a8ffeb;
+ position:absolute;left:calc(100% + 10px);opacity:1;outline:2px solid #eeeeee;
 }
+
+/* Invisible repositioning at the ends; the next scene continues in the same direction. */
+#home .homeCarousel .homeTrack.is-loop-reset{transition:none!important}
+
+html[dir="rtl"] #home .homeCarousel .homeScene {direction:rtl}
