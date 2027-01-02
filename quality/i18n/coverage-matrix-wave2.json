@@ -1519,7 +1519,7 @@
     "sourceKeyCount": 23,
     "pairs": 598,
     "scope": "Shared catalogue, specifications, inquiry and product gallery labels, not all page body text",
-    "browserAcceptance": "pending common locale-interaction test"
+    "browserAcceptance": "26 actual language picker transitions on same SOLVIA product, 0 failures, 0 exceptions, 0 scroll overflow. All 26 inquiry label sets matched; recipient/subject/SKU unchanged. Traditional Chinese exact locale fix and four RTL directions checked. This verifies common UI, not other locales' whole page copy."
   },
   "pendingScope": [
     "All 23 other non-core locale bodies across product details, except previously checked home hero frames",
