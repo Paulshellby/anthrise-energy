@@ -194,6 +194,7 @@ function route({scroll=false,focus=false}={}){
  if(scroll)window.scrollTo({top:0,behavior:'instant'});if(focus)title?.focus({preventScroll:true});return title;
 }
 function enter(id,source){
+ if(!preview&&db[id]){location.assign(canonicalModelURL(id));return;}
  if(location.hash==='#products')ret={hash:location.hash,top:scrollY,id,state:history.state};
  history.pushState(history.state,'',modelURL(id));
  route({scroll:true,focus:true});
