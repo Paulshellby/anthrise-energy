@@ -1,0 +1,1472 @@
+{
+  "scope": "Wave6 CSP-baseline rendered DOM verification",
+  "base": "d738444e6c6368fcf348ff4dd7d34640ae1b3bfc",
+  "verifiedJSRevision": "741607c08f2c37bd55376de89614494c3efdbb00",
+  "CSP": {
+    "pages": 150,
+    "needPolicyUpdate": 0,
+    "inlineChanges": 0
+  },
+  "maps": {
+    "ja": 491,
+    "ko": 491,
+    "zh-Hant": 491
+  },
+  "numericSKUDiscrepancies": 0,
+  "productDetails": {
+    "ja": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=ja",
+          "title": "バルコニー向け蓄電システム",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=ja",
+          "title": "16.08 kWh 床置き型家庭用蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ja",
+          "title": "16.08 kWh 床置き型家庭用蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=ja",
+          "title": "高電圧モジュール式蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=ja",
+          "title": "5.12 kWh 壁掛け型家庭用蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=ja",
+          "title": "5.12 kWh ラックマウント型蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=ja",
+          "title": "NEXUS オールインワン蓄電システム",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=ja",
+          "title": "業務・産業用蓄電システム",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=ja",
+          "title": "60～112 kWh 業務用蓄電システム",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=ja",
+          "title": "12.8 V 100 Ah LiFePO₄ディープサイクルバッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=ja",
+          "title": "12.8 V 200 Ah LiFePO₄ディープサイクルバッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=ja",
+          "title": "12.8 V 314 Ah LiFePO₄ディープサイクルバッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=ja",
+          "title": "25.6 V 100 Ah LiFePO₄ディープサイクルバッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=ja",
+          "title": "25.6 V 200 Ah LiFePO₄ディープサイクルバッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ja",
+          "title": "SOLVIA 10 · ハイブリッドインバータ",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=ja",
+          "title": "SOLVIA 12 · ハイブリッドインバータ",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ja",
+          "title": "SOLVIA 6 · ハイブリッドインバータ",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=ja",
+          "title": "SOLVIA 8 · ハイブリッドインバータ",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=ja",
+          "title": "VOLT 1000 · ポータブル電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=ja",
+          "title": "VOLT 2500 · ポータブル電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=ja",
+          "title": "VOLT 500 · ポータブル電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=ja",
+          "title": "VOLT B2000 · 拡張バッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=ja",
+          "title": "16.08 kWh 組立済み蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=ja",
+          "title": "32.15 kWh 床置き型家庭用蓄電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=ja",
+          "title": "51.2 V 100 Ah LiFePO₄ゴルフカート用バッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja",
+          "title": "64 V・72 Vクラス LiFePO₄ 駆動用バッテリー",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "ko": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=ko",
+          "title": "발코니용 에너지 저장 시스템",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=ko",
+          "title": "16.08 kWh 바닥 설치형 가정용 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ko",
+          "title": "16.08 kWh 바닥 설치형 가정용 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=ko",
+          "title": "고전압 모듈형 배터리 시스템",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=ko",
+          "title": "5.12 kWh 벽걸이형 가정용 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=ko",
+          "title": "5.12 kWh 랙 장착형 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=ko",
+          "title": "NEXUS 올인원 에너지 저장 시스템",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=ko",
+          "title": "상업·산업용 에너지 저장 시스템",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=ko",
+          "title": "60–112 kWh 상업용 에너지 저장",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=ko",
+          "title": "12.8 V 100 Ah LiFePO₄ 딥사이클 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=ko",
+          "title": "12.8 V 200 Ah LiFePO₄ 딥사이클 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=ko",
+          "title": "12.8 V 314 Ah LiFePO₄ 딥사이클 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=ko",
+          "title": "25.6 V 100 Ah LiFePO₄ 딥사이클 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=ko",
+          "title": "25.6 V 200 Ah LiFePO₄ 딥사이클 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ko",
+          "title": "SOLVIA 10 · 하이브리드 인버터",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=ko",
+          "title": "SOLVIA 12 · 하이브리드 인버터",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ko",
+          "title": "SOLVIA 6 · 하이브리드 인버터",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=ko",
+          "title": "SOLVIA 8 · 하이브리드 인버터",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=ko",
+          "title": "VOLT 1000 · 휴대용 전원",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=ko",
+          "title": "VOLT 2500 · 휴대용 전원",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=ko",
+          "title": "VOLT 500 · 휴대용 전원",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=ko",
+          "title": "VOLT B2000 · 확장 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=ko",
+          "title": "16.08 kWh 사전 조립형 저장 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=ko",
+          "title": "32.15 kWh 바닥 설치형 가정용 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=ko",
+          "title": "51.2 V 100 Ah LiFePO₄ 골프 카트용 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko",
+          "title": "64 V 및 72 V급 LiFePO₄ 구동 배터리",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "zh-Hant": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=zh-Hant",
+          "title": "陽台儲能系統",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=zh-Hant",
+          "title": "16.08 kWh 落地式住宅用儲能電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=zh-Hant",
+          "title": "16.08 kWh 落地式住宅用儲能電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=zh-Hant",
+          "title": "高電壓模組化堆疊式電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=zh-Hant",
+          "title": "5.12 kWh 壁掛式住宅用儲能電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=zh-Hant",
+          "title": "5.12 kWh 機架式電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=zh-Hant",
+          "title": "NEXUS 一體式儲能系統",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=zh-Hant",
+          "title": "商用及工業用儲能系統",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=zh-Hant",
+          "title": "60–112 kWh 商用儲能系統",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=zh-Hant",
+          "title": "12.8 V 100 Ah 磷酸鐵鋰深循環電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=zh-Hant",
+          "title": "12.8 V 200 Ah 磷酸鐵鋰深循環電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=zh-Hant",
+          "title": "12.8 V 314 Ah 磷酸鐵鋰深循環電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=zh-Hant",
+          "title": "25.6 V 100 Ah 磷酸鐵鋰深循環電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=zh-Hant",
+          "title": "25.6 V 200 Ah 磷酸鐵鋰深循環電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=zh-Hant",
+          "title": "SOLVIA 10 · 混合型逆變器",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=zh-Hant",
+          "title": "SOLVIA 12 · 混合型逆變器",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=zh-Hant",
+          "title": "SOLVIA 6 · 混合型逆變器",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=zh-Hant",
+          "title": "SOLVIA 8 · 混合型逆變器",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=zh-Hant",
+          "title": "VOLT 1000 · 行動電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=zh-Hant",
+          "title": "VOLT 2500 · 行動電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=zh-Hant",
+          "title": "VOLT 500 · 行動電源",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=zh-Hant",
+          "title": "VOLT B2000 · 擴充電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=zh-Hant",
+          "title": "16.08 kWh 預組裝式儲能電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=zh-Hant",
+          "title": "32.15 kWh 落地式住宅用儲能電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=zh-Hant",
+          "title": "51.2 V 100 Ah 磷酸鐵鋰高爾夫球車電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant",
+          "title": "64 V 與 72 V 等級磷酸鐵鋰驅動電池",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    }
+  },
+  "viewports": {
+    "all": [
+      {
+        "w": 360,
+        "l": "ja",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ja",
+        "title": "16.08 kWh 床置き型家庭用蓄電池",
+        "features": [
+          "筐体と接続部の保護",
+          "低温時の予熱機能（工場オプション）",
+          "太陽光エネルギーを後で使うために蓄電"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ja",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ja",
+        "title": "SOLVIA 10 · ハイブリッドインバータ",
+        "features": [
+          "ハイブリッドエネルギー管理",
+          "電気インターフェースを計画",
+          "適切な定格出力を選定"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ja",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja",
+        "title": "64 V・72 Vクラス LiFePO₄ 駆動用バッテリー",
+        "features": [
+          "電動三輪車向けのエネルギー",
+          "車両電力インターフェースの適合性を確認",
+          "走行経路に合う容量を選定"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ko",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ko",
+        "title": "16.08 kWh 바닥 설치형 가정용 배터리",
+        "features": [
+          "인클로저 및 연결부 보호",
+          "저온 예열 기능(공장 옵션)",
+          "태양광 에너지를 나중에 사용할 수 있도록 저장"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ko",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ko",
+        "title": "SOLVIA 10 · 하이브리드 인버터",
+        "features": [
+          "하이브리드 에너지 관리",
+          "전기 인터페이스 계획",
+          "적합한 정격 출력 선택"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ko",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko",
+        "title": "64 V 및 72 V급 LiFePO₄ 구동 배터리",
+        "features": [
+          "전동 삼륜차용 에너지",
+          "차량 전력 인터페이스 적합성 확인",
+          "운행 경로에 따른 용량 선택"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "zh-Hant",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=zh-Hant",
+        "title": "16.08 kWh 落地式住宅用儲能電池",
+        "features": [
+          "保護外殼及連接介面",
+          "低溫預熱功能（工廠選配）",
+          "儲存太陽光電供日後使用"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "zh-Hant",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=zh-Hant",
+        "title": "SOLVIA 10 · 混合型逆變器",
+        "features": [
+          "混合型能源管理",
+          "規劃電氣介面",
+          "選擇適當額定功率"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "zh-Hant",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant",
+        "title": "64 V 與 72 V 等級磷酸鐵鋰驅動電池",
+        "features": [
+          "電動三輪車驅動電力",
+          "確認車輛電力介面相容性",
+          "依行車路線選擇容量"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 1440,
+        "l": "ja",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ja",
+        "title": "16.08 kWh 床置き型家庭用蓄電池",
+        "features": [
+          "筐体と接続部の保護",
+          "低温時の予熱機能（工場オプション）",
+          "太陽光エネルギーを後で使うために蓄電"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ja",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ja",
+        "title": "SOLVIA 10 · ハイブリッドインバータ",
+        "features": [
+          "ハイブリッドエネルギー管理",
+          "電気インターフェースを計画",
+          "適切な定格出力を選定"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ja",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja",
+        "title": "64 V・72 Vクラス LiFePO₄ 駆動用バッテリー",
+        "features": [
+          "電動三輪車向けのエネルギー",
+          "車両電力インターフェースの適合性を確認",
+          "走行経路に合う容量を選定"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ko",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ko",
+        "title": "16.08 kWh 바닥 설치형 가정용 배터리",
+        "features": [
+          "인클로저 및 연결부 보호",
+          "저온 예열 기능(공장 옵션)",
+          "태양광 에너지를 나중에 사용할 수 있도록 저장"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ko",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ko",
+        "title": "SOLVIA 10 · 하이브리드 인버터",
+        "features": [
+          "하이브리드 에너지 관리",
+          "전기 인터페이스 계획",
+          "적합한 정격 출력 선택"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ko",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko",
+        "title": "64 V 및 72 V급 LiFePO₄ 구동 배터리",
+        "features": [
+          "전동 삼륜차용 에너지",
+          "차량 전력 인터페이스 적합성 확인",
+          "운행 경로에 따른 용량 선택"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "zh-Hant",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=zh-Hant",
+        "title": "16.08 kWh 落地式住宅用儲能電池",
+        "features": [
+          "保護外殼及連接介面",
+          "低溫預熱功能（工廠選配）",
+          "儲存太陽光電供日後使用"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "zh-Hant",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=zh-Hant",
+        "title": "SOLVIA 10 · 混合型逆變器",
+        "features": [
+          "混合型能源管理",
+          "規劃電氣介面",
+          "選擇適當額定功率"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "zh-Hant",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant",
+        "title": "64 V 與 72 V 等級磷酸鐵鋰驅動電池",
+        "features": [
+          "電動三輪車驅動電力",
+          "確認車輛電力介面相容性",
+          "依行車路線選擇容量"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "catalogue": {
+    "actualCards": 78,
+    "actualClicks": 3,
+    "failures": [],
+    "errors": [],
+    "details": [
+      {
+        "kind": "detail",
+        "lang": "ja",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ja",
+        "title": "SOLVIA 6 · ハイブリッドインバータ",
+        "expected": "SOLVIA 6 · ハイブリッドインバータ",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "ko",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ko",
+        "title": "SOLVIA 6 · 하이브리드 인버터",
+        "expected": "SOLVIA 6 · 하이브리드 인버터",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "zh-Hant",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=zh-Hant",
+        "title": "SOLVIA 6 · 混合型逆變器",
+        "expected": "SOLVIA 6 · 混合型逆變器",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "dynamic": {
+    "all": [
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja",
+        "lang": "ja",
+        "title": "64 V・72 Vクラス LiFePO₄ 駆動用バッテリー",
+        "intro": "対応する電動三輪車と小型業務用車両向けの駆動用バッテリーです。用途に合わせて電圧クラスと容量を選択してください。",
+        "cards": [
+          [
+            "電動三輪車向けのエネルギー",
+            "64 V・72 Vクラスの対応車両向けLFPモデルです。"
+          ],
+          [
+            "車両電力インターフェースの適合性を確認",
+            "設置前にバッテリーパック電圧、コントローラ電流、充電器電圧、極性を確認してください。"
+          ],
+          [
+            "走行経路に合う容量を選定",
+            "走行距離、積載重量、運転パターンを推定してください。航続距離は車両や地形によって異なります。"
+          ]
+        ],
+        "headings": [
+          "モデルを選択",
+          "製品ギャラリー",
+          "実際の用途を想定した設計",
+          "モデル比較",
+          "用途・筐体",
+          "資料・製品選定",
+          "関連モデル"
+        ],
+        "modelHeaders": [
+          "車両電圧クラス",
+          "公称電圧",
+          "公称容量",
+          "公称エネルギー",
+          "電池化学系",
+          "セル配置",
+          "充電上限電圧",
+          "連続放電電流",
+          "ピーク放電電流"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V・72 Vクラス LiFePO₄ 駆動用バッテリー | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-ja",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=ja&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=ja&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=ja&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ja&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "前方斜め方向",
+            "alt": "前方斜め方向",
+            "pressed": 0
+          },
+          {
+            "caption": "端子面",
+            "alt": "端子面",
+            "pressed": 1
+          },
+          {
+            "caption": "長辺側面",
+            "alt": "長辺側面",
+            "pressed": 2
+          },
+          {
+            "caption": "上面",
+            "alt": "上面",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-ja",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=ja&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko&model=AE-TR-768122",
+        "lang": "ko",
+        "title": "64 V 및 72 V급 LiFePO₄ 구동 배터리",
+        "intro": "호환되는 전동 삼륜차와 소형 유틸리티 차량용 구동 배터리입니다. 적용 분야에 맞는 전압 등급과 용량을 선택하세요.",
+        "cards": [
+          [
+            "전동 삼륜차용 에너지",
+            "64 V 및 72 V급 호환 차량용 LFP 모델입니다."
+          ],
+          [
+            "차량 전력 인터페이스 적합성 확인",
+            "설치 전 배터리 팩 전압, 컨트롤러 전류, 충전기 전압 및 극성을 확인하세요."
+          ],
+          [
+            "운행 경로에 따른 용량 선택",
+            "운행 거리, 적재 중량, 운전 패턴을 추정하세요. 주행거리는 차량과 지형에 따라 달라집니다."
+          ]
+        ],
+        "headings": [
+          "모델 선택",
+          "제품 갤러리",
+          "실제 응용 분야를 고려한 설계",
+          "모델 비교",
+          "적용 분야 및 인클로저",
+          "자료 및 제품 선정",
+          "관련 모델"
+        ],
+        "modelHeaders": [
+          "차량 전압 등급",
+          "공칭 전압",
+          "공칭 용량",
+          "공칭 에너지",
+          "배터리 화학 조성",
+          "셀 배치",
+          "충전 한계 전압",
+          "연속 방전 전류",
+          "피크 방전 전류"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V 및 72 V급 LiFePO₄ 구동 배터리 | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-ko",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=ko&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=ko&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=ko&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ko&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "앞쪽 사선 방향",
+            "alt": "앞쪽 사선 방향",
+            "pressed": 0
+          },
+          {
+            "caption": "단자면",
+            "alt": "단자면",
+            "pressed": 1
+          },
+          {
+            "caption": "긴 측면",
+            "alt": "긴 측면",
+            "pressed": 2
+          },
+          {
+            "caption": "상면",
+            "alt": "상면",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-ko",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=ko&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant&model=AE-TR-768122",
+        "lang": "zh-Hant",
+        "title": "64 V 與 72 V 等級磷酸鐵鋰驅動電池",
+        "intro": "適用於相容電動三輪車與輕型商用車輛的驅動電池。請依應用選擇電壓等級與容量。",
+        "cards": [
+          [
+            "電動三輪車驅動電力",
+            "適用於 64 V 與 72 V 等級相容車輛的磷酸鐵鋰型號。"
+          ],
+          [
+            "確認車輛電力介面相容性",
+            "安裝前請確認電池組電壓、控制器電流、充電器電壓與極性。"
+          ],
+          [
+            "依行車路線選擇容量",
+            "估算路程、載重及運轉週期；續航里程依車輛及地形而異。"
+          ]
+        ],
+        "headings": [
+          "選擇型號",
+          "產品圖庫",
+          "依實際應用場景設計",
+          "型號比較",
+          "應用與外殼",
+          "技術文件與產品選型",
+          "相關型號"
+        ],
+        "modelHeaders": [
+          "車輛電壓等級",
+          "標稱電壓",
+          "標稱容量",
+          "標稱能量",
+          "電池化學組成",
+          "電芯排列",
+          "充電限制電壓",
+          "持續放電電流",
+          "峰值放電電流"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V 與 72 V 等級磷酸鐵鋰驅動電池 | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-zh-Hant",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=zh-Hant&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=zh-Hant&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=zh-Hant&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=zh-Hant&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "前斜視角",
+            "alt": "前斜視角",
+            "pressed": 0
+          },
+          {
+            "caption": "端子面",
+            "alt": "端子面",
+            "pressed": 1
+          },
+          {
+            "caption": "長側面",
+            "alt": "長側面",
+            "pressed": 2
+          },
+          {
+            "caption": "頂部視角",
+            "alt": "頂部視角",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-zh-Hant",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=zh-Hant&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      }
+    ],
+    "failures": [],
+    "errors": []
+  }
+}
