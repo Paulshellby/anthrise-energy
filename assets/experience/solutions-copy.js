@@ -184,3 +184,655 @@ for(const [code,[names,descriptions,words,items]] of Object.entries(compact)){
 /* Reviewed regional solution copy. Numerical product facts are unchanged. */
 Object.assign(window.ANTHRISE_SOLUTIONS.copy['pt-BR'],{"names":["Energia residencial","Energia comercial e industrial","Energia off-grid e móvel","Iluminação solar","Mobilidade elétrica"],"descriptions":["Aproveite melhor a geração solar e mantenha as cargas essenciais da casa alimentadas.","Desloque o consumo dos horários de pico e planeje a energia de reserva para as cargas críticas do negócio.","Planeje energia confiável para casas de campo, barcos, motorhomes e locais remotos.","Ilumine vias, parques e espaços externos com soluções solares dimensionadas às condições locais.","Alimente triciclos elétricos e carros de golfe com baterias de tração LiFePO₄ adequadas ao veículo."],"values":[["Autoconsumo · energia de reserva para cargas essenciais","Armazenamento residencial · varanda · sistema integrado","Demanda diária, potência do inversor e autonomia"],["Redução de picos · energia de reserva · gestão de energia","Armazenamento comercial · conversão de energia","Perfil de carga, potência, energia e condições do local"],["Locais remotos · motorhomes · aplicações náuticas","Baterias de 12/24 V · energia portátil","Demanda diária, fontes de carregamento e autonomia"],["Vias · estacionamento · paisagismo","Luminárias solares integradas e com painel separado","Largura da via, insolação, instalação e tempo de operação"],["Triciclos · carros de golfe · veículos utilitários","Tração classe 64/72 V · carro de golfe 51,2 V","Corrente do controlador, tensão do carregador e compartimento da bateria"]],"labels":["Aplicação","Solução","Dimensionamento"],"recommended":"Conheça os produtos","inquiry":"Converse sobre seu projeto","next":"Explore a próxima solução","productNames":[["HARBOR 16 PRO","MERIDIAN 5,12 kWh","NEXUS integrado"],["VAULT 125 kW / 261 kWh","VAULT 50 kW / 112 kWh"],["WAYPOINT 12,8 V","WAYPOINT 25,6 V","VOLT 1000"],["Luminárias solares integradas","Luminárias com painel separado","Iluminação de vias e estacionamentos"],["Baterias TRAILFORCE para triciclos","Baterias TRAILFORCE para carros de golfe"]]});
 Object.assign(window.ANTHRISE_SOLUTIONS.copy.vi,{"names":["Năng lượng dân dụng","Năng lượng thương mại và công nghiệp","Điện độc lập với lưới và nguồn điện di động","Chiếu sáng năng lượng mặt trời","Phương tiện điện"],"descriptions":["Tận dụng tốt hơn điện mặt trời và duy trì cấp điện cho các phụ tải thiết yếu trong nhà.","Dịch chuyển thời điểm sử dụng điện khỏi giờ cao điểm và lập kế hoạch dự phòng cho phụ tải quan trọng của doanh nghiệp.","Lập kế hoạch nguồn điện tin cậy cho nhà nghỉ vùng xa, tàu thuyền, xe cắm trại và địa điểm xa lưới điện.","Chiếu sáng đường, công viên và không gian ngoài trời bằng giải pháp năng lượng mặt trời được chọn theo điều kiện tại chỗ.","Cấp điện cho xe ba bánh điện và xe golf bằng pin động lực LiFePO₄ phù hợp với phương tiện."],"values":[["Tự tiêu thụ · dự phòng phụ tải thiết yếu","Lưu trữ điện dân dụng · điện ban công · hệ tích hợp","Nhu cầu điện hằng ngày, công suất biến tần và thời gian dự phòng"],["Giảm phụ tải đỉnh · điện dự phòng · quản lý năng lượng","Lưu trữ năng lượng thương mại · chuyển đổi công suất","Biểu đồ phụ tải, công suất, năng lượng và điều kiện tại địa điểm"],["Địa điểm xa lưới · xe cắm trại · phương tiện đường thủy","Pin 12/24 V · nguồn điện di động","Nhu cầu hằng ngày, nguồn sạc và thời gian tự chủ"],["Đường giao thông · bãi đỗ xe · cảnh quan","Đèn mặt trời liền thể và tấm pin rời","Bề rộng đường, bức xạ mặt trời, lắp đặt và thời gian hoạt động"],["Xe ba bánh · xe golf · xe chuyên dụng","Pin động lực nhóm 64/72 V · pin xe golf 51,2 V","Dòng điện bộ điều khiển, điện áp bộ sạc và khoang pin"]],"labels":["Ứng dụng","Giải pháp","Lập kế hoạch"],"recommended":"Khám phá sản phẩm","inquiry":"Trao đổi về dự án","next":"Khám phá giải pháp tiếp theo","productNames":[["HARBOR 16 PRO","MERIDIAN 5,12 kWh","NEXUS tích hợp"],["VAULT 125 kW / 261 kWh","VAULT 50 kW / 112 kWh"],["WAYPOINT 12,8 V","WAYPOINT 25,6 V","VOLT 1000"],["Đèn mặt trời liền thể","Đèn mặt trời tấm pin rời","Chiếu sáng đường và bãi đỗ xe"],["Pin TRAILFORCE cho xe ba bánh","Pin TRAILFORCE cho xe golf"]]});
+
+/* Restore the three reviewed application, solution and planning detail rows in all 24 previously partial locales. */
+for(const [code,values] of Object.entries({
+  "de": [
+    [
+      "Eigenverbrauch · Notstrom für wichtige Verbraucher",
+      "Heimspeicher · Balkonspeicher · Komplettsystem",
+      "Tagesbedarf, Wechselrichterleistung und Notstromdauer"
+    ],
+    [
+      "Lastspitzenkappung · Notstrom · Energiemanagement",
+      "Gewerbespeicher · Leistungsumwandlung",
+      "Lastprofil, Leistung, Energiebedarf und Standortbedingungen"
+    ],
+    [
+      "Abgelegene Standorte · Wohnmobile · Marineanwendungen",
+      "12/24-V-Batterien · tragbare Stromversorgung",
+      "Tagesbedarf, Ladequellen und Autonomie"
+    ],
+    [
+      "Straßen · Parkplätze · Landschaftsgestaltung",
+      "Integrierte Solarleuchten und Leuchten mit separatem Modul",
+      "Straßenbreite, Sonneneinstrahlung, Montage und Betriebsdauer"
+    ],
+    [
+      "Dreiräder · Golfcarts · Nutzfahrzeuge",
+      "Antrieb der 64/72-V-Klasse · 51,2-V-Golfcart",
+      "Controllerstrom, Ladespannung und Batteriefach"
+    ]
+  ],
+  "fr": [
+    [
+      "Autoconsommation · secours des charges essentielles",
+      "Stockage résidentiel · balcon · système tout-en-un",
+      "Besoins quotidiens, puissance de l’onduleur et autonomie"
+    ],
+    [
+      "Écrêtement des pointes · énergie de secours · gestion de l’énergie",
+      "Stockage commercial · conversion de puissance",
+      "Profil de charge, puissance, énergie et conditions du site"
+    ],
+    [
+      "Sites isolés · camping-cars · applications marines",
+      "Batteries 12/24 V · énergie portable",
+      "Besoins quotidiens, sources de recharge et autonomie"
+    ],
+    [
+      "Routes · parkings · aménagement paysager",
+      "Luminaires solaires intégrés et à panneau séparé",
+      "Largeur de voie, ensoleillement, installation et durée de fonctionnement"
+    ],
+    [
+      "Tricycles · voiturettes de golf · véhicules utilitaires",
+      "Traction classes 64/72 V · voiturettes de golf 51,2 V",
+      "Courant du contrôleur, tension du chargeur et compartiment de la batterie"
+    ]
+  ],
+  "pl": [
+    [
+      "Autokonsumpcja · zasilanie rezerwowe kluczowych odbiorników",
+      "Magazyny domowe · balkonowe · systemy zintegrowane",
+      "Dzienne zapotrzebowanie, moc falownika i czas podtrzymania"
+    ],
+    [
+      "Ograniczanie szczytów poboru · zasilanie rezerwowe · zarządzanie energią",
+      "Magazyny komercyjne · konwersja energii",
+      "Profil obciążenia, moc, energia i warunki obiektu"
+    ],
+    [
+      "Odległe lokalizacje · kampery · zastosowania morskie",
+      "Akumulatory 12/24 V · przenośne zasilanie",
+      "Dzienne zapotrzebowanie, źródła ładowania i autonomia"
+    ],
+    [
+      "Drogi · parkingi · tereny zielone",
+      "Zintegrowane lampy solarne i z oddzielnym panelem",
+      "Szerokość drogi, nasłonecznienie, montaż i czas pracy"
+    ],
+    [
+      "Trójkołowce · wózki golfowe · pojazdy użytkowe",
+      "Napęd klasy 64/72 V · wózki golfowe 51,2 V",
+      "Prąd sterownika, napięcie ładowarki i komora akumulatora"
+    ]
+  ],
+  "it": [
+    [
+      "Autoconsumo · alimentazione di riserva per carichi essenziali",
+      "Accumulo residenziale · balcone · sistema integrato",
+      "Fabbisogno giornaliero, potenza dell’inverter e autonomia di backup"
+    ],
+    [
+      "Riduzione dei picchi · backup · gestione dell’energia",
+      "Accumulo commerciale · conversione di potenza",
+      "Profilo di carico, potenza, energia e condizioni del sito"
+    ],
+    [
+      "Siti isolati · camper · applicazioni nautiche",
+      "Batterie 12/24 V · alimentazione portatile",
+      "Fabbisogno giornaliero, fonti di ricarica e autonomia"
+    ],
+    [
+      "Strade · parcheggi · paesaggio",
+      "Illuminazione solare integrata e con pannello separato",
+      "Larghezza della strada, insolazione, montaggio e durata operativa"
+    ],
+    [
+      "Tricicli · golf cart · veicoli utilitari",
+      "Trazione di classe 64/72 V · golf cart 51,2 V",
+      "Corrente del controller, tensione del caricabatterie e vano batteria"
+    ]
+  ],
+  "ja": [
+    [
+      "自家消費・重要負荷のバックアップ",
+      "家庭用蓄電・バルコニー蓄電・一体型システム",
+      "日々の電力需要、インバータ出力、バックアップ時間"
+    ],
+    [
+      "ピークカット・バックアップ・エネルギー管理",
+      "業務用蓄電・電力変換",
+      "負荷プロファイル、電力、電力量、現場条件"
+    ],
+    [
+      "遠隔地・キャンピングカー・船舶用途",
+      "12/24 V バッテリー・ポータブル電源",
+      "日々の需要、充電源、自立運転時間"
+    ],
+    [
+      "道路・駐車場・景観照明",
+      "一体型および分離型ソーラー照明",
+      "道路幅、日照、設置方法、稼働時間"
+    ],
+    [
+      "三輪車・ゴルフカート・作業用車両",
+      "64/72 V クラス駆動用・51.2 V ゴルフカート用",
+      "コントローラ電流、充電器電圧、バッテリー収納部"
+    ]
+  ],
+  "ko": [
+    [
+      "자가소비 · 필수 부하 백업",
+      "가정용 저장 · 발코니 저장 · 일체형 시스템",
+      "일일 전력 수요, 인버터 출력 및 백업 시간"
+    ],
+    [
+      "피크 저감 · 백업 · 에너지 관리",
+      "상업용 에너지 저장 · 전력 변환",
+      "부하 프로파일, 전력, 에너지 및 현장 조건"
+    ],
+    [
+      "원격지 · 캠핑카 · 선박용",
+      "12/24 V 배터리 · 휴대용 전원",
+      "일일 수요, 충전원 및 자립 운전 시간"
+    ],
+    [
+      "도로 · 주차장 · 경관",
+      "일체형 및 분리형 태양광 조명",
+      "도로 폭, 일사량, 설치 및 작동 시간"
+    ],
+    [
+      "삼륜차 · 골프 카트 · 다목적 작업 차량",
+      "64/72 V급 구동 · 51.2 V 골프 카트",
+      "컨트롤러 전류, 충전기 전압 및 배터리 장착 공간"
+    ]
+  ],
+  "ms": [
+    [
+      "Penggunaan sendiri · kuasa sandaran untuk beban penting",
+      "Storan kediaman · storan balkoni · sistem semua dalam satu",
+      "Keperluan harian, output penyongsang dan tempoh kuasa sandaran"
+    ],
+    [
+      "Pengurangan puncak permintaan · sandaran · pengurusan tenaga",
+      "Storan komersial · penukaran kuasa",
+      "Profil beban, kuasa, tenaga dan keadaan tapak"
+    ],
+    [
+      "Tapak terpencil · kenderaan rekreasi · aplikasi marin",
+      "Bateri 12/24 V · kuasa mudah alih",
+      "Permintaan harian, sumber pengecasan dan tempoh penggunaan autonomi"
+    ],
+    [
+      "Jalan · tempat letak kereta · landskap",
+      "Lampu solar bersepadu dan berpanel berasingan",
+      "Lebar jalan, cahaya matahari, pemasangan dan waktu operasi"
+    ],
+    [
+      "Kenderaan tiga roda · kereta golf · kenderaan utiliti",
+      "Traksi kelas 64/72 V · kereta golf 51.2 V",
+      "Arus pengawal, voltan pengecas dan ruang bateri"
+    ]
+  ],
+  "nl": [
+    [
+      "Eigen verbruik · noodstroom voor essentiële verbruikers",
+      "Thuisopslag · balkonopslag · alles-in-één",
+      "Dagelijkse vraag, omvormervermogen en back-upduur"
+    ],
+    [
+      "Piekafvlakking · noodstroom · energiebeheer",
+      "Commerciële opslag · vermogensomzetting",
+      "Belastingsprofiel, vermogen, energie en locatieomstandigheden"
+    ],
+    [
+      "Afgelegen locaties · campers · maritieme toepassingen",
+      "12/24 V-batterijen · draagbare stroomvoorziening",
+      "Dagelijkse vraag, laadbronnen en autonomie"
+    ],
+    [
+      "Wegen · parkeerterreinen · landschapsinrichting",
+      "Geïntegreerde en gescheiden zonne-armaturen",
+      "Wegbreedte, zonlicht, montage en bedrijfsduur"
+    ],
+    [
+      "Driewielers · golfkarren · bedrijfsvoertuigen",
+      "Tractie 64/72 V-klasse · golfkar 51,2 V",
+      "Controllerstroom, laderspanning en batterijcompartiment"
+    ]
+  ],
+  "th": [
+    [
+      "การใช้พลังงานที่ผลิตเอง · ไฟสำรองสำหรับโหลดที่จำเป็น",
+      "ระบบจัดเก็บพลังงานในบ้าน · บนระเบียง · ระบบครบวงจร",
+      "ความต้องการพลังงานรายวัน กำลังอินเวอร์เตอร์ และระยะเวลาไฟสำรอง"
+    ],
+    [
+      "ลดความต้องการไฟฟ้าช่วงพีก · ไฟสำรอง · การจัดการพลังงาน",
+      "ระบบกักเก็บพลังงานเชิงพาณิชย์ · การแปลงกำลังไฟฟ้า",
+      "โปรไฟล์โหลด กำลังไฟฟ้า พลังงาน และสภาพพื้นที่"
+    ],
+    [
+      "พื้นที่ห่างไกล · รถบ้าน · การใช้งานทางทะเล",
+      "แบตเตอรี่ 12/24 V · แหล่งจ่ายไฟพกพา",
+      "ความต้องการรายวัน แหล่งชาร์จ และระยะเวลาการใช้งานอิสระ"
+    ],
+    [
+      "ถนน · ลานจอดรถ · ภูมิทัศน์",
+      "โคมไฟพลังงานแสงอาทิตย์แบบรวมชุดและแผงแยก",
+      "ความกว้างถนน แสงแดด การติดตั้ง และเวลาทำงาน"
+    ],
+    [
+      "รถสามล้อ · รถกอล์ฟ · ยานพาหนะอเนกประสงค์",
+      "แบตเตอรี่ขับเคลื่อนกลุ่ม 64/72 V · รถกอล์ฟ 51.2 V",
+      "กระแสคอนโทรลเลอร์ แรงดันเครื่องชาร์จ และช่องใส่แบตเตอรี่"
+    ]
+  ],
+  "tr": [
+    [
+      "Öz tüketim · kritik yükler için yedek güç",
+      "Ev tipi depolama · balkon depolama · hepsi bir arada sistem",
+      "Günlük enerji ihtiyacı, inverter gücü ve yedek güç süresi"
+    ],
+    [
+      "Pik güç azaltımı · yedek güç · enerji yönetimi",
+      "Ticari depolama · güç dönüşümü",
+      "Yük profili, güç, enerji ve saha koşulları"
+    ],
+    [
+      "Uzak sahalar · karavanlar · denizcilik",
+      "12/24 V bataryalar · taşınabilir güç",
+      "Günlük ihtiyaç, şarj kaynakları ve otonomi"
+    ],
+    [
+      "Yollar · otoparklar · peyzaj",
+      "Entegre ve ayrı panelli güneş enerjili armatürler",
+      "Yol genişliği, güneş ışığı, montaj ve çalışma süresi"
+    ],
+    [
+      "Üç tekerlekli araçlar · golf arabaları · hizmet araçları",
+      "64/72 V sınıfı çekiş · 51,2 V golf arabası",
+      "Kontrolör akımı, şarj cihazı gerilimi ve batarya bölmesi"
+    ]
+  ],
+  "ur": [
+    [
+      "خود استعمال · ضروری لوڈز کے لیے بیک اپ",
+      "گھریلو اسٹوریج · بالکونی اسٹوریج · آل اِن ون سسٹم",
+      "روزانہ توانائی کی ضرورت، انورٹر آؤٹ پٹ اور بیک اپ کا دورانیہ"
+    ],
+    [
+      "پیک شیونگ · بیک اپ · توانائی کا انتظام",
+      "کمرشل اسٹوریج · پاور کنورژن",
+      "لوڈ پروفائل، پاور، توانائی اور سائٹ کے حالات"
+    ],
+    [
+      "دور دراز مقامات · آر وی گاڑیاں · سمندری استعمال",
+      "12/24 V بیٹریاں · پورٹیبل پاور",
+      "روزانہ ضرورت، چارجنگ کے ذرائع اور خود مختار دورانیہ"
+    ],
+    [
+      "سڑکیں · پارکنگ · لینڈ اسکیپ",
+      "انٹیگریٹڈ اور الگ سولر پینل والی لائٹس",
+      "سڑک کی چوڑائی، دھوپ، نصب کاری اور چلنے کا دورانیہ"
+    ],
+    [
+      "تین پہیوں والی گاڑیاں · گالف کارٹس · یوٹیلیٹی گاڑیاں",
+      "64/72 V کلاس کی ٹریکشن · 51.2 V گالف کارٹ",
+      "کنٹرولر کرنٹ، چارجر وولٹیج اور بیٹری کا خانہ"
+    ]
+  ],
+  "zh-Hant": [
+    [
+      "自發自用 · 重要負載備援",
+      "住宅儲能 · 陽台儲能 · 一體式系統",
+      "每日用電量、逆變器輸出功率與備援時間"
+    ],
+    [
+      "削峰 · 備援電力 · 能源管理",
+      "工商儲能 · 電力轉換",
+      "負載曲線、功率、能量與場地條件"
+    ],
+    [
+      "偏遠地點 · 露營車 · 船舶",
+      "12/24 V 電池 · 行動電源",
+      "每日用電量、充電來源與自主供電時間"
+    ],
+    [
+      "道路 · 停車場 · 景觀",
+      "一體式與分離式太陽能燈具",
+      "道路寬度、日照、安裝與運作時間"
+    ],
+    [
+      "三輪車 · 高爾夫球車 · 多用途車輛",
+      "64/72 V 級驅動 · 51.2 V 高爾夫球車",
+      "控制器電流、充電器電壓與電池艙"
+    ]
+  ],
+  "af": [
+    [
+      "Eie verbruik · rugsteun vir noodsaaklike laste",
+      "Huisberging · balkonberging · alles-in-een",
+      "Daaglikse aanvraag, omsetteruitset en rugsteunduur"
+    ],
+    [
+      "Piekaanvraagvermindering · rugsteun · energiebestuur",
+      "Kommersiële berging · kragomskakeling",
+      "Lasprofiel, krag, energie en perseeltoestande"
+    ],
+    [
+      "Afgeleë persele · motorwoonwaens · mariene gebruik",
+      "12/24 V-batterye · draagbare krag",
+      "Daaglikse aanvraag, laaibronne en outonomie"
+    ],
+    [
+      "Paaie · parkering · landskap",
+      "Geïntegreerde en afsonderlike sonkragligte",
+      "Padbreedte, sonlig, montering en looptyd"
+    ],
+    [
+      "Driewielvoertuie · gholfkarretjies · nutsvoertuie",
+      "64/72 V-klas traksie · 51,2 V-gholfkarretjies",
+      "Beheerderstroom, laaierspanning en batterykompartement"
+    ]
+  ],
+  "ar": [
+    [
+      "الاستهلاك الذاتي · التغذية الاحتياطية للأحمال الأساسية",
+      "تخزين الطاقة المنزلية · تخزين طاقة الشرفات · أنظمة متكاملة",
+      "الطلب اليومي، وقدرة خرج العاكس، ومدة التغذية الاحتياطية"
+    ],
+    [
+      "خفض ذروة الطلب · التغذية الاحتياطية · إدارة الطاقة",
+      "تخزين الطاقة التجاري · تحويل القدرة",
+      "منحنى الأحمال، والقدرة، والطاقة، وظروف الموقع"
+    ],
+    [
+      "المواقع النائية · المركبات الترفيهية · التطبيقات البحرية",
+      "بطاريات 12/24 V · مصادر طاقة محمولة",
+      "الطلب اليومي، ومصادر الشحن، ومدة التشغيل المستقل"
+    ],
+    [
+      "الطرق · مواقف السيارات · تنسيق المواقع",
+      "وحدات إنارة شمسية مدمجة ومنفصلة",
+      "عرض الطريق، والإشعاع الشمسي، والتركيب، ومدة التشغيل"
+    ],
+    [
+      "المركبات ثلاثية العجلات · عربات الغولف · مركبات الخدمات",
+      "بطاريات جر من فئة 64/72 V · بطاريات عربات غولف 51.2 V",
+      "تيار وحدة التحكم، وجهد الشاحن، وحجرة البطارية"
+    ]
+  ],
+  "bn": [
+    [
+      "নিজস্ব বিদ্যুৎ ব্যবহার · অত্যাবশ্যক লোডের ব্যাকআপ",
+      "হোম স্টোরেজ · বারান্দার স্টোরেজ · অল-ইন-ওয়ান",
+      "দৈনিক চাহিদা, ইনভার্টারের আউটপুট ও ব্যাকআপের সময়"
+    ],
+    [
+      "পিক-শেভিং · ব্যাকআপ · এনার্জি ম্যানেজমেন্ট",
+      "কমার্শিয়াল স্টোরেজ · পাওয়ার কনভার্সন",
+      "লোড প্রোফাইল, পাওয়ার, এনার্জি ও সাইটের পরিস্থিতি"
+    ],
+    [
+      "দুর্গম সাইট · RV · নৌযান",
+      "12/24 V ব্যাটারি · পোর্টেবল পাওয়ার",
+      "দৈনিক চাহিদা, চার্জিংয়ের উৎস ও স্বয়ংসম্পূর্ণ চালনার সময়"
+    ],
+    [
+      "রাস্তা · পার্কিং · ল্যান্ডস্কেপ",
+      "ইন্টিগ্রেটেড ও স্প্লিট সোলার লাইট",
+      "রাস্তার প্রস্থ, সূর্যালোক, মাউন্টিং ও চালনার সময়"
+    ],
+    [
+      "তিন চাকার যান · গলফ কার্ট · ইউটিলিটি যান",
+      "64/72 V-শ্রেণির ট্র্যাকশন · 51.2 V গলফ কার্ট",
+      "কন্ট্রোলারের কারেন্ট, চার্জার ভোল্টেজ ও ব্যাটারি কম্পার্টমেন্ট"
+    ]
+  ],
+  "fa": [
+    [
+      "خودمصرفی · برق پشتیبان بارهای ضروری",
+      "ذخیره‌سازی خانگی · ذخیره‌سازی بالکن · سامانه یکپارچه",
+      "تقاضای روزانه، خروجی اینورتر و مدت برق پشتیبان"
+    ],
+    [
+      "کاهش پیک مصرف · برق پشتیبان · مدیریت انرژی",
+      "ذخیره‌سازی تجاری · تبدیل توان",
+      "پروفایل بار، توان، انرژی و شرایط سایت"
+    ],
+    [
+      "سایت‌های دورافتاده · خودروهای مسافرتی · کاربرد دریایی",
+      "باتری‌های 12/24 V · برق قابل حمل",
+      "تقاضای روزانه، منابع شارژ و مدت کارکرد مستقل"
+    ],
+    [
+      "جاده‌ها · پارکینگ‌ها · محوطه‌سازی",
+      "چراغ‌های خورشیدی یکپارچه و تفکیک‌شده",
+      "عرض جاده، تابش خورشید، نصب و زمان کارکرد"
+    ],
+    [
+      "سه‌چرخ‌ها · گلف‌کارت‌ها · خودروهای خدماتی",
+      "باتری کششی کلاس 64/72 V · گلف‌کارت 51.2 V",
+      "جریان کنترلر، ولتاژ شارژر و محفظه باتری"
+    ]
+  ],
+  "fil": [
+    [
+      "Sariling konsumo · backup para sa mahahalagang load",
+      "Imbakan sa tahanan · imbakan sa balkonahe · all-in-one",
+      "Araw-araw na demand, output ng inverter at tagal ng backup"
+    ],
+    [
+      "Peak shaving · backup · pamamahala ng enerhiya",
+      "Imbakan para sa negosyo · power conversion",
+      "Load profile, power, enerhiya at kondisyon ng site"
+    ],
+    [
+      "Malalayong site · mga RV · gamit sa bangka",
+      "Mga bateryang 12/24 V · portable na kuryente",
+      "Araw-araw na demand, mga pinagmumulan ng charge at tagal ng awtonomiya"
+    ],
+    [
+      "Mga kalsada · paradahan · landscaping",
+      "Pinagsama at hiwalay na solar lighting fixtures",
+      "Lapad ng kalsada, sikat ng araw, pagkakabit at tagal ng operasyon"
+    ],
+    [
+      "Mga tricycle · golf cart · utility vehicle",
+      "Traction na 64/72 V class · 51.2 V na golf cart",
+      "Controller current, boltahe ng charger at compartment ng baterya"
+    ]
+  ],
+  "ha": [
+    [
+      "Amfani da makamashin da aka samar da kai · wutar ajiya ga muhimman na'urori",
+      "Ajiyar makamashi na gida · na baranda · tsarin haɗa komai a na'ura ɗaya",
+      "Buƙatar makamashi na kullum, ƙarfin fitarwa na inverter da tsawon lokacin wutar ajiya"
+    ],
+    [
+      "Rage kololuwar buƙatar wuta · wutar ajiya · sarrafa makamashi",
+      "Ajiyar makamashi na kasuwanci · sauya ƙarfin wuta",
+      "Jadawalin nauyin amfani, ƙarfin aiki, makamashi da yanayin wurin"
+    ],
+    [
+      "Wurare masu nisa · motocin zama · amfani a ruwa",
+      "Batiran 12/24 V · wutar lantarki mai ɗaukuwa",
+      "Buƙatar makamashi na kullum, hanyoyin caji da tsawon aiki ba tare da wata hanyar wuta ba"
+    ],
+    [
+      "Hanyoyi · wuraren ajiye motoci · shimfidar fili",
+      "Fitilun rana masu haɗe da kuma masu fanal daban",
+      "Faɗin hanya, hasken rana, girkawa da lokacin aiki"
+    ],
+    [
+      "Motocin ƙafa uku · motocin golf · motocin aiki",
+      "Batiran tuka motoci na ajin 64/72 V · motar golf ta 51.2 V",
+      "Kwararar wutar controller, ƙarfin lantarki na caja da sashen batir"
+    ]
+  ],
+  "he": [
+    [
+      "צריכה עצמית · גיבוי לעומסים חיוניים",
+      "אגירה ביתית · אגירה למרפסת · מערכת משולבת",
+      "ביקוש יומי, הספק יציאת הממיר ומשך הגיבוי"
+    ],
+    [
+      "הפחתת שיאי ביקוש · גיבוי · ניהול אנרגיה",
+      "אגירה מסחרית · המרת הספק",
+      "פרופיל עומס, הספק, אנרגיה ותנאי האתר"
+    ],
+    [
+      "אתרים מרוחקים · קרוואנים · כלי שיט",
+      "סוללות 12/24 V · חשמל נייד",
+      "ביקוש יומי, מקורות טעינה ומשך פעולה עצמאית"
+    ],
+    [
+      "כבישים · חניונים · שטחי נוף",
+      "גופי תאורה סולאריים משולבים ומופרדים",
+      "רוחב הכביש, קרינת שמש, התקנה וזמן פעולה"
+    ],
+    [
+      "תלת-אופן · רכבי גולף · רכבי שירות",
+      "הנעה בקטגוריית 64/72 V · רכב גולף 51.2 V",
+      "זרם הבקר, מתח המטען ותא הסוללה"
+    ]
+  ],
+  "hi": [
+    [
+      "स्वयं की खपत · आवश्यक लोड के लिए बैकअप",
+      "घरेलू स्टोरेज · बालकनी स्टोरेज · ऑल-इन-वन",
+      "दैनिक मांग, इन्वर्टर आउटपुट और बैकअप अवधि"
+    ],
+    [
+      "पीक शेविंग · बैकअप · ऊर्जा प्रबंधन",
+      "कमर्शियल स्टोरेज · पावर कन्वर्ज़न",
+      "लोड प्रोफ़ाइल, पावर, ऊर्जा और साइट की परिस्थितियाँ"
+    ],
+    [
+      "दूरस्थ साइटें · RV · समुद्री उपयोग",
+      "12/24 V बैटरियाँ · पोर्टेबल पावर",
+      "दैनिक मांग, चार्जिंग स्रोत और स्वतंत्र संचालन अवधि"
+    ],
+    [
+      "सड़कें · पार्किंग · लैंडस्केप",
+      "इंटीग्रेटेड और स्प्लिट सोलर लाइटें",
+      "सड़क की चौड़ाई, धूप, माउंटिंग और संचालन अवधि"
+    ],
+    [
+      "तिपहिया वाहन · गोल्फ कार्ट · यूटिलिटी वाहन",
+      "64/72 V श्रेणी की ट्रैक्शन बैटरियाँ · 51.2 V गोल्फ कार्ट",
+      "कंट्रोलर करंट, चार्जर वोल्टेज और बैटरी का स्थान"
+    ]
+  ],
+  "id": [
+    [
+      "Konsumsi sendiri · daya cadangan beban penting",
+      "Penyimpanan energi rumah · penyimpanan balkon · sistem terpadu",
+      "Kebutuhan harian, keluaran inverter, dan durasi daya cadangan"
+    ],
+    [
+      "Peak shaving · daya cadangan · manajemen energi",
+      "Penyimpanan energi komersial · konversi daya",
+      "Profil beban, daya, energi, dan kondisi lokasi"
+    ],
+    [
+      "Lokasi terpencil · kendaraan rekreasi (RV) · kelautan",
+      "Baterai 12/24 V · daya portabel",
+      "Kebutuhan harian, sumber pengisian, dan durasi operasi mandiri"
+    ],
+    [
+      "Jalan · parkir · lanskap",
+      "Lampu surya terintegrasi dan terpisah",
+      "Lebar jalan, sinar matahari, pemasangan, dan waktu operasi"
+    ],
+    [
+      "Kendaraan roda tiga · mobil golf · kendaraan utilitas",
+      "Baterai traksi kelas 64/72 V · mobil golf 51,2 V",
+      "Arus pengontrol, tegangan pengisi daya, dan kompartemen baterai"
+    ]
+  ],
+  "mi": [
+    [
+      "Whakamahi i te hiko ake · hiko tautoko mō ngā kawenga matua",
+      "Rokiroki kāinga · rokiroki taupee · pūnaha katoa-i-te-kotahi",
+      "Hiahia hiko o ia rā, putanga inverter me te roanga o te hiko tautoko"
+    ],
+    [
+      "Whakaheke i te hiahia hiko tihi · hiko tautoko · whakahaere pūngao",
+      "Rokiroki arumoni · hurihanga hiko",
+      "Kōtaha kawenga, hiko, pūngao me ngā āhuatanga o te wāhi"
+    ],
+    [
+      "Ngā wāhi mamao · waka noho · whakamahinga moana",
+      "Ngā pākahiko 12/24 V · hiko kawe",
+      "Hiahia pūngao o ia rā, puna whakakī me te roanga mahi motuhake"
+    ],
+    [
+      "Ngā rori · ngā papa waka · ngā wāhi whakapaipai whenua",
+      "Ngā rama hiko rā kua whakakotahitia, kua wehea rānei",
+      "Whānui rori, whiti o te rā, tāutanga me te wā mahi"
+    ],
+    [
+      "Ngā waka toru wīra · waka korowha · waka mahi",
+      "Ngā pākahiko taraiwa akomanga 64/72 V · waka korowha 51.2 V",
+      "Ia hiko o te pūmana, ngaohiko rīhi pākahiko me te wāhanga pākahiko"
+    ]
+  ],
+  "sw": [
+    [
+      "Matumizi ya nishati inayozalishwa na mtumiaji mwenyewe · umeme wa akiba kwa mizigo muhimu",
+      "Hifadhi ya nyumbani · hifadhi ya roshani · mfumo jumuishi",
+      "Mahitaji ya kila siku, pato la inverter na muda wa umeme wa akiba"
+    ],
+    [
+      "Kupunguza kilele cha mahitaji · umeme wa akiba · usimamizi wa nishati",
+      "Hifadhi ya biashara · ubadilishaji wa nguvu za umeme",
+      "Wasifu wa mzigo, nguvu, nishati na hali za eneo"
+    ],
+    [
+      "Maeneo ya mbali · magari ya makazi · matumizi baharini",
+      "Betri za 12/24 V · umeme unaobebeka",
+      "Mahitaji ya kila siku, vyanzo vya kuchaji na muda wa kufanya kazi kwa kujitegemea"
+    ],
+    [
+      "Barabara · maegesho · mandhari",
+      "Taa za sola zilizounganishwa na zenye paneli tofauti",
+      "Upana wa barabara, mwanga wa jua, ufungaji na muda wa uendeshaji"
+    ],
+    [
+      "Magari ya magurudumu matatu · magari ya gofu · magari ya huduma",
+      "Betri za kuendesha magari ya daraja la 64/72 V · magari ya gofu ya 51.2 V",
+      "Mkondo wa kidhibiti, volteji ya chaja na sehemu ya betri"
+    ]
+  ],
+  "zu": [
+    [
+      "Ukuzisebenzisela amandla akhiqiziwe · ugesi wesipele wemithwalo ebalulekile",
+      "Ukugcina amandla ekhaya · kuvulandi · uhlelo oluhlanganisiwe",
+      "Isidingo sansuku zonke, amandla okuphuma kwe-inverter nesikhathi sikagesi wesipele"
+    ],
+    [
+      "Ukunciphisa isidingo sikagesi esiphezulu · ugesi wesipele · ukuphathwa kwamandla",
+      "Ukugcina amandla kwezamabhizinisi · ukuguqulwa kwamandla kagesi",
+      "Iphrofayela yomthwalo, amandla kagesi, amandla agciniwe nezimo zendawo"
+    ],
+    [
+      "Izindawo ezikude · izimoto zokuhlala · ukusetshenziswa olwandle",
+      "Amabhethri angu-12/24 V · ugesi ophathekayo",
+      "Isidingo sansuku zonke, imithombo yokushaja nesikhathi sokusebenza ngokuzimela"
+    ],
+    [
+      "Imigwaqo · izindawo zokupaka · indawo ezungezile",
+      "Izibani zelanga ezihlanganisiwe nezinephaneli ehlukile",
+      "Ububanzi bomgwaqo, ukukhanya kwelanga, ukufakwa nesikhathi sokusebenza"
+    ],
+    [
+      "Izimoto ezinamasondo amathathu · izinqola zegalofu · izimoto zomsebenzi",
+      "Amabhethri okushayela esigaba se-64/72 V · inqola yegalofu engu-51.2 V",
+      "I-current yesilawuli, ivoltheji yeshaja nendawo yebhethri"
+    ]
+  ]
+})){window.ANTHRISE_SOLUTIONS.copy[code].values=values;}
