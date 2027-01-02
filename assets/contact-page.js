@@ -61,7 +61,7 @@ if(market&&!lightMessage.value){
 const draftKey='anthrise-contact-locale-draft';let authoredMessage=Boolean(initial&&!Object.hasOwn(by,initial));
 lightMessage.addEventListener('input',()=>{authoredMessage=true});
 try{const raw=sessionStorage.getItem(draftKey);sessionStorage.removeItem(draftKey);const saved=raw?JSON.parse(raw):null;if(saved&&Date.now()-saved.time<600000){for(const id of ['name','email','topic'])if(saved[id]!==undefined&&form.elements.namedItem(id))form.elements.namedItem(id).value=saved[id];if(saved.authoredMessage&&typeof saved.message==='string'){lightMessage.value=saved.message;authoredMessage=true}}}catch{}
-document.addEventListener('click',e=>{const target=e.target.closest('.global-language-panel a[data-language]');if(!target||target.dataset.language===(window.ANTHRISE_I18N?.language||qs.get('lang')||'en'))return;try{sessionStorage.setItem(draftKey,JSON.stringify({time:Date.now(),name:form.elements.namedItem('name').value,email:form.elements.namedItem('email').value,topic:sel.value,authoredMessage,message:authoredMessage?lightMessage.value:undefined}))}catch{}},true);
+window.addEventListener('anthrise:before-language-change',()=>{try{sessionStorage.setItem(draftKey,JSON.stringify({time:Date.now(),name:form.elements.namedItem('name').value,email:form.elements.namedItem('email').value,topic:sel.value,authoredMessage,message:authoredMessage?lightMessage.value:undefined}))}catch{}});
 const defaults=fields.map(k=>document.querySelector('[data-copy="'+k+'"]').textContent);
 function localize(){
  const wanted=window.ANTHRISE_I18N?.language||qs.get('lang')||document.documentElement.lang;
