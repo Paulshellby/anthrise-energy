@@ -49,7 +49,9 @@
   }
   const model=modelTable[p.id]?.model||p.code||p.id;
   const label=tx(filters[group]?.[kind]||title[ids.indexOf(group)]);
-  return model+' · '+label;
+  const fallback=model+' · '+label;
+  const exact=window.ANTHRISE_I18N?.t(fallback);
+  return exact||fallback;
  };
  const family=(id)=>id.startsWith('trailforce-')?'mobility':id.startsWith('solvia-')?'inverters':/^ar-\d{5}$/.test(id)?'batteries':id.startsWith('volt-')?'portable':'storage';
  const sub=(id)=>id.startsWith('trailforce-golf-')?'golf-cart':id==='trailforce-traction'?'tricycle':id.startsWith('anthrise-')?'commercial':id==='ar-bs5120'?'balcony':id.startsWith('ar-24')?'24v':id.startsWith('ar-12')?'12v':'residential';
@@ -748,7 +750,7 @@
   const src=window.ANTHRISE_HEADER_WORDMARK||'/assets/experience/anthrise-header-wordmark.svg';
   if(mark&&mark.getAttribute('src')!==src){mark.removeAttribute('srcset');mark.src=src;mark.dataset.brandVector='';}
  }
- function refresh(){installHeaderWordmark();installMenu();renderCatalogue();renderPoints();updateCopy();updateNav();}
+ function refresh(forceLocale=false){installHeaderWordmark();if(forceLocale){const panel=$('.ac-mega');if(panel)delete panel.dataset.locale;lastPage='';}installMenu();renderCatalogue(forceLocale);renderPoints();updateCopy();updateNav();}
  function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();});}
  function routeChanged(){
   refresh();
@@ -789,7 +791,7 @@
    for(const target of [$('.sceneNav'),$('.sceneText'),$('.hero',$('#products')),$('#about .aboutHero')])if(target)observer.observe(target,{attributes:target===$('.sceneNav'),attributeFilter:target===$('.sceneNav')?['aria-pressed']:undefined,subtree:true,childList:true,characterData:true});
   }
   addEventListener('hashchange',routeChanged);addEventListener('popstate',routeChanged);
-  addEventListener('anthrise:language-ready',()=>{refresh();detailBack();});
+  addEventListener('anthrise:language-ready',()=>{refresh(true);detailBack();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
