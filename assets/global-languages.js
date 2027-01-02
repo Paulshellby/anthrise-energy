@@ -408,7 +408,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
   }
   let displayNames;try{displayNames=new Intl.DisplayNames([language],{type:'region'})}catch{}
   const regionDefaults={'150':'Europe','030':'East Asia','034':'South Asia','035':'Southeast Asia','145':'West Asia','002':'Africa','019':'Americas','009':'Oceania'};
-  const regionKeys=Object.keys(regionDefaults);
+  const regionKeys=['150','030','034','035','145','002','019','009'];
   const coreRegionNames={zh:['欧洲','东亚','南亚','东南亚','西亚','非洲','美洲','大洋洲'],es:['Europa','Asia oriental','Asia meridional','Sudeste Asiático','Asia occidental','África','América','Oceanía'],ru:['Европа','Восточная Азия','Южная Азия','Юго-Восточная Азия','Западная Азия','Африка','Америка','Океания'],de:['Europa','Ostasien','Südasien','Südostasien','Westasien','Afrika','Amerika','Ozeanien']};
   for(const [region,codes] of config.groups){
    const choices=codes.filter(code=>Object.hasOwn(names,code));if(!choices.length)continue;
