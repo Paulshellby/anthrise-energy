@@ -1,0 +1,153 @@
+{
+  "purpose": "Canonical local terminology; product model codes, physical data, certifications and safety/evidence qualifiers remain unchanged.",
+  "locales": [
+    "en",
+    "zh",
+    "es",
+    "ru",
+    "pt-BR",
+    "vi"
+  ],
+  "terms": {
+    "battery energy storage": {
+      "zh": "电池储能",
+      "es": "almacenamiento de energía en baterías",
+      "ru": "накопление энергии в аккумуляторах",
+      "pt-BR": "armazenamento de energia em baterias",
+      "vi": "lưu trữ năng lượng bằng pin"
+    },
+    "residential energy storage": {
+      "zh": "家庭储能",
+      "es": "almacenamiento residencial",
+      "ru": "домашние системы накопления",
+      "pt-BR": "armazenamento residencial",
+      "vi": "lưu trữ điện dân dụng"
+    },
+    "hybrid inverter": {
+      "zh": "混合逆变器",
+      "es": "inversor híbrido",
+      "ru": "гибридный инвертор",
+      "pt-BR": "inversor híbrido",
+      "vi": "biến tần hybrid"
+    },
+    "nominal energy": {
+      "zh": "标称能量",
+      "es": "energía nominal",
+      "ru": "номинальная энергоёмкость",
+      "pt-BR": "energia nominal",
+      "vi": "năng lượng danh định"
+    },
+    "nominal voltage": {
+      "zh": "标称电压",
+      "es": "tensión nominal",
+      "ru": "номинальное напряжение",
+      "pt-BR": "tensão nominal",
+      "vi": "điện áp danh định"
+    },
+    "capacity": {
+      "zh": "容量",
+      "es": "capacidad",
+      "ru": "ёмкость",
+      "pt-BR": "capacidade",
+      "vi": "dung lượng"
+    },
+    "depth of discharge": {
+      "zh": "放电深度",
+      "es": "profundidad de descarga",
+      "ru": "глубина разряда",
+      "pt-BR": "profundidade de descarga",
+      "vi": "độ sâu xả"
+    },
+    "continuous charge/discharge current": {
+      "zh": "持续充/放电电流",
+      "es": "corriente continua de carga/descarga",
+      "ru": "непрерывный ток заряда/разряда",
+      "pt-BR": "corrente contínua de carga/descarga",
+      "vi": "dòng sạc/xả liên tục"
+    },
+    "DC side": {
+      "zh": "直流侧",
+      "es": "lado CC",
+      "ru": "сторона постоянного тока",
+      "pt-BR": "lado CC",
+      "vi": "phía DC"
+    },
+    "AC energy": {
+      "zh": "交流侧能量",
+      "es": "energía CA",
+      "ru": "энергия переменного тока",
+      "pt-BR": "energia CA",
+      "vi": "năng lượng AC"
+    },
+    "low-voltage battery": {
+      "zh": "低压电池",
+      "es": "batería de baja tensión",
+      "ru": "низковольтная батарея",
+      "pt-BR": "bateria de baixa tensão",
+      "vi": "bộ pin điện áp thấp"
+    },
+    "backup power": {
+      "zh": "备电",
+      "es": "alimentación de respaldo",
+      "ru": "резервное питание",
+      "pt-BR": "energia de reserva",
+      "vi": "điện dự phòng"
+    },
+    "deep-cycle battery": {
+      "zh": "深循环电池",
+      "es": "batería de ciclo profundo",
+      "ru": "аккумулятор глубокого цикла",
+      "pt-BR": "bateria de ciclo profundo",
+      "vi": "pin chu kỳ sâu"
+    },
+    "traction battery": {
+      "zh": "动力电池",
+      "es": "batería de tracción",
+      "ru": "тяговый аккумулятор",
+      "pt-BR": "bateria de tração",
+      "vi": "pin động lực"
+    },
+    "pack-level acceptance requirement": {
+      "zh": "整包验收要求",
+      "es": "requisito de aceptación del conjunto",
+      "ru": "требование приёмки аккумуляторного блока",
+      "pt-BR": "requisito de aceitação do conjunto",
+      "vi": "yêu cầu nghiệm thu cấp bộ pin"
+    },
+    "request a product datasheet": {
+      "zh": "索取产品规格书",
+      "es": "solicitar ficha técnica",
+      "ru": "запросить технический паспорт",
+      "pt-BR": "solicitar ficha técnica",
+      "vi": "yêu cầu bảng thông số kỹ thuật"
+    },
+    "project inquiry": {
+      "zh": "项目咨询",
+      "es": "consulta de proyecto",
+      "ru": "запрос по проекту",
+      "pt-BR": "consulta sobre o projeto",
+      "vi": "yêu cầu tư vấn dự án"
+    },
+    "commercial and industrial": {
+      "zh": "工商业",
+      "es": "comercial e industrial",
+      "ru": "коммерческий и промышленный сектор",
+      "pt-BR": "comercial e industrial",
+      "vi": "thương mại và công nghiệp"
+    },
+    "product specification": {
+      "zh": "产品规格",
+      "es": "especificaciones del producto",
+      "ru": "характеристики изделия",
+      "pt-BR": "especificações do produto",
+      "vi": "thông số kỹ thuật sản phẩm"
+    }
+  },
+  "rules": [
+    "Use local decimal separators and preserve the normalized numeric value rather than rewriting numbers.",
+    "Keep exact model codes, units, chemistry, protocol names, IP ratings and certification qualifiers.",
+    "Do not silently turn a proposed, optional or acceptance requirement into a verified product claim.",
+    "Use terminology consistently across hero, catalogue, product detail, solutions, contact and Quick Help.",
+    "Reviewed localized text takes precedence over generic translation dictionaries. English fallback is allowed only when explicitly disclosed to the reader."
+  ]
+}
