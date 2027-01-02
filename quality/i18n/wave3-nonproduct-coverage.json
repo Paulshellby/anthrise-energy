@@ -162,6 +162,20 @@
       "missingOnlyOfficialUrl": true,
       "footerLocalized": true,
       "legalSourceUnchanged": true
+    },
+    "finalViewports": {
+      "mobile360": 4,
+      "desktop1440": 4,
+      "failures": 0,
+      "exceptions": 0,
+      "horizontalOverflow": 0,
+      "pages": [
+        "es selection tools",
+        "fr warranty",
+        "pt-BR BESS",
+        "vi commercial peak shaving"
+      ],
+      "spanishTone": "formal B2B su objetivo, verified"
     }
   },
   "privacy": "Transient in-tab session state is written only on explicit language change, removed immediately upon return and ignored after ten minutes; no server persistence, no automatic submission. Tests used synthetic QA data with no external sends.",
