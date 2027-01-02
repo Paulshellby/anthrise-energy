@@ -192,7 +192,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
   if(!curatedLoads.has(code)){
    const pending=new Promise(resolve=>{
     const script=document.createElement('script');
-    script.src='/assets/i18n/market-copy/'+encodeURIComponent(code)+'.js?v=20270102-market2';
+    script.src='/assets/i18n/market-copy/'+encodeURIComponent(code)+'.js?v=20270102-market3';
     script.onload=()=>{if(!window.ANTHRISE_CURATED_I18N?.[code])console.warn('Missing reviewed market copy for '+code);resolve()};
     script.onerror=()=>{console.warn('Unable to load reviewed market copy for '+code);script.remove();resolve()};
     document.head.append(script);
