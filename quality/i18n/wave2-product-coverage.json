@@ -25,7 +25,14 @@
     "localeCount": 26,
     "sourceKeyCount": 23,
     "totalPairs": 598,
-    "allHaveDistinctOutput": true
+    "allHaveDistinctOutput": true,
+    "firstBrowserRun": {
+      "locales": 26,
+      "failures": 0,
+      "exceptions": 0,
+      "positiveResult": "Actual language-picker switch kept same product and localized section/action headings; four RTL languages kept right-to-left layout.",
+      "additionalIssues": "Traditional Chinese helper incorrectly truncated zh-Hant to zh; some inquiry mailto draft fields remained English. Fixed in subsequent revision; final repeated tests pending."
+    }
   },
   "productRoutes": [
     "products/ar-bs5120-en.html",
@@ -55,5 +62,22 @@
     "products/trailforce-golf-51100-en.html",
     "products/trailforce-traction-en.html"
   ],
-  "dynamicBrowserAcceptance": "pending; see subsequent QA result"
+  "dynamicBrowserAcceptance": {
+    "detailPages": 78,
+    "viewport390": 78,
+    "viewport360": 9,
+    "viewport1440": 9,
+    "failures": 0,
+    "exceptions": 0,
+    "horizontalOverflow": 0,
+    "criteria": "Rendered copy and exact reviewed strings, metadata and image alt captured; no visible source text with a different reviewed target remained; numeric/brand/communication fields preserved. No user form was submitted.",
+    "frenchBaseline": "26 product pages, 335 distinct diagnostic suspects before; after 56 suspects all localized or technical tokens. Diagnostics count is not language coverage."
+  },
+  "invariants": {
+    "numericAndSkuMismatches": 0,
+    "contentHtmlChanged": false,
+    "imageFilesChanged": false,
+    "productionImageBaseline": "c3328194027e18002b1531ff932a28c41a1f24ca",
+    "technicalData": "Unchanged."
+  }
 }
