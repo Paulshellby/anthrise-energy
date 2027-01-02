@@ -1,0 +1,737 @@
+{
+  "nonproduct": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "page": "bess-project.html",
+        "lang": "it",
+        "title": "Richiesta di progetto di accumulo commerciale | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "it",
+        "title": "Dimensionamento dell’accumulo e autonomia | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "battery-storage-guide.html",
+        "lang": "it",
+        "title": "Guida al dimensionamento della batteria domestica da 16,08 kWh | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "manufacturing.html",
+        "lang": "it",
+        "title": "Ingegneria e qualità | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "it",
+        "title": "Contatta ANTHRISE | Progetti di accumulo energetico",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "warranty-policy.html",
+        "lang": "it",
+        "title": "Politica di garanzia commerciale | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/index.html",
+        "lang": "it",
+        "title": "Approfondimenti | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/48v-battery-inverter-compatibility/index.html",
+        "lang": "it",
+        "title": "Un’etichetta da 48 V è solo il primo controllo di compatibilità | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/backup-battery-sizing/index.html",
+        "lang": "it",
+        "title": "Dimensiona il sistema per l’interruzione di corrente che devi realmente affrontare | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "it",
+        "title": "Come dimensionare una batteria per il peak shaving in ambito commerciale | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/solar-output-by-site-and-season/index.html",
+        "lang": "it",
+        "title": "Confronta due tetti nel mese più importante | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/battery-parallel-expansion-power/index.html",
+        "lang": "it",
+        "title": "Espansione delle batterie: perché più kWh non significano sempre più kW | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "bess-project.html",
+        "lang": "nl",
+        "title": "Projectaanvraag zakelijke energieopslag | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "nl",
+        "title": "Opslagdimensionering en gebruiksduur | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "battery-storage-guide.html",
+        "lang": "nl",
+        "title": "Dimensioneringsgids thuisbatterij 16,08 kWh | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "manufacturing.html",
+        "lang": "nl",
+        "title": "Engineering en kwaliteit | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "nl",
+        "title": "Contact met ANTHRISE | Energieopslagprojecten",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "warranty-policy.html",
+        "lang": "nl",
+        "title": "Zakelijk garantiebeleid | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/index.html",
+        "lang": "nl",
+        "title": "Kennisbank | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/48v-battery-inverter-compatibility/index.html",
+        "lang": "nl",
+        "title": "Een aanduiding van 48 V is slechts de eerste compatibiliteitscontrole | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/backup-battery-sizing/index.html",
+        "lang": "nl",
+        "title": "Dimensioneer voor de stroomuitval die je daadwerkelijk moet overbruggen | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "nl",
+        "title": "Hoe dimensioneer je een batterij voor zakelijke piekvermindering? | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/solar-output-by-site-and-season/index.html",
+        "lang": "nl",
+        "title": "Vergelijk twee daken in de maand die ertoe doet | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/battery-parallel-expansion-power/index.html",
+        "lang": "nl",
+        "title": "Batterijuitbreiding: waarom meer kWh niet altijd meer kW betekent | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "bess-project.html",
+        "lang": "tr",
+        "title": "Ticari enerji depolama proje talebi | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "tr",
+        "title": "Depolama Boyutlandırma ve Çalışma Süresi | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "battery-storage-guide.html",
+        "lang": "tr",
+        "title": "16,08 kWh Konut Bataryası Boyutlandırma Rehberi | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "manufacturing.html",
+        "lang": "tr",
+        "title": "Mühendislik ve kalite | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "tr",
+        "title": "ANTHRISE İletişim | Enerji Depolama Projeleri",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "warranty-policy.html",
+        "lang": "tr",
+        "title": "Ticari Garanti Politikası | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/index.html",
+        "lang": "tr",
+        "title": "Bilgi merkezi | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/48v-battery-inverter-compatibility/index.html",
+        "lang": "tr",
+        "title": "48 V etiketi, uyumluluk kontrolünün yalnızca ilk adımıdır | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/backup-battery-sizing/index.html",
+        "lang": "tr",
+        "title": "Sistemi gerçekten karşılamanız gereken elektrik kesintisine göre boyutlandırın | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "tr",
+        "title": "Ticari tesislerde pik güç azaltımı için batarya nasıl boyutlandırılır? | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/solar-output-by-site-and-season/index.html",
+        "lang": "tr",
+        "title": "İki çatıyı en önemli ayda karşılaştırın | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/battery-parallel-expansion-power/index.html",
+        "lang": "tr",
+        "title": "Batarya kapasitesini artırma: Daha fazla kWh neden her zaman daha fazla kW anlamına gelmez? | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "peak": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "l": "it",
+        "target": 60,
+        "i": 0,
+        "lang": "it",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Intervallo 1: 72 − 60 = 12 kW dalla batteria. In 15 minuti: 3 kWh CA.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "target": 60,
+        "i": 1,
+        "lang": "it",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Intervallo 2: 90 − 60 = 30 kW dalla batteria. In 15 minuti: 7,5 kWh CA.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "target": 60,
+        "i": 2,
+        "lang": "it",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Intervallo 3: 78 − 60 = 18 kW dalla batteria. In 15 minuti: 4,5 kWh CA.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "target": 70,
+        "i": 0,
+        "lang": "it",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Intervallo 1: 72 − 70 = 2 kW dalla batteria. In 15 minuti: 0,5 kWh CA.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "target": 70,
+        "i": 1,
+        "lang": "it",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Intervallo 2: 90 − 70 = 20 kW dalla batteria. In 15 minuti: 5 kWh CA.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "target": 70,
+        "i": 2,
+        "lang": "it",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Intervallo 3: 78 − 70 = 8 kW dalla batteria. In 15 minuti: 2 kWh CA.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 60,
+        "i": 0,
+        "lang": "nl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Interval 1: 72 − 60 = 12 kW uit de batterij. Over 15 minuten: 3 kWh AC.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 60,
+        "i": 1,
+        "lang": "nl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Interval 2: 90 − 60 = 30 kW uit de batterij. Over 15 minuten: 7,5 kWh AC.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 60,
+        "i": 2,
+        "lang": "nl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Interval 3: 78 − 60 = 18 kW uit de batterij. Over 15 minuten: 4,5 kWh AC.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 70,
+        "i": 0,
+        "lang": "nl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Interval 1: 72 − 70 = 2 kW uit de batterij. Over 15 minuten: 0,5 kWh AC.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 70,
+        "i": 1,
+        "lang": "nl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Interval 2: 90 − 70 = 20 kW uit de batterij. Over 15 minuten: 5 kWh AC.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "target": 70,
+        "i": 2,
+        "lang": "nl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Interval 3: 78 − 70 = 8 kW uit de batterij. Over 15 minuten: 2 kWh AC.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 60,
+        "i": 0,
+        "lang": "tr",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Aralık 1: 72 − 60 = 12 kW bataryadan. 15 dakika boyunca: 3 kWh AC.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 60,
+        "i": 1,
+        "lang": "tr",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Aralık 2: 90 − 60 = 30 kW bataryadan. 15 dakika boyunca: 7,5 kWh AC.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 60,
+        "i": 2,
+        "lang": "tr",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "detail": "Aralık 3: 78 − 60 = 18 kW bataryadan. 15 dakika boyunca: 4,5 kWh AC.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 70,
+        "i": 0,
+        "lang": "tr",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Aralık 1: 72 − 70 = 2 kW bataryadan. 15 dakika boyunca: 0,5 kWh AC.",
+        "pressed": 0,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 70,
+        "i": 1,
+        "lang": "tr",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Aralık 2: 90 − 70 = 20 kW bataryadan. 15 dakika boyunca: 5 kWh AC.",
+        "pressed": 1,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "target": 70,
+        "i": 2,
+        "lang": "tr",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "detail": "Aralık 3: 78 − 70 = 8 kW bataryadan. 15 dakika boyunca: 2 kWh AC.",
+        "pressed": 2,
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  },
+  "planner_bess_contact": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "kind": "planner",
+        "lang": "en",
+        "title": "Plan your battery backup",
+        "status": "The estimated runtime of 20 kWh covers your 6 hour target.",
+        "apply": "Use approximately 15 kWh →",
+        "inquiry": "/?lang=en&estimate=Initial+storage+estimate%3A+Home+backup%2C+continuous+load+2+kW%2C+target+6+hours%3B+usable+fraction+90%25%2C+efficiency+90%25%3B+required+nominal+capacity+14.8+kWh%2C+selected+20+kWh%2C+estimated+runtime+8.1+hours.+Indicative+only.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "it",
+        "title": "Pianifica l’alimentazione di emergenza a batteria",
+        "status": "L’autonomia stimata con una batteria da 20 kWh copre l’obiettivo di 6 ore.",
+        "apply": "Usa circa 15 kWh →",
+        "inquiry": "/?lang=it&estimate=Stima+preliminare+dell%E2%80%99accumulo%3A+Backup+domestico%2C+carico+continuo+2+kW%2C+obiettivo+6+ore%3B+quota+utilizzabile+90+%25%2C+rendimento+90+%25%3B+capacit%C3%A0+nominale+necessaria+14%2C8+kWh%2C+capacit%C3%A0+selezionata+20+kWh%2C+autonomia+stimata+8%2C1+ore.+Solo+a+titolo+indicativo.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "nl",
+        "title": "Plan je batterij-noodstroomvoorziening",
+        "status": "De geschatte gebruiksduur met een batterij van 20 kWh voldoet aan de gewenste 6 uur.",
+        "apply": "Gebruik ongeveer 15 kWh →",
+        "inquiry": "/?lang=nl&estimate=Voorlopige+opslagberekening%3A+Noodstroom+thuis%2C+continue+belasting+2+kW%2C+gewenste+gebruiksduur+6+uur%3B+bruikbaar+aandeel+90+%25%2C+rendement+90+%25%3B+benodigde+nominale+capaciteit+14%2C8+kWh%2C+gekozen+capaciteit+20+kWh%2C+geschatte+gebruiksduur+8%2C1+uur.+Uitsluitend+indicatief.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "tr",
+        "title": "Bataryalı yedek güç sisteminizi planlayın",
+        "status": "20 kWh kapasiteli bataryanın tahmini çalışma süresi, 6 saatlik hedefinizi karşılar.",
+        "apply": "Yaklaşık 15 kWh kullanın →",
+        "inquiry": "/?lang=tr&estimate=%C3%96n+enerji+depolama+hesab%C4%B1%3A+Konut+yedek+g%C3%BC%C3%A7%2C+s%C3%BCrekli+y%C3%BCk+2+kW%2C+hedef+s%C3%BCre+6+saat%3B+kullan%C4%B1labilir+kapasite+oran%C4%B1+%2590%2C+verimlilik+%2590%3B+gerekli+nominal+kapasite+14%2C8+kWh%2C+se%C3%A7ilen+kapasite+20+kWh%2C+tahmini+%C3%A7al%C4%B1%C5%9Fma+s%C3%BCresi+8%2C1+saat.+Yaln%C4%B1zca+%C3%B6n+de%C4%9Ferlendirme+i%C3%A7indir.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "bess-retain",
+        "energy": "261"
+      },
+      {
+        "kind": "bess-review",
+        "lang": "it",
+        "summary": "Anthrise Technology\nRiepilogo del progetto\nLingua preferita: Italiano\n\nNome del progetto: QA project (not sent)\nPaese / regione e città: Test region\nAzienda: QA Example\nNome del referente: QA Contact\nE-mail: qa@example.invalid\nObiettivi del progetto (seleziona tutti quelli pertinenti): Alimentazione di emergenza\nPotenza di scarica necessaria (kW): 125\nEnergia utilizzabile necessaria (kWh): 261\nConnessione alla rete: Connesso alla rete\nFrequenza di rete: 50 Hz",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "contact-fr",
+        "lang": "it",
+        "title": "Parliamo del tuo progetto energetico."
+      },
+      {
+        "kind": "contact-retain",
+        "lang": "nl",
+        "title": "Laten we je energieproject bespreken.",
+        "name": "QA person",
+        "email": "qa@example.invalid",
+        "message": "QA authored text"
+      },
+      {
+        "kind": "contact-pl-spec",
+        "lang": "nl",
+        "title": "Laten we je energieproject bespreken."
+      }
+    ]
+  },
+  "about": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "kind": "about",
+        "l": "it",
+        "locale": "it",
+        "scroll": 390,
+        "width": 390,
+        "untranslated": []
+      },
+      {
+        "kind": "about",
+        "l": "nl",
+        "locale": "nl",
+        "scroll": 390,
+        "width": 390,
+        "untranslated": []
+      },
+      {
+        "kind": "about",
+        "l": "tr",
+        "locale": "tr",
+        "scroll": 390,
+        "width": 390,
+        "untranslated": []
+      }
+    ]
+  },
+  "narrow360": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "page": "selection-tools.html",
+        "lang": "de",
+        "title": "Speicherdimensionierung und Laufzeit | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "de",
+        "title": "So dimensionieren Sie eine Batterie zur gewerblichen Lastspitzenkappung | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "pl",
+        "title": "Dobór magazynu energii i czasu pracy | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "pl",
+        "title": "Jak dobrać akumulator do ograniczania szczytów poboru mocy w firmie | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "fr",
+        "title": "Dimensionnement du stockage et autonomie | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "fr",
+        "title": "Comment dimensionner une batterie pour l’écrêtement des pointes de consommation professionnelles | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "it",
+        "title": "Dimensionamento dell’accumulo e autonomia | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "it",
+        "title": "Come dimensionare una batteria per il peak shaving in ambito commerciale | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "nl",
+        "title": "Opslagdimensionering en gebruiksduur | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "nl",
+        "title": "Hoe dimensioneer je een batterij voor zakelijke piekvermindering? | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "tr",
+        "title": "Depolama Boyutlandırma ve Çalışma Süresi | Anthrise Technology",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "tr",
+        "title": "Ticari tesislerde pik güç azaltımı için batarya nasıl boyutlandırılır? | ANTHRISE",
+        "scroll": 360,
+        "width": 360
+      }
+    ]
+  },
+  "previous_de_pl_dynamic": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "kind": "planner",
+        "lang": "en",
+        "title": "Plan your battery backup",
+        "status": "The estimated runtime of 20 kWh covers your 6 hour target.",
+        "apply": "Use approximately 15 kWh →",
+        "inquiry": "/?lang=en&estimate=Initial+storage+estimate%3A+Home+backup%2C+continuous+load+2+kW%2C+target+6+hours%3B+usable+fraction+90%25%2C+efficiency+90%25%3B+required+nominal+capacity+14.8+kWh%2C+selected+20+kWh%2C+estimated+runtime+8.1+hours.+Indicative+only.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "de",
+        "title": "Planen Sie Ihre Batterie-Notstromversorgung",
+        "status": "Die geschätzte Laufzeit mit einer Batterie von 20 kWh deckt die angestrebten 6 Stunden ab.",
+        "apply": "Etwa 15 kWh verwenden →",
+        "inquiry": "/?lang=de&estimate=Vorl%C3%A4ufige+Speicherauslegung%3A+Notstrom+f%C3%BCr+zu+Hause%2C+Dauerlast+2+kW%2C+angestrebte+Laufzeit+6+Stunden%3B+nutzbarer+Anteil+90+%25%2C+Wirkungsgrad+90+%25%3B+erforderliche+Nennkapazit%C3%A4t+14%2C8+kWh%2C+gew%C3%A4hlte+Kapazit%C3%A4t+20+kWh%2C+gesch%C3%A4tzte+Laufzeit+8%2C1+Stunden.+Nur+als+Richtwert.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "pl",
+        "title": "Zaplanuj zasilanie awaryjne z akumulatora",
+        "status": "Szacowany czas pracy z akumulatorem o pojemności 20 kWh pokrywa docelowe 6 godz. pracy.",
+        "apply": "Użyj około 15 kWh →",
+        "inquiry": "/?lang=pl&estimate=Wst%C4%99pny+dob%C3%B3r+magazynu+energii%3A+Zasilanie+awaryjne+domu%2C+obci%C4%85%C5%BCenie+ci%C4%85g%C5%82e+2+kW%2C+docelowy+czas+pracy+6+godz.%3B+udzia%C5%82+pojemno%C5%9Bci+u%C5%BCytkowej+90+%25%2C+sprawno%C5%9B%C4%87+90+%25%3B+wymagana+pojemno%C5%9B%C4%87+nominalna+14%2C8+kWh%2C+wybrana+pojemno%C5%9B%C4%87+20+kWh%2C+szacowany+czas+pracy+8%2C1+godz.+Wy%C5%82%C4%85cznie+orientacyjnie.#project-inquiry",
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  },
+  "prefill": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "locale": "it",
+        "body": "Invia la scheda tecnica del prodotto AE-HARBOR 16 PRO\n\nPaese / destinazione: \nApplicazione prevista: ",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "locale": "nl",
+        "body": "Stuur het productdatablad voor AE-HARBOR 16 PRO\n\nLand / bestemming: \nBeoogde toepassing: ",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "locale": "tr",
+        "body": "Lütfen şu ürünün teknik veri sayfasını gönderin: AE-HARBOR 16 PRO\n\nÜlke / varış noktası: \nAmaçlanan uygulama: ",
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  }
+}
