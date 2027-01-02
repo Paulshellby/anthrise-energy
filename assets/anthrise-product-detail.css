@@ -455,3 +455,6 @@ body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
 
 /* Isolate technical values in RTL product pages without changing logical data or alignment. */
 html[dir="rtl"] .ar-detail :is(.ar-detail-chiprow strong,.ar-detail-specs dd,[data-tr-spec],#ar-pd-specs td){unicode-bidi:plaintext;text-align:match-parent}
+
+/* Application photographs reserve the physical left text column; RTL text retains its own reading direction. */
+@media(min-width:861px){html[dir="rtl"] .ar-detail .ar-detail-application[data-product-scene] .ar-detail-application-copy{justify-self:left;margin-left:0;margin-right:auto;text-align:right}}
