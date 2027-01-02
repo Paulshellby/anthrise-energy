@@ -961,5 +961,9 @@ window.ANTHRISE_CURATED_I18N["vi"]={
   "Warranty policy": "Chính sách bảo hành",
   "Related model": "Mẫu liên quan",
   "51.2 V 100 Ah Golf Cart Battery": "Pin xe golf 51,2 V 100 Ah",
-  "64 V & 72 V-class LiFePO₄ traction batteries | TRAILFORCE | ANTHRISE": "Pin động lực LiFePO₄ 64 V và nhóm điện áp 72 V | TRAILFORCE | ANTHRISE"
+  "64 V & 72 V-class LiFePO₄ traction batteries | TRAILFORCE | ANTHRISE": "Pin động lực LiFePO₄ 64 V và nhóm điện áp 72 V | TRAILFORCE | ANTHRISE",
+  "ANTHRISE TECHNOLOGY · BESS": "ANTHRISE TECHNOLOGY · BESS",
+  "ANTHRISE TECHNOLOGY / B2B": "ANTHRISE TECHNOLOGY / B2B",
+  "ANTHRISE TECHNOLOGY": "ANTHRISE TECHNOLOGY",
+  "Anthrise Technology": "Anthrise Technology"
 };
