@@ -961,5 +961,9 @@ window.ANTHRISE_CURATED_I18N["pt-BR"]={
   "Warranty policy": "Política de garantia",
   "Related model": "Modelo relacionado",
   "51.2 V 100 Ah Golf Cart Battery": "Bateria para carro de golfe de 51,2 V e 100 Ah",
-  "64 V & 72 V-class LiFePO₄ traction batteries | TRAILFORCE | ANTHRISE": "Baterias de tração LiFePO₄ de 64 V e classe 72 V | TRAILFORCE | ANTHRISE"
+  "64 V & 72 V-class LiFePO₄ traction batteries | TRAILFORCE | ANTHRISE": "Baterias de tração LiFePO₄ de 64 V e classe 72 V | TRAILFORCE | ANTHRISE",
+  "ANTHRISE TECHNOLOGY · BESS": "ANTHRISE TECHNOLOGY · BESS",
+  "ANTHRISE TECHNOLOGY / B2B": "ANTHRISE TECHNOLOGY / B2B",
+  "ANTHRISE TECHNOLOGY": "ANTHRISE TECHNOLOGY",
+  "Anthrise Technology": "Anthrise Technology"
 };
