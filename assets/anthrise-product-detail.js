@@ -1,4 +1,4 @@
-/* A dedicated product preview, not a modal or a jump to the published page. */
+/* Public catalogue cards use canonical product detail pages; offline previews retain the inline route. */
 (() => {
 'use strict';
 const preview=document.documentElement.hasAttribute('data-anthrise-html-preview');
@@ -58,7 +58,9 @@ const waySmartIds=new Set(['ar-12100','ar-12200','ar-24100','ar-24200']);
 const waySmartAsset=(id,index)=>id==='ar-24100'?'images/detail-current/ae-24100-white-'+['front','angled','side'][index]+'-20270101.webp':['ar-12100','ar-12200','ar-24200'].includes(id)?'images/detail-current/ae-'+id.slice(3)+'-white-'+['front','right','left'][index]+'-20270101.webp':'images/detail-current/'+id+'-smart-tan-'+(index+1)+'-20261218.webp';
 const cover=(p,index)=>p.id==='ess10'?url(['images/catalogue-studio/harbor-05100-w.webp','images/detail-current/harbor5-angled-white-20270101.webp','images/detail-current/harbor5-side-white-20270101.webp'][index]):p.id==='series_union'?url(p.gallery[index]):waySmartIds.has(p.id)?url(waySmartAsset(p.id,index)):p.id==='ar-12314'&&smart12314[index]?url(smart12314[index]):p.id==='series_ascend'&&ascendStudio[index]?url(ascendStudio[index]):nativeDetail&&p.id==='ess16'&&index===0?url('images/detail-current/ess16-front-approved-logo.webp'):nativeDetail&&p.id==='ess16'&&index===1?url('images/detail-current/ess16-oblique-white.webp'):nativeDetail&&p.id==='ess16'&&index===2?url('images/detail-current/ess16-side-white.webp'):index===0?(cardImage(p.id)||url(p.gallery[0])):(window.ANTHRISE_DETAIL_PREVIEW_IMAGES?.[p.gallery[index]]||url(p.gallery[index]));
 const image=(src,alt='')=>{const i=E('img');i.src=src;i.alt=alt;i.decoding='async';return i};
-const modelURL=id=>nativeDetail?'/products/'+encodeURIComponent(id)+'-'+lang()+'.html':'#product/'+encodeURIComponent(id);
+const currentLocale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||lang();
+const canonicalModelURL=id=>'/products/'+encodeURIComponent(id)+'-'+(languages.includes(currentLocale())?currentLocale():'en')+'.html?lang='+encodeURIComponent(currentLocale());
+const modelURL=id=>!preview?canonicalModelURL(id):'#product/'+encodeURIComponent(id);
 const catalogueURL=()=>nativeDetail?({en:'/',zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lang()]+(nativeDetail==='trailforce-golf-51100'?'?family=mobility&sub=golf-cart':'')+'#products'):'#products';
 const publishedVoltScenes={
  'volt-500':'/images/product-applications/volt-500-camp-lantern-20261217.webp',
@@ -165,6 +167,7 @@ function build(p){
 }
 function route({scroll=false,focus=false}={}){
  const id=readId(),p=db[id];
+ if(id&&p&&!preview&&!nativeDetail&&location.hash.startsWith('#product/')){location.replace(canonicalModelURL(id));return null;}
  if(!p){
   if(page)page.hidden=true;
   if(document.body.dataset.arPage==='detail')delete document.body.dataset.arPage;
@@ -200,7 +203,8 @@ document.addEventListener('click',e=>{
  const item=e.target.closest('a.ac-card[data-model],a[href^="#product/"]');
  if(nativeDetail||!item||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const id=item.dataset.model||item.hash.slice(9);
- if(id==='trailforce-golf-51100'&&!preview&&item.getAttribute('href')?.startsWith('/products/'))return;
+ if(!preview&&item.getAttribute('href')?.startsWith('/products/'))return;
+ if(!preview&&db[id]){e.preventDefault();location.assign(canonicalModelURL(id));return;}
  if(!db[id])return;e.preventDefault();enter(id,item.closest('.ac-card'));
 },true);
 addEventListener('hashchange',()=>route({scroll:!!readId()}));
