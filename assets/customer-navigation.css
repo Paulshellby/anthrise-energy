@@ -107,8 +107,8 @@
 .ac-mega.ac-showcase .ac-showcase-card{background:#f5f5f5}
 .ac-mega.ac-showcase .ac-showcase-card:is(:hover,:focus-visible){background:#ededed;border-color:#aaa}
 .whatsapp-quick{background:#fff!important;color:#202020!important;border:1px solid #ddd!important;box-shadow:0 5px 20px #1112!important}
-/* Compact WhatsApp button stays clear of left-hand navigation and text. */
-.whatsapp-quick{left:var(--wa-x,10px);top:var(--wa-y,auto);bottom:16px;width:44px;height:44px;padding:0;border-radius:50%;display:flex;justify-content:center;align-items:center}
+/* Keep the floating contact affordance at the physical lower-left safe area. */
+.whatsapp-quick{left:max(10px,env(safe-area-inset-left));right:auto;top:auto;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border-radius:50%;display:flex;justify-content:center;align-items:center}
 @media(min-width:781px){
  .ac-walk-controls{left:max(6%,68px)!important}
 }
