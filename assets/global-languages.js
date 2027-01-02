@@ -475,9 +475,16 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
  document.addEventListener('click',event=>{const choice=event.target.closest('a[data-language]');if(choice){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();event.stopImmediatePropagation();changeLanguage(choice.dataset.language);return}document.querySelectorAll('.site-language-picker').forEach(p=>{if(!p.contains(event.target))p.open=false})},true);
  document.addEventListener('invalid',event=>{const field=event.target;if(!field.setCustomValidity)return;field.setCustomValidity(text(field.validity.valueMissing?'Please complete this field.':field.validity.typeMismatch?'Please enter a valid email address.':'Please enter a valid value.'))},true);document.addEventListener('input',event=>{if(event.target.setCustomValidity)event.target.setCustomValidity('')},true);
  document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(p=>{p.open=false;p.querySelector('summary').focus()})});
+ function enableReviewedArticle(){const main=document.querySelector('.ai-page main[data-no-translate]');if(!main||main.lang!=='en'||!window.ANTHRISE_CURATED_I18N?.[language])return;
+  const path=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
+  const reviewed=['/insights','/insights/48v-battery-inverter-compatibility','/insights/backup-battery-sizing','/insights/commercial-peak-shaving-battery-sizing','/insights/solar-output-by-site-and-season','/insights/battery-parallel-expansion-power'];
+  const market=['fr','pt-BR','vi'].includes(language)&&reviewed.includes(path),core=['zh','es','ru'].includes(language)&&path==='/insights/commercial-peak-shaving-battery-sizing';
+  if(!market&&!core)return;
+  main.removeAttribute('data-no-translate');main.lang=language==='zh'?'zh-Hans':language;main.dir=rtl?'rtl':'ltr';main.dataset.reviewedLocale=language;
+ }
  function start(){if(started)return;started=true;removeLocalControls();if(!editableLocales.has(language)){document.querySelector('main[data-canonical-product][data-no-translate]')?.removeAttribute('data-no-translate');}mountPicker();enforceLanguage();observer=new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===Node.ELEMENT_NODE&&r.target.matches?.('.site-language-picker summary')))return;queue()});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attributes,'href']});new MutationObserver(()=>{enforceLanguage();queue()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});const requestedAtStart=language;loadPack(requestedAtStart).then(next=>{
   if(language===requestedAtStart)pack=next;
-  mountPicker();ready=true;apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()
+  enableReviewedArticle();mountPicker();ready=true;apply();resolveReady(api);window.dispatchEvent(new Event('anthrise:language-ready'));queue()
  }).catch(error=>{
   if(!preview){console.error(error);return;}
   language='en';rtl=false;pack={};ready=true;mountPicker();apply();resolveReady(api);
