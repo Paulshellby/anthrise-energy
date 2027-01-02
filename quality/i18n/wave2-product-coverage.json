@@ -32,6 +32,21 @@
       "exceptions": 0,
       "positiveResult": "Actual language-picker switch kept same product and localized section/action headings; four RTL languages kept right-to-left layout.",
       "additionalIssues": "Traditional Chinese helper incorrectly truncated zh-Hant to zh; some inquiry mailto draft fields remained English. Fixed in subsequent revision; final repeated tests pending."
+    },
+    "finalBrowserRun": {
+      "locales": 26,
+      "failures": 0,
+      "exceptions": 0,
+      "overflow": 0,
+      "inquiryFieldMismatches": 0,
+      "traditionalChinese": "Exact locale identity; Traditional Chinese headings and actions no longer replaced by Simplified Chinese",
+      "rtlLocales": [
+        "ar",
+        "fa",
+        "he",
+        "ur"
+      ],
+      "validation": "Actual picker switching on SOLVIA 6 stayed on same product; section/action headings localized; mailto recipient inquiry@anthrise-tech.com, subject ANTHRISE · AE-SOLVIA-6 and SKU retained, all three prefilled labels matched selected locale. No inquiry sent."
     }
   },
   "productRoutes": [
