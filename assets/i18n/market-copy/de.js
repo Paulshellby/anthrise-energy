@@ -1024,5 +1024,13 @@ window.ANTHRISE_CURATED_I18N.de={
   "Nominal energy: 32.15 kWh · Nominal voltage: 51.2 V · Nominal capacity: 628 Ah": "Nennenergie: 32,15 kWh · Nennspannung: 51,2 V · Nennkapazität: 628 Ah",
   "AE-MERIDIAN-5120 · Balcony Storage System · Front": "AE-MERIDIAN-5120 · Balkonspeichersystem · Vorderansicht",
   "AE-VAULT-50-112 · AE-VAULT-50-112 · 60–112 kWh Commercial Energy Storage": "AE-VAULT-50-112 · AE-VAULT-50-112 · 60–112-kWh-Gewerbespeicher",
-  "Designed for real applications": "Für reale Anwendungen entwickelt"
+  "Designed for real applications": "Für reale Anwendungen entwickelt",
+  "16.08 kWh": "16,08 kWh",
+  "51.2 V": "51,2 V",
+  "5,000 W ÷ 48 V ÷ 0.90 ≈ 116 A": "5.000 W ÷ 48 V ÷ 0,90 ≈ 116 A",
+  "3.6 kWh": "3,6 kWh",
+  "0.80 × 0.90": "0,80 × 0,90",
+  "5.0 kWh": "5,0 kWh",
+  "10.24 kWh": "10,24 kWh",
+  "7.68 kW": "7,68 kW"
 };
