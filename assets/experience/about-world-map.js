@@ -501,14 +501,14 @@
  const base=()=>language().split('-')[0];
  const words=()=>packs[language()]||packs[base()]||packs.en;
  const canonicalBuild=()=>'/manufacturing'+(['zh','es','ru'].includes(language())?'-'+language():'')+'.html?lang='+encodeURIComponent(language());
- let metadata={},selection='',kind='',loaded=false,loading=false,hovered=null;
+ let metadata={},countryNames={},selection='',kind='',loaded=false,loading=false,hovered=null;
  const selectionDraftKey='anthrise-map-locale-selection';let restoreSelection=null;
  try{if(location.hash.toLowerCase()==='#about'){const raw=sessionStorage.getItem(selectionDraftKey);sessionStorage.removeItem(selectionDraftKey);const draft=raw?JSON.parse(raw):null;if(draft&&Date.now()-draft.time>=0&&Date.now()-draft.time<600000&&['country','region'].includes(draft.kind)){restoreSelection=draft;if(draft.kind==='region'&&codes.includes(draft.selection)){selection=draft.selection;kind='region';}}}}catch{}
  addEventListener('anthrise:before-language-change',()=>{if(root.hidden||!selection||!kind)return;try{sessionStorage.setItem(selectionDraftKey,JSON.stringify({selection,kind,time:Date.now()}))}catch{}});
  const regionColors={china:'#d96c63',asia:'#80b5d1',middle:'#d5a566',africa:'#91b67d',europe:'#9da6d9',north:'#8eb0d9',latin:'#81b7a4',oceania:'#cf9ba9'};
  const tooltip=document.createElement('div');tooltip.className='ar-map-tooltip';tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');hero.append(tooltip);
  const names=()=>{try{return new Intl.DisplayNames([language()],{type:'region',fallback:'none'})}catch{return new Intl.DisplayNames(['en'],{type:'region',fallback:'none'})}};
- const countryName=id=>{const x=metadata[id];if(!x)return id;try{if(/^[A-Z]{2}$/.test(x.code))return names().of(x.code)||x.name}catch{}return x.name};
+ const countryName=id=>{const x=metadata[id];if(!x)return id;const fallback=countryNames[language()]?.[x.code]||countryNames[base()]?.[x.code];try{if(/^[A-Z]{2}$/.test(x.code)){const d=names(),resolved=d.resolvedOptions().locale,local=d.of(x.code);if(base()!=='en'&&resolved.split('-')[0]==='en')return fallback||local||x.name;return local||fallback||x.name}}catch{}return fallback||x.name};
  const regionName=id=>{const i=codes.indexOf(id);if(i<0)return id;if(packs[language()]||packs[base()])return words().regions[i];try{return names().of(m49[i])||words().regions[i]}catch{return words().regions[i]}};
  function marketLink(name){
   const u=new URL('/contact.html',location.origin);u.searchParams.set('lang',language());if(name)u.searchParams.set('market',name);u.hash='inquiry';return u.pathname+u.search+u.hash;
@@ -576,7 +576,7 @@
 
  root.addEventListener('click',e=>{const a=e.target.closest('[data-scroll-engineering="true"]');if(!a)return;const section=root.querySelector('#about-engineering');if(section){e.preventDefault();section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});}});
  async function mount(){if(root.hidden||loading||loaded)return;loading=true;try{
-  const [map,data]=await Promise.all([fetch('/assets/experience/anthrise-world-map.svg?v=20270101-mapcolor'),fetch('/assets/experience/world-markets.json?v=20270101-mapcolor')]);if(!map.ok||!data.ok)throw Error('Map unavailable');
+  const [map,data,localNames]=await Promise.all([fetch('/assets/experience/anthrise-world-map.svg?v=20270101-mapcolor'),fetch('/assets/experience/world-markets.json?v=20270101-mapcolor'),fetch('/assets/experience/world-market-country-names.json?v=20270102-country1').then(r=>r.ok?r.json():null).catch(()=>null)]);countryNames=localNames?.names||{};if(!map.ok||!data.ok)throw Error('Map unavailable');
   metadata=await data.json();if(restoreSelection?.kind==='country'&&metadata[restoreSelection.selection]&&metadata[restoreSelection.selection].region!=='antarctica'){selection=restoreSelection.selection;kind='country';}restoreSelection=null;const svg=new DOMParser().parseFromString(await map.text(),'image/svg+xml').documentElement;svg.removeAttribute('aria-hidden');svg.setAttribute('role','group');graphics.removeAttribute('aria-hidden');const interactive=document.importNode(svg,true);graphics.replaceChildren(interactive);mountEngineeringHotspot(interactive);loaded=true;fill();
  }catch{graphics.dataset.fallback='true';update();}finally{loading=false;}}
  new MutationObserver(mount).observe(root,{attributes:true,attributeFilter:['hidden']});
