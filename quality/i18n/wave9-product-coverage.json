@@ -1,0 +1,1745 @@
+{
+  "scope": "Wave9 CSP-baseline rendered DOM verification",
+  "base": "ae1ad2319a38263bb544be9a3609749c02ef314e",
+  "verifiedJSRevision": "f1fcef6b0ef94f5e13903446eb4e13b52d109bc4",
+  "CSP": {
+    "pages": 150,
+    "needPolicyUpdate": 0,
+    "inlineChanges": 0
+  },
+  "maps": {
+    "ur": 491,
+    "fa": 491,
+    "he": 491
+  },
+  "numericSKUDiscrepancies": 0,
+  "productDetails": {
+    "ur": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=ur",
+          "title": "بالکونی کا انرجی اسٹوریج سسٹم",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=ur",
+          "title": "16.08 kWh فرش پر نصب ہونے والی گھریلو بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ur",
+          "title": "16.08 kWh فرش پر کھڑی ہونے والی گھریلو بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=ur",
+          "title": "ہائی وولٹیج ماڈیولر بیٹری اسٹیک",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=ur",
+          "title": "5.12 kWh دیوار پر نصب ہونے والی گھریلو بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=ur",
+          "title": "5.12 kWh ریک ماؤنٹ بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=ur",
+          "title": "NEXUS آل اِن ون انرجی اسٹوریج سسٹم",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=ur",
+          "title": "کمرشل انرجی اسٹوریج سسٹم",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=ur",
+          "title": "60–112 kWh کمرشل انرجی اسٹوریج",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=ur",
+          "title": "12.8 V 100 Ah LiFePO₄ ڈیپ سائیکل بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=ur",
+          "title": "12.8 V 200 Ah LiFePO₄ ڈیپ سائیکل بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=ur",
+          "title": "12.8 V 314 Ah LiFePO₄ ڈیپ سائیکل بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=ur",
+          "title": "25.6 V 100 Ah LiFePO₄ ڈیپ سائیکل بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=ur",
+          "title": "25.6 V 200 Ah LiFePO₄ ڈیپ سائیکل بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ur",
+          "title": "SOLVIA 10 · ہائبرڈ انورٹر",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=ur",
+          "title": "SOLVIA 12 · ہائبرڈ انورٹر",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ur",
+          "title": "SOLVIA 6 · ہائبرڈ انورٹر",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=ur",
+          "title": "SOLVIA 8 · ہائبرڈ انورٹر",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=ur",
+          "title": "VOLT 1000 · پورٹیبل پاور اسٹیشن",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=ur",
+          "title": "VOLT 2500 · پورٹیبل پاور اسٹیشن",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=ur",
+          "title": "VOLT 500 · پورٹیبل پاور اسٹیشن",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=ur",
+          "title": "VOLT B2000 · ایکسپینشن بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=ur",
+          "title": "16.08 kWh پہلے سے اسمبل شدہ اسٹوریج بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=ur",
+          "title": "32.15 kWh فرش پر کھڑی ہونے والی گھریلو اسٹوریج بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=ur",
+          "title": "51.2 V 100 Ah LiFePO₄ گالف کارٹ بیٹری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur",
+          "title": "64 V اور 72 V کلاس کی LiFePO₄ ٹریکشن بیٹریاں",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "fa": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=fa",
+          "title": "سامانه ذخیره‌سازی انرژی بالکن",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=fa",
+          "title": "باتری خانگی ایستاده 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fa",
+          "title": "باتری خانگی ایستاده 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=fa",
+          "title": "استک باتری ماژولار ولتاژ بالا",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=fa",
+          "title": "باتری خانگی دیواری 5.12 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=fa",
+          "title": "باتری رک‌مونت 5.12 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=fa",
+          "title": "سامانه یکپارچه ذخیره‌سازی انرژی NEXUS",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=fa",
+          "title": "سامانه ذخیره‌سازی انرژی تجاری",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=fa",
+          "title": "ذخیره‌سازی انرژی تجاری 60–112 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=fa",
+          "title": "باتری چرخه‌عمیق LiFePO₄ با 12.8 V و 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=fa",
+          "title": "باتری چرخه‌عمیق LiFePO₄ با 12.8 V و 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=fa",
+          "title": "باتری چرخه‌عمیق LiFePO₄ با 12.8 V و 314 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=fa",
+          "title": "باتری چرخه‌عمیق LiFePO₄ با 25.6 V و 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=fa",
+          "title": "باتری چرخه‌عمیق LiFePO₄ با 25.6 V و 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fa",
+          "title": "SOLVIA 10 · اینورتر هیبریدی",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=fa",
+          "title": "SOLVIA 12 · اینورتر هیبریدی",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=fa",
+          "title": "SOLVIA 6 · اینورتر هیبریدی",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=fa",
+          "title": "SOLVIA 8 · اینورتر هیبریدی",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=fa",
+          "title": "VOLT 1000 · پاور استیشن قابل حمل",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=fa",
+          "title": "VOLT 2500 · پاور استیشن قابل حمل",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=fa",
+          "title": "VOLT 500 · پاور استیشن قابل حمل",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=fa",
+          "title": "VOLT B2000 · باتری توسعه",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=fa",
+          "title": "باتری ذخیره‌سازی از پیش مونتاژشده 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=fa",
+          "title": "باتری ذخیره‌سازی خانگی ایستاده 32.15 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=fa",
+          "title": "باتری گلف‌کارت LiFePO₄ با 51.2 V و 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa",
+          "title": "باتری‌های کششی LiFePO₄ کلاس 64 V و 72 V",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "he": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=he",
+          "title": "מערכת אגירת אנרגיה למרפסת",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=he",
+          "title": "סוללה ביתית להתקנה על הרצפה 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=he",
+          "title": "סוללה ביתית עומדת 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=he",
+          "title": "מערך סוללות מודולרי במתח גבוה",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=he",
+          "title": "סוללה ביתית להתקנה על הקיר 5.12 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=he",
+          "title": "סוללה להתקנה בארון Rack באנרגיה של 5.12 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=he",
+          "title": "מערכת אגירת אנרגיה משולבת NEXUS",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=he",
+          "title": "מערכת אגירת אנרגיה מסחרית",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=he",
+          "title": "אגירת אנרגיה מסחרית 60–112 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לפריקה עמוקה 12.8 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לפריקה עמוקה 12.8 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לפריקה עמוקה 12.8 V 314 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לפריקה עמוקה 25.6 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לפריקה עמוקה 25.6 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=he",
+          "title": "SOLVIA 10 · ממיר היברידי",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=he",
+          "title": "SOLVIA 12 · ממיר היברידי",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=he",
+          "title": "SOLVIA 6 · ממיר היברידי",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=he",
+          "title": "SOLVIA 8 · ממיר היברידי",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=he",
+          "title": "VOLT 1000 · תחנת כוח ניידת",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=he",
+          "title": "VOLT 2500 · תחנת כוח ניידת",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=he",
+          "title": "VOLT 500 · תחנת כוח ניידת",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=he",
+          "title": "VOLT B2000 · סוללת הרחבה",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=he",
+          "title": "סוללת אגירה מורכבת מראש 16.08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=he",
+          "title": "סוללת אגירה ביתית עומדת 32.15 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=he",
+          "title": "סוללת LiFePO₄ לרכב גולף 51.2 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he",
+          "title": "סוללות הנעה LiFePO₄ בקטגוריות 64 V ו-72 V",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    }
+  },
+  "viewports": {
+    "all": [
+      {
+        "w": 360,
+        "l": "ur",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ur",
+        "title": "16.08 kWh فرش پر کھڑی ہونے والی گھریلو بیٹری",
+        "features": [
+          "انکلوژر اور اس کے کنکشن محفوظ رکھیں",
+          "فیکٹری کا اختیاری کم درجہ حرارت پری ہیٹنگ فیچر",
+          "بعد کے استعمال کے لیے شمسی توانائی ذخیرہ کریں"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ur",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ur",
+        "title": "SOLVIA 10 · ہائبرڈ انورٹر",
+        "features": [
+          "ہائبرڈ انرجی مینجمنٹ",
+          "برقی انٹرفیسز کی منصوبہ بندی کریں",
+          "درست پاور ریٹنگ منتخب کریں"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "ur",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur",
+        "title": "64 V اور 72 V کلاس کی LiFePO₄ ٹریکشن بیٹریاں",
+        "features": [
+          "برقی تین پہیوں والی گاڑیوں کے لیے توانائی",
+          "گاڑی کے پاور انٹرفیسز سے مطابقت رکھیں",
+          "راستے کے مطابق گنجائش منتخب کریں"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "fa",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fa",
+        "title": "باتری خانگی ایستاده 16.08 kWh",
+        "features": [
+          "از محفظه و اتصالات آن محافظت کنید",
+          "پیش‌گرمایش اختیاری کارخانه برای دمای پایین",
+          "انرژی خورشیدی را برای مصرف بعدی ذخیره کنید"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "fa",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fa",
+        "title": "SOLVIA 10 · اینورتر هیبریدی",
+        "features": [
+          "مدیریت هیبریدی انرژی",
+          "برای رابط‌های الکتریکی برنامه‌ریزی کنید",
+          "توان نامی مناسب را انتخاب کنید"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "fa",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa",
+        "title": "باتری‌های کششی LiFePO₄ کلاس 64 V و 72 V",
+        "features": [
+          "انرژی برای سه‌چرخ‌های برقی",
+          "رابط‌های برق خودرو را تطبیق دهید",
+          "ظرفیت مناسب مسیر را انتخاب کنید"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "he",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=he",
+        "title": "סוללה ביתית עומדת 16.08 kWh",
+        "features": [
+          "הגנו על המארז ועל החיבורים",
+          "חימום מוקדם בטמפרטורה נמוכה כאפשרות מהמפעל",
+          "אגרו אנרגיה סולארית לשימוש מאוחר יותר"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "he",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=he",
+        "title": "SOLVIA 10 · ממיר היברידי",
+        "features": [
+          "ניהול אנרגיה היברידי",
+          "תכנון הממשקים החשמליים",
+          "בחרו את ההספק הנקוב המתאים"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "he",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he",
+        "title": "סוללות הנעה LiFePO₄ בקטגוריות 64 V ו-72 V",
+        "features": [
+          "אנרגיה לתלת-אופן חשמליים",
+          "התאימו את ממשקי החשמל לרכב",
+          "בחרו קיבולת בהתאם למסלול"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 1440,
+        "l": "ur",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=ur",
+        "title": "16.08 kWh فرش پر کھڑی ہونے والی گھریلو بیٹری",
+        "features": [
+          "انکلوژر اور اس کے کنکشن محفوظ رکھیں",
+          "فیکٹری کا اختیاری کم درجہ حرارت پری ہیٹنگ فیچر",
+          "بعد کے استعمال کے لیے شمسی توانائی ذخیرہ کریں"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ur",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=ur",
+        "title": "SOLVIA 10 · ہائبرڈ انورٹر",
+        "features": [
+          "ہائبرڈ انرجی مینجمنٹ",
+          "برقی انٹرفیسز کی منصوبہ بندی کریں",
+          "درست پاور ریٹنگ منتخب کریں"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "ur",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur",
+        "title": "64 V اور 72 V کلاس کی LiFePO₄ ٹریکشن بیٹریاں",
+        "features": [
+          "برقی تین پہیوں والی گاڑیوں کے لیے توانائی",
+          "گاڑی کے پاور انٹرفیسز سے مطابقت رکھیں",
+          "راستے کے مطابق گنجائش منتخب کریں"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fa",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fa",
+        "title": "باتری خانگی ایستاده 16.08 kWh",
+        "features": [
+          "از محفظه و اتصالات آن محافظت کنید",
+          "پیش‌گرمایش اختیاری کارخانه برای دمای پایین",
+          "انرژی خورشیدی را برای مصرف بعدی ذخیره کنید"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fa",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fa",
+        "title": "SOLVIA 10 · اینورتر هیبریدی",
+        "features": [
+          "مدیریت هیبریدی انرژی",
+          "برای رابط‌های الکتریکی برنامه‌ریزی کنید",
+          "توان نامی مناسب را انتخاب کنید"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fa",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa",
+        "title": "باتری‌های کششی LiFePO₄ کلاس 64 V و 72 V",
+        "features": [
+          "انرژی برای سه‌چرخ‌های برقی",
+          "رابط‌های برق خودرو را تطبیق دهید",
+          "ظرفیت مناسب مسیر را انتخاب کنید"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "he",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=he",
+        "title": "סוללה ביתית עומדת 16.08 kWh",
+        "features": [
+          "הגנו על המארז ועל החיבורים",
+          "חימום מוקדם בטמפרטורה נמוכה כאפשרות מהמפעל",
+          "אגרו אנרגיה סולארית לשימוש מאוחר יותר"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "he",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=he",
+        "title": "SOLVIA 10 · ממיר היברידי",
+        "features": [
+          "ניהול אנרגיה היברידי",
+          "תכנון הממשקים החשמליים",
+          "בחרו את ההספק הנקוב המתאים"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "he",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he",
+        "title": "סוללות הנעה LiFePO₄ בקטגוריות 64 V ו-72 V",
+        "features": [
+          "אנרגיה לתלת-אופן חשמליים",
+          "התאימו את ממשקי החשמל לרכב",
+          "בחרו קיבולת בהתאם למסלול"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "catalogue": {
+    "actualCards": 78,
+    "actualClicks": 3,
+    "failures": [],
+    "errors": [],
+    "details": [
+      {
+        "kind": "detail",
+        "lang": "ur",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=ur",
+        "title": "SOLVIA 6 · ہائبرڈ انورٹر",
+        "expected": "SOLVIA 6 · ہائبرڈ انورٹر",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "fa",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=fa",
+        "title": "SOLVIA 6 · اینورتر هیبریدی",
+        "expected": "SOLVIA 6 · اینورتر هیبریدی",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "he",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=he",
+        "title": "SOLVIA 6 · ממיר היברידי",
+        "expected": "SOLVIA 6 · ממיר היברידי",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "dynamic": {
+    "all": [
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur",
+        "lang": "ur",
+        "title": "64 V اور 72 V کلاس کی LiFePO₄ ٹریکشن بیٹریاں",
+        "intro": "مطابقت رکھنے والی برقی تین پہیوں والی گاڑیوں اور ہلکی یوٹیلٹی گاڑیوں کے لیے ٹریکشن بیٹریاں۔ اپنے استعمال کے مطابق وولٹیج پلیٹ فارم اور گنجائش منتخب کریں۔",
+        "cards": [
+          [
+            "برقی تین پہیوں والی گاڑیوں کے لیے توانائی",
+            "مطابقت رکھنے والی گاڑیوں کے لیے 64 V اور 72 V کلاس کے LFP ماڈلز۔"
+          ],
+          [
+            "گاڑی کے پاور انٹرفیسز سے مطابقت رکھیں",
+            "تنصیب سے پہلے پیک وولٹیج، کنٹرولر کرنٹ، چارجر وولٹیج اور پولیریٹی کی تصدیق کریں۔"
+          ],
+          [
+            "راستے کے مطابق گنجائش منتخب کریں",
+            "راستے کی مسافت، وزن اور آپریٹنگ ڈیوٹی کا تخمینہ لگائیں؛ رینج گاڑی اور زمین کی حالت کے مطابق بدلتی ہے۔"
+          ]
+        ],
+        "headings": [
+          "ماڈل منتخب کریں",
+          "پروڈکٹ گیلری",
+          "عملی استعمالات کے لیے ڈیزائن کردہ",
+          "ماڈلز کا موازنہ",
+          "استعمالات اور انکلوژر",
+          "دستاویزات اور انتخاب",
+          "متعلقہ ماڈل"
+        ],
+        "modelHeaders": [
+          "گاڑی کی وولٹیج کلاس",
+          "نامی وولٹیج",
+          "نامی گنجائش",
+          "نامی توانائی",
+          "بیٹری کی کیمسٹری",
+          "سیل کی ترتیب",
+          "چارج کی حد کا وولٹیج",
+          "مسلسل ڈسچارج",
+          "پیک ڈسچارج"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V اور 72 V کلاس کی LiFePO₄ ٹریکشن بیٹریاں | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-ur",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=ur&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=ur&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=ur&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=ur&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "سامنے سے ترچھا منظر",
+            "alt": "سامنے سے ترچھا منظر",
+            "pressed": 0
+          },
+          {
+            "caption": "ٹرمینل کا رخ",
+            "alt": "ٹرمینل کا رخ",
+            "pressed": 1
+          },
+          {
+            "caption": "لمبا پہلو",
+            "alt": "لمبا پہلو",
+            "pressed": 2
+          },
+          {
+            "caption": "اوپر کا منظر",
+            "alt": "اوپر کا منظر",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-ur",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=ur&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa&model=AE-TR-768122",
+        "lang": "fa",
+        "title": "باتری‌های کششی LiFePO₄ کلاس 64 V و 72 V",
+        "intro": "باتری‌های کششی برای سه‌چرخ‌های برقی و خودروهای سبک خدماتی سازگار. پلتفرم ولتاژ و ظرفیت را بر اساس کاربرد خود انتخاب کنید.",
+        "cards": [
+          [
+            "انرژی برای سه‌چرخ‌های برقی",
+            "مدل‌های LFP کلاس 64 V و 72 V برای خودروهای سازگار."
+          ],
+          [
+            "رابط‌های برق خودرو را تطبیق دهید",
+            "پیش از نصب، ولتاژ پک، جریان کنترلر، ولتاژ شارژر و قطبیت را تأیید کنید."
+          ],
+          [
+            "ظرفیت مناسب مسیر را انتخاب کنید",
+            "مسافت مسیر، بار حمل‌شده و الگوی کارکرد را برآورد کنید؛ برد بر اساس خودرو و وضعیت مسیر تغییر می‌کند."
+          ]
+        ],
+        "headings": [
+          "انتخاب مدل",
+          "گالری محصول",
+          "طراحی‌شده برای کاربردهای واقعی",
+          "مقایسه مدل‌ها",
+          "کاربردها و محفظه",
+          "مدارک و انتخاب",
+          "مدل مرتبط"
+        ],
+        "modelHeaders": [
+          "کلاس ولتاژ خودرو",
+          "ولتاژ نامی",
+          "ظرفیت نامی",
+          "انرژی نامی",
+          "شیمی باتری",
+          "آرایش سلول‌ها",
+          "ولتاژ حد شارژ",
+          "دشارژ پیوسته",
+          "دشارژ پیک"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "باتری‌های کششی LiFePO₄ کلاس 64 V و 72 V | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-fa",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=fa&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=fa&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=fa&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fa&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "نمای مورب جلو",
+            "alt": "نمای مورب جلو",
+            "pressed": 0
+          },
+          {
+            "caption": "نمای سمت ترمینال",
+            "alt": "نمای سمت ترمینال",
+            "pressed": 1
+          },
+          {
+            "caption": "ضلع بلند",
+            "alt": "ضلع بلند",
+            "pressed": 2
+          },
+          {
+            "caption": "نمای بالا",
+            "alt": "نمای بالا",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-fa",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=fa&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he&model=AE-TR-768122",
+        "lang": "he",
+        "title": "סוללות הנעה LiFePO₄ בקטגוריות 64 V ו-72 V",
+        "intro": "סוללות הנעה לתלת-אופן חשמליים ורכבי שירות קלים תואמים. בחרו את פלטפורמת המתח והקיבולת המתאימות ליישום.",
+        "cards": [
+          [
+            "אנרגיה לתלת-אופן חשמליים",
+            "דגמי LFP בקטגוריות 64 V ו-72 V לרכבים תואמים."
+          ],
+          [
+            "התאימו את ממשקי החשמל לרכב",
+            "אמתו את מתח מכלול הסוללה, זרם הבקר, מתח המטען והקוטביות לפני ההתקנה."
+          ],
+          [
+            "בחרו קיבולת בהתאם למסלול",
+            "העריכו את מרחק הנסיעה, משקל המטען ומחזור העבודה; טווח הנסיעה משתנה בהתאם לרכב ולתוואי הדרך."
+          ]
+        ],
+        "headings": [
+          "בחירת דגם",
+          "גלריית המוצר",
+          "מתוכנן ליישומים מעשיים",
+          "השוואת דגמים",
+          "יישומים ומארז",
+          "מסמכים ובחירה",
+          "דגם קשור"
+        ],
+        "modelHeaders": [
+          "קטגוריית מתח הרכב",
+          "מתח נומינלי",
+          "קיבולת נומינלית",
+          "אנרגיה נומינלית",
+          "כימיית הסוללה",
+          "סידור התאים",
+          "מתח הגבלת טעינה",
+          "פריקה רציפה",
+          "פריקת שיא"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "סוללות הנעה LiFePO₄ בקטגוריות 64 V ו-72 V | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-he",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=he&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=he&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=he&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=he&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "מבט אלכסוני קדמי",
+            "alt": "מבט אלכסוני קדמי",
+            "pressed": 0
+          },
+          {
+            "caption": "צד המסופים",
+            "alt": "צד המסופים",
+            "pressed": 1
+          },
+          {
+            "caption": "הצד הארוך",
+            "alt": "הצד הארוך",
+            "pressed": 2
+          },
+          {
+            "caption": "מבט עליון",
+            "alt": "מבט עליון",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-he",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=he&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "privacy": {
+    "all": [
+      {
+        "l": "ur",
+        "banner": {
+          "title": "آپ کے رازداری کے انتخاب",
+          "body": "ہم آپ کے کوکیز سے متعلق انتخاب یاد رکھنے اور سائٹ میں نیویگیشن کو آسان بنانے کے لیے براؤزر اسٹوریج استعمال کرتے ہیں۔ آپ کی اجازت سے ہم آئندہ وزٹس کے لیے آپ کی ترجیحی زبان یاد رکھ سکتے ہیں۔ فی الحال ہم اشتہاری یا تجزیاتی کوکیز استعمال نہیں کرتے۔",
+          "lang": "ur",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 526.328125
+          },
+          "buttons": [
+            "سب قبول کریں",
+            "اختیاری کوکیز مسترد کریں",
+            "ترجیحات کا انتظام"
+          ],
+          "text": "ANTHRISE / رازداری کی ترجیحات\nآپ کے رازداری کے انتخاب\n\nہم آپ کے کوکیز سے متعلق انتخاب یاد رکھنے اور سائٹ میں نیویگیشن کو آسان بنانے کے لیے براؤزر اسٹوریج استعمال کرتے ہیں۔ آپ کی اجازت سے ہم آئندہ وزٹس کے لیے آپ کی ترجیحی زبان یاد رکھ سکتے ہیں۔ فی الحال ہم اشتہاری یا تجزیاتی کوکیز استعمال نہیں کرتے۔\n\nسب قبول کریں\nاختیاری کوکیز مسترد کریں\nترجیحات کا انتظام"
+        },
+        "settings": {
+          "title": "کوکیز کی ترجیحات",
+          "body": "منتخب کریں کہ یہ ویب سائٹ کیا محفوظ کر سکتی ہے۔ آپ کسی بھی وقت اپنا انتخاب تبدیل کر سکتے ہیں۔",
+          "lang": "ur",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "اختیاری کوکیز مسترد کریں",
+            "سب قبول کریں",
+            "ترجیحات محفوظ کریں",
+            "واپس"
+          ],
+          "text": "ANTHRISE / رازداری کی ترجیحات\nکوکیز کی ترجیحات\n\nمنتخب کریں کہ یہ ویب سائٹ کیا محفوظ کر سکتی ہے۔ آپ کسی بھی وقت اپنا انتخاب تبدیل کر سکتے ہیں۔\n\nضروری اسٹوریج\nہمیشہ فعال\n\nاسی ویب سائٹ کی اپنی اسٹوریج کلید anthrise_cookie_choice آپ کا انتخاب 180 دن تک یاد رکھتی ہے۔ مختصر مدتی سیشن اسٹوریج درخواست کردہ صفحات پر نیویگیشن میں مدد دیتی ہے؛ اسے آپ کی شناخت یا ٹریکنگ کے لیے استعمال نہیں کیا جاتا۔\n\nزبان کی ترجیحات\n\nآپ کی اجازت سے، اسی ویب سائٹ کی اپنی اسٹوریج کلیدیں anthrise_language اور anthrise_lang منتخب زبان کو اس وقت تک یاد رکھتی ہیں جب تک رضامندی ختم یا واپس نہ لی جائے (زیادہ سے زیادہ 180 دن)۔ مسترد کرنے کے بعد بھی زبان تبدیل کی جا سکتی ہے۔\n\nتجزیات اور اشتہارات\nاستعمال نہیں ہو رہا\n\nفی الحال تجزیاتی یا اشتہاری کوکیز استعمال نہیں کی جا رہیں۔ یہ کنٹرول تیسرے فریق کی کوئی ٹریکنگ لوڈ نہیں کرتا۔\n\nبراؤزر اسٹوریج کے بارے میں سوالات ہیں؟ sales@anthrise-tech.com سے رابطہ کریں۔\n\nاختیاری کوکیز مسترد کریں\nسب قبول کریں\nترجیحات محفوظ کریں\nواپس"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814433842026
+          },
+          "shown": false,
+          "now": 1798881842052
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814433842026
+          },
+          "menuLabel": "رازداری کی ترجیحات",
+          "locale": "ur"
+        }
+      },
+      {
+        "l": "fa",
+        "banner": {
+          "title": "انتخاب‌های حریم خصوصی شما",
+          "body": "برای به‌خاطر سپردن انتخاب‌های کوکی و پشتیبانی از پیمایش سایت از فضای ذخیره‌سازی مرورگر استفاده می‌کنیم. با اجازه شما می‌توانیم زبان ترجیحی‌تان را در بازدیدهای بعدی به خاطر بسپاریم. در حال حاضر از کوکی‌های تبلیغاتی یا تحلیل آماری استفاده نمی‌کنیم.",
+          "lang": "fa",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 526.328125
+          },
+          "buttons": [
+            "پذیرش همه",
+            "رد موارد اختیاری",
+            "مدیریت ترجیحات"
+          ],
+          "text": "ANTHRISE / ترجیحات حریم خصوصی\nانتخاب‌های حریم خصوصی شما\n\nبرای به‌خاطر سپردن انتخاب‌های کوکی و پشتیبانی از پیمایش سایت از فضای ذخیره‌سازی مرورگر استفاده می‌کنیم. با اجازه شما می‌توانیم زبان ترجیحی‌تان را در بازدیدهای بعدی به خاطر بسپاریم. در حال حاضر از کوکی‌های تبلیغاتی یا تحلیل آماری استفاده نمی‌کنیم.\n\nپذیرش همه\nرد موارد اختیاری\nمدیریت ترجیحات"
+        },
+        "settings": {
+          "title": "ترجیحات کوکی",
+          "body": "انتخاب کنید این وب‌سایت چه اطلاعاتی را می‌تواند ذخیره کند. هر زمان می‌توانید انتخاب خود را تغییر دهید.",
+          "lang": "fa",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "رد موارد اختیاری",
+            "پذیرش همه",
+            "ذخیره ترجیحات",
+            "بازگشت"
+          ],
+          "text": "ANTHRISE / ترجیحات حریم خصوصی\nترجیحات کوکی\n\nانتخاب کنید این وب‌سایت چه اطلاعاتی را می‌تواند ذخیره کند. هر زمان می‌توانید انتخاب خود را تغییر دهید.\n\nذخیره‌سازی ضروری\nهمیشه فعال\n\nکلید متعلق به همین وب‌سایت anthrise_cookie_choice انتخاب شما را به مدت 180 روز به خاطر می‌سپارد. ذخیره‌سازی موقت نشست، پیمایش درخواستی صفحات را پشتیبانی می‌کند؛ برای شناسایی یا ردیابی شما استفاده نمی‌شود.\n\nترجیحات زبان\n\nبا اجازه شما، کلیدهای متعلق به همین وب‌سایت anthrise_language و anthrise_lang زبان انتخابی را تا پایان اعتبار یا پس گرفتن رضایت (حداکثر 180 روز) به خاطر می‌سپارند. حتی در صورت رد، همچنان می‌توانید زبان را تغییر دهید.\n\nتحلیل آماری و تبلیغات\nاستفاده نمی‌شود\n\nدر حال حاضر هیچ کوکی تحلیل آماری یا تبلیغاتی استفاده نمی‌شود. این ابزار هیچ رهگیری شخص ثالثی بارگیری نمی‌کند.\n\nپرسشی درباره ذخیره‌سازی مرورگر دارید؟ با sales@anthrise-tech.com تماس بگیرید.\n\nرد موارد اختیاری\nپذیرش همه\nذخیره ترجیحات\nبازگشت"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": false,
+            "expires": 1814433856296
+          },
+          "shown": false,
+          "now": 1798881856362
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": false,
+            "expires": 1814433856296
+          },
+          "menuLabel": "ترجیحات حریم خصوصی",
+          "locale": "fa"
+        }
+      },
+      {
+        "l": "he",
+        "banner": {
+          "title": "אפשרויות הפרטיות שלך",
+          "body": "אנו משתמשים באחסון הדפדפן כדי לזכור את בחירות העוגיות שלך ולתמוך בניווט באתר. בהסכמתך נוכל לזכור את השפה המועדפת עליך בביקורים הבאים. כרגע איננו משתמשים בעוגיות פרסום או ניתוח נתונים.",
+          "lang": "he",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 533.125
+          },
+          "buttons": [
+            "אישור הכול",
+            "דחיית אפשרויות לא חיוניות",
+            "ניהול העדפות"
+          ],
+          "text": "ANTHRISE / העדפות פרטיות\nאפשרויות הפרטיות שלך\n\nאנו משתמשים באחסון הדפדפן כדי לזכור את בחירות העוגיות שלך ולתמוך בניווט באתר. בהסכמתך נוכל לזכור את השפה המועדפת עליך בביקורים הבאים. כרגע איננו משתמשים בעוגיות פרסום או ניתוח נתונים.\n\nאישור הכול\nדחיית אפשרויות לא חיוניות\nניהול העדפות"
+        },
+        "settings": {
+          "title": "העדפות עוגיות",
+          "body": "בחרו מה אתר זה רשאי לאחסן. אפשר לשנות את הבחירה בכל עת.",
+          "lang": "he",
+          "dir": "rtl",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "דחיית אפשרויות לא חיוניות",
+            "אישור הכול",
+            "שמירת העדפות",
+            "חזרה"
+          ],
+          "text": "ANTHRISE / העדפות פרטיות\nהעדפות עוגיות\n\nבחרו מה אתר זה רשאי לאחסן. אפשר לשנות את הבחירה בכל עת.\n\nאחסון חיוני\nתמיד פעיל\n\nהמפתח של האתר עצמו anthrise_cookie_choice זוכר את הבחירה שלך למשך 180 ימים. אחסון זמני של ההפעלה תומך בניווט המבוקש בין דפים; הוא אינו משמש לזיהוי או למעקב אחריך.\n\nהעדפות שפה\n\nבהסכמתך, המפתחות של האתר עצמו anthrise_language ו-anthrise_lang זוכרים את השפה שנבחרה עד לפקיעת ההסכמה או לביטולה (עד 180 ימים). אפשר להחליף שפה גם אם בחרת לדחות.\n\nניתוח נתונים ופרסום\nלא בשימוש\n\nכרגע לא נעשה שימוש בעוגיות לניתוח נתונים או לפרסום. רכיב זה אינו טוען כלי מעקב של צדדים שלישיים.\n\nשאלות על אחסון בדפדפן? ניתן לפנות אל sales@anthrise-tech.com.\n\nדחיית אפשרויות לא חיוניות\nאישור הכול\nשמירת העדפות\nחזרה"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814433865704
+          },
+          "shown": false,
+          "now": 1798881865764
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814433865704
+          },
+          "menuLabel": "העדפות פרטיות",
+          "locale": "he"
+        }
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "RTLTechnicalValues": {
+    "all": [
+      {
+        "w": 390,
+        "l": "ur",
+        "locale": "ur",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 127.21875,
+        "capacityX": 191.71875,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "w": 390,
+        "l": "fa",
+        "locale": "fa",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 127.21875,
+        "capacityX": 191.71875,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "w": 390,
+        "l": "he",
+        "locale": "he",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 106.53125,
+        "capacityX": 171.03125,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "w": 1440,
+        "l": "ur",
+        "locale": "ur",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 419.109375,
+        "capacityX": 483.609375,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fa",
+        "locale": "fa",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 419.109375,
+        "capacityX": 483.609375,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "he",
+        "locale": "he",
+        "dir": "rtl",
+        "bodyDirection": "rtl",
+        "value": "51.2 V / 314 Ah",
+        "bidi": "plaintext",
+        "voltageX": 415.0625,
+        "capacityX": 479.5625,
+        "width": 1440,
+        "scroll": 1425
+      }
+    ],
+    "failures": [],
+    "errors": []
+  }
+}
