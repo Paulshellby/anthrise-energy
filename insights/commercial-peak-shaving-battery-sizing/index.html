@@ -68,6 +68,7 @@
     return {discharge, peak: Math.max(...discharge), energy: discharge.reduce((a,b) => a+b,0) * hours};
   }
   const localized = text => window.ANTHRISE_I18N?.t(text) || text;
+  const localNumber = value => { try { return new Intl.NumberFormat(window.ANTHRISE_I18N?.language || 'en', {useGrouping:false, maximumFractionDigits:3}).format(value); } catch { return String(value); } };
   function render() {
     const {discharge, peak, energy} = calculate(target);
     lab.style.setProperty('--target', pct(target));
@@ -78,11 +79,11 @@
       button.style.setProperty('--battery', pct(discharge[i]));
       button.querySelector('small').textContent = localized(load[i] + ' kW load · ' + discharge[i] + ' kW battery');
       rows[i].classList.toggle('ps-current', i === selected);
-      rows[i].cells[2].textContent = discharge[i] + ' kW';
-      rows[i].cells[3].textContent = discharge[i] * hours + ' kWh';
+      rows[i].cells[2].textContent = localNumber(discharge[i]) + ' kW';
+      rows[i].cells[3].textContent = localNumber(discharge[i] * hours) + ' kWh';
     });
-    lab.querySelector('[data-peak]').textContent = peak + ' kW';
-    lab.querySelector('[data-energy]').textContent = energy + ' kWh';
+    lab.querySelector('[data-peak]').textContent = localNumber(peak) + ' kW';
+    lab.querySelector('[data-energy]').textContent = localNumber(energy) + ' kWh';
     lab.querySelector('[data-detail]').textContent = localized('Interval ' + (selected+1) + ': ' + load[selected] + ' − ' + target + ' = ' + discharge[selected] + ' kW from the battery. Over 15 minutes: ' + discharge[selected] * hours + ' kWh AC.');
     caption.textContent = localized('Worked example: 15-minute average demand, ' + target + ' kW grid-import target and no recharge during the event.');
   }
