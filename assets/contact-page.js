@@ -3,7 +3,7 @@
 const fields=['eyebrow','title','lead','cta','team','details','email','phone','address','location','form','name','work','application','notes','send','hint','browse'];
 const packs={
 zh:['联系 ANTHRISE','聊聊你的能源项目','告诉我们应用场景、所需容量或项目时间。我们可以帮你筛选产品、梳理系统配置。','填写项目咨询','销售团队','联系方式','邮箱','电话 / WhatsApp','办公室','中国广东省深圳市龙华区大浪街道水围社区华盛路49号2楼2285室，518109','项目咨询','姓名','工作邮箱','应用场景','项目说明','打开邮件草稿','这会打开你的邮件应用，不会自动发送。','浏览产品'],
-es:['CONTACTO ANTHRISE','Hablemos de tu proyecto energético','Cuéntanos la aplicación, la capacidad necesaria o el plazo del proyecto para ayudarte a elegir el producto o sistema adecuado.','Preparar una consulta','EQUIPO COMERCIAL DE ANTHRISE','Datos de contacto','Correo electrónico','Teléfono / WhatsApp','Oficina',null,'Consulta de proyecto','Nombre completo','Correo de trabajo','Aplicación','Detalles del proyecto','Abrir borrador de correo','Se abrirá tu aplicación de correo. No se enviará nada automáticamente.','Ver productos'],
+es:['CONTACTO ANTHRISE','Hablemos de su proyecto energético','Cuéntenos la aplicación, la capacidad necesaria o el plazo del proyecto. Le ayudaremos a elegir el producto o sistema adecuado.','Preparar una consulta','EQUIPO COMERCIAL DE ANTHRISE','Datos de contacto','Correo electrónico','Teléfono / WhatsApp','Oficina',null,'Consulta de proyecto','Nombre completo','Correo de trabajo','Aplicación','Detalles del proyecto','Abrir borrador de correo','Se abrirá su aplicación de correo. No se enviará nada automáticamente.','Ver productos'],
 ru:['СВЯЗЬ С ANTHRISE','Обсудим ваш энергетический проект','Расскажите о применении, необходимой ёмкости или сроках проекта. Мы поможем подобрать продукт или конфигурацию системы.','Подготовить запрос','ОТДЕЛ ПРОДАЖ ANTHRISE','Контакты','Электронная почта','Телефон / WhatsApp','Офис',null,'Запрос по проекту','Имя и фамилия','Рабочая почта','Применение','Описание проекта','Открыть черновик письма','Откроется почтовое приложение. Письмо не отправляется автоматически.','Посмотреть продукцию']};
 const topics={en:['Home energy','Commercial storage','Off-grid power','Solar lighting','Electric mobility','Other'],zh:['家庭能源','工商业储能','离网电力','太阳能照明','电动出行','其他'],es:['Energía residencial','Almacenamiento comercial','Energía aislada','Iluminación solar','Movilidad eléctrica','Otra'],ru:['Домашняя энергетика','Коммерческое хранение','Автономное питание','Солнечное освещение','Электромобильность','Другое']};
 const form=document.getElementById('ct-form');const sel=form.elements.namedItem('topic');const by={home:0,commercial:1,offgrid:2,outdoor:3,lighting:3,mobility:4,other:5};
@@ -50,7 +50,7 @@ const defaults=fields.map(k=>document.querySelector('[data-copy="'+k+'"]').textC
 function localize(){
  const wanted=window.ANTHRISE_I18N?.language||qs.get('lang')||document.documentElement.lang;
  const lng=wanted==='zh-Hans'||wanted==='zh-Hant'?'zh':wanted;
- fields.forEach((k,i)=>{const node=document.querySelector('[data-copy="'+k+'"]'); node.textContent=packs[lng]?.[i]||defaults[i]});
+ fields.forEach((k,i)=>{const node=document.querySelector('[data-copy="'+k+'"]');if(!node)return;node.toggleAttribute('data-no-translate',lng==='en'||Boolean(packs[lng]));node.textContent=packs[lng]?.[i]||defaults[i]});
  const localScenes=window.ANTHRISE_SOLUTIONS?.copy[wanted]?.names;
  [...sel.options].forEach((op,i)=>op.textContent=(i<5&&localScenes?localScenes[i]:(topics[lng]||topics.en)[i]));
  const h={zh:'/home-zh.html',es:'/home-es.html',ru:'/home-ru.html'}[lng]|| (lng==='en'?'/':'/?lang='+encodeURIComponent(lng));
@@ -60,8 +60,10 @@ function localize(){
 form.addEventListener('submit',event=>{
  event.preventDefault();
  const values=new FormData(form);
- const body=['Application: '+values.get('topic'),'','Project notes:',values.get('message'),'','Name: '+values.get('name'),'Email: '+values.get('email')].join('\n');
- location.href='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent(specRequest?'ANTHRISE · '+specRequest+' · Datasheet':'ANTHRISE project inquiry')+'&body='+encodeURIComponent(body);
+ const lng=window.ANTHRISE_I18N?.language||qs.get('lang')||'en';
+ const words={en:['Application: ','Project notes:','Name: ','Email: ','ANTHRISE project inquiry','Datasheet'],zh:['应用场景：','项目说明：','姓名：','邮箱：','ANTHRISE 项目咨询','规格书'],es:['Aplicación: ','Detalles del proyecto:','Nombre: ','Correo electrónico: ','Consulta de proyecto ANTHRISE','Ficha técnica'],ru:['Применение: ','Описание проекта:','Имя: ','Электронная почта: ','Запрос по проекту ANTHRISE','Технический паспорт']}[lng]||['Application: ','Project notes:','Name: ','Email: ','ANTHRISE project inquiry','Datasheet'];
+ const body=[words[0]+(sel.selectedOptions[0]?.textContent||values.get('topic')),'',words[1],values.get('message'),'',words[2]+values.get('name'),words[3]+values.get('email')].join('\n');
+ location.href='mailto:inquiry@anthrise-tech.com?subject='+encodeURIComponent(specRequest?'ANTHRISE · '+specRequest+' · '+words[5]:words[4])+'&body='+encodeURIComponent(body);
 });
 addEventListener('anthrise:language-ready',localize);
 localize();
