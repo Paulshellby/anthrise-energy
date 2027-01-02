@@ -1021,5 +1021,13 @@ window.ANTHRISE_CURATED_I18N.pl={
   "Charge / discharge temperature": "Temperatura ładowania / rozładowania",
   "Installation": "Instalacja",
   "Charge voltage": "Napięcie ładowania",
-  "Model": "Model"
+  "Model": "Model",
+  "16.08 kWh": "16,08 kWh",
+  "51.2 V": "51,2 V",
+  "5,000 W ÷ 48 V ÷ 0.90 ≈ 116 A": "5 000 W ÷ 48 V ÷ 0,90 ≈ 116 A",
+  "3.6 kWh": "3,6 kWh",
+  "0.80 × 0.90": "0,80 × 0,90",
+  "5.0 kWh": "5,0 kWh",
+  "10.24 kWh": "10,24 kWh",
+  "7.68 kW": "7,68 kW"
 };
