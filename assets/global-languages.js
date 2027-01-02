@@ -760,7 +760,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
  }
  // Optional reviewed market copy overlays use literal, normalized source strings.
  // Keep one language-specific resource per market without modifying generic packs.
- const curatedMarkets=new Set(['pt-BR','vi','fr','zh','es','ru','de','pl','it','nl','tr','ja','ko','zh-Hant','ar','id','hi','th']);
+ const curatedMarkets=new Set(['pt-BR','vi','fr','zh','es','ru','de','pl','it','nl','tr','ja','ko','zh-Hant','ar','id','hi','th','ms']);
  const curatedLoads=new Map();
  function loadCurated(code){
   if(preview||!curatedMarkets.has(code)||window.ANTHRISE_CURATED_I18N?.[code])return Promise.resolve();
