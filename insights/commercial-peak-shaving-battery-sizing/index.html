@@ -67,23 +67,24 @@
     const discharge = load.map(value => Math.max(0, value - limit));
     return {discharge, peak: Math.max(...discharge), energy: discharge.reduce((a,b) => a+b,0) * hours};
   }
+  const localized = text => window.ANTHRISE_I18N?.t(text) || text;
   function render() {
-    const {discharge, peak, energy} = calculate;
-    lab.style.setProperty('--target', pct);
+    const {discharge, peak, energy} = calculate(target);
+    lab.style.setProperty('--target', pct(target));
     targets.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.target) === target)));
     controls.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === selected));
       button.style.setProperty('--grid', pct(load[i] - discharge[i]));
       button.style.setProperty('--battery', pct(discharge[i]));
-      button.querySelector('small').textContent = load[i] + ' kW load · ' + discharge[i] + ' kW battery';
+      button.querySelector('small').textContent = localized(load[i] + ' kW load · ' + discharge[i] + ' kW battery');
       rows[i].classList.toggle('ps-current', i === selected);
       rows[i].cells[2].textContent = discharge[i] + ' kW';
       rows[i].cells[3].textContent = discharge[i] * hours + ' kWh';
     });
     lab.querySelector('[data-peak]').textContent = peak + ' kW';
     lab.querySelector('[data-energy]').textContent = energy + ' kWh';
-    lab.querySelector('[data-detail]').textContent = 'Interval ' + (selected+1) + ': ' + load[selected] + ' − ' + target + ' = ' + discharge[selected] + ' kW from the battery. Over 15 minutes: ' + discharge[selected] * hours + ' kWh AC.';
-    caption.textContent = 'Worked example: 15-minute average demand, ' + target + ' kW grid-import target and no recharge during the event.';
+    lab.querySelector('[data-detail]').textContent = localized('Interval ' + (selected+1) + ': ' + load[selected] + ' − ' + target + ' = ' + discharge[selected] + ' kW from the battery. Over 15 minutes: ' + discharge[selected] * hours + ' kWh AC.');
+    caption.textContent = localized('Worked example: 15-minute average demand, ' + target + ' kW grid-import target and no recharge during the event.');
   }
   targets.forEach(button => button.addEventListener('click', () => {
     const next = Number(button.dataset.target);
@@ -92,6 +93,7 @@
   controls.forEach((button,i) => button.addEventListener('click', () => {
     if (i !== selected) { selected = i; render(); }
   }));
+  addEventListener('anthrise:language-ready', render);
   render();
   image.hidden = true;
   lab.hidden = false;
