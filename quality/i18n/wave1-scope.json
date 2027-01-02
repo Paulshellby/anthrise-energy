@@ -59,7 +59,8 @@
       "pt-BR": 268,
       "vi": 271,
       "fr": 42
-    }
+    },
+    "catalogueRetest": "Four repeated Portuguese/Brazil and Vietnamese navigations in same isolated Chrome profile, 20 WAYPOINT cards checked, zero English class labels, zero failures and JS exceptions. Fixed language-ready rerender for no-translate catalogue, not only dictionary."
   },
   "coreWave": {
     "nativeRoutes": 142,
