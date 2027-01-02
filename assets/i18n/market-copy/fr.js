@@ -1,4 +1,4 @@
-/* Reviewed literal market copy. Product and legal facts unchanged. */
+/* Reviewed literal market copy. Technical and legal facts unchanged. */
 window.ANTHRISE_CURATED_I18N=window.ANTHRISE_CURATED_I18N||{};
 window.ANTHRISE_CURATED_I18N["fr"]={
   "Insights | ANTHRISE": "Guides et analyses | ANTHRISE",
@@ -886,5 +886,9 @@ window.ANTHRISE_CURATED_I18N["fr"]={
   "51.2 V 100 Ah Golf Cart Battery": "Batterie de voiturette de golf 51,2 V et 100 Ah",
   "64 V & 72 V-class LiFePO₄ traction batteries | TRAILFORCE | ANTHRISE": "Batteries de traction LiFePO₄ de 64 V et de classe 72 V | TRAILFORCE | ANTHRISE",
   "AE-MERIDIAN-5120 · Balcony Storage System · Front": "AE-MERIDIAN-5120 · Système de stockage pour balcon · Vue de face",
-  "AE-VAULT-50-112 · AE-VAULT-50-112 · 60–112 kWh Commercial Energy Storage": "AE-VAULT-50-112 · AE-VAULT-50-112 · Stockage d’énergie commercial de 60–112 kWh"
+  "AE-VAULT-50-112 · AE-VAULT-50-112 · 60–112 kWh Commercial Energy Storage": "AE-VAULT-50-112 · AE-VAULT-50-112 · Stockage d’énergie commercial de 60–112 kWh",
+  "ANTHRISE TECHNOLOGY · BESS": "ANTHRISE TECHNOLOGY · BESS",
+  "ANTHRISE TECHNOLOGY / B2B": "ANTHRISE TECHNOLOGY / B2B",
+  "ANTHRISE TECHNOLOGY": "ANTHRISE TECHNOLOGY",
+  "Anthrise Technology": "Anthrise Technology"
 };
