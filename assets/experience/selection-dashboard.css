@@ -78,3 +78,9 @@ body[data-page="tools"] {
   .selection-intro { margin-bottom: 38px; }
   .selection-dashboard .tool-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Long translated headings must wrap within the actual touch viewport. */
+@media(max-width:780px){
+  .selection-dashboard .selection-intro h1{min-width:0;max-width:100%;overflow-wrap:anywhere;hyphens:auto;}
+  .selection-dashboard .result-pair,.selection-dashboard .result-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
