@@ -1,0 +1,59 @@
+{
+  "baseline": "dbe24cf554413ce179eabdd34d33299b42bb8382",
+  "scope": {
+    "fullProductLocales": [
+      "de",
+      "pl"
+    ],
+    "exactPairs": {
+      "de": 477,
+      "pl": 474
+    },
+    "supplementalNameLocales": 23,
+    "supplementalNamePairs": 1183,
+    "other21Body": "Not translated in this wave; only titles/catalogue and existing shared UI."
+  },
+  "facts": {
+    "numericMismatches": 0,
+    "SKU": "preserved in exact mappings",
+    "productHtmlChanges": 0,
+    "imageFileChanges": 0
+  },
+  "browser": {
+    "detailChecks": {
+      "mobile390": 52,
+      "mobile360": 6,
+      "desktop1440": 6,
+      "failures": 0,
+      "exceptions": 0,
+      "horizontalOverflow": 0,
+      "remainingDiagnostics": "10 distinct per locale, all legitimate SKU/brand, chemistry, unit values or protocols."
+    },
+    "catalogue": {
+      "locales": 23,
+      "rows": 598,
+      "exactLocalizedMismatch": 0,
+      "sourceEnglishEquals": 0,
+      "canonicalClicks": 23,
+      "failures": 0,
+      "exceptions": 0,
+      "horizontalOverflow": 0
+    },
+    "routing": {
+      "baselineObserved": "Public product card anchor href points to canonical page but previous JS intercepted to #product/ legacy shell; this could show outdated preview and non-core English fallback.",
+      "correctedBehavior": "Native public anchors navigate to canonical same-model route with exact locale query. Existing public legacy hash and programmatic navigation now reach same canonical route; offline preview unchanged.",
+      "realHarborCoreAndMarketClicks": 9,
+      "legacyHashChecks": 2,
+      "latestExactProgrammaticAndLegacyChecks": 2,
+      "failures": 0,
+      "exceptions": 0,
+      "notes": "Verified Harbor model/features/gallery on core and reviewed locales; product image files/path source untouched. Canonical links retain model and locale."
+    }
+  },
+  "next": {
+    "bodyUnverifiedPairs": 830,
+    "marketDetailsRemaining21": true,
+    "nonproductBodyRemaining": "DE/PL and other markets; homepage remaining modules and core native full DOM review",
+    "preparedItalianPairs": 468
+  }
+}
