@@ -1,4 +1,4 @@
-/* Reviewed Italian product copy; source specifications and model identifiers preserved. */
+/* Reviewed product copy; source specifications and model identifiers preserved. */
 window.ANTHRISE_CURATED_I18N=window.ANTHRISE_CURATED_I18N||{};
 window.ANTHRISE_CURATED_I18N.it={
   "‹ Back to catalogue": "‹ Torna al catalogo prodotti",
@@ -468,5 +468,28 @@ window.ANTHRISE_CURATED_I18N.it={
   "Nominal energy: 512 Wh · Rated AC power: 500 W": "Energia nominale: 512 Wh · Potenza nominale CA: 500 W",
   "Nominal energy: 16.08 kWh · Nominal voltage: 51.2 V · Nominal capacity: 314 Ah": "Energia nominale: 16,08 kWh · Tensione nominale: 51,2 V · Capacità nominale: 314 Ah",
   "Nominal energy: 32.15 kWh · Nominal voltage: 51.2 V · Nominal capacity: 628 Ah": "Energia nominale: 32,15 kWh · Tensione nominale: 51,2 V · Capacità nominale: 628 Ah",
-  "Designed for real applications": "Progettato per applicazioni reali"
+  "Designed for real applications": "Progettato per applicazioni reali",
+  "Application scene: 16.08 kWh Floor-Mounted Home Battery": "Scena applicativa: Batteria residenziale da 16,08 kWh con installazione a pavimento",
+  "Application scene: 16.08 kWh Pre-assembled storage battery": "Scena applicativa: Batteria di accumulo preassemblata da 16,08 kWh",
+  "Application scene: 25.6 V 100 Ah LiFePO₄ Deep Cycle Battery": "Scena applicativa: Batteria LiFePO₄ a ciclo profondo da 25,6 V 100 Ah",
+  "Application scene: 32.15 kWh Floor-standing home storage battery": "Scena applicativa: Batteria residenziale da 32,15 kWh con installazione a pavimento",
+  "Application scene: 5.12 kWh Rack-Mount Battery": "Scena applicativa: Batteria da rack da 5,12 kWh",
+  "Application scene: 5.12 kWh Wall-Mounted Home Battery": "Scena applicativa: Batteria residenziale da 5,12 kWh con montaggio a parete",
+  "Application scene: AE-MERIDIAN-5120 · Balcony Storage System": "Scena applicativa: AE-MERIDIAN-5120 · Sistema di accumulo da balcone",
+  "Application scene: AE-VAULT-261 · Commercial Energy Storage System": "Scena applicativa: AE-VAULT-261 · Sistema di accumulo di energia commerciale e industriale",
+  "Application scene: AE-VAULT-50-112 · 60–112 kWh Commercial Energy Storage": "Scena applicativa: AE-VAULT-50-112 · Accumulo commerciale da 60–112 kWh",
+  "Application scene: AE-WAYPOINT-12100 · 12.8 V 100 Ah LiFePO₄ Deep Cycle Battery": "Scena applicativa: AE-WAYPOINT-12100 · Batteria LiFePO₄ a ciclo profondo da 12,8 V 100 Ah",
+  "Application scene: AE-WAYPOINT-12200 · 12.8 V 200 Ah LiFePO₄ Deep Cycle Battery": "Scena applicativa: AE-WAYPOINT-12200 · Batteria LiFePO₄ a ciclo profondo da 12,8 V 200 Ah",
+  "Application scene: AE-WAYPOINT-12314 · 12.8 V 314 Ah LiFePO₄ Deep Cycle Battery": "Scena applicativa: AE-WAYPOINT-12314 · Batteria LiFePO₄ a ciclo profondo da 12,8 V 314 Ah",
+  "Application scene: AE-WAYPOINT-24200 · 25.6 V 200 Ah LiFePO₄ Deep Cycle Battery": "Scena applicativa: AE-WAYPOINT-24200 · Batteria LiFePO₄ a ciclo profondo da 25,6 V 200 Ah",
+  "Application scene: High-Voltage Modular Battery Stack": "Scena applicativa: Batteria modulare ad alta tensione",
+  "Application scene: NEXUS All-in-One Energy Storage System": "Scena applicativa: Sistema di accumulo all-in-one NEXUS",
+  "Application scene: SOLVIA 10 · Hybrid Inverter": "Scena applicativa: SOLVIA 10 · Inverter ibrido",
+  "Application scene: SOLVIA 12 · Hybrid Inverter": "Scena applicativa: SOLVIA 12 · Inverter ibrido",
+  "Application scene: SOLVIA 6 · Hybrid Inverter": "Scena applicativa: SOLVIA 6 · Inverter ibrido",
+  "Application scene: SOLVIA 8 · Hybrid Inverter": "Scena applicativa: SOLVIA 8 · Inverter ibrido",
+  "Application scene: VOLT 1000 · Portable Power Station": "Scena applicativa: VOLT 1000 · Power station portatile",
+  "Application scene: VOLT 2500 · Portable Power Station": "Scena applicativa: VOLT 2500 · Power station portatile",
+  "Application scene: VOLT 500 · Portable Power Station": "Scena applicativa: VOLT 500 · Power station portatile",
+  "Application scene: VOLT B2000 · Expansion Battery": "Scena applicativa: VOLT B2000 · Batteria di espansione"
 };
