@@ -760,14 +760,14 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
  }
  // Optional reviewed market copy overlays use literal, normalized source strings.
  // Keep one language-specific resource per market without modifying generic packs.
- const curatedMarkets=new Set(['pt-BR','vi','fr','zh','es','ru','de','pl','it','nl','tr','ja','ko','zh-Hant','ar','id','hi']);
+ const curatedMarkets=new Set(['pt-BR','vi','fr','zh','es','ru','de','pl','it','nl','tr','ja','ko','zh-Hant','ar','id','hi','th']);
  const curatedLoads=new Map();
  function loadCurated(code){
   if(preview||!curatedMarkets.has(code)||window.ANTHRISE_CURATED_I18N?.[code])return Promise.resolve();
   if(!curatedLoads.has(code)){
    const pending=new Promise(resolve=>{
     const script=document.createElement('script');
-    script.src='/assets/i18n/market-copy/'+encodeURIComponent(code)+'.js?v=20270102-market7';
+    script.src='/assets/i18n/market-copy/'+encodeURIComponent(code)+'.js?v=20270102-market8';
     script.onload=()=>{if(!window.ANTHRISE_CURATED_I18N?.[code])console.warn('Missing reviewed market copy for '+code);resolve()};
     script.onerror=()=>{console.warn('Unable to load reviewed market copy for '+code);script.remove();resolve()};
     document.head.append(script);
