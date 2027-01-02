@@ -1,0 +1,59 @@
+{
+  "baseline": "c3328194027e18002b1531ff932a28c41a1f24ca",
+  "method": "Static exact text key and number-token equivalence plus independent browser checks. Numeric facts and product identifiers are preserved. Locale decimal/grouping differences normalized. Brand names, SKU and purely numerical units are not missing translations.",
+  "marketLocales": {
+    "fr": {
+      "dictionaryPairs": 467,
+      "numberMismatches": 0,
+      "unmappedFeatureText": [],
+      "immutableMetric": "64 V / 76.8 V · 4.608–9.60 kWh"
+    },
+    "pt-BR": {
+      "dictionaryPairs": 550,
+      "numberMismatches": 0,
+      "unmappedFeatureText": [],
+      "immutableMetric": "64 V / 76.8 V · 4.608–9.60 kWh"
+    },
+    "vi": {
+      "dictionaryPairs": 550,
+      "numberMismatches": 0,
+      "unmappedFeatureText": [],
+      "immutableMetric": "64 V / 76.8 V · 4.608–9.60 kWh"
+    }
+  },
+  "common": {
+    "localeCount": 26,
+    "sourceKeyCount": 23,
+    "totalPairs": 598,
+    "allHaveDistinctOutput": true
+  },
+  "productRoutes": [
+    "products/ar-bs5120-en.html",
+    "products/ess16-en.html",
+    "products/harbor-16-pro-en.html",
+    "products/series_ascend-en.html",
+    "products/ess10-en.html",
+    "products/series_root-en.html",
+    "products/series_union-en.html",
+    "products/anthrise-125kw-261kwh-en.html",
+    "products/anthrise-50kw-112kwh-en.html",
+    "products/ar-12100-en.html",
+    "products/ar-12200-en.html",
+    "products/ar-12314-en.html",
+    "products/ar-24100-en.html",
+    "products/ar-24200-en.html",
+    "products/solvia-10-en.html",
+    "products/solvia-12-en.html",
+    "products/solvia-6-en.html",
+    "products/solvia-8-en.html",
+    "products/volt-1000-en.html",
+    "products/volt-2500-en.html",
+    "products/volt-500-en.html",
+    "products/volt-b2000-en.html",
+    "products/preassembled16-en.html",
+    "products/home32-en.html",
+    "products/trailforce-golf-51100-en.html",
+    "products/trailforce-traction-en.html"
+  ],
+  "dynamicBrowserAcceptance": "pending; see subsequent QA result"
+}
