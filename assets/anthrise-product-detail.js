@@ -8,7 +8,7 @@ if((!data&&!nativeDetail)||!Object.keys(db).length)return;
 const cards=data?JSON.parse(data.textContent).items:[];const indexed=new Map(cards.map(x=>[x.id,x]));
 const site='https://anthrise-tech.com';
 const languages=['en','zh','es','ru'];
-const lang=()=>{const l=(window.ANTHRISE_I18N?.language||document.documentElement.lang).split('-')[0];return languages.includes(l)?l:'en';};
+const lang=()=>{const l=(window.ANTHRISE_I18N?.language||document.documentElement.lang);return languages.includes(l)?l:'en';};
 const tx=(arr)=>arr?.[languages.indexOf(lang())]||arr?.[0]||'';
 const T=(en,zh,es,ru)=>tx([en,zh,es,ru]);
 const label={
