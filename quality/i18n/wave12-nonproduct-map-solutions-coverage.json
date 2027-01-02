@@ -1,0 +1,2800 @@
+{
+  "nonproduct-all": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "page": "bess-project.html",
+        "lang": "de",
+        "title": "Projektanfrage für gewerbliche Energiespeicher | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "de",
+        "title": "Speicherdimensionierung und Laufzeit | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "battery-storage-guide.html",
+        "lang": "de",
+        "title": "Leitfaden zur Dimensionierung eines 16,08-kWh-Heimspeichers | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "manufacturing.html",
+        "lang": "de",
+        "title": "Technik und Qualität | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "de",
+        "title": "ANTHRISE KONTAKTIEREN | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "warranty-policy.html",
+        "lang": "de",
+        "title": "Garantiebedingungen für Geschäftskunden | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/index.html",
+        "lang": "de",
+        "title": "Fachwissen | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/48v-battery-inverter-compatibility/index.html",
+        "lang": "de",
+        "title": "Die Angabe 48 V ist nur der erste Kompatibilitätscheck | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/backup-battery-sizing/index.html",
+        "lang": "de",
+        "title": "Dimensionieren Sie für den Stromausfall, den Sie tatsächlich überbrücken müssen | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "de",
+        "title": "So dimensionieren Sie eine Batterie zur gewerblichen Lastspitzenkappung | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/solar-output-by-site-and-season/index.html",
+        "lang": "de",
+        "title": "Vergleichen Sie zwei Dächer im entscheidenden Monat | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/battery-parallel-expansion-power/index.html",
+        "lang": "de",
+        "title": "Batterieerweiterung: Warum mehr kWh nicht immer mehr kW bedeuten | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "bess-project.html",
+        "lang": "pl",
+        "title": "Zapytanie o projekt magazynu energii dla firmy | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "selection-tools.html",
+        "lang": "pl",
+        "title": "Dobór magazynu energii i czasu pracy | Anthrise Technology",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "battery-storage-guide.html",
+        "lang": "pl",
+        "title": "Poradnik doboru domowego magazynu energii 16,08 kWh | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "manufacturing.html",
+        "lang": "pl",
+        "title": "Inżynieria i jakość | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "pl",
+        "title": "KONTAKT Z ANTHRISE | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "warranty-policy.html",
+        "lang": "pl",
+        "title": "Polityka gwarancyjna dla klientów biznesowych | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/index.html",
+        "lang": "pl",
+        "title": "Wiedza | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/48v-battery-inverter-compatibility/index.html",
+        "lang": "pl",
+        "title": "Oznaczenie 48 V to dopiero pierwszy krok weryfikacji kompatybilności | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/backup-battery-sizing/index.html",
+        "lang": "pl",
+        "title": "Dobierz system do przerwy w zasilaniu, którą naprawdę trzeba przetrwać | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/commercial-peak-shaving-battery-sizing/index.html",
+        "lang": "pl",
+        "title": "Jak dobrać akumulator do ograniczania szczytów poboru mocy w firmie | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/solar-output-by-site-and-season/index.html",
+        "lang": "pl",
+        "title": "Porównaj dwa dachy w miesiącu, który ma znaczenie | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "insights/battery-parallel-expansion-power/index.html",
+        "lang": "pl",
+        "title": "Rozbudowa akumulatora: dlaczego więcej kWh nie zawsze oznacza więcej kW | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "purchase-interactions": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "kind": "planner",
+        "lang": "en",
+        "title": "Plan your battery backup",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "de",
+        "title": "Planen Sie Ihre Batterie-Notstromversorgung",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "planner",
+        "lang": "pl",
+        "title": "Zaplanuj zasilanie awaryjne z akumulatora",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "kind": "bess-retain",
+        "energy": "261"
+      },
+      {
+        "kind": "bess-review",
+        "lang": "de",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "contact-fr",
+        "lang": "de",
+        "title": "Sprechen wir über Ihr Energieprojekt."
+      },
+      {
+        "kind": "contact-retain",
+        "lang": "pl",
+        "title": "Porozmawiajmy o Twoim projekcie energetycznym."
+      },
+      {
+        "kind": "contact-pl-spec",
+        "lang": "pl",
+        "title": "Porozmawiajmy o Twoim projekcie energetycznym."
+      }
+    ]
+  },
+  "peak-all": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "l": "de",
+        "target": 60,
+        "i": 0,
+        "lang": "de",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "target": 60,
+        "i": 1,
+        "lang": "de",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "target": 60,
+        "i": 2,
+        "lang": "de",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "target": 70,
+        "i": 0,
+        "lang": "de",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "target": 70,
+        "i": 1,
+        "lang": "de",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "target": 70,
+        "i": 2,
+        "lang": "de",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 60,
+        "i": 0,
+        "lang": "pl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 60,
+        "i": 1,
+        "lang": "pl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 60,
+        "i": 2,
+        "lang": "pl",
+        "peak": "30 kW",
+        "energy": "15 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 70,
+        "i": 0,
+        "lang": "pl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 70,
+        "i": 1,
+        "lang": "pl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "target": 70,
+        "i": 2,
+        "lang": "pl",
+        "peak": "20 kW",
+        "energy": "7,5 kWh",
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  },
+  "map-en": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "locale": "en",
+        "optionCount": 242,
+        "title": "Your next energy project",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "zh",
+        "optionCount": 242,
+        "title": "探索您的能源项目",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "es",
+        "optionCount": 242,
+        "title": "Su próximo proyecto energético",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ru",
+        "optionCount": 242,
+        "title": "Ваш следующий энергетический проект",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "fr",
+        "optionCount": 242,
+        "title": "Votre prochain projet énergétique",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "de",
+        "optionCount": 242,
+        "title": "Ihr nächstes Energieprojekt",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "pl",
+        "optionCount": 242,
+        "title": "Twój kolejny projekt energetyczny",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "pt-BR",
+        "optionCount": 242,
+        "title": "Seu próximo projeto de energia",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "vi",
+        "optionCount": 242,
+        "title": "Dự án năng lượng tiếp theo của bạn",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "it",
+        "optionCount": 242,
+        "title": "Il tuo prossimo progetto energetico",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "nl",
+        "optionCount": 242,
+        "title": "Uw volgende energieproject",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "tr",
+        "optionCount": 242,
+        "title": "Bir sonraki enerji projeniz",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ja",
+        "optionCount": 242,
+        "title": "次のエネルギープロジェクト",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ko",
+        "optionCount": 242,
+        "title": "다음 에너지 프로젝트",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "zh-Hant",
+        "optionCount": 242,
+        "title": "您的下一個能源專案",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      }
+    ]
+  },
+  "map-ar": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "locale": "ar",
+        "optionCount": 242,
+        "title": "مشروع الطاقة القادم الخاص بك",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "fa",
+        "optionCount": 242,
+        "title": "پروژه انرژی بعدی شما",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "he",
+        "optionCount": 242,
+        "title": "פרויקט האנרגיה הבא שלכם",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ur",
+        "optionCount": 242,
+        "title": "آپ کا اگلا توانائی منصوبہ",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "hi",
+        "optionCount": 242,
+        "title": "आपका अगला ऊर्जा प्रोजेक्ट",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "id",
+        "optionCount": 242,
+        "title": "Proyek energi Anda berikutnya",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "th",
+        "optionCount": 242,
+        "title": "โครงการพลังงานครั้งถัดไปของคุณ",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ms",
+        "optionCount": 242,
+        "title": "Projek tenaga anda yang seterusnya",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "bn",
+        "optionCount": 242,
+        "title": "আপনার পরবর্তী জ্বালানি প্রকল্প",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "af",
+        "optionCount": 242,
+        "title": "Jou volgende energieprojek",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "sw",
+        "optionCount": 242,
+        "title": "Mradi wako unaofuata wa nishati",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "ha",
+        "optionCount": 242,
+        "title": "Aikin makamashinka na gaba",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "zu",
+        "optionCount": 242,
+        "title": "Iphrojekthi yakho yamandla elandelayo",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "mi",
+        "optionCount": 242,
+        "title": "Tō kaupapa pūngao e whai ake nei",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      },
+      {
+        "locale": "fil",
+        "optionCount": 242,
+        "title": "Ang susunod mong proyekto sa enerhiya",
+        "regionCount": 8,
+        "countryCount": 3,
+        "mismatch": []
+      }
+    ]
+  },
+  "map-switch": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "stage": "country-BR-de-pl",
+        "locale": "pl",
+        "selected": "BR",
+        "optionText": "Brazylia",
+        "title": "Brazylia",
+        "selectedSVG": 1
+      },
+      {
+        "stage": "china-pl-zh-Hant",
+        "locale": "zh-Hant",
+        "selected": "",
+        "optionText": "選擇國家或地區",
+        "title": "中國",
+        "selectedSVG": 3
+      },
+      {
+        "stage": "hover",
+        "locale": "de"
+      },
+      {
+        "stage": "hover",
+        "locale": "pl"
+      },
+      {
+        "stage": "hover",
+        "locale": "ar"
+      },
+      {
+        "stage": "hover",
+        "locale": "ha"
+      },
+      {
+        "stage": "hover",
+        "locale": "mi"
+      },
+      {
+        "stage": "hover",
+        "locale": "zh-Hant"
+      }
+    ]
+  },
+  "solutions-390-en": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "l": "en",
+        "i": 0,
+        "mismatch": [],
+        "locale": "en",
+        "active": 0,
+        "title": "Residential Energy",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "en",
+        "i": 1,
+        "mismatch": [],
+        "locale": "en",
+        "active": 1,
+        "title": "Commercial & Industrial Energy",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "en",
+        "i": 2,
+        "mismatch": [],
+        "locale": "en",
+        "active": 2,
+        "title": "Off-grid & Mobile Power",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "en",
+        "i": 3,
+        "mismatch": [],
+        "locale": "en",
+        "active": 3,
+        "title": "Solar Lighting",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "en",
+        "i": 4,
+        "mismatch": [],
+        "locale": "en",
+        "active": 4,
+        "title": "Electric Mobility",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh",
+        "i": 0,
+        "mismatch": [],
+        "locale": "zh",
+        "active": 0,
+        "title": "家庭能源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh",
+        "i": 1,
+        "mismatch": [],
+        "locale": "zh",
+        "active": 1,
+        "title": "工商业能源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh",
+        "i": 2,
+        "mismatch": [],
+        "locale": "zh",
+        "active": 2,
+        "title": "离网与移动电源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh",
+        "i": 3,
+        "mismatch": [],
+        "locale": "zh",
+        "active": 3,
+        "title": "太阳能照明",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh",
+        "i": 4,
+        "mismatch": [],
+        "locale": "zh",
+        "active": 4,
+        "title": "电动出行",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "es",
+        "i": 0,
+        "mismatch": [],
+        "locale": "es",
+        "active": 0,
+        "title": "Energía residencial",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "es",
+        "i": 1,
+        "mismatch": [],
+        "locale": "es",
+        "active": 1,
+        "title": "Energía comercial e industrial",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "es",
+        "i": 2,
+        "mismatch": [],
+        "locale": "es",
+        "active": 2,
+        "title": "Energía autónoma y móvil",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "es",
+        "i": 3,
+        "mismatch": [],
+        "locale": "es",
+        "active": 3,
+        "title": "Iluminación solar",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "es",
+        "i": 4,
+        "mismatch": [],
+        "locale": "es",
+        "active": 4,
+        "title": "Movilidad eléctrica",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ru",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ru",
+        "active": 0,
+        "title": "Энергия для дома",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ru",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ru",
+        "active": 1,
+        "title": "Коммерческая и промышленная энергия",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ru",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ru",
+        "active": 2,
+        "title": "Автономное и мобильное питание",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ru",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ru",
+        "active": 3,
+        "title": "Солнечное освещение",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ru",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ru",
+        "active": 4,
+        "title": "Электромобильность",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fr",
+        "i": 0,
+        "mismatch": [],
+        "locale": "fr",
+        "active": 0,
+        "title": "Énergie résidentielle",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fr",
+        "i": 1,
+        "mismatch": [],
+        "locale": "fr",
+        "active": 1,
+        "title": "Énergie commerciale et industrielle",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fr",
+        "i": 2,
+        "mismatch": [],
+        "locale": "fr",
+        "active": 2,
+        "title": "Énergie autonome et mobile",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fr",
+        "i": 3,
+        "mismatch": [],
+        "locale": "fr",
+        "active": 3,
+        "title": "Éclairage solaire",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fr",
+        "i": 4,
+        "mismatch": [],
+        "locale": "fr",
+        "active": 4,
+        "title": "Mobilité électrique",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "i": 0,
+        "mismatch": [],
+        "locale": "de",
+        "active": 0,
+        "title": "Energie fürs Zuhause",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "i": 1,
+        "mismatch": [],
+        "locale": "de",
+        "active": 1,
+        "title": "Gewerbe- und Industrieenergie",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "i": 2,
+        "mismatch": [],
+        "locale": "de",
+        "active": 2,
+        "title": "Autarke und mobile Energie",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "i": 3,
+        "mismatch": [],
+        "locale": "de",
+        "active": 3,
+        "title": "Solarbeleuchtung",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "de",
+        "i": 4,
+        "mismatch": [],
+        "locale": "de",
+        "active": 4,
+        "title": "Elektromobilität",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "i": 0,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 0,
+        "title": "Energia domowa",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "i": 1,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 1,
+        "title": "Energia komercyjna i przemysłowa",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "i": 2,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 2,
+        "title": "Zasilanie autonomiczne i mobilne",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "i": 3,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 3,
+        "title": "Oświetlenie solarne",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pl",
+        "i": 4,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 4,
+        "title": "Elektromobilność",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pt-BR",
+        "i": 0,
+        "mismatch": [],
+        "locale": "pt-BR",
+        "active": 0,
+        "title": "Energia residencial",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pt-BR",
+        "i": 1,
+        "mismatch": [],
+        "locale": "pt-BR",
+        "active": 1,
+        "title": "Energia comercial e industrial",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pt-BR",
+        "i": 2,
+        "mismatch": [],
+        "locale": "pt-BR",
+        "active": 2,
+        "title": "Energia off-grid e móvel",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pt-BR",
+        "i": 3,
+        "mismatch": [],
+        "locale": "pt-BR",
+        "active": 3,
+        "title": "Iluminação solar",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "pt-BR",
+        "i": 4,
+        "mismatch": [],
+        "locale": "pt-BR",
+        "active": 4,
+        "title": "Mobilidade elétrica",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "vi",
+        "i": 0,
+        "mismatch": [],
+        "locale": "vi",
+        "active": 0,
+        "title": "Năng lượng dân dụng",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "vi",
+        "i": 1,
+        "mismatch": [],
+        "locale": "vi",
+        "active": 1,
+        "title": "Năng lượng thương mại và công nghiệp",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "vi",
+        "i": 2,
+        "mismatch": [],
+        "locale": "vi",
+        "active": 2,
+        "title": "Điện độc lập với lưới và nguồn điện di động",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "vi",
+        "i": 3,
+        "mismatch": [],
+        "locale": "vi",
+        "active": 3,
+        "title": "Chiếu sáng năng lượng mặt trời",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "vi",
+        "i": 4,
+        "mismatch": [],
+        "locale": "vi",
+        "active": 4,
+        "title": "Phương tiện điện",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "i": 0,
+        "mismatch": [],
+        "locale": "it",
+        "active": 0,
+        "title": "Energia residenziale",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "i": 1,
+        "mismatch": [],
+        "locale": "it",
+        "active": 1,
+        "title": "Energia commerciale e industriale",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "i": 2,
+        "mismatch": [],
+        "locale": "it",
+        "active": 2,
+        "title": "Energia off-grid e mobile",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "i": 3,
+        "mismatch": [],
+        "locale": "it",
+        "active": 3,
+        "title": "Illuminazione solare",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "it",
+        "i": 4,
+        "mismatch": [],
+        "locale": "it",
+        "active": 4,
+        "title": "Mobilità elettrica",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "i": 0,
+        "mismatch": [],
+        "locale": "nl",
+        "active": 0,
+        "title": "Energie voor woningen",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "i": 1,
+        "mismatch": [],
+        "locale": "nl",
+        "active": 1,
+        "title": "Commerciële en industriële energie",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "i": 2,
+        "mismatch": [],
+        "locale": "nl",
+        "active": 2,
+        "title": "Off-grid en mobiele stroom",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "i": 3,
+        "mismatch": [],
+        "locale": "nl",
+        "active": 3,
+        "title": "Zonneverlichting",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "nl",
+        "i": 4,
+        "mismatch": [],
+        "locale": "nl",
+        "active": 4,
+        "title": "Elektrische mobiliteit",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "i": 0,
+        "mismatch": [],
+        "locale": "tr",
+        "active": 0,
+        "title": "Konut enerjisi",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "i": 1,
+        "mismatch": [],
+        "locale": "tr",
+        "active": 1,
+        "title": "Ticari ve endüstriyel enerji",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "i": 2,
+        "mismatch": [],
+        "locale": "tr",
+        "active": 2,
+        "title": "Şebekeden bağımsız ve mobil güç",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "i": 3,
+        "mismatch": [],
+        "locale": "tr",
+        "active": 3,
+        "title": "Güneş enerjili aydınlatma",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "tr",
+        "i": 4,
+        "mismatch": [],
+        "locale": "tr",
+        "active": 4,
+        "title": "Elektrikli mobilite",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ja",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ja",
+        "active": 0,
+        "title": "住宅用エネルギー",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ja",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ja",
+        "active": 1,
+        "title": "商業・産業用エネルギー",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ja",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ja",
+        "active": 2,
+        "title": "独立型・モバイル電源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ja",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ja",
+        "active": 3,
+        "title": "ソーラー照明",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ja",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ja",
+        "active": 4,
+        "title": "電動モビリティ",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ko",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ko",
+        "active": 0,
+        "title": "주거용 에너지",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ko",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ko",
+        "active": 1,
+        "title": "상업·산업용 에너지",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ko",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ko",
+        "active": 2,
+        "title": "독립형·이동형 전원",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ko",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ko",
+        "active": 3,
+        "title": "태양광 조명",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ko",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ko",
+        "active": 4,
+        "title": "전동 모빌리티",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh-Hant",
+        "i": 0,
+        "mismatch": [],
+        "locale": "zh-Hant",
+        "active": 0,
+        "title": "家庭能源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh-Hant",
+        "i": 1,
+        "mismatch": [],
+        "locale": "zh-Hant",
+        "active": 1,
+        "title": "工商業能源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh-Hant",
+        "i": 2,
+        "mismatch": [],
+        "locale": "zh-Hant",
+        "active": 2,
+        "title": "離網與移動電源",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh-Hant",
+        "i": 3,
+        "mismatch": [],
+        "locale": "zh-Hant",
+        "active": 3,
+        "title": "太陽能照明",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zh-Hant",
+        "i": 4,
+        "mismatch": [],
+        "locale": "zh-Hant",
+        "active": 4,
+        "title": "電動出行",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  },
+  "solutions-390-ar": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "l": "ar",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 0,
+        "title": "الطاقة المنزلية",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ar",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 1,
+        "title": "الطاقة التجارية والصناعية",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ar",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 2,
+        "title": "الطاقة المستقلة والمتنقلة",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ar",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 3,
+        "title": "الإضاءة الشمسية",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ar",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 4,
+        "title": "التنقل الكهربائي",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fa",
+        "i": 0,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 0,
+        "title": "انرژی خانگی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fa",
+        "i": 1,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 1,
+        "title": "انرژی تجاری و صنعتی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fa",
+        "i": 2,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 2,
+        "title": "برق مستقل و سیار",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fa",
+        "i": 3,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 3,
+        "title": "روشنایی خورشیدی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fa",
+        "i": 4,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 4,
+        "title": "حمل‌ونقل برقی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "he",
+        "i": 0,
+        "mismatch": [],
+        "locale": "he",
+        "active": 0,
+        "title": "אנרגיה ביתית",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "he",
+        "i": 1,
+        "mismatch": [],
+        "locale": "he",
+        "active": 1,
+        "title": "אנרגיה מסחרית ותעשייתית",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "he",
+        "i": 2,
+        "mismatch": [],
+        "locale": "he",
+        "active": 2,
+        "title": "חשמל עצמאי ונייד",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "he",
+        "i": 3,
+        "mismatch": [],
+        "locale": "he",
+        "active": 3,
+        "title": "תאורה סולארית",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "he",
+        "i": 4,
+        "mismatch": [],
+        "locale": "he",
+        "active": 4,
+        "title": "ניידות חשמלית",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ur",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 0,
+        "title": "گھریلو توانائی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ur",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 1,
+        "title": "تجارتی اور صنعتی توانائی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ur",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 2,
+        "title": "گرڈ سے آزاد اور موبائل بجلی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ur",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 3,
+        "title": "شمسی روشنی",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ur",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 4,
+        "title": "برقی نقل و حرکت",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "hi",
+        "i": 0,
+        "mismatch": [],
+        "locale": "hi",
+        "active": 0,
+        "title": "घरेलू ऊर्जा",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "hi",
+        "i": 1,
+        "mismatch": [],
+        "locale": "hi",
+        "active": 1,
+        "title": "व्यावसायिक और औद्योगिक ऊर्जा",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "hi",
+        "i": 2,
+        "mismatch": [],
+        "locale": "hi",
+        "active": 2,
+        "title": "ऑफ-ग्रिड और मोबाइल बिजली",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "hi",
+        "i": 3,
+        "mismatch": [],
+        "locale": "hi",
+        "active": 3,
+        "title": "सौर प्रकाश",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "hi",
+        "i": 4,
+        "mismatch": [],
+        "locale": "hi",
+        "active": 4,
+        "title": "इलेक्ट्रिक मोबिलिटी",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "id",
+        "i": 0,
+        "mismatch": [],
+        "locale": "id",
+        "active": 0,
+        "title": "Energi rumah",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "id",
+        "i": 1,
+        "mismatch": [],
+        "locale": "id",
+        "active": 1,
+        "title": "Energi komersial dan industri",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "id",
+        "i": 2,
+        "mismatch": [],
+        "locale": "id",
+        "active": 2,
+        "title": "Daya off-grid dan mobile",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "id",
+        "i": 3,
+        "mismatch": [],
+        "locale": "id",
+        "active": 3,
+        "title": "Penerangan surya",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "id",
+        "i": 4,
+        "mismatch": [],
+        "locale": "id",
+        "active": 4,
+        "title": "Mobilitas listrik",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "th",
+        "i": 0,
+        "mismatch": [],
+        "locale": "th",
+        "active": 0,
+        "title": "พลังงานสำหรับบ้าน",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "th",
+        "i": 1,
+        "mismatch": [],
+        "locale": "th",
+        "active": 1,
+        "title": "พลังงานเชิงพาณิชย์และอุตสาหกรรม",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "th",
+        "i": 2,
+        "mismatch": [],
+        "locale": "th",
+        "active": 2,
+        "title": "พลังงานนอกระบบและแบบพกพา",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "th",
+        "i": 3,
+        "mismatch": [],
+        "locale": "th",
+        "active": 3,
+        "title": "ไฟส่องสว่างพลังงานแสงอาทิตย์",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "th",
+        "i": 4,
+        "mismatch": [],
+        "locale": "th",
+        "active": 4,
+        "title": "การเดินทางด้วยไฟฟ้า",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ms",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ms",
+        "active": 0,
+        "title": "Tenaga kediaman",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ms",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ms",
+        "active": 1,
+        "title": "Tenaga komersial dan industri",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ms",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ms",
+        "active": 2,
+        "title": "Kuasa luar grid dan mudah alih",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ms",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ms",
+        "active": 3,
+        "title": "Pencahayaan solar",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ms",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ms",
+        "active": 4,
+        "title": "Mobiliti elektrik",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "bn",
+        "i": 0,
+        "mismatch": [],
+        "locale": "bn",
+        "active": 0,
+        "title": "আবাসিক শক্তি",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "bn",
+        "i": 1,
+        "mismatch": [],
+        "locale": "bn",
+        "active": 1,
+        "title": "বাণিজ্যিক ও শিল্প শক্তি",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "bn",
+        "i": 2,
+        "mismatch": [],
+        "locale": "bn",
+        "active": 2,
+        "title": "অফ-গ্রিড ও মোবাইল বিদ্যুৎ",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "bn",
+        "i": 3,
+        "mismatch": [],
+        "locale": "bn",
+        "active": 3,
+        "title": "সৌর আলো",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "bn",
+        "i": 4,
+        "mismatch": [],
+        "locale": "bn",
+        "active": 4,
+        "title": "বৈদ্যুতিক যানবাহন",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "af",
+        "i": 0,
+        "mismatch": [],
+        "locale": "af",
+        "active": 0,
+        "title": "Residensiële energie",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "af",
+        "i": 1,
+        "mismatch": [],
+        "locale": "af",
+        "active": 1,
+        "title": "Kommersiële en industriële energie",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "af",
+        "i": 2,
+        "mismatch": [],
+        "locale": "af",
+        "active": 2,
+        "title": "Netonafhanklike en mobiele krag",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "af",
+        "i": 3,
+        "mismatch": [],
+        "locale": "af",
+        "active": 3,
+        "title": "Sonkragbeligting",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "af",
+        "i": 4,
+        "mismatch": [],
+        "locale": "af",
+        "active": 4,
+        "title": "Elektriese mobiliteit",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "sw",
+        "i": 0,
+        "mismatch": [],
+        "locale": "sw",
+        "active": 0,
+        "title": "Nishati ya nyumbani",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "sw",
+        "i": 1,
+        "mismatch": [],
+        "locale": "sw",
+        "active": 1,
+        "title": "Nishati ya biashara na viwanda",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "sw",
+        "i": 2,
+        "mismatch": [],
+        "locale": "sw",
+        "active": 2,
+        "title": "Umeme wa kujitegemea na unaobebeka",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "sw",
+        "i": 3,
+        "mismatch": [],
+        "locale": "sw",
+        "active": 3,
+        "title": "Taa za jua",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "sw",
+        "i": 4,
+        "mismatch": [],
+        "locale": "sw",
+        "active": 4,
+        "title": "Usafiri wa umeme",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ha",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ha",
+        "active": 0,
+        "title": "Makamashin gida",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ha",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ha",
+        "active": 1,
+        "title": "Makamashin kasuwanci da masana’antu",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ha",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ha",
+        "active": 2,
+        "title": "Wutar lantarki mai cin gashin kanta da ta tafi-da-gidanka",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ha",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ha",
+        "active": 3,
+        "title": "Hasken rana",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "ha",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ha",
+        "active": 4,
+        "title": "Motocin lantarki",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zu",
+        "i": 0,
+        "mismatch": [],
+        "locale": "zu",
+        "active": 0,
+        "title": "Amandla asekhaya",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zu",
+        "i": 1,
+        "mismatch": [],
+        "locale": "zu",
+        "active": 1,
+        "title": "Amandla ezohwebo nezimboni",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zu",
+        "i": 2,
+        "mismatch": [],
+        "locale": "zu",
+        "active": 2,
+        "title": "Amandla azimele naphathekayo",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zu",
+        "i": 3,
+        "mismatch": [],
+        "locale": "zu",
+        "active": 3,
+        "title": "Izibani zelanga",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "zu",
+        "i": 4,
+        "mismatch": [],
+        "locale": "zu",
+        "active": 4,
+        "title": "Ukuhamba ngogesi",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "mi",
+        "i": 0,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 0,
+        "title": "Pūngao kāinga",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "mi",
+        "i": 1,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 1,
+        "title": "Pūngao arumoni, ahumahi hoki",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "mi",
+        "i": 2,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 2,
+        "title": "Hiko motuhake me te hiko kawe",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "mi",
+        "i": 3,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 3,
+        "title": "Rama kōmaru",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "mi",
+        "i": 4,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 4,
+        "title": "Waka hiko",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fil",
+        "i": 0,
+        "mismatch": [],
+        "locale": "fil",
+        "active": 0,
+        "title": "Enerhiya sa tahanan",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fil",
+        "i": 1,
+        "mismatch": [],
+        "locale": "fil",
+        "active": 1,
+        "title": "Komersiyal at industriyal na enerhiya",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fil",
+        "i": 2,
+        "mismatch": [],
+        "locale": "fil",
+        "active": 2,
+        "title": "Off-grid at mobile na kuryente",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fil",
+        "i": 3,
+        "mismatch": [],
+        "locale": "fil",
+        "active": 3,
+        "title": "Solar na ilaw",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "l": "fil",
+        "i": 4,
+        "mismatch": [],
+        "locale": "fil",
+        "active": 4,
+        "title": "Elektrikong mobilidad",
+        "hidden": false,
+        "width": 390,
+        "scroll": 390
+      }
+    ]
+  },
+  "solutions-1440-de": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "l": "de",
+        "i": 0,
+        "mismatch": [],
+        "locale": "de",
+        "active": 0,
+        "title": "Energie fürs Zuhause",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "de",
+        "i": 1,
+        "mismatch": [],
+        "locale": "de",
+        "active": 1,
+        "title": "Gewerbe- und Industrieenergie",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "de",
+        "i": 2,
+        "mismatch": [],
+        "locale": "de",
+        "active": 2,
+        "title": "Autarke und mobile Energie",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "de",
+        "i": 3,
+        "mismatch": [],
+        "locale": "de",
+        "active": 3,
+        "title": "Solarbeleuchtung",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "de",
+        "i": 4,
+        "mismatch": [],
+        "locale": "de",
+        "active": 4,
+        "title": "Elektromobilität",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "pl",
+        "i": 0,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 0,
+        "title": "Energia domowa",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "pl",
+        "i": 1,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 1,
+        "title": "Energia komercyjna i przemysłowa",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "pl",
+        "i": 2,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 2,
+        "title": "Zasilanie autonomiczne i mobilne",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "pl",
+        "i": 3,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 3,
+        "title": "Oświetlenie solarne",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "pl",
+        "i": 4,
+        "mismatch": [],
+        "locale": "pl",
+        "active": 4,
+        "title": "Elektromobilność",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ar",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 0,
+        "title": "الطاقة المنزلية",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ar",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 1,
+        "title": "الطاقة التجارية والصناعية",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ar",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 2,
+        "title": "الطاقة المستقلة والمتنقلة",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ar",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 3,
+        "title": "الإضاءة الشمسية",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ar",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ar",
+        "active": 4,
+        "title": "التنقل الكهربائي",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "fa",
+        "i": 0,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 0,
+        "title": "انرژی خانگی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "fa",
+        "i": 1,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 1,
+        "title": "انرژی تجاری و صنعتی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "fa",
+        "i": 2,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 2,
+        "title": "برق مستقل و سیار",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "fa",
+        "i": 3,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 3,
+        "title": "روشنایی خورشیدی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "fa",
+        "i": 4,
+        "mismatch": [],
+        "locale": "fa",
+        "active": 4,
+        "title": "حمل‌ونقل برقی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "he",
+        "i": 0,
+        "mismatch": [],
+        "locale": "he",
+        "active": 0,
+        "title": "אנרגיה ביתית",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "he",
+        "i": 1,
+        "mismatch": [],
+        "locale": "he",
+        "active": 1,
+        "title": "אנרגיה מסחרית ותעשייתית",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "he",
+        "i": 2,
+        "mismatch": [],
+        "locale": "he",
+        "active": 2,
+        "title": "חשמל עצמאי ונייד",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "he",
+        "i": 3,
+        "mismatch": [],
+        "locale": "he",
+        "active": 3,
+        "title": "תאורה סולארית",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "he",
+        "i": 4,
+        "mismatch": [],
+        "locale": "he",
+        "active": 4,
+        "title": "ניידות חשמלית",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ur",
+        "i": 0,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 0,
+        "title": "گھریلو توانائی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ur",
+        "i": 1,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 1,
+        "title": "تجارتی اور صنعتی توانائی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ur",
+        "i": 2,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 2,
+        "title": "گرڈ سے آزاد اور موبائل بجلی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ur",
+        "i": 3,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 3,
+        "title": "شمسی روشنی",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "ur",
+        "i": 4,
+        "mismatch": [],
+        "locale": "ur",
+        "active": 4,
+        "title": "برقی نقل و حرکت",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "th",
+        "i": 0,
+        "mismatch": [],
+        "locale": "th",
+        "active": 0,
+        "title": "พลังงานสำหรับบ้าน",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "th",
+        "i": 1,
+        "mismatch": [],
+        "locale": "th",
+        "active": 1,
+        "title": "พลังงานเชิงพาณิชย์และอุตสาหกรรม",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "th",
+        "i": 2,
+        "mismatch": [],
+        "locale": "th",
+        "active": 2,
+        "title": "พลังงานนอกระบบและแบบพกพา",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "th",
+        "i": 3,
+        "mismatch": [],
+        "locale": "th",
+        "active": 3,
+        "title": "ไฟส่องสว่างพลังงานแสงอาทิตย์",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "th",
+        "i": 4,
+        "mismatch": [],
+        "locale": "th",
+        "active": 4,
+        "title": "การเดินทางด้วยไฟฟ้า",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "mi",
+        "i": 0,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 0,
+        "title": "Pūngao kāinga",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "mi",
+        "i": 1,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 1,
+        "title": "Pūngao arumoni, ahumahi hoki",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "mi",
+        "i": 2,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 2,
+        "title": "Hiko motuhake me te hiko kawe",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "mi",
+        "i": 3,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 3,
+        "title": "Rama kōmaru",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "l": "mi",
+        "i": 4,
+        "mismatch": [],
+        "locale": "mi",
+        "active": 4,
+        "title": "Waka hiko",
+        "hidden": false,
+        "width": 1440,
+        "scroll": 1425
+      }
+    ]
+  },
+  "about-de-pl": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "kind": "about",
+        "l": "de",
+        "locale": "de",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "about",
+        "l": "pl",
+        "locale": "pl",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "contact-final": {
+    "failures": 0,
+    "errors": 0,
+    "rows": [
+      {
+        "page": "contact.html",
+        "lang": "de",
+        "title": "ANTHRISE KONTAKTIEREN | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "page": "contact.html",
+        "lang": "pl",
+        "title": "KONTAKT Z ANTHRISE | ANTHRISE",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  }
+}
