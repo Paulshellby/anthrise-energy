@@ -1,0 +1,65 @@
+{
+  "baseline": "21571698848a757190f390400f947cf46f5633ef",
+  "routeScan": {
+    "en": {
+      "pages": 39,
+      "suspectPages": 0,
+      "suspectStrings": 0,
+      "errors": 0
+    },
+    "zh": {
+      "pages": 35,
+      "suspectPages": 1,
+      "suspectStrings": 3,
+      "errors": 0
+    },
+    "es": {
+      "pages": 34,
+      "suspectPages": 0,
+      "suspectStrings": 0,
+      "errors": 0
+    },
+    "ru": {
+      "pages": 34,
+      "suspectPages": 8,
+      "suspectStrings": 10,
+      "errors": 0
+    }
+  },
+  "hero": {
+    "scope": "all three home carousel frames, badge, dynamic headline, fact, control labels, catalogue introduction (450 strings)",
+    "localeCount": 30,
+    "sourceKeyCount": 15,
+    "translationDataComplete": true,
+    "browserAcceptance": "pending until real viewport and rotation checks"
+  },
+  "marketWave": {
+    "locales": [
+      "pt-BR",
+      "vi"
+    ],
+    "curatedLiteralSourceStrings": 160,
+    "areas": [
+      "home and catalogue introduction",
+      "About map",
+      "five solution categories and planner fields",
+      "contact and localized inquiry draft",
+      "HARBOR 16 PRO, HARBOR 16, HARBOR 5 kWh, WAYPOINT 12.8 V 100Ah, MERIDIAN balcony detail paths"
+    ],
+    "quickHelp": "existing dedicated PT-BR and VI packs; browser acceptance required",
+    "remaining": [
+      "full-page language review for other models",
+      "full Insights article translations, not fallback",
+      "all country names and narrative localization",
+      "remaining 24 locales' complete body copy"
+    ]
+  },
+  "coreWave": {
+    "nativeRoutes": 142,
+    "notes": [
+      "Static scan source at baseline—not visible DOM proof",
+      "Core fixes for initial homepage copy, feature numeric summary and metadata on selected ES/RU pages"
+    ],
+    "browserAcceptance": "pending focus paths; no universal claim"
+  }
+}
