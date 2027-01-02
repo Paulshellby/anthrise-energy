@@ -12,12 +12,495 @@
  'pt-BR':{"label":"Explore por mercado","placeholder":"Selecione um país ou região","initial":"Seu próximo projeto de energia","initialBody":"Escolha um mercado para conversar sobre produtos, requisitos técnicos e entrega.","contact":"Converse sobre um projeto","engineering":"Engenharia e qualidade","china":"Coordenação de engenharia, seleção de produtos e cadeia de suprimentos a partir da China.","market":"Converse com nossa equipe comercial sobre seleção de produtos, requisitos do mercado e entrega.","regions":["China","Ásia","Oriente Médio","África","Europa","América do Norte","América Latina","Oceania"]},
  vi:{"label":"Khám phá theo thị trường","placeholder":"Chọn quốc gia hoặc khu vực","initial":"Dự án năng lượng tiếp theo của bạn","initialBody":"Chọn thị trường để trao đổi về sản phẩm, yêu cầu kỹ thuật và giao hàng.","contact":"Trao đổi về dự án","engineering":"Kỹ thuật và chất lượng","china":"Phối hợp kỹ thuật, lựa chọn sản phẩm và chuỗi cung ứng từ Trung Quốc.","market":"Trao đổi với đội ngũ kinh doanh về lựa chọn sản phẩm, yêu cầu thị trường và giao hàng.","regions":["Trung Quốc","Châu Á","Trung Đông","Châu Phi","Châu Âu","Bắc Mỹ","Châu Mỹ Latinh","Châu Đại Dương"]}
  };
+ /* Reviewed local market-map interaction copy for every selectable locale. */
+ Object.assign(packs,{
+  "fr": {
+    "label": "Explorer les marchés",
+    "placeholder": "Choisir un pays ou une région",
+    "initial": "Votre prochain projet énergétique",
+    "initialBody": "Choisissez un marché pour discuter de vos produits, exigences techniques et modalités de livraison.",
+    "contact": "Parler de votre projet",
+    "engineering": "Ingénierie et qualité",
+    "china": "Coordination de l’ingénierie, de la sélection des produits et de la chaîne d’approvisionnement depuis la Chine.",
+    "market": "Échangez avec notre équipe commerciale sur la sélection des produits, les exigences du marché et la livraison.",
+    "regions": [
+      "Chine",
+      "Asie",
+      "Moyen-Orient",
+      "Afrique",
+      "Europe",
+      "Amérique du Nord",
+      "Amérique latine",
+      "Océanie"
+    ]
+  },
+  "de": {
+    "label": "Märkte entdecken",
+    "placeholder": "Land oder Region auswählen",
+    "initial": "Ihr nächstes Energieprojekt",
+    "initialBody": "Wählen Sie einen Markt, um Produkte, technische Anforderungen und die Lieferung zu besprechen.",
+    "contact": "Projekt besprechen",
+    "engineering": "Engineering und Qualität",
+    "china": "Koordination von Engineering, Produktauswahl und Lieferkette aus China.",
+    "market": "Besprechen Sie die Produktauswahl, Marktanforderungen und Lieferung mit unserem Vertriebsteam.",
+    "regions": [
+      "China",
+      "Asien",
+      "Naher Osten",
+      "Afrika",
+      "Europa",
+      "Nordamerika",
+      "Lateinamerika",
+      "Ozeanien"
+    ]
+  },
+  "pl": {
+    "label": "Poznaj rynki",
+    "placeholder": "Wybierz kraj lub region",
+    "initial": "Twój kolejny projekt energetyczny",
+    "initialBody": "Wybierz rynek, aby omówić produkty, wymagania techniczne i dostawę.",
+    "contact": "Omów projekt",
+    "engineering": "Inżynieria i jakość",
+    "china": "Koordynacja inżynierii, doboru produktów i łańcucha dostaw z Chin.",
+    "market": "Omów dobór produktów, wymagania rynku i dostawę z naszym zespołem sprzedaży.",
+    "regions": [
+      "Chiny",
+      "Azja",
+      "Bliski Wschód",
+      "Afryka",
+      "Europa",
+      "Ameryka Północna",
+      "Ameryka Łacińska",
+      "Oceania"
+    ]
+  },
+  "it": {
+    "label": "Esplora i mercati",
+    "placeholder": "Seleziona un paese o una regione",
+    "initial": "Il tuo prossimo progetto energetico",
+    "initialBody": "Scegli un mercato per discutere i prodotti, i requisiti tecnici e la consegna.",
+    "contact": "Parliamo del tuo progetto",
+    "engineering": "Ingegneria e qualità",
+    "china": "Coordinamento dell’ingegneria, della selezione dei prodotti e della catena di fornitura dalla Cina.",
+    "market": "Discuti la selezione dei prodotti, i requisiti del mercato e la consegna con il nostro team commerciale.",
+    "regions": [
+      "Cina",
+      "Asia",
+      "Medio Oriente",
+      "Africa",
+      "Europa",
+      "Nord America",
+      "America Latina",
+      "Oceania"
+    ]
+  },
+  "nl": {
+    "label": "Ontdek onze markten",
+    "placeholder": "Selecteer een land of regio",
+    "initial": "Uw volgende energieproject",
+    "initialBody": "Kies een markt om producten, technische vereisten en levering te bespreken.",
+    "contact": "Bespreek uw project",
+    "engineering": "Engineering en kwaliteit",
+    "china": "Coördinatie van engineering, productselectie en toeleveringsketen vanuit China.",
+    "market": "Bespreek productkeuze, marktvereisten en levering met ons verkoopteam.",
+    "regions": [
+      "China",
+      "Azië",
+      "Midden-Oosten",
+      "Afrika",
+      "Europa",
+      "Noord-Amerika",
+      "Latijns-Amerika",
+      "Oceanië"
+    ]
+  },
+  "tr": {
+    "label": "Pazarları keşfedin",
+    "placeholder": "Ülke veya bölge seçin",
+    "initial": "Bir sonraki enerji projeniz",
+    "initialBody": "Ürünleri, teknik gereksinimleri ve teslimatı görüşmek için bir pazar seçin.",
+    "contact": "Projenizi görüşelim",
+    "engineering": "Mühendislik ve kalite",
+    "china": "Çin'den mühendislik, ürün seçimi ve tedarik zinciri koordinasyonu.",
+    "market": "Ürün seçimi, pazar gereksinimleri ve teslimatı satış ekibimizle görüşün.",
+    "regions": [
+      "Çin",
+      "Asya",
+      "Orta Doğu",
+      "Afrika",
+      "Avrupa",
+      "Kuzey Amerika",
+      "Latin Amerika",
+      "Okyanusya"
+    ]
+  },
+  "ja": {
+    "label": "市場から探す",
+    "placeholder": "国または地域を選択",
+    "initial": "次のエネルギープロジェクト",
+    "initialBody": "製品、技術要件、納品についてご相談いただく市場を選択してください。",
+    "contact": "プロジェクトについて相談する",
+    "engineering": "エンジニアリングと品質",
+    "china": "中国を拠点とする技術対応、製品選定、サプライチェーンの調整。",
+    "market": "製品選定、市場要件、納品について営業チームにご相談ください。",
+    "regions": [
+      "中国",
+      "アジア",
+      "中東",
+      "アフリカ",
+      "欧州",
+      "北米",
+      "中南米",
+      "オセアニア"
+    ]
+  },
+  "ko": {
+    "label": "시장별로 살펴보기",
+    "placeholder": "국가 또는 지역 선택",
+    "initial": "다음 에너지 프로젝트",
+    "initialBody": "제품, 기술 요구사항 및 납품에 대해 논의할 시장을 선택하세요.",
+    "contact": "프로젝트 상담",
+    "engineering": "엔지니어링 및 품질",
+    "china": "중국에서 엔지니어링, 제품 선정 및 공급망을 조율합니다.",
+    "market": "제품 선정, 시장 요구사항 및 납품에 대해 영업팀과 상담하세요.",
+    "regions": [
+      "중국",
+      "아시아",
+      "중동",
+      "아프리카",
+      "유럽",
+      "북아메리카",
+      "라틴아메리카",
+      "오세아니아"
+    ]
+  },
+  "zh-Hant": {
+    "label": "依市場探索",
+    "placeholder": "選擇國家或地區",
+    "initial": "您的下一個能源專案",
+    "initialBody": "選擇市場，以便討論產品、技術需求與交付。",
+    "contact": "洽談專案",
+    "engineering": "工程與品質",
+    "china": "由中國協調工程、產品選型與供應鏈。",
+    "market": "與我們的業務團隊討論產品選型、市場需求與交付。",
+    "regions": [
+      "中國",
+      "亞洲",
+      "中東",
+      "非洲",
+      "歐洲",
+      "北美洲",
+      "拉丁美洲",
+      "大洋洲"
+    ]
+  },
+  "ar": {
+    "label": "استكشف حسب السوق",
+    "placeholder": "اختر دولة أو منطقة",
+    "initial": "مشروع الطاقة القادم الخاص بك",
+    "initialBody": "اختر سوقًا لمناقشة المنتجات والمتطلبات الفنية والتوريد.",
+    "contact": "ناقش مشروعك",
+    "engineering": "الهندسة والجودة",
+    "china": "تنسيق الهندسة واختيار المنتجات وسلسلة التوريد من الصين.",
+    "market": "ناقش اختيار المنتجات ومتطلبات السوق والتوريد مع فريق المبيعات لدينا.",
+    "regions": [
+      "الصين",
+      "آسيا",
+      "الشرق الأوسط",
+      "أفريقيا",
+      "أوروبا",
+      "أمريكا الشمالية",
+      "أمريكا اللاتينية",
+      "أوقيانوسيا"
+    ]
+  },
+  "fa": {
+    "label": "بازارها را بررسی کنید",
+    "placeholder": "کشور یا منطقه را انتخاب کنید",
+    "initial": "پروژه انرژی بعدی شما",
+    "initialBody": "بازار مورد نظر را برای گفت‌وگو درباره محصولات، الزامات فنی و تحویل انتخاب کنید.",
+    "contact": "درباره پروژه گفت‌وگو کنید",
+    "engineering": "مهندسی و کیفیت",
+    "china": "هماهنگی مهندسی، انتخاب محصول و زنجیره تأمین از چین.",
+    "market": "درباره انتخاب محصول، الزامات بازار و تحویل با تیم فروش ما گفت‌وگو کنید.",
+    "regions": [
+      "چین",
+      "آسیا",
+      "خاورمیانه",
+      "آفریقا",
+      "اروپا",
+      "آمریکای شمالی",
+      "آمریکای لاتین",
+      "اقیانوسیه"
+    ]
+  },
+  "he": {
+    "label": "גלו לפי שוק",
+    "placeholder": "בחרו מדינה או אזור",
+    "initial": "פרויקט האנרגיה הבא שלכם",
+    "initialBody": "בחרו שוק כדי לדון במוצרים, בדרישות טכניות ובאספקה.",
+    "contact": "בואו נדבר על הפרויקט",
+    "engineering": "הנדסה ואיכות",
+    "china": "תיאום הנדסה, בחירת מוצרים ושרשרת האספקה מסין.",
+    "market": "דברו עם צוות המכירות שלנו על בחירת מוצרים, דרישות השוק ואספקה.",
+    "regions": [
+      "סין",
+      "אסיה",
+      "המזרח התיכון",
+      "אפריקה",
+      "אירופה",
+      "צפון אמריקה",
+      "אמריקה הלטינית",
+      "אוקיאניה"
+    ]
+  },
+  "af": {
+    "label": "Verken volgens mark",
+    "placeholder": "Kies ’n land of streek",
+    "initial": "Jou volgende energieprojek",
+    "initialBody": "Kies ’n mark om produkte, tegniese vereistes en aflewering te bespreek.",
+    "contact": "Bespreek ’n projek",
+    "engineering": "Ingenieurswese en gehalte",
+    "china": "Koördinering van ingenieurswese, produkkeuse en die voorsieningsketting vanuit China.",
+    "market": "Bespreek produkkeuse, markvereistes en aflewering met ons verkoopspan.",
+    "regions": [
+      "China",
+      "Asië",
+      "Midde-Ooste",
+      "Afrika",
+      "Europa",
+      "Noord-Amerika",
+      "Latyns-Amerika",
+      "Oseanië"
+    ]
+  },
+  "bn": {
+    "label": "বাজার অনুযায়ী দেখুন",
+    "placeholder": "দেশ বা অঞ্চল নির্বাচন করুন",
+    "initial": "আপনার পরবর্তী জ্বালানি প্রকল্প",
+    "initialBody": "পণ্য, কারিগরি প্রয়োজনীয়তা ও সরবরাহ নিয়ে আলোচনার জন্য একটি বাজার বেছে নিন।",
+    "contact": "প্রকল্প নিয়ে আলোচনা করুন",
+    "engineering": "প্রকৌশল ও গুণমান",
+    "china": "চীন থেকে প্রকৌশল, পণ্য নির্বাচন ও সরবরাহব্যবস্থার সমন্বয়।",
+    "market": "আমাদের বিক্রয় দলের সঙ্গে পণ্য নির্বাচন, বাজারের প্রয়োজনীয়তা ও সরবরাহ নিয়ে আলোচনা করুন।",
+    "regions": [
+      "চীন",
+      "এশিয়া",
+      "মধ্যপ্রাচ্য",
+      "আফ্রিকা",
+      "ইউরোপ",
+      "উত্তর আমেরিকা",
+      "লাতিন আমেরিকা",
+      "ওশেনিয়া"
+    ]
+  },
+  "fil": {
+    "label": "Tuklasin ayon sa merkado",
+    "placeholder": "Pumili ng bansa o rehiyon",
+    "initial": "Ang susunod mong proyekto sa enerhiya",
+    "initialBody": "Pumili ng merkado upang pag-usapan ang mga produkto, teknikal na kinakailangan at delivery.",
+    "contact": "Pag-usapan ang proyekto",
+    "engineering": "Engineering at kalidad",
+    "china": "Koordinasyon ng engineering, pagpili ng produkto at supply chain mula sa China.",
+    "market": "Talakayin ang pagpili ng produkto, mga kinakailangan sa merkado at delivery sa aming sales team.",
+    "regions": [
+      "China",
+      "Asya",
+      "Gitnang Silangan",
+      "Africa",
+      "Europa",
+      "Hilagang Amerika",
+      "Latin America",
+      "Oceania"
+    ]
+  },
+  "ha": {
+    "label": "Bincika bisa kasuwa",
+    "placeholder": "Zaɓi ƙasa ko yanki",
+    "initial": "Aikin makamashinka na gaba",
+    "initialBody": "Zaɓi kasuwa don tattauna kayayyaki, buƙatun fasaha da isarwa.",
+    "contact": "Tattauna aikin",
+    "engineering": "Injiniyanci da inganci",
+    "china": "Haɗa ayyukan injiniyanci, zaɓin kaya da tsarin samar da kaya daga China.",
+    "market": "Tattauna zaɓin kaya, buƙatun kasuwa da isarwa tare da ƙungiyar tallace-tallacenmu.",
+    "regions": [
+      "China",
+      "Asiya",
+      "Gabas ta Tsakiya",
+      "Afirka",
+      "Turai",
+      "Arewacin Amurka",
+      "Latin Amurka",
+      "Oceania"
+    ]
+  },
+  "hi": {
+    "label": "बाज़ार के अनुसार देखें",
+    "placeholder": "देश या क्षेत्र चुनें",
+    "initial": "आपका अगला ऊर्जा प्रोजेक्ट",
+    "initialBody": "उत्पाद, तकनीकी आवश्यकताओं और डिलीवरी पर चर्चा करने के लिए बाज़ार चुनें।",
+    "contact": "प्रोजेक्ट पर चर्चा करें",
+    "engineering": "इंजीनियरिंग और गुणवत्ता",
+    "china": "चीन से इंजीनियरिंग, उत्पाद चयन और सप्लाई चेन का समन्वय।",
+    "market": "हमारी बिक्री टीम से उत्पाद चयन, बाज़ार की आवश्यकताओं और डिलीवरी पर चर्चा करें।",
+    "regions": [
+      "चीन",
+      "एशिया",
+      "मध्य पूर्व",
+      "अफ्रीका",
+      "यूरोप",
+      "उत्तरी अमेरिका",
+      "लैटिन अमेरिका",
+      "ओशिनिया"
+    ]
+  },
+  "id": {
+    "label": "Jelajahi berdasarkan pasar",
+    "placeholder": "Pilih negara atau wilayah",
+    "initial": "Proyek energi Anda berikutnya",
+    "initialBody": "Pilih pasar untuk membahas produk, persyaratan teknis, dan pengiriman.",
+    "contact": "Diskusikan proyek Anda",
+    "engineering": "Rekayasa dan kualitas",
+    "china": "Koordinasi rekayasa, pemilihan produk, dan rantai pasok dari Tiongkok.",
+    "market": "Diskusikan pemilihan produk, persyaratan pasar, dan pengiriman bersama tim penjualan kami.",
+    "regions": [
+      "Tiongkok",
+      "Asia",
+      "Timur Tengah",
+      "Afrika",
+      "Eropa",
+      "Amerika Utara",
+      "Amerika Latin",
+      "Oseania"
+    ]
+  },
+  "mi": {
+    "label": "Tirohia mā te mākete",
+    "placeholder": "Kōwhiria he whenua, he rohe rānei",
+    "initial": "Tō kaupapa pūngao e whai ake nei",
+    "initialBody": "Kōwhiria he mākete hei kōrero mō ngā hua, ngā whakaritenga hangarau me te tuku.",
+    "contact": "Kōrerohia tō kaupapa",
+    "engineering": "Pūkaha me te kounga",
+    "china": "Te whakarite i ngā mahi pūkaha, te kōwhiringa hua me te mekameka tuku mai i Haina.",
+    "market": "Kōrero ki tō mātou rōpū hoko mō te kōwhiringa hua, ngā whakaritenga mākete me te tuku.",
+    "regions": [
+      "Haina",
+      "Āhia",
+      "Te Rāwhiti Waenga",
+      "Āwherika",
+      "Ūropi",
+      "Te Tai Tokerau o Amerika",
+      "Amerika Latina",
+      "Ōteania"
+    ]
+  },
+  "ms": {
+    "label": "Terokai mengikut pasaran",
+    "placeholder": "Pilih negara atau wilayah",
+    "initial": "Projek tenaga anda yang seterusnya",
+    "initialBody": "Pilih pasaran untuk membincangkan produk, keperluan teknikal dan penghantaran.",
+    "contact": "Bincangkan projek anda",
+    "engineering": "Kejuruteraan dan kualiti",
+    "china": "Penyelarasan kejuruteraan, pemilihan produk dan rantaian bekalan dari China.",
+    "market": "Bincangkan pemilihan produk, keperluan pasaran dan penghantaran bersama pasukan jualan kami.",
+    "regions": [
+      "China",
+      "Asia",
+      "Timur Tengah",
+      "Afrika",
+      "Eropah",
+      "Amerika Utara",
+      "Amerika Latin",
+      "Oceania"
+    ]
+  },
+  "sw": {
+    "label": "Chunguza kwa soko",
+    "placeholder": "Chagua nchi au eneo",
+    "initial": "Mradi wako unaofuata wa nishati",
+    "initialBody": "Chagua soko ili kujadili bidhaa, mahitaji ya kiufundi na uwasilishaji wa bidhaa.",
+    "contact": "Jadili mradi wako",
+    "engineering": "Uhandisi na ubora",
+    "china": "Uratibu wa uhandisi, uteuzi wa bidhaa na mnyororo wa ugavi kutoka China.",
+    "market": "Jadili uteuzi wa bidhaa, mahitaji ya soko na uwasilishaji na timu yetu ya mauzo.",
+    "regions": [
+      "China",
+      "Asia",
+      "Mashariki ya Kati",
+      "Afrika",
+      "Ulaya",
+      "Amerika Kaskazini",
+      "Amerika ya Kilatini",
+      "Oseania"
+    ]
+  },
+  "th": {
+    "label": "สำรวจตามตลาด",
+    "placeholder": "เลือกประเทศหรือภูมิภาค",
+    "initial": "โครงการพลังงานครั้งถัดไปของคุณ",
+    "initialBody": "เลือกตลาดเพื่อพูดคุยเกี่ยวกับผลิตภัณฑ์ ข้อกำหนดทางเทคนิค และการส่งมอบ",
+    "contact": "ปรึกษาโครงการของคุณ",
+    "engineering": "วิศวกรรมและคุณภาพ",
+    "china": "การประสานงานด้านวิศวกรรม การเลือกผลิตภัณฑ์ และห่วงโซ่อุปทานจากประเทศจีน",
+    "market": "ปรึกษาการเลือกผลิตภัณฑ์ ข้อกำหนดของตลาด และการส่งมอบกับทีมขายของเรา",
+    "regions": [
+      "จีน",
+      "เอเชีย",
+      "ตะวันออกกลาง",
+      "แอฟริกา",
+      "ยุโรป",
+      "อเมริกาเหนือ",
+      "ลาตินอเมริกา",
+      "โอเชียเนีย"
+    ]
+  },
+  "ur": {
+    "label": "مارکیٹ کے لحاظ سے دیکھیں",
+    "placeholder": "ملک یا خطہ منتخب کریں",
+    "initial": "آپ کا اگلا توانائی منصوبہ",
+    "initialBody": "مصنوعات، تکنیکی ضروریات اور ترسیل پر بات کرنے کے لیے مارکیٹ منتخب کریں۔",
+    "contact": "اپنے منصوبے پر بات کریں",
+    "engineering": "انجینئرنگ اور معیار",
+    "china": "چین سے انجینئرنگ، مصنوعات کے انتخاب اور سپلائی چین کی ہم آہنگی۔",
+    "market": "مصنوعات کے انتخاب، مارکیٹ کی ضروریات اور ترسیل کے بارے میں ہماری سیلز ٹیم سے بات کریں۔",
+    "regions": [
+      "چین",
+      "ایشیا",
+      "مشرقِ وسطیٰ",
+      "افریقہ",
+      "یورپ",
+      "شمالی امریکہ",
+      "لاطینی امریکہ",
+      "اوشیانا"
+    ]
+  },
+  "zu": {
+    "label": "Hlola ngokwemakethe",
+    "placeholder": "Khetha izwe noma isifunda",
+    "initial": "Iphrojekthi yakho yamandla elandelayo",
+    "initialBody": "Khetha imakethe ukuze nixoxe ngemikhiqizo, izidingo zobuchwepheshe nokulethwa.",
+    "contact": "Xoxa ngephrojekthi yakho",
+    "engineering": "Ubunjiniyela nekhwalithi",
+    "china": "Ukuxhumanisa ubunjiniyela, ukukhethwa kwemikhiqizo nochungechunge lokuhlinzekwa kwezimpahla kusuka eChina.",
+    "market": "Xoxa nethimba lethu lezokuthengisa ngokukhetha imikhiqizo, izidingo zemakethe nokulethwa.",
+    "regions": [
+      "I-China",
+      "I-Asia",
+      "IMpumalanga Ephakathi",
+      "I-Afrika",
+      "IYurophu",
+      "INyakatho Melika",
+      "ILatin America",
+      "I-Oceania"
+    ]
+  }
+});
  const hotspotLabel=()=>words().engineering;
  const codes=['china','asia','middle','africa','europe','north','latin','oceania'],m49=['CN','142','145','002','150','021','419','009'];
  const language=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en';
  const base=()=>language().split('-')[0];
  const words=()=>packs[language()]||packs[base()]||packs.en;
- const canonicalBuild=()=>'/manufacturing'+(['zh','es','ru'].includes(base())?'-'+base():'')+'.html?lang='+encodeURIComponent(language());
+ const canonicalBuild=()=>'/manufacturing'+(['zh','es','ru'].includes(language())?'-'+language():'')+'.html?lang='+encodeURIComponent(language());
  let metadata={},selection='',kind='',loaded=false,loading=false,hovered=null;
  const regionColors={china:'#d96c63',asia:'#80b5d1',middle:'#d5a566',africa:'#91b67d',europe:'#9da6d9',north:'#8eb0d9',latin:'#81b7a4',oceania:'#cf9ba9'};
  const tooltip=document.createElement('div');tooltip.className='ar-map-tooltip';tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');hero.append(tooltip);
