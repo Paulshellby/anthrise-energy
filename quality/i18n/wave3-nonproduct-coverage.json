@@ -1,0 +1,169 @@
+{
+  "baseCommit": "215939865d70a211c28e7bae84fb0f33f95f61da",
+  "productionBaseline": {
+    "wave2Live": {
+      "hashesMatched7": 7,
+      "marketProductRouteViews78": 78,
+      "commonLocalePicker26": 26,
+      "featureImageLoads18": 18,
+      "failures": 0,
+      "exceptions": 0
+    },
+    "peakShavingFailure": "Actual production article retained static fallback and hidden interactive lab because render destructured calculate function rather than calculate(target); observed TypeError reading undefined discharge[0]. Fixed in isolated branch."
+  },
+  "reviewedMarketDictionaries": {
+    "fr": {
+      "pairs": 890,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": [
+        {
+          "source": "Connection voltage & phase (e.g. 400 V, 3-phase)",
+          "target": "Tension de raccordement et nombre de phases (p. ex. 400 V, triphasé)"
+        }
+      ]
+    },
+    "pt-BR": {
+      "pairs": 965,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": [
+        {
+          "source": "Connection voltage & phase (e.g. 400 V, 3-phase)",
+          "target": "Tensão e fase de conexão (por ex., 400 V, trifásico)"
+        }
+      ]
+    },
+    "vi": {
+      "pairs": 965,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": []
+    },
+    "zh": {
+      "pairs": 102,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": []
+    },
+    "es": {
+      "pairs": 102,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": []
+    },
+    "ru": {
+      "pairs": 102,
+      "numericMismatches": 0,
+      "semanticEquivalentNumberWords": []
+    }
+  },
+  "skuMismatches": 0,
+  "scope": {
+    "marketLocales": [
+      "fr",
+      "pt-BR",
+      "vi"
+    ],
+    "nonProductPagesPerLocale": 12,
+    "marketRoutesActual": 36,
+    "articleOverlays": 18,
+    "technicalAndLegalFacts": "unchanged",
+    "nativeCanonical": "unchanged",
+    "productHtmlOrImagesChanged": false,
+    "onlyHtmlChanged": "insights/commercial-peak-shaving-battery-sizing/index.html inline calculator bug and locale render."
+  },
+  "browserEvidence": {
+    "nonProductRouteChecks": {
+      "count": 36,
+      "failures": 0,
+      "exceptions": 0,
+      "horizontalOverflow": 0,
+      "policyRecheckedAfterOverlay": true
+    },
+    "planner": {
+      "localeSequence": [
+        "en",
+        "fr",
+        "pt-BR",
+        "vi",
+        "es",
+        "ru",
+        "zh"
+      ],
+      "syntheticInputs": {
+        "loadKW": 2,
+        "hours": 6,
+        "capacityKWh": 20,
+        "usableFraction": 0.9,
+        "efficiency": 0.9
+      },
+      "expectedRequiredKWh": 14.814814814814813,
+      "expectedRuntimeHours": 8.1,
+      "retainedAcrossLanguageSwitches": true,
+      "failures": 0,
+      "localeDecimalRecheck": [
+        "fr",
+        "pt-BR",
+        "vi"
+      ],
+      "notes": "Base calculation unchanged; visible numeric/inquiry text uses locale separators."
+    },
+    "bess": {
+      "actualThreeSteps": true,
+      "localeSwitches": [
+        "fr",
+        "vi",
+        "pt-BR"
+      ],
+      "draftRetained": true,
+      "languageAutonym": "Português (Brasil)",
+      "noSend": true
+    },
+    "contact": {
+      "specPrefillFrench": true,
+      "authoredSyntheticInputPreservedOnExplicitLocaleSwitch": true,
+      "noSend": true
+    },
+    "peak": {
+      "actualStates": 42,
+      "targetsKW": [
+        60,
+        70
+      ],
+      "intervals": 3,
+      "locales": [
+        "en",
+        "zh",
+        "es",
+        "ru",
+        "fr",
+        "pt-BR",
+        "vi"
+      ],
+      "expected60": {
+        "peakKW": 30,
+        "totalKWh": 15
+      },
+      "expected70": {
+        "peakKW": 20,
+        "totalKWh": 7.5
+      },
+      "failures": 0,
+      "jsExceptions": 0,
+      "decimalRechecks": [
+        "fr",
+        "pt-BR",
+        "vi"
+      ]
+    },
+    "warranty": {
+      "testedLocales": [
+        "fr",
+        "pt-BR",
+        "vi"
+      ],
+      "clauseRelatedNodesEach": 24,
+      "missingOnlyOfficialUrl": true,
+      "footerLocalized": true,
+      "legalSourceUnchanged": true
+    }
+  },
+  "privacy": "Transient in-tab session state is written only on explicit language change, removed immediately upon return and ignored after ten minutes; no server persistence, no automatic submission. Tests used synthetic QA data with no external sends.",
+  "limits": "Coverage matrix 1170 canonical route/locale pairs, 882 body unverified. Full priority market nonproduct/main detail bodies tested; homepage and other 23 non-core complete body copy remain pending. Existing corporate postal address not altered."
+}
