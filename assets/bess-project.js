@@ -54,7 +54,7 @@ $('download').addEventListener('click',()=>{const blob=new Blob(['\ufeff'+brief(
 const query=new URLSearchParams(location.search).get('lang');const browser=(navigator.language||'en').slice(0,2);lang=query||window.ANTHRISE_I18N?.language||(languages.includes(browser)?browser:'en');
 const draftKey='anthrise-bess-locale-draft';
 try{const raw=sessionStorage.getItem(draftKey);sessionStorage.removeItem(draftKey);const draft=raw?JSON.parse(raw):null;if(draft&&Date.now()-draft.time<600000&&draft.values&&typeof draft.values==='object'){for(const f of fields)if(Object.hasOwn(draft.values,f[0]))values[f[0]]=draft.values[f[0]];values.help=!!draft.values.help;step=Math.max(0,Math.min(2,Number(draft.step)||0));reviewing=!!draft.reviewing;}}catch{}
-document.addEventListener('click',e=>{const target=e.target.closest('.global-language-panel a[data-language]');if(!target||target.dataset.language===(window.ANTHRISE_I18N?.language||lang))return;capture();try{sessionStorage.setItem(draftKey,JSON.stringify({time:Date.now(),values,step,reviewing}))}catch{}},true);
+window.addEventListener('anthrise:before-language-change',()=>{capture();try{sessionStorage.setItem(draftKey,JSON.stringify({time:Date.now(),values,step,reviewing}))}catch{}});
 window.addEventListener('anthrise:language-ready',()=>{capture();lang=window.ANTHRISE_I18N?.language||lang;render()});
 render();
 })();
