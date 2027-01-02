@@ -1,4 +1,4 @@
-/* Reviewed Dutch product copy; source specifications and model identifiers preserved. */
+/* Reviewed product copy; source specifications and model identifiers preserved. */
 window.ANTHRISE_CURATED_I18N=window.ANTHRISE_CURATED_I18N||{};
 window.ANTHRISE_CURATED_I18N.nl={
   "‹ Back to catalogue": "‹ Terug naar de productcatalogus",
@@ -468,5 +468,28 @@ window.ANTHRISE_CURATED_I18N.nl={
   "Nominal energy: 512 Wh · Rated AC power: 500 W": "Nominale energie: 512 Wh · Nominaal AC-vermogen: 500 W",
   "Nominal energy: 16.08 kWh · Nominal voltage: 51.2 V · Nominal capacity: 314 Ah": "Nominale energie: 16,08 kWh · Nominale spanning: 51,2 V · Nominale capaciteit: 314 Ah",
   "Nominal energy: 32.15 kWh · Nominal voltage: 51.2 V · Nominal capacity: 628 Ah": "Nominale energie: 32,15 kWh · Nominale spanning: 51,2 V · Nominale capaciteit: 628 Ah",
-  "Designed for real applications": "Ontworpen voor praktische toepassingen"
+  "Designed for real applications": "Ontworpen voor praktische toepassingen",
+  "Application scene: 16.08 kWh Floor-Mounted Home Battery": "Toepassingssituatie: 16,08 kWh thuisbatterij voor vloerplaatsing",
+  "Application scene: 16.08 kWh Pre-assembled storage battery": "Toepassingssituatie: Vooraf geassembleerde 16,08 kWh opslagbatterij",
+  "Application scene: 25.6 V 100 Ah LiFePO₄ Deep Cycle Battery": "Toepassingssituatie: 25,6 V 100 Ah LiFePO₄-batterij voor diepe ontlading",
+  "Application scene: 32.15 kWh Floor-standing home storage battery": "Toepassingssituatie: 32,15 kWh thuisbatterij voor vloerplaatsing",
+  "Application scene: 5.12 kWh Rack-Mount Battery": "Toepassingssituatie: 5,12 kWh rackbatterij",
+  "Application scene: 5.12 kWh Wall-Mounted Home Battery": "Toepassingssituatie: 5,12 kWh thuisbatterij voor wandmontage",
+  "Application scene: AE-MERIDIAN-5120 · Balcony Storage System": "Toepassingssituatie: AE-MERIDIAN-5120 · Balkonopslagsysteem",
+  "Application scene: AE-VAULT-261 · Commercial Energy Storage System": "Toepassingssituatie: AE-VAULT-261 · Energieopslagsysteem voor bedrijven en industrie",
+  "Application scene: AE-VAULT-50-112 · 60–112 kWh Commercial Energy Storage": "Toepassingssituatie: AE-VAULT-50-112 · 60–112 kWh commerciële energieopslag",
+  "Application scene: AE-WAYPOINT-12100 · 12.8 V 100 Ah LiFePO₄ Deep Cycle Battery": "Toepassingssituatie: AE-WAYPOINT-12100 · 12,8 V 100 Ah LiFePO₄-batterij voor diepe ontlading",
+  "Application scene: AE-WAYPOINT-12200 · 12.8 V 200 Ah LiFePO₄ Deep Cycle Battery": "Toepassingssituatie: AE-WAYPOINT-12200 · 12,8 V 200 Ah LiFePO₄-batterij voor diepe ontlading",
+  "Application scene: AE-WAYPOINT-12314 · 12.8 V 314 Ah LiFePO₄ Deep Cycle Battery": "Toepassingssituatie: AE-WAYPOINT-12314 · 12,8 V 314 Ah LiFePO₄-batterij voor diepe ontlading",
+  "Application scene: AE-WAYPOINT-24200 · 25.6 V 200 Ah LiFePO₄ Deep Cycle Battery": "Toepassingssituatie: AE-WAYPOINT-24200 · 25,6 V 200 Ah LiFePO₄-batterij voor diepe ontlading",
+  "Application scene: High-Voltage Modular Battery Stack": "Toepassingssituatie: Modulaire hoogspanningsbatterij",
+  "Application scene: NEXUS All-in-One Energy Storage System": "Toepassingssituatie: NEXUS alles-in-één-energieopslagsysteem",
+  "Application scene: SOLVIA 10 · Hybrid Inverter": "Toepassingssituatie: SOLVIA 10 · Hybride omvormer",
+  "Application scene: SOLVIA 12 · Hybrid Inverter": "Toepassingssituatie: SOLVIA 12 · Hybride omvormer",
+  "Application scene: SOLVIA 6 · Hybrid Inverter": "Toepassingssituatie: SOLVIA 6 · Hybride omvormer",
+  "Application scene: SOLVIA 8 · Hybrid Inverter": "Toepassingssituatie: SOLVIA 8 · Hybride omvormer",
+  "Application scene: VOLT 1000 · Portable Power Station": "Toepassingssituatie: VOLT 1000 · Draagbare powerstation",
+  "Application scene: VOLT 2500 · Portable Power Station": "Toepassingssituatie: VOLT 2500 · Draagbare powerstation",
+  "Application scene: VOLT 500 · Portable Power Station": "Toepassingssituatie: VOLT 500 · Draagbare powerstation",
+  "Application scene: VOLT B2000 · Expansion Battery": "Toepassingssituatie: VOLT B2000 · Uitbreidingsbatterij"
 };
