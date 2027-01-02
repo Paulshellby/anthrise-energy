@@ -1,0 +1,1661 @@
+{
+  "scope": "Wave10 CSP-baseline rendered DOM verification",
+  "base": "07b6d691ebe1382fe1ca00999b7e455c7a237460",
+  "verifiedJSRevision": "02112efceba462808d9aa5499341de068f312103",
+  "CSP": {
+    "pages": 150,
+    "needPolicyUpdate": 0,
+    "inlineChanges": 0
+  },
+  "maps": {
+    "fil": 491,
+    "sw": 491,
+    "af": 491
+  },
+  "numericSKUDiscrepancies": 0,
+  "productDetails": {
+    "fil": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=fil",
+          "title": "Sistema ng imbakan ng enerhiya para sa balkonahe",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=fil",
+          "title": "16.08 kWh na baterya sa bahay na nakalagay sa sahig",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fil",
+          "title": "16.08 kWh na baterya sa bahay na nakatayo sa sahig",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=fil",
+          "title": "Modular na stack ng baterya na mataas ang boltahe",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=fil",
+          "title": "5.12 kWh na baterya sa bahay na nakakabit sa dingding",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=fil",
+          "title": "5.12 kWh na bateryang ikinakabit sa rack",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=fil",
+          "title": "NEXUS all-in-one na sistema ng imbakan ng enerhiya",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=fil",
+          "title": "Sistema ng imbakan ng enerhiya para sa negosyo",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=fil",
+          "title": "60–112 kWh na imbakan ng enerhiya para sa negosyo",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=fil",
+          "title": "12.8 V 100 Ah na deep-cycle na bateryang LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=fil",
+          "title": "12.8 V 200 Ah na deep-cycle na bateryang LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=fil",
+          "title": "12.8 V 314 Ah na deep-cycle na bateryang LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=fil",
+          "title": "25.6 V 100 Ah na deep-cycle na bateryang LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=fil",
+          "title": "25.6 V 200 Ah na deep-cycle na bateryang LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fil",
+          "title": "SOLVIA 10 · Hybrid na inverter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=fil",
+          "title": "SOLVIA 12 · Hybrid na inverter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=fil",
+          "title": "SOLVIA 6 · Hybrid na inverter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=fil",
+          "title": "SOLVIA 8 · Hybrid na inverter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=fil",
+          "title": "VOLT 1000 · Portable na power station",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=fil",
+          "title": "VOLT 2500 · Portable na power station",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=fil",
+          "title": "VOLT 500 · Portable na power station",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=fil",
+          "title": "VOLT B2000 · Bateryang pangdagdag ng kapasidad",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=fil",
+          "title": "16.08 kWh na baterya para sa imbakan na naka-assemble na",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=fil",
+          "title": "32.15 kWh na baterya para sa imbakan sa bahay na nakatayo sa sahig",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=fil",
+          "title": "51.2 V 100 Ah na bateryang LiFePO₄ para sa golf cart",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil",
+          "title": "64 V at 72 V class na mga traction battery na LiFePO₄",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "sw": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=sw",
+          "title": "Mfumo wa kuhifadhi nishati kwa roshani",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=sw",
+          "title": "Betri ya nyumbani ya 16.08 kWh inayosimikwa sakafuni",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=sw",
+          "title": "Betri ya nyumbani ya 16.08 kWh inayosimama sakafuni",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=sw",
+          "title": "Rundo la betri za moduli za volteji ya juu",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=sw",
+          "title": "Betri ya nyumbani ya 5.12 kWh inayowekwa ukutani",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=sw",
+          "title": "Betri ya 5.12 kWh inayowekwa kwenye raki",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=sw",
+          "title": "Mfumo jumuishi wa kuhifadhi nishati wa NEXUS",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=sw",
+          "title": "Mfumo wa kuhifadhi nishati kwa biashara",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=sw",
+          "title": "Hifadhi ya nishati kwa biashara ya 60–112 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya mzunguko wa kina ya 12.8 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya mzunguko wa kina ya 12.8 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya mzunguko wa kina ya 12.8 V 314 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya mzunguko wa kina ya 25.6 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya mzunguko wa kina ya 25.6 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=sw",
+          "title": "SOLVIA 10 · Inverter mseto",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=sw",
+          "title": "SOLVIA 12 · Inverter mseto",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=sw",
+          "title": "SOLVIA 6 · Inverter mseto",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=sw",
+          "title": "SOLVIA 8 · Inverter mseto",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=sw",
+          "title": "VOLT 1000 · Kituo cha umeme kinachobebeka",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=sw",
+          "title": "VOLT 2500 · Kituo cha umeme kinachobebeka",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=sw",
+          "title": "VOLT 500 · Kituo cha umeme kinachobebeka",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=sw",
+          "title": "VOLT B2000 · Betri ya kuongeza uwezo",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=sw",
+          "title": "Betri ya hifadhi ya 16.08 kWh iliyounganishwa tayari",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=sw",
+          "title": "Betri ya hifadhi ya nyumbani ya 32.15 kWh inayosimama sakafuni",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=sw",
+          "title": "Betri ya LiFePO₄ ya 51.2 V 100 Ah kwa gari la gofu",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw",
+          "title": "Betri za LiFePO₄ za kuendesha magari ya daraja la 64 V na 72 V",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "af": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=af",
+          "title": "Energiebergingstelsel vir balkonne",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=af",
+          "title": "16,08 kWh vloerstaande huisbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=af",
+          "title": "16,08 kWh vloerstaande huisbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=af",
+          "title": "Hoëspanning-modulêre batterystapel",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=af",
+          "title": "5,12 kWh muurmonteerbare huisbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=af",
+          "title": "5,12 kWh rekmonteerbare battery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=af",
+          "title": "NEXUS alles-in-een-energiebergingstelsel",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=af",
+          "title": "Kommersiële energiebergingstelsel",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=af",
+          "title": "60–112 kWh kommersiële energieberging",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=af",
+          "title": "12,8 V 100 Ah LiFePO₄-diepsiklusbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=af",
+          "title": "12,8 V 200 Ah LiFePO₄-diepsiklusbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=af",
+          "title": "12,8 V 314 Ah LiFePO₄-diepsiklusbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=af",
+          "title": "25,6 V 100 Ah LiFePO₄-diepsiklusbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=af",
+          "title": "25,6 V 200 Ah LiFePO₄-diepsiklusbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=af",
+          "title": "SOLVIA 10 · Hibriede omsetter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=af",
+          "title": "SOLVIA 12 · Hibriede omsetter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=af",
+          "title": "SOLVIA 6 · Hibriede omsetter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=af",
+          "title": "SOLVIA 8 · Hibriede omsetter",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=af",
+          "title": "VOLT 1000 · Draagbare kragstasie",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=af",
+          "title": "VOLT 2500 · Draagbare kragstasie",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=af",
+          "title": "VOLT 500 · Draagbare kragstasie",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=af",
+          "title": "VOLT B2000 · Uitbreidingsbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=af",
+          "title": "16,08 kWh vooraf saamgestelde bergingsbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=af",
+          "title": "32,15 kWh vloerstaande huisbergingsbattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=af",
+          "title": "51,2 V 100 Ah LiFePO₄-gholfkarretjiebattery",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af",
+          "title": "64 V- en 72 V-klas LiFePO₄-traksiebatterye",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    }
+  },
+  "viewports": {
+    "all": [
+      {
+        "w": 360,
+        "l": "fil",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fil",
+        "title": "16.08 kWh na baterya sa bahay na nakatayo sa sahig",
+        "features": [
+          "Protektahan ang enclosure at mga koneksyon nito",
+          "Opsyon mula sa pabrika para sa preheating sa mababang temperatura",
+          "Mag-imbak ng solar energy para sa susunod na paggamit"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "fil",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fil",
+        "title": "SOLVIA 10 · Hybrid na inverter",
+        "features": [
+          "Hybrid na pamamahala ng enerhiya",
+          "Planuhin ang mga electrical interface",
+          "Piliin ang tamang power rating"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "fil",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil",
+        "title": "64 V at 72 V class na mga traction battery na LiFePO₄",
+        "features": [
+          "Enerhiya para sa mga electric tricycle",
+          "Itugma ang mga power interface ng sasakyan",
+          "Piliin ang kapasidad ayon sa ruta"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "sw",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=sw",
+        "title": "Betri ya nyumbani ya 16.08 kWh inayosimama sakafuni",
+        "features": [
+          "Linda kasha na miunganisho yake",
+          "Chaguo la kiwandani la kupasha joto mapema katika halijoto ya chini",
+          "Hifadhi nishati ya sola kwa matumizi ya baadaye"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "sw",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=sw",
+        "title": "SOLVIA 10 · Inverter mseto",
+        "features": [
+          "Usimamizi mseto wa nishati",
+          "Panga miunganisho ya umeme",
+          "Chagua ukadiriaji sahihi wa nguvu"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "sw",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw",
+        "title": "Betri za LiFePO₄ za kuendesha magari ya daraja la 64 V na 72 V",
+        "features": [
+          "Nishati kwa magari ya umeme ya magurudumu matatu",
+          "Linganisha miunganisho ya umeme ya gari",
+          "Chagua uwezo kulingana na njia ya safari"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "af",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=af",
+        "title": "16,08 kWh vloerstaande huisbattery",
+        "features": [
+          "Beskerm die omhulsel en aansluitings",
+          "Opsionele fabrieksvoorverhitting vir lae temperature",
+          "Berg sonenergie vir later"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "af",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=af",
+        "title": "SOLVIA 10 · Hibriede omsetter",
+        "features": [
+          "Hibriede energiebestuur",
+          "Beplan die elektriese koppelvlakke",
+          "Kies die regte kraggradering"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "af",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af",
+        "title": "64 V- en 72 V-klas LiFePO₄-traksiebatterye",
+        "features": [
+          "Energie vir elektriese driewielvoertuie",
+          "Pas die voertuig se kragaansluitings",
+          "Kies kapasiteit vir die roete"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 1440,
+        "l": "fil",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=fil",
+        "title": "16.08 kWh na baterya sa bahay na nakatayo sa sahig",
+        "features": [
+          "Protektahan ang enclosure at mga koneksyon nito",
+          "Opsyon mula sa pabrika para sa preheating sa mababang temperatura",
+          "Mag-imbak ng solar energy para sa susunod na paggamit"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fil",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=fil",
+        "title": "SOLVIA 10 · Hybrid na inverter",
+        "features": [
+          "Hybrid na pamamahala ng enerhiya",
+          "Planuhin ang mga electrical interface",
+          "Piliin ang tamang power rating"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "fil",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil",
+        "title": "64 V at 72 V class na mga traction battery na LiFePO₄",
+        "features": [
+          "Enerhiya para sa mga electric tricycle",
+          "Itugma ang mga power interface ng sasakyan",
+          "Piliin ang kapasidad ayon sa ruta"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "sw",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=sw",
+        "title": "Betri ya nyumbani ya 16.08 kWh inayosimama sakafuni",
+        "features": [
+          "Linda kasha na miunganisho yake",
+          "Chaguo la kiwandani la kupasha joto mapema katika halijoto ya chini",
+          "Hifadhi nishati ya sola kwa matumizi ya baadaye"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "sw",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=sw",
+        "title": "SOLVIA 10 · Inverter mseto",
+        "features": [
+          "Usimamizi mseto wa nishati",
+          "Panga miunganisho ya umeme",
+          "Chagua ukadiriaji sahihi wa nguvu"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "sw",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw",
+        "title": "Betri za LiFePO₄ za kuendesha magari ya daraja la 64 V na 72 V",
+        "features": [
+          "Nishati kwa magari ya umeme ya magurudumu matatu",
+          "Linganisha miunganisho ya umeme ya gari",
+          "Chagua uwezo kulingana na njia ya safari"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "af",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=af",
+        "title": "16,08 kWh vloerstaande huisbattery",
+        "features": [
+          "Beskerm die omhulsel en aansluitings",
+          "Opsionele fabrieksvoorverhitting vir lae temperature",
+          "Berg sonenergie vir later"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "af",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=af",
+        "title": "SOLVIA 10 · Hibriede omsetter",
+        "features": [
+          "Hibriede energiebestuur",
+          "Beplan die elektriese koppelvlakke",
+          "Kies die regte kraggradering"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "af",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af",
+        "title": "64 V- en 72 V-klas LiFePO₄-traksiebatterye",
+        "features": [
+          "Energie vir elektriese driewielvoertuie",
+          "Pas die voertuig se kragaansluitings",
+          "Kies kapasiteit vir die roete"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "catalogue": {
+    "actualCards": 78,
+    "actualClicks": 3,
+    "failures": [],
+    "errors": [],
+    "details": [
+      {
+        "kind": "detail",
+        "lang": "fil",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=fil",
+        "title": "SOLVIA 6 · Hybrid na inverter",
+        "expected": "SOLVIA 6 · Hybrid na inverter",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "sw",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=sw",
+        "title": "SOLVIA 6 · Inverter mseto",
+        "expected": "SOLVIA 6 · Inverter mseto",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "af",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=af",
+        "title": "SOLVIA 6 · Hibriede omsetter",
+        "expected": "SOLVIA 6 · Hibriede omsetter",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "dynamic": {
+    "all": [
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil",
+        "lang": "fil",
+        "title": "64 V at 72 V class na mga traction battery na LiFePO₄",
+        "intro": "Mga traction battery para sa mga compatible na electric tricycle at magagaang utility vehicle. Piliin ang voltage platform at kapasidad para sa iyong aplikasyon.",
+        "cards": [
+          [
+            "Enerhiya para sa mga electric tricycle",
+            "64 V at 72 V class na mga modelong LFP para sa mga compatible na sasakyan."
+          ],
+          [
+            "Itugma ang mga power interface ng sasakyan",
+            "Kumpirmahin ang boltahe ng battery pack, controller current, boltahe at polarity ng charger bago i-install."
+          ],
+          [
+            "Piliin ang kapasidad ayon sa ruta",
+            "Tantiyahin ang layo ng ruta, bigat ng karga at duty cycle; nag-iiba ang distansyang kayang takbuhin depende sa sasakyan at kalupaan."
+          ]
+        ],
+        "headings": [
+          "Pumili ng modelo",
+          "Galeriya ng produkto",
+          "Dinisenyo para sa mga praktikal na aplikasyon",
+          "Paghahambing ng mga modelo",
+          "Mga gamit at enclosure",
+          "Mga dokumento at pagpili",
+          "Kaugnay na modelo"
+        ],
+        "modelHeaders": [
+          "Klase ng boltahe ng sasakyan",
+          "Nominal na boltahe",
+          "Nominal na kapasidad",
+          "Nominal na enerhiya",
+          "Kimika ng baterya",
+          "Pagkakaayos ng mga cell",
+          "Limitasyon ng boltahe sa pag-charge",
+          "Tuloy-tuloy na discharge",
+          "Peak discharge"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V at 72 V class na mga traction battery na LiFePO₄ | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-fil",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=fil&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=fil&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=fil&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=fil&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Pahilis na tanaw mula sa harap",
+            "alt": "Pahilis na tanaw mula sa harap",
+            "pressed": 0
+          },
+          {
+            "caption": "Bahagi ng terminal",
+            "alt": "Bahagi ng terminal",
+            "pressed": 1
+          },
+          {
+            "caption": "Mahabang gilid",
+            "alt": "Mahabang gilid",
+            "pressed": 2
+          },
+          {
+            "caption": "Tanaw mula sa itaas",
+            "alt": "Tanaw mula sa itaas",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-fil",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=fil&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw&model=AE-TR-768122",
+        "lang": "sw",
+        "title": "Betri za LiFePO₄ za kuendesha magari ya daraja la 64 V na 72 V",
+        "intro": "Betri za kuendesha magari ya umeme ya magurudumu matatu na magari mepesi ya huduma yanayooana. Chagua daraja la volteji na uwezo unaofaa kwa matumizi yako.",
+        "cards": [
+          [
+            "Nishati kwa magari ya umeme ya magurudumu matatu",
+            "Modeli za LFP za daraja la 64 V na 72 V kwa magari yanayooana."
+          ],
+          [
+            "Linganisha miunganisho ya umeme ya gari",
+            "Thibitisha volteji ya pakiti ya betri, mkondo wa kidhibiti, volteji ya chaja na polarity kabla ya kusakinisha."
+          ],
+          [
+            "Chagua uwezo kulingana na njia ya safari",
+            "Kadiria umbali wa njia, uzito wa mzigo unaobebwa na aina ya uendeshaji; umbali unaoweza kufikiwa hutofautiana kulingana na gari na hali ya ardhi."
+          ]
+        ],
+        "headings": [
+          "Chagua modeli",
+          "Matunzio ya bidhaa",
+          "Imebuniwa kwa matumizi halisi",
+          "Ulinganisho wa modeli",
+          "Matumizi na kasha",
+          "Nyaraka na uchaguzi",
+          "Modeli inayohusiana"
+        ],
+        "modelHeaders": [
+          "Daraja la volteji ya gari",
+          "Volteji nomino",
+          "Uwezo nomino",
+          "Nishati nomino",
+          "Kemia ya betri",
+          "Mpangilio wa seli",
+          "Volteji ya kikomo cha kuchaji",
+          "Mkondo wa kutoa chaji mfululizo",
+          "Mkondo wa kilele wa kutoa chaji"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "Betri za LiFePO₄ za kuendesha magari ya daraja la 64 V na 72 V | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-sw",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=sw&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=sw&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=sw&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=sw&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Mwonekano wa mbele kwa pembe",
+            "alt": "Mwonekano wa mbele kwa pembe",
+            "pressed": 0
+          },
+          {
+            "caption": "Upande wa terminali",
+            "alt": "Upande wa terminali",
+            "pressed": 1
+          },
+          {
+            "caption": "Upande mrefu",
+            "alt": "Upande mrefu",
+            "pressed": 2
+          },
+          {
+            "caption": "Mwonekano wa juu",
+            "alt": "Mwonekano wa juu",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-sw",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=sw&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af&model=AE-TR-768122",
+        "lang": "af",
+        "title": "64 V- en 72 V-klas LiFePO₄-traksiebatterye",
+        "intro": "Traksiebatterye vir versoenbare elektriese driewielvoertuie en ligte nutsvoertuie. Kies die spanningsplatform en kapasiteit vir jou toepassing.",
+        "cards": [
+          [
+            "Energie vir elektriese driewielvoertuie",
+            "64 V- en 72 V-klas LFP-modelle vir versoenbare voertuie."
+          ],
+          [
+            "Pas die voertuig se kragaansluitings",
+            "Bevestig batterypakspanning, beheerderstroom, laaierspanning en polariteit voor installasie."
+          ],
+          [
+            "Kies kapasiteit vir die roete",
+            "Skat roeteafstand, vraggewig en bedryfsiklus; die bereik wissel volgens voertuig en terrein."
+          ]
+        ],
+        "headings": [
+          "Kies 'n model",
+          "Produkgalery",
+          "Ontwerp vir praktiese toepassings",
+          "Modelvergelyking",
+          "Toepassings en omhulsel",
+          "Dokumente en keuse",
+          "Verwante model"
+        ],
+        "modelHeaders": [
+          "Voertuigspanningsklas",
+          "Nominale spanning",
+          "Nominale kapasiteit",
+          "Nominale energie",
+          "Batterychemie",
+          "Selrangskikking",
+          "Laaispanningsperk",
+          "Deurlopende ontlading",
+          "Piekontlading"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V- en 72 V-klas LiFePO₄-traksiebatterye | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-af",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=af&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=af&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=af&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=af&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Voorste skuinsaansig",
+            "alt": "Voorste skuinsaansig",
+            "pressed": 0
+          },
+          {
+            "caption": "Terminaalkant",
+            "alt": "Terminaalkant",
+            "pressed": 1
+          },
+          {
+            "caption": "Lang sy",
+            "alt": "Lang sy",
+            "pressed": 2
+          },
+          {
+            "caption": "Boaansig",
+            "alt": "Boaansig",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-af",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=af&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "privacy": {
+    "all": [
+      {
+        "l": "fil",
+        "banner": {
+          "title": "Mga pagpipilian mo sa privacy",
+          "body": "Gumagamit kami ng storage ng browser para matandaan ang mga pagpipilian mo sa cookies at suportahan ang pag-navigate sa site. Sa pahintulot mo, maaalala namin ang gusto mong wika sa mga susunod na pagbisita. Sa kasalukuyan, hindi kami gumagamit ng cookies para sa advertising o analytics.",
+          "lang": "fil",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 470.734375
+          },
+          "buttons": [
+            "Tanggapin lahat",
+            "Tanggihan ang opsyonal",
+            "Pamahalaan ang mga kagustuhan"
+          ],
+          "text": "ANTHRISE / Mga kagustuhan sa privacy\nMga pagpipilian mo sa privacy\n\nGumagamit kami ng storage ng browser para matandaan ang mga pagpipilian mo sa cookies at suportahan ang pag-navigate sa site. Sa pahintulot mo, maaalala namin ang gusto mong wika sa mga susunod na pagbisita. Sa kasalukuyan, hindi kami gumagamit ng cookies para sa advertising o analytics.\n\nTanggapin lahat\nTanggihan ang opsyonal\nPamahalaan ang mga kagustuhan"
+        },
+        "settings": {
+          "title": "Mga kagustuhan sa cookies",
+          "body": "Piliin kung ano ang maaaring i-store ng website na ito. Maaari mong baguhin ang iyong pagpili anumang oras.",
+          "lang": "fil",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "Tanggihan ang opsyonal",
+            "Tanggapin lahat",
+            "I-save ang mga kagustuhan",
+            "Bumalik"
+          ],
+          "text": "ANTHRISE / Mga kagustuhan sa privacy\nMga kagustuhan sa cookies\n\nPiliin kung ano ang maaaring i-store ng website na ito. Maaari mong baguhin ang iyong pagpili anumang oras.\n\nKinakailangang storage\nPalaging aktibo\n\nAng sariling storage key ng website na ito na anthrise_cookie_choice ay nagtatanda ng iyong pagpili sa loob ng 180 araw. Sinusuportahan ng pansamantalang session storage ang hiniling mong pag-navigate sa mga page; hindi ito ginagamit para kilalanin o subaybayan ka.\n\nMga kagustuhan sa wika\n\nSa pahintulot mo, tatandaan ng sariling storage keys ng website na ito na anthrise_language at anthrise_lang ang napili mong wika hanggang mag-expire o bawiin ang pahintulot (hanggang 180 araw). Maaari ka pa ring magpalit ng wika kahit tumanggi ka.\n\nAnalytics at advertising\nHindi ginagamit\n\nSa kasalukuyan, walang ginagamit na cookies para sa analytics o advertising. Ang control na ito ay hindi naglo-load ng tracking mula sa third party.\n\nMay tanong tungkol sa storage ng browser? Makipag-ugnayan sa sales@anthrise-tech.com.\n\nTanggihan ang opsyonal\nTanggapin lahat\nI-save ang mga kagustuhan\nBumalik"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814434464476
+          },
+          "shown": false,
+          "now": 1798882464548
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814434464476
+          },
+          "menuLabel": "Mga kagustuhan sa privacy",
+          "locale": "fil"
+        }
+      },
+      {
+        "l": "sw",
+        "banner": {
+          "title": "Chaguo zako za faragha",
+          "body": "Tunatumia hifadhi ya kivinjari kukumbuka chaguo zako za vidakuzi na kusaidia uelekezaji kwenye tovuti. Kwa ruhusa yako, tunaweza kukumbuka lugha unayopendelea katika ziara zako zijazo. Kwa sasa hatutumii vidakuzi vya matangazo au uchanganuzi.",
+          "lang": "sw",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 526.328125
+          },
+          "buttons": [
+            "Kubali vyote",
+            "Kataa vya hiari",
+            "Dhibiti mapendeleo"
+          ],
+          "text": "ANTHRISE / Mapendeleo ya faragha\nChaguo zako za faragha\n\nTunatumia hifadhi ya kivinjari kukumbuka chaguo zako za vidakuzi na kusaidia uelekezaji kwenye tovuti. Kwa ruhusa yako, tunaweza kukumbuka lugha unayopendelea katika ziara zako zijazo. Kwa sasa hatutumii vidakuzi vya matangazo au uchanganuzi.\n\nKubali vyote\nKataa vya hiari\nDhibiti mapendeleo"
+        },
+        "settings": {
+          "title": "Mapendeleo ya vidakuzi",
+          "body": "Chagua taarifa ambazo tovuti hii inaweza kuhifadhi. Unaweza kubadilisha chaguo lako wakati wowote.",
+          "lang": "sw",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "Kataa vya hiari",
+            "Kubali vyote",
+            "Hifadhi mapendeleo",
+            "Rudi"
+          ],
+          "text": "ANTHRISE / Mapendeleo ya faragha\nMapendeleo ya vidakuzi\n\nChagua taarifa ambazo tovuti hii inaweza kuhifadhi. Unaweza kubadilisha chaguo lako wakati wowote.\n\nHifadhi ya lazima\nHuwashwa kila wakati\n\nUfunguo wa tovuti hii yenyewe anthrise_cookie_choice hukumbuka chaguo lako kwa siku 180. Hifadhi ya muda ya kipindi cha matumizi husaidia kufungua kurasa ulizoomba; haitumiki kukutambua au kukufuatilia.\n\nMapendeleo ya lugha\n\nKwa ruhusa yako, funguo za tovuti hii yenyewe anthrise_language na anthrise_lang hukumbuka lugha uliyochagua hadi idhini iishe au iondolewe (hadi siku 180). Bado unaweza kubadilisha lugha ukikataa.\n\nUchanganuzi na matangazo\nHaitumiki\n\nKwa sasa hakuna vidakuzi vya uchanganuzi au matangazo vinavyotumika. Kidhibiti hiki hakipakii zana za ufuatiliaji za wahusika wengine.\n\nUna maswali kuhusu hifadhi ya kivinjari? Wasiliana nasi kupitia sales@anthrise-tech.com.\n\nKataa vya hiari\nKubali vyote\nHifadhi mapendeleo\nRudi"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": false,
+            "expires": 1814434477397
+          },
+          "shown": false,
+          "now": 1798882477406
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": false,
+            "expires": 1814434477397
+          },
+          "menuLabel": "Mapendeleo ya faragha",
+          "locale": "sw"
+        }
+      },
+      {
+        "l": "af",
+        "banner": {
+          "title": "Jou privaatheidskeuses",
+          "body": "Ons gebruik blaaierberging om jou koekiekeuses te onthou en navigasie op die webwerf te ondersteun. Met jou toestemming kan ons jou voorkeurtaal vir toekomstige besoeke onthou. Ons gebruik tans nie advertensie- of ontledingskoekies nie.",
+          "lang": "af",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 526.328125
+          },
+          "buttons": [
+            "Aanvaar alles",
+            "Weier opsionele items",
+            "Bestuur voorkeure"
+          ],
+          "text": "ANTHRISE / Privaatheidsvoorkeure\nJou privaatheidskeuses\n\nOns gebruik blaaierberging om jou koekiekeuses te onthou en navigasie op die webwerf te ondersteun. Met jou toestemming kan ons jou voorkeurtaal vir toekomstige besoeke onthou. Ons gebruik tans nie advertensie- of ontledingskoekies nie.\n\nAanvaar alles\nWeier opsionele items\nBestuur voorkeure"
+        },
+        "settings": {
+          "title": "Koekievoorkeure",
+          "body": "Kies wat hierdie webwerf mag stoor. Jy kan jou keuse enige tyd verander.",
+          "lang": "af",
+          "dir": "ltr",
+          "width": 390,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "top": 224.328125
+          },
+          "buttons": [
+            "Weier opsionele items",
+            "Aanvaar alles",
+            "Stoor voorkeure",
+            "Terug"
+          ],
+          "text": "ANTHRISE / Privaatheidsvoorkeure\nKoekievoorkeure\n\nKies wat hierdie webwerf mag stoor. Jy kan jou keuse enige tyd verander.\n\nNoodsaaklike berging\nAltyd aktief\n\nDie webwerf se eie sleutel anthrise_cookie_choice onthou jou keuse vir 180 dae. Tydelike sessieberging ondersteun die bladsy-navigasie wat jy versoek; dit word nie gebruik om jou te identifiseer of op te spoor nie.\n\nTaalvoorkeure\n\nMet jou toestemming onthou die webwerf se eie sleutels anthrise_language en anthrise_lang jou gekose taal totdat toestemming verval of ingetrek word (tot 180 dae). Jy kan steeds van taal verander as jy weier.\n\nOntleding en advertensies\nNie in gebruik nie\n\nGeen ontledings- of advertensiekoekies word tans gebruik nie. Hierdie beheer laai geen nasporing deur derde partye nie.\n\nVrae oor blaaierberging? Kontak sales@anthrise-tech.com.\n\nWeier opsionele items\nAanvaar alles\nStoor voorkeure\nTerug"
+        },
+        "preference": {
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814434484124
+          },
+          "shown": false,
+          "now": 1798882484154
+        },
+        "after": {
+          "cookieShown": false,
+          "choice": {
+            "version": 1,
+            "preferences": true,
+            "expires": 1814434484124
+          },
+          "menuLabel": "Privaatheidsvoorkeure",
+          "locale": "af"
+        }
+      }
+    ],
+    "failures": [],
+    "errors": []
+  }
+}
