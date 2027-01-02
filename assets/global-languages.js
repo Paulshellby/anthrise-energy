@@ -232,7 +232,7 @@ window.ANTHRISE_CUSTOMER_COPY={"en":{"Home":"Home","Products":"Products","Soluti
    apply();
    return;
   }
-  if(!preview){location.assign(targetFor(code));return;}
+  if(!preview){window.dispatchEvent(new CustomEvent('anthrise:before-language-change',{detail:{from:language,to:code}}));location.assign(targetFor(code));return;}
   let nextPack;
   try{nextPack=await loadPack(code)}catch{
    if(request===languageRequest){
