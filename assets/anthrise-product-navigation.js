@@ -9,7 +9,7 @@
  const ids=['storage','inverters','batteries','portable','mobility'];
  const letters=['en','zh','es','ru'];
  const locale=()=>window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.dataset.siteLocale||'en';
- const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en').split('-')[0];return letters.includes(l)?l:'en';};
+ const language=()=>{const l=(window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'en');return letters.includes(l)?l:'en';};
  const tx=(a)=>window.ANTHRISE_CUSTOMER_COPY?.[locale()]?.[a[0]]||(letters.includes(locale())?(a[letters.indexOf(language())]||a[0]):(window.ANTHRISE_I18N?.t(a[0])||a[0]));
  const copy=(en,zh,es,ru)=>[en,zh,es,ru];
  const title=[
