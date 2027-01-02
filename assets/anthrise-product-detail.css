@@ -452,3 +452,6 @@ body.ar-native-detail .ar-detail-page-nav{top:var(--ar-header-height)}
 .ar-detail .ar-detail-related [data-related-model="series_root"] img{mix-blend-mode:normal;clip-path:polygon(3.35% 24.5%,3.8% 22.7%,6.2% 21.8%,35.9% 4.7%,37.9% 4.5%,96.9% 9%,97.55% 10.6%,97.7% 54.9%,97.15% 56.35%,82.2% 80.4%,82.2% 86.7%,81.4% 88.45%,78.8% 88.7%,7.7% 79.5%,4.3% 78.5%,3.35% 76.8%)}
 .ar-detail .ar-detail-related [data-related-model="volt-b2000"] img{mix-blend-mode:normal;clip-path:polygon(5.4% 21%,7.9% 14.5%,8.8% 11.9%,11.7% 10.5%,72% 6.4%,76.3% 6.4%,80% 7.4%,89.7% 12.4%,91% 13.7%,94.1% 22.2%,94.2% 76.6%,92.8% 83.5%,92% 84.5%,91.8% 87%,91.1% 88.3%,85% 89.3%,82.2% 88.9%,79.8% 88%,79.2% 85.8%,32% 90%,30.5% 93.2%,27.4% 94.6%,22% 94.8%,19.8% 93.7%,18.5% 90.4%,14.3% 88.2%,12.7% 86.6%,8.4% 87.3%,7.5% 86.2%,7.15% 82.8%,6.7% 81.9%,5.4% 75%)}
 @media(max-width:780px){.ar-detail .ar-detail-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ar-detail .ar-detail-related a{padding:9px 9px 12px;gap:6px}.ar-detail .ar-related-photo{--ar-related-h:120px}.ar-detail .ar-detail-related a>span{font-size:12px}}
+
+/* Isolate technical values in RTL product pages without changing logical data or alignment. */
+html[dir="rtl"] .ar-detail :is(.ar-detail-chiprow strong,.ar-detail-specs dd,[data-tr-spec],#ar-pd-specs td){unicode-bidi:plaintext;text-align:match-parent}
