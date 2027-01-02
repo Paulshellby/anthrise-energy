@@ -219,7 +219,7 @@ const smooth=value=>{const t=Math.max(0,Math.min(1,value));return t*t*(3-2*t)};
 bg($('.productPanorama--solar'),'solar');
 $('#logo').src=art.logo;
 function productLocale(){const locale=window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang');return ['zh','es','ru'].includes(locale)?locale:'en'}
-function homeCopy(){return window.ANTHRISE_HOME_COPY[productLocale()]}
+function homeCopy(){const lang=window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang');return window.ANTHRISE_HOME_COPY[lang]||window.ANTHRISE_HOME_COPY[productLocale()]}
 const solutionCopy=window.ANTHRISE_SOLUTIONS;
 const solutionLocale=()=>{const raw=window.ANTHRISE_I18N?.language||new URLSearchParams(location.search).get('lang')||productLocale();return Object.hasOwn(solutionCopy.copy,raw)?raw:productLocale()};
 const solutionWords=()=>solutionCopy.copy[solutionLocale()]||solutionCopy.copy.en;
