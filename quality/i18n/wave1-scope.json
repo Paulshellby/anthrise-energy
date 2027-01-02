@@ -31,28 +31,35 @@
     "localeCount": 30,
     "sourceKeyCount": 15,
     "translationDataComplete": true,
-    "browserAcceptance": "pending until real viewport and rotation checks"
+    "browserAcceptance": "120 real carousel frames at 390px (30 locales), 360px (French, Portuguese, Vietnamese, four RTL), 1440px (French, Portuguese, Vietnamese). Zero exceptions, horizontal overflow or noncore mismatch. Core static wording naturally varies."
   },
   "marketWave": {
     "locales": [
       "pt-BR",
       "vi"
     ],
-    "curatedLiteralSourceStrings": 160,
     "areas": [
       "home and catalogue introduction",
       "About map",
       "five solution categories and planner fields",
       "contact and localized inquiry draft",
-      "HARBOR 16 PRO, HARBOR 16, HARBOR 5 kWh, WAYPOINT 12.8 V 100Ah, MERIDIAN balcony detail paths"
+      "HARBOR 16 PRO, HARBOR 16, HARBOR 5 kWh, WAYPOINT 12.8 V 100Ah, MERIDIAN balcony detail paths",
+      "all 26 catalogue cards and CTA samples",
+      "TRAILFORCE traction details, three models, model-specific inquiry, four gallery images"
     ],
-    "quickHelp": "existing dedicated PT-BR and VI packs; browser acceptance required",
+    "quickHelp": "Localized dedicated PT-BR and VI packs, actual 390px opening and localized labels checked.",
     "remaining": [
-      "full-page language review for other models",
+      "all other product detail copy and native locale dynamic strings",
       "full Insights article translations, not fallback",
       "all country names and narrative localization",
-      "remaining 24 locales' complete body copy"
-    ]
+      "remaining 23 noncore locales' complete body copy (French also only urgent scope)",
+      "coverage matrix shared-ui-only-unverified = 987 route-language combinations; all 103 non-English native pages not all rendered-DOM checked"
+    ],
+    "curatedLiteralSourceStringsByLocale": {
+      "pt-BR": 268,
+      "vi": 271,
+      "fr": 42
+    }
   },
   "coreWave": {
     "nativeRoutes": 142,
@@ -60,6 +67,16 @@
       "Static scan source at baseline—not visible DOM proof",
       "Core fixes for initial homepage copy, feature numeric summary and metadata on selected ES/RU pages"
     ],
-    "browserAcceptance": "pending focus paths; no universal claim"
-  }
+    "browserAcceptance": "Real 390px traction model and gallery checks across en, zh, es, ru, fr, pt-BR, vi; French 360px and 1440px; French to Portuguese retained AE-TR-768060; 0 failures for these interactions; spec and inquiry parameters unchanged. 142 source routes scanned; only focused dynamic sample tested."
+  },
+  "fullCoverageClaim": false,
+  "coverageMatrix": "coverage-matrix-wave1.json",
+  "followUp": [
+    "Core native details and shared applications, navigation and cookie/forms/Quick Help regression across four languages",
+    "All French priority product detail application cards and catalogue",
+    "Portuguese and Vietnamese remaining products and insights",
+    "German, Polish, Italian, Dutch and Turkish core customer paths",
+    "Remaining locale bodies by market importance; independent language review",
+    "Translation-ready article feeds and full dynamic interaction audit; do not translate baked-in image text or change product facts"
+  ]
 }
