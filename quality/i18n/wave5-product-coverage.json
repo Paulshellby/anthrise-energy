@@ -1,0 +1,1472 @@
+{
+  "scope": "Wave5 CSP-baseline rendered DOM verification",
+  "base": "dc1511f1c03483cf943b77a520b4ca03eb2b3c95",
+  "verifiedJSRevision": "a85396ddecefa8ad07c96168fa225101409e2dd0",
+  "CSP": {
+    "pages": 150,
+    "needPolicyUpdate": 0,
+    "inlineChanges": 0
+  },
+  "maps": {
+    "it": 491,
+    "nl": 491,
+    "tr": 491
+  },
+  "numericSKUDiscrepancies": 0,
+  "productDetails": {
+    "it": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=it",
+          "title": "Sistema di accumulo da balcone",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=it",
+          "title": "Batteria residenziale da 16,08 kWh con installazione a pavimento",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=it",
+          "title": "Batteria residenziale da 16,08 kWh con installazione a pavimento",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=it",
+          "title": "Batteria modulare ad alta tensione",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=it",
+          "title": "Batteria residenziale da 5,12 kWh con montaggio a parete",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=it",
+          "title": "Batteria da rack da 5,12 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=it",
+          "title": "Sistema di accumulo all-in-one NEXUS",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=it",
+          "title": "Sistema di accumulo di energia commerciale e industriale",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=it",
+          "title": "Accumulo commerciale da 60–112 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=it",
+          "title": "Batteria LiFePO₄ a ciclo profondo da 12,8 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=it",
+          "title": "Batteria LiFePO₄ a ciclo profondo da 12,8 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=it",
+          "title": "Batteria LiFePO₄ a ciclo profondo da 12,8 V 314 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=it",
+          "title": "Batteria LiFePO₄ a ciclo profondo da 25,6 V 100 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=it",
+          "title": "Batteria LiFePO₄ a ciclo profondo da 25,6 V 200 Ah",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=it",
+          "title": "SOLVIA 10 · Inverter ibrido",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=it",
+          "title": "SOLVIA 12 · Inverter ibrido",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=it",
+          "title": "SOLVIA 6 · Inverter ibrido",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=it",
+          "title": "SOLVIA 8 · Inverter ibrido",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=it",
+          "title": "VOLT 1000 · Power station portatile",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=it",
+          "title": "VOLT 2500 · Power station portatile",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=it",
+          "title": "VOLT 500 · Power station portatile",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=it",
+          "title": "VOLT B2000 · Batteria di espansione",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=it",
+          "title": "Batteria di accumulo preassemblata da 16,08 kWh",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=it",
+          "title": "Batteria residenziale da 32,15 kWh con installazione a pavimento",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=it",
+          "title": "Batteria LiFePO₄ da 51,2 V 100 Ah per golf cart",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it",
+          "title": "Batterie di trazione LiFePO₄ di classe 64 V e 72 V",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "nl": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=nl",
+          "title": "Balkonopslagsysteem",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=nl",
+          "title": "16,08 kWh thuisbatterij voor vloerplaatsing",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=nl",
+          "title": "16,08 kWh thuisbatterij voor vloerplaatsing",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=nl",
+          "title": "Modulaire hoogspanningsbatterij",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=nl",
+          "title": "5,12 kWh thuisbatterij voor wandmontage",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=nl",
+          "title": "5,12 kWh rackbatterij",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=nl",
+          "title": "NEXUS alles-in-één-energieopslagsysteem",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=nl",
+          "title": "Energieopslagsysteem voor bedrijven en industrie",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=nl",
+          "title": "60–112 kWh commerciële energieopslag",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=nl",
+          "title": "12,8 V 100 Ah LiFePO₄-batterij voor diepe ontlading",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=nl",
+          "title": "12,8 V 200 Ah LiFePO₄-batterij voor diepe ontlading",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=nl",
+          "title": "12,8 V 314 Ah LiFePO₄-batterij voor diepe ontlading",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=nl",
+          "title": "25,6 V 100 Ah LiFePO₄-batterij voor diepe ontlading",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=nl",
+          "title": "25,6 V 200 Ah LiFePO₄-batterij voor diepe ontlading",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=nl",
+          "title": "SOLVIA 10 · Hybride omvormer",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=nl",
+          "title": "SOLVIA 12 · Hybride omvormer",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=nl",
+          "title": "SOLVIA 6 · Hybride omvormer",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=nl",
+          "title": "SOLVIA 8 · Hybride omvormer",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=nl",
+          "title": "VOLT 1000 · Draagbare powerstation",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=nl",
+          "title": "VOLT 2500 · Draagbare powerstation",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=nl",
+          "title": "VOLT 500 · Draagbare powerstation",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=nl",
+          "title": "VOLT B2000 · Uitbreidingsbatterij",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=nl",
+          "title": "Vooraf geassembleerde 16,08 kWh opslagbatterij",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=nl",
+          "title": "32,15 kWh thuisbatterij voor vloerplaatsing",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=nl",
+          "title": "51,2 V 100 Ah LiFePO₄-batterij voor golfkarren",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl",
+          "title": "LiFePO₄-tractiebatterijen van de 64 V- en 72 V-klasse",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    },
+    "tr": {
+      "pages": 26,
+      "failures": [],
+      "errors": [],
+      "rows": [
+        {
+          "url": "https://anthrise-tech.com/products/ar-bs5120-en.html?lang=tr",
+          "title": "Balkon enerji depolama sistemi",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess16-en.html?lang=tr",
+          "title": "16,08 kWh zemine monte ev tipi batarya",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=tr",
+          "title": "16,08 kWh zemine monte ev tipi batarya",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "AE-HARBOR 16 PRO",
+            "LiFePO₄ (LFP), 16S1P",
+            "51.2 V DC / 314 Ah / 16.08 kWh",
+            "44.8–57.6 V DC / 200 A",
+            "RS485A / CAN / RS232 / RS485B"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_ascend-en.html?lang=tr",
+          "title": "Yüksek gerilimli modüler batarya sistemi",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ess10-en.html?lang=tr",
+          "title": "5,12 kWh duvara monte ev tipi batarya",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "51.2 V DC / 100 Ah"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_root-en.html?lang=tr",
+          "title": "5,12 kWh rack tipi batarya",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/series_union-en.html?lang=tr",
+          "title": "NEXUS hepsi bir arada enerji depolama sistemi",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-125kw-261kwh-en.html?lang=tr",
+          "title": "Ticari ve endüstriyel enerji depolama sistemi",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/anthrise-50kw-112kwh-en.html?lang=tr",
+          "title": "60–112 kWh ticari enerji depolama",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12100-en.html?lang=tr",
+          "title": "12,8 V 100 Ah LiFePO₄ derin döngü bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12200-en.html?lang=tr",
+          "title": "12,8 V 200 Ah LiFePO₄ derin döngü bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-12314-en.html?lang=tr",
+          "title": "12,8 V 314 Ah LiFePO₄ derin döngü bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24100-en.html?lang=tr",
+          "title": "25,6 V 100 Ah LiFePO₄ derin döngü bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/ar-24200-en.html?lang=tr",
+          "title": "25,6 V 200 Ah LiFePO₄ derin döngü bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=tr",
+          "title": "SOLVIA 10 · Hibrit invertör",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-12-en.html?lang=tr",
+          "title": "SOLVIA 12 · Hibrit invertör",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=tr",
+          "title": "SOLVIA 6 · Hibrit invertör",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/solvia-8-en.html?lang=tr",
+          "title": "SOLVIA 8 · Hibrit invertör",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-1000-en.html?lang=tr",
+          "title": "VOLT 1000 · Taşınabilir güç istasyonu",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "2 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-2500-en.html?lang=tr",
+          "title": "VOLT 2500 · Taşınabilir güç istasyonu",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "3 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-500-en.html?lang=tr",
+          "title": "VOLT 500 · Taşınabilir güç istasyonu",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "1 × Schuko · 230 V / 50 Hz"
+          ],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/volt-b2000-en.html?lang=tr",
+          "title": "VOLT B2000 · Genişletme bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/preassembled16-en.html?lang=tr",
+          "title": "16,08 kWh ön montajlı depolama bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/home32-en.html?lang=tr",
+          "title": "32,15 kWh zemine monte ev tipi depolama bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-golf-51100-en.html?lang=tr",
+          "title": "51,2 V 100 Ah LiFePO₄ golf aracı bataryası",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [],
+          "englishApplicationAlt": 0
+        },
+        {
+          "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr",
+          "title": "64 V ve 72 V sınıfı LiFePO₄ çekiş bataryaları",
+          "scroll": 390,
+          "width": 390,
+          "features": 3,
+          "untranslated": [],
+          "missing": [
+            "TRAILFORCE"
+          ],
+          "englishApplicationAlt": 0
+        }
+      ]
+    }
+  },
+  "viewports": {
+    "all": [
+      {
+        "w": 360,
+        "l": "it",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=it",
+        "title": "Batteria residenziale da 16,08 kWh con installazione a pavimento",
+        "features": [
+          "Proteggi l’involucro e le connessioni",
+          "Preriscaldamento a basse temperature, opzione di fabbrica",
+          "Accumula l’energia solare per un uso successivo"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "it",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=it",
+        "title": "SOLVIA 10 · Inverter ibrido",
+        "features": [
+          "Gestione ibrida dell’energia",
+          "Pianifica le interfacce elettriche",
+          "Scegli la potenza nominale adeguata"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "it",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it",
+        "title": "Batterie di trazione LiFePO₄ di classe 64 V e 72 V",
+        "features": [
+          "Energia per tricicli elettrici",
+          "Adatta le interfacce elettriche del veicolo",
+          "Scegli la capacità in base al percorso"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "nl",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=nl",
+        "title": "16,08 kWh thuisbatterij voor vloerplaatsing",
+        "features": [
+          "Bescherm de behuizing en aansluitingen",
+          "Voorverwarming bij lage temperatuur als fabrieksoptie",
+          "Sla zonne-energie op voor later"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "nl",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=nl",
+        "title": "SOLVIA 10 · Hybride omvormer",
+        "features": [
+          "Hybride energiebeheer",
+          "Plan de elektrische interfaces",
+          "Kies het juiste nominale vermogen"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "nl",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl",
+        "title": "LiFePO₄-tractiebatterijen van de 64 V- en 72 V-klasse",
+        "features": [
+          "Energie voor elektrische driewielers",
+          "Stem elektrische voertuiginterfaces af",
+          "Selecteer capaciteit op basis van de route"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "tr",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=tr",
+        "title": "16,08 kWh zemine monte ev tipi batarya",
+        "features": [
+          "Muhafazayı ve bağlantılarını koruyun",
+          "Fabrika opsiyonu düşük sıcaklıkta ön ısıtma",
+          "Güneş enerjisini daha sonra kullanmak üzere depolayın"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "tr",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=tr",
+        "title": "SOLVIA 10 · Hibrit invertör",
+        "features": [
+          "Hibrit enerji yönetimi",
+          "Elektriksel arayüzleri planlayın",
+          "Doğru nominal gücü seçin"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 360,
+        "l": "tr",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr",
+        "title": "64 V ve 72 V sınıfı LiFePO₄ çekiş bataryaları",
+        "features": [
+          "Elektrikli üç tekerlekli araçlar için enerji",
+          "Araç güç arayüzlerini eşleştirin",
+          "Güzergâha göre kapasite seçin"
+        ],
+        "width": 360,
+        "scroll": 360
+      },
+      {
+        "w": 1440,
+        "l": "it",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=it",
+        "title": "Batteria residenziale da 16,08 kWh con installazione a pavimento",
+        "features": [
+          "Proteggi l’involucro e le connessioni",
+          "Preriscaldamento a basse temperature, opzione di fabbrica",
+          "Accumula l’energia solare per un uso successivo"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "it",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=it",
+        "title": "SOLVIA 10 · Inverter ibrido",
+        "features": [
+          "Gestione ibrida dell’energia",
+          "Pianifica le interfacce elettriche",
+          "Scegli la potenza nominale adeguata"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "it",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it",
+        "title": "Batterie di trazione LiFePO₄ di classe 64 V e 72 V",
+        "features": [
+          "Energia per tricicli elettrici",
+          "Adatta le interfacce elettriche del veicolo",
+          "Scegli la capacità in base al percorso"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "nl",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=nl",
+        "title": "16,08 kWh thuisbatterij voor vloerplaatsing",
+        "features": [
+          "Bescherm de behuizing en aansluitingen",
+          "Voorverwarming bij lage temperatuur als fabrieksoptie",
+          "Sla zonne-energie op voor later"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "nl",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=nl",
+        "title": "SOLVIA 10 · Hybride omvormer",
+        "features": [
+          "Hybride energiebeheer",
+          "Plan de elektrische interfaces",
+          "Kies het juiste nominale vermogen"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "nl",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl",
+        "title": "LiFePO₄-tractiebatterijen van de 64 V- en 72 V-klasse",
+        "features": [
+          "Energie voor elektrische driewielers",
+          "Stem elektrische voertuiginterfaces af",
+          "Selecteer capaciteit op basis van de route"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "tr",
+        "p": "harbor-16-pro",
+        "url": "https://anthrise-tech.com/products/harbor-16-pro-en.html?lang=tr",
+        "title": "16,08 kWh zemine monte ev tipi batarya",
+        "features": [
+          "Muhafazayı ve bağlantılarını koruyun",
+          "Fabrika opsiyonu düşük sıcaklıkta ön ısıtma",
+          "Güneş enerjisini daha sonra kullanmak üzere depolayın"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "tr",
+        "p": "solvia-10",
+        "url": "https://anthrise-tech.com/products/solvia-10-en.html?lang=tr",
+        "title": "SOLVIA 10 · Hibrit invertör",
+        "features": [
+          "Hibrit enerji yönetimi",
+          "Elektriksel arayüzleri planlayın",
+          "Doğru nominal gücü seçin"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      },
+      {
+        "w": 1440,
+        "l": "tr",
+        "p": "trailforce-traction",
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr",
+        "title": "64 V ve 72 V sınıfı LiFePO₄ çekiş bataryaları",
+        "features": [
+          "Elektrikli üç tekerlekli araçlar için enerji",
+          "Araç güç arayüzlerini eşleştirin",
+          "Güzergâha göre kapasite seçin"
+        ],
+        "width": 1440,
+        "scroll": 1425
+      }
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "catalogue": {
+    "actualCards": 78,
+    "actualClicks": 3,
+    "failures": [],
+    "errors": [],
+    "details": [
+      {
+        "kind": "detail",
+        "lang": "it",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=it",
+        "title": "SOLVIA 6 · Inverter ibrido",
+        "expected": "SOLVIA 6 · Inverter ibrido",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "nl",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=nl",
+        "title": "SOLVIA 6 · Hybride omvormer",
+        "expected": "SOLVIA 6 · Hybride omvormer",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "kind": "detail",
+        "lang": "tr",
+        "url": "https://anthrise-tech.com/products/solvia-6-en.html?lang=tr",
+        "title": "SOLVIA 6 · Hibrit invertör",
+        "expected": "SOLVIA 6 · Hibrit invertör",
+        "scroll": 390,
+        "width": 390
+      }
+    ]
+  },
+  "dynamic": {
+    "all": [
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it",
+        "lang": "it",
+        "title": "Batterie di trazione LiFePO₄ di classe 64 V e 72 V",
+        "intro": "Batterie di trazione per tricicli elettrici e veicoli utilitari leggeri compatibili. Scegli la classe di tensione e la capacità in base alla tua applicazione.",
+        "cards": [
+          [
+            "Energia per tricicli elettrici",
+            "Modelli LFP di classe 64 V e 72 V per veicoli compatibili."
+          ],
+          [
+            "Adatta le interfacce elettriche del veicolo",
+            "Conferma la tensione del pacco batteria, la corrente del controller, la tensione del caricabatterie e la polarità prima dell’installazione."
+          ],
+          [
+            "Scegli la capacità in base al percorso",
+            "Stima la distanza del percorso, il carico utile e il ciclo operativo; l’autonomia varia in funzione del veicolo e del terreno."
+          ]
+        ],
+        "headings": [
+          "Seleziona un modello",
+          "Galleria del prodotto",
+          "Progettato per applicazioni reali",
+          "Confronto tra modelli",
+          "Applicazioni e involucro",
+          "Documentazione e selezione",
+          "Modello correlato"
+        ],
+        "modelHeaders": [
+          "Classe di tensione del veicolo",
+          "Tensione nominale",
+          "Capacità nominale",
+          "Energia nominale",
+          "Chimica della batteria",
+          "Disposizione delle celle",
+          "Tensione limite di carica",
+          "Scarica continua",
+          "Scarica di picco"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "Batterie di trazione LiFePO₄ di classe 64 V e 72 V | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-it",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=it&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=it&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=it&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=it&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Vista frontale obliqua",
+            "alt": "Vista frontale obliqua",
+            "pressed": 0
+          },
+          {
+            "caption": "Lato dei terminali",
+            "alt": "Lato dei terminali",
+            "pressed": 1
+          },
+          {
+            "caption": "Lato lungo",
+            "alt": "Lato lungo",
+            "pressed": 2
+          },
+          {
+            "caption": "Vista dall’alto",
+            "alt": "Vista dall’alto",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-it",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=it&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl&model=AE-TR-768122",
+        "lang": "nl",
+        "title": "LiFePO₄-tractiebatterijen van de 64 V- en 72 V-klasse",
+        "intro": "Tractiebatterijen voor compatibele elektrische driewielers en lichte bedrijfsvoertuigen. Kies de spanningsklasse en capaciteit in functie van uw toepassing.",
+        "cards": [
+          [
+            "Energie voor elektrische driewielers",
+            "LFP-modellen in de 64 V- en 72 V-klasse voor compatibele voertuigen."
+          ],
+          [
+            "Stem elektrische voertuiginterfaces af",
+            "Bevestig de batterijpakketspanning, controllerstroom, laadspanning en polariteit vóór installatie."
+          ],
+          [
+            "Selecteer capaciteit op basis van de route",
+            "Schat de routeafstand, de nuttige lading en het bedrijfsprofiel; het bereik is afhankelijk van voertuig en terrein."
+          ]
+        ],
+        "headings": [
+          "Een model selecteren",
+          "Productgalerij",
+          "Ontworpen voor praktische toepassingen",
+          "Modelvergelijking",
+          "Toepassingen en behuizing",
+          "Documentatie en selectie",
+          "Gerelateerd model"
+        ],
+        "modelHeaders": [
+          "Voertuigspanningsklasse",
+          "Nominale spanning",
+          "Nominale capaciteit",
+          "Nominale energie",
+          "Batterijchemie",
+          "Celopstelling",
+          "Laadgrensspanning",
+          "Continue ontlaadstroom",
+          "Piekontlaadstroom"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "LiFePO₄-tractiebatterijen van de 64 V- en 72 V-klasse | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-nl",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=nl&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=nl&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=nl&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=nl&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Schuin vooraanzicht",
+            "alt": "Schuin vooraanzicht",
+            "pressed": 0
+          },
+          {
+            "caption": "Aansluitvlak",
+            "alt": "Aansluitvlak",
+            "pressed": 1
+          },
+          {
+            "caption": "Lange zijde",
+            "alt": "Lange zijde",
+            "pressed": 2
+          },
+          {
+            "caption": "Bovenaanzicht",
+            "alt": "Bovenaanzicht",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-nl",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=nl&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      },
+      {
+        "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr&model=AE-TR-768122",
+        "lang": "tr",
+        "title": "64 V ve 72 V sınıfı LiFePO₄ çekiş bataryaları",
+        "intro": "Uyumlu elektrikli üç tekerlekli araçlar ve hafif ticari araçlar için çekiş bataryaları. Uygulamanıza göre gerilim sınıfını ve kapasiteyi seçin.",
+        "cards": [
+          [
+            "Elektrikli üç tekerlekli araçlar için enerji",
+            "64 V ve 72 V sınıfı uyumlu araçlar için LFP modelleri."
+          ],
+          [
+            "Araç güç arayüzlerini eşleştirin",
+            "Kurulumdan önce batarya paketi gerilimini, kontrolcü akımını, şarj cihazı gerilimini ve polariteyi doğrulayın."
+          ],
+          [
+            "Güzergâha göre kapasite seçin",
+            "Güzergâh mesafesini, taşınan yükü ve çalışma döngüsünü tahmin edin; menzil araca ve araziye göre değişir."
+          ]
+        ],
+        "headings": [
+          "Model seçin",
+          "Ürün galerisi",
+          "Gerçek uygulamalar için tasarlandı",
+          "Model karşılaştırması",
+          "Uygulamalar ve muhafaza",
+          "Dokümantasyon ve ürün seçimi",
+          "İlgili model"
+        ],
+        "modelHeaders": [
+          "Araç gerilim sınıfı",
+          "Nominal gerilim",
+          "Nominal kapasite",
+          "Nominal enerji",
+          "Batarya kimyası",
+          "Hücre düzeni",
+          "Şarj sınır gerilimi",
+          "Sürekli deşarj akımı",
+          "Tepe deşarj akımı"
+        ],
+        "width": 390,
+        "scroll": 390,
+        "coverage": [
+          "TRAILFORCE"
+        ],
+        "titleSEO": "64 V ve 72 V sınıfı LiFePO₄ çekiş bataryaları | TRAILFORCE | ANTHRISE",
+        "label": "dynamic-tr",
+        "models": [
+          {
+            "model": "AE-TR-64150",
+            "voltage": "64 V",
+            "capacity": "150 Ah",
+            "energy": "9.60 kWh",
+            "href": "/contact.html?lang=tr&spec=AE-TR-64150#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr&model=AE-TR-64150"
+          },
+          {
+            "model": "AE-TR-768060",
+            "voltage": "76.8 V",
+            "capacity": "60 Ah",
+            "energy": "4.608 kWh",
+            "href": "/contact.html?lang=tr&spec=AE-TR-768060#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr&model=AE-TR-768060"
+          },
+          {
+            "model": "AE-TR-768122",
+            "voltage": "76.8 V",
+            "capacity": "122 Ah",
+            "energy": "9.3696 kWh",
+            "href": "/contact.html?lang=tr&spec=AE-TR-768122#inquiry",
+            "url": "https://anthrise-tech.com/products/trailforce-traction-en.html?lang=tr&model=AE-TR-768122"
+          }
+        ],
+        "gallery": [
+          {
+            "caption": "Ön çapraz görünüm",
+            "alt": "Ön çapraz görünüm",
+            "pressed": 0
+          },
+          {
+            "caption": "Terminal yüzü",
+            "alt": "Terminal yüzü",
+            "pressed": 1
+          },
+          {
+            "caption": "Uzun kenar",
+            "alt": "Uzun kenar",
+            "pressed": 2
+          },
+          {
+            "caption": "Üst görünüm",
+            "alt": "Üst görünüm",
+            "pressed": 3
+          }
+        ]
+      },
+      {
+        "label": "switch-tr",
+        "candidate": "https://anthrise-tech.com/contact.html?lang=tr&spec=AE-TR-768122#inquiry",
+        "model": "AE-TR-768122",
+        "width": 390,
+        "scroll": 390
+      }
+    ],
+    "failures": [],
+    "errors": []
+  }
+}
